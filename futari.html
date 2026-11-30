@@ -25,7 +25,7 @@
 /* ===== Tokens (mismos que el portfolio) ===== */
 :root{
   color-scheme:light;
-  --bg:#FFFFFF; --alt:#F4F3F0; --surface:#F4F3F0; --text:#171717; --text-2:#292929; --muted:#6B6B6B; --line:#DCDCDC; --line-strong:#171717;
+  --bg:#FFFFFF; --alt:#F4F3F0; --surface:#F4F3F0; --text:#171717; --text-2:#292929; --muted:#525252; --line:#DCDCDC; --line-strong:#171717; --line-control:#767676;
   --mid:#777777; --on-text:#FFFFFF;
   --block:#171717; --on-block:#FFFFFF; --on-block-muted:#B8B8B8; --block-line:#444444;
   --font-display:Gloock,Georgia,serif;
@@ -37,14 +37,14 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#171717; --alt:#222222; --surface:#222222; --text:#FFFFFF; --text-2:#E6E6E6; --muted:#B8B8B8; --line:#444444; --line-strong:#FFFFFF;
+    --bg:#171717; --alt:#222222; --surface:#222222; --text:#FFFFFF; --text-2:#E6E6E6; --muted:#B8B8B8; --line:#444444; --line-strong:#FFFFFF; --line-control:#777777;
     --mid:#777777; --on-text:#171717;
     --block:#0C0C0C; --on-block:#FFFFFF; --on-block-muted:#B8B8B8; --block-line:#444444;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#171717; --alt:#222222; --surface:#222222; --text:#FFFFFF; --text-2:#E6E6E6; --muted:#B8B8B8; --line:#444444; --line-strong:#FFFFFF;
+  --bg:#171717; --alt:#222222; --surface:#222222; --text:#FFFFFF; --text-2:#E6E6E6; --muted:#B8B8B8; --line:#444444; --line-strong:#FFFFFF; --line-control:#777777;
   --mid:#777777; --on-text:#171717;
   --block:#0C0C0C; --on-block:#FFFFFF; --on-block-muted:#B8B8B8; --block-line:#444444;
 }
@@ -73,7 +73,7 @@ nav.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;border-radius:var(--r-sm)}
 .skip:focus{top:12px}
 main:focus{outline:none}
-.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r-sm);background:transparent;color:var(--text);cursor:pointer;transition:background-color .25s,border-color .25s}
+.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-control);border-radius:var(--r-sm);background:transparent;color:var(--text);cursor:pointer;transition:background-color .25s,border-color .25s}
 .theme-btn:hover{border-color:var(--text)}
 .theme-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
 .theme-btn svg path{fill:currentColor;stroke:none}
