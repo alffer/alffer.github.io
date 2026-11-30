@@ -164,6 +164,10 @@ main:focus{outline:none}
 .dated time{font:400 .78rem/1.8 var(--font-mono);letter-spacing:.04em;color:var(--muted)}
 .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);justify-items:center;max-width:640px;margin:0 auto}
 .ba .mock{--mw:100%;max-width:250px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(18px,2.8vw,36px);margin-top:clamp(28px,4vw,48px);list-style:none;padding:0}
+.feats li{border-top:1px solid var(--line-strong);padding-top:14px}
+.feats b{display:block;font:400 clamp(1.35rem,1.9vw,1.65rem)/1.15 var(--font-display);margin-bottom:8px;letter-spacing:-.01em}
+.feats p{font-size:.94rem;color:var(--text-2);max-width:42ch}
 /* Identidad */
 .idn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
 .idn:first-of-type{border-top:1px solid var(--line-strong)}
@@ -290,7 +294,7 @@ main:focus{outline:none}
 .foot-small{font-size:.84rem;color:var(--on-block-muted)}
 
 @media (max-width:1000px){
-  .needs,.pains{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .needs,.pains,.feats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
   .learn{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -307,7 +311,7 @@ main:focus{outline:none}
   nav.top .wrap{gap:12px}
   .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .ficha{grid-template-columns:1fr}
-  .needs,.pains{grid-template-columns:1fr}
+  .needs,.pains,.feats{grid-template-columns:1fr}
   .palette{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
   .palette li{font-size:.75rem}
   .pairs{grid-template-columns:1fr}
@@ -407,10 +411,17 @@ main:focus{outline:none}
 <section class="sec" id="a-mi-medida" aria-labelledby="h-medida">
   <div class="wrap">
     <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Hecha a mi medida</p><h2 class="display" id="h-medida">Lo que no existía, lo hice yo</h2></div>
-    <div class="dec-body">
-      <p>Uní en un solo registro la báscula (Renpho), los entrenos (Hevy) y mis notas de Google Keep. Al importar, los datos guardados quedan protegidos y nunca se sobrescriben.</p>
-      <p>Para mi pareja, que tiene entrenador, añadí un informe mensual con cuatro fotos y las medidas, en un solo envío.</p>
+    <div class="prose">
+      <p>Fui construyendo justo lo que necesitábamos en casa, sin depender de varias apps sueltas. Cada mejora salió de usarla a diario.</p>
     </div>
+    <ul class="feats">
+      <li><b>Perfiles a medida</b><p>Cada perfil elige qué quiere seguir: plan de comidas, medidas con cinta, fotos o entrenos (el peso siempre está). La app solo enseña esas partes y oculta el resto sin borrar nada.</p></li>
+      <li><b>Menús de entreno y descanso</b><p>Al leer el PDF del entrenador, separa los días de entrenamiento y los de descanso con sus opciones y macros (calorías, proteína, hidratos y grasas). Un interruptor cambia el menú del día y la lista de la compra se calcula con la semana planificada.</p></li>
+      <li><b>Informe para el entrenador</b><p>Prepara el resumen del menú con la evolución del peso, las medidas y las cuatro fotos recientes. Al compartirlo, «Solo fotos» y «Solo texto» van en envíos separados para que nada se pierda en el mensaje.</p></li>
+      <li><b>Importación sin sobrescribir</b><p>Reúne la báscula Renpho, los entrenos de Hevy y las notas de Google Keep en un solo registro. También importa todo el historial de la báscula desde el archivo CSV de Renpho, con vista previa y sin pisar ningún dato guardado.</p></li>
+      <li><b>Avisos de medidas</b><p>Avisa si una medida de cinta baja más de lo habitual frente al inicio de la dieta. También recuerda medirte si pasan más de tres semanas sin registros de cinta y avisa antes de cumplir un mes con el menú nuevo para pedir revisión al entrenador.</p></li>
+      <li><b>Comparar fotos en GIF</b><p>Al comparar dos fechas, la cortinilla deslizante de antes y después se puede guardar en la galería o compartir como GIF animado, además de exportarla como imagen.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -420,10 +431,11 @@ main:focus{outline:none}
     <div class="prose" style="margin-bottom:clamp(28px,4vw,48px)">
       <p>Al principio mostraba toda la información posible, y al final no aportaba nada. Ahora quito lo que sobra hasta que cada pantalla se entienda de un vistazo.</p>
       <p>Antes de rediseñar, hice un análisis de usabilidad. Descarté una vista de registros por semanas porque costaba encontrar un día concreto; la versión final muestra una tarjeta por mes.</p>
+      <p>Con el uso seguí quitando ruido en Progreso. Hoy la gráfica va primero y la pantalla compara peso, medidas y composición según el periodo elegido (esta dieta, este mes, tres meses o desde el inicio). El enfoque, la fase y las referencias pasaron a una pantalla aparte para no recargar la vista principal.</p>
     </div>
     <div class="ba">
       <figure class="mock sm"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/cs-sandow-antes-progreso.jpg" alt="Antes: pantalla de progreso como una lista plana con el peso, un gráfico y un historial de registros" width="412" height="890" loading="lazy"></div></div><figcaption>Antes · lista de registros</figcaption></figure>
-      <figure class="mock sm"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/sandow-3.jpg" alt="Después: Progreso actual con tu fase, tu enfoque, la tendencia por semana y un enlace a cómo se calcula" width="412" height="890" loading="lazy"></div></div><figcaption>Ahora · fase, enfoque y tendencia</figcaption></figure>
+      <figure class="mock sm"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/sandow-3.jpg" alt="Rediseño de Progreso con tu fase, tu enfoque, la tendencia por semana y un enlace a cómo se calcula" width="412" height="890" loading="lazy"></div></div><figcaption>Rediseño · fase, enfoque y tendencia</figcaption></figure>
     </div>
     <p class="lab" style="text-align:center;margin-top:18px">Capturas con datos ficticios</p>
   </div>
@@ -463,13 +475,13 @@ main:focus{outline:none}
     <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Resultado</p><h2 class="display" id="h-resultado">Una app que ya se usa</h2></div>
     <div class="stats">
       <div><b>2</b><span>personas la usan: mi pareja y yo</span></div>
-      <div><b>15</b><span>versiones en 3 semanas</span></div>
+      <div><b>46</b><span>versiones del 16 de octubre al 26 de noviembre</span></div>
       <div><b>103</b><span>decisiones documentadas</span></div>
       <div><b>AAA</b><span>accesibilidad alta: contraste pensado para leer el texto con facilidad</span></div>
     </div>
     <div class="chips result-chips"><span class="role">Producto</span><span class="role">UX/UI</span><span class="role">Marca</span><span>Construida con IA</span></div>
     <div class="prose" style="margin-top:28px"><p><strong>En el día a día:</strong> organizar las comidas es mucho más fácil. Ya no improvisamos sobre la marcha («esto no lo tengo descongelado», «esto no lo tengo»): todo está planificado.</p></div>
-    <p class="prose" style="margin-top:20px;font-size:.95rem;color:var(--text-2)">Es una app privada para Android, fuera de Google Play, con todos los datos en el móvil y actualización directa.</p>
+    <p class="prose" style="margin-top:20px;font-size:.95rem;color:var(--text-2)">Es una app privada para Android, fuera de Google Play, con todos los datos guardados en el móvil. Las actualizaciones llegan al abrir la app, sin tener que reinstalarla.</p>
     <p class="prose res-learn"><strong>Lo que me llevo:</strong> mostrar toda la información posible no aportaba nada; quitar lo que sobra hizo que cada pantalla se entienda de un vistazo. Y en la marca, una letra no bastaba: hacía falta un personaje.</p>
   </div>
 </section>
