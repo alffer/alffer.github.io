@@ -303,7 +303,7 @@ main:focus{outline:none}
       <p class="note">Los fallos más visibles aparecieron al probar la app en pantallas reales y durante el inicio de sesión.</p>
       <ul class="feat">
         <li><b>Acceso en la web</b><span>Al intentar entrar, una pantalla de carga hacía desaparecer el formulario y se perdía lo escrito. Ahora la carga inicial va por separado y el formulario se queda en pantalla hasta llegar a Inicio.</span></li>
-        <li><b>Biblioteca en escritorio</b><span>En el ordenador, la biblioteca calculaba sus columnas con el ancho de la ventana y no con el espacio real, y las portadas salían apretadas. Ahora mide el espacio real. Lo comprobé con cálculos, no a simple vista.</span></li>
+        <li><b>Biblioteca en escritorio</b><span>En el ordenador, la biblioteca mostraba las portadas demasiado apretadas. Ahora se adaptan al espacio disponible y se ven completas.</span></li>
         <li><b>Actualizaciones en móvil</b><span>Las actualizaciones automáticas no siempre llegaban al teléfono, que seguía mostrando una versión anterior de Inicio. Instalar la versión nueva permitió probar el diseño actualizado.</span></li>
       </ul>
     </div>
@@ -347,8 +347,8 @@ main:focus{outline:none}
   <div class="wrap">
     <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Lo que descarté</p><h2 class="display" id="h-descartes">Lo que no salió</h2></div>
     <ul class="checks">
-      <li><b>Cuatro columnas en móviles estrechos.</b> Pasamos a tres por debajo de 400 px para que las portadas se lean.</li>
-      <li><b>Propuestas de la revisión que dependían de datos que la pantalla no tenía,</b> como la votación pendiente en Inicio. Quedaron sin implementar hasta tener la consulta.</li>
+      <li><b>Cuatro portadas por fila.</b> En los móviles pequeños se muestran tres en vez de cuatro para que se lean bien.</li>
+      <li><b>Propuestas que necesitaban información que la pantalla de Inicio aún no tenía,</b> como la votación pendiente. Quedaron para más adelante.</li>
     </ul>
   </div>
 </section>
