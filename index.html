@@ -443,14 +443,13 @@ main:focus{outline:none}
   .brand{gap:10px}
   .brand .af-sig{font-size:1.02rem}
   .foot-mark .af-sig{font-size:1.6rem}
-  .links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}
+  .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
   .links a{justify-content:center;min-width:0;padding:0 2px;font-size:.78rem;text-align:center}
 }
-/* Si no caben cinco columnas ("Experiencia" en negrita), 3 + 2 filas en lugar de scroll */
+/* Tres columnas en móvil: seis enlaces en dos filas de tres, sin huecos ni un enlace suelto */
 @media (max-width:440px){
-  .links{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .links a{grid-column:span 2}
-  .links a:nth-child(n+4){grid-column:span 3}
+  .links{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .links a{grid-column:auto;justify-content:center;text-align:center}
 }
 
 @media (prefers-reduced-motion: reduce){
