@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://alffer.github.io/sandow.html">
 <meta property="og:title" content="Sandow · Caso de estudio · Alba Fernández">
-<meta property="og:description" content="Seguir el progreso sin juzgar: lo que cambia de verdad, separado del ruido. Caso de estudio de una app Android con 103 decisiones documentadas.">
+<meta property="og:description" content="Una app Android para seguir la dieta y el entreno en casa, sin juzgar.">
 <meta property="og:image" content="https://alffer.github.io/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -430,7 +430,7 @@ main:focus{outline:none}
     <div>
       <p class="p-num">Caso de estudio / 03 · Health &amp; Routines</p>
       <h1>Sandow</h1>
-      <p class="tagline">Seguir el progreso sin juzgar: lo que cambia de verdad, separado del ruido.</p>
+<p class="tagline">Una app para seguir la dieta y el entreno en casa, sin juzgar.</p>
       <dl class="ficha">
         <div class="wide"><dt>Rol</dt><dd>Idea, producto, UX/UI, marca y construcción con IA</dd></div>
         <div><dt>Plataforma</dt><dd>Android</dd></div>
@@ -450,8 +450,8 @@ main:focus{outline:none}
   <div class="wrap">
     <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 1</span>El problema</p><h2 class="display" id="h-problema">Cada día era un lío</h2></div>
     <div class="prose">
-      <p>Empezó en casa. Mi pareja empezó un plan de comidas con su entrenador y el menú llegaba en PDF. Para algo tan simple como comer, cada día había que resolver cuatro cosas a la vez.</p>
-      <p>Luego llegó el seguimiento mensual y quisimos guardar también el peso, las medidas y las fotos. Y como no todos seguimos el mismo camino hacia un objetivo, cada perfil necesitó el suyo.</p>
+<p>Empezó en casa. Mi pareja empezó un plan de comidas con su entrenador y el menú llegaba en PDF. Cada día había que resolver lo mismo: qué toca, si lo tenemos, qué comprar y qué adelantar.</p>
+<p>Luego quisimos seguir también el peso, las medidas y las fotos. Y cada uno íbamos hacia un objetivo distinto, así que cada perfil necesitaba el suyo.</p>
     </div>
     <ul class="pains">
       <li><b>¿Qué toca hoy?</b><span>El menú estaba en un PDF, no en el día a día.</span></li>
@@ -470,23 +470,21 @@ main:focus{outline:none}
       <p>Fui construyendo justo lo que necesitábamos en casa, sin depender de varias apps sueltas. Cada mejora salió de usarla a diario.</p>
     </div>
     <ul class="feats">
-      <li><b>Perfiles a medida</b><p>Cada perfil elige qué quiere seguir: plan de comidas, medidas con cinta, fotos o entrenos (el peso siempre está). La app solo enseña esas partes y oculta el resto sin borrar nada.</p></li>
-      <li><b>Menús de entreno y descanso</b><p>Al leer el PDF del entrenador, separa los días de entrenamiento y los de descanso con sus opciones y macros (calorías, proteína, hidratos y grasas). Un interruptor cambia el menú del día y la lista de la compra se calcula con la semana planificada.</p></li>
-      <li><b>Informe para el entrenador</b><p>Prepara el resumen del menú con la evolución del peso, las medidas y las cuatro fotos recientes. Al compartirlo, «Solo fotos» y «Solo texto» van en envíos separados para que nada se pierda en el mensaje.</p></li>
-      <li><b>Importación sin sobrescribir</b><p>Reúne la báscula Renpho, los entrenos de Hevy y las notas de Google Keep en un solo registro. También importa todo el historial de la báscula desde el archivo CSV de Renpho, con vista previa y sin pisar ningún dato guardado.</p></li>
-      <li><b>Avisos de medidas</b><p>Avisa si una medida de cinta baja más de lo habitual frente al inicio de la dieta. También recuerda medirte si pasan más de tres semanas sin registros de cinta y avisa antes de cumplir un mes con el menú nuevo para pedir revisión al entrenador.</p></li>
-      <li><b>Comparar fotos en GIF</b><p>Al comparar dos fechas, la cortinilla deslizante de antes y después se puede guardar en la galería o compartir como GIF animado, además de exportarla como imagen.</p></li>
+<li><b>Cada perfil ve lo suyo</b><p>Quien solo quiere el plan de comidas no tiene que pasar por medidas ni fotos. La app oculta lo demás sin borrar nada.</p></li>
+<li><b>Lo de antes, sin perderlo</b><p>Importar la báscula, los entrenos o las notas no pisa nada de lo que ya estaba guardado.</p></li>
+<li><b>Un informe para el entrenador</b><p>Peso, medidas y las fotos recientes, en un solo resumen para hablar del progreso.</p></li>
+<li><b>Recordatorios que ayudan</b><p>Avisa si pasan semanas sin medirse, para no perder el hilo.</p></li>
     </ul>
   </div>
 </section>
 
 <section class="sec" id="menos-datos" aria-labelledby="h-menos">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Menos datos, más claros</p><h2 class="display" id="h-menos">Lo que más le pido a la IA es quitar</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Menos datos, más claros</p><h2 class="display" id="h-menos">Quitar para entender</h2></div>
     <div class="prose" style="margin-bottom:clamp(28px,4vw,48px)">
       <p>Al principio mostraba toda la información posible, y al final no aportaba nada. Ahora quito lo que sobra hasta que cada pantalla se entienda de un vistazo.</p>
       <p>Antes de rediseñar, hice un análisis de usabilidad. Descarté una vista de registros por semanas porque costaba encontrar un día concreto; la versión final muestra una tarjeta por mes.</p>
-      <p>Con el uso seguí quitando ruido en Progreso. Hoy la gráfica va primero y la pantalla compara peso, medidas y composición según el periodo elegido (esta dieta, este mes, tres meses o desde el inicio). El enfoque, la fase y las referencias pasaron a una pantalla aparte para no recargar la vista principal.</p>
+<p>Hoy la gráfica va primero, y el resto se mira en una pantalla aparte para no recargar la principal.</p>
     </div>
     <div class="ba">
       <figure class="mock sm"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/cs-sandow-antes-progreso.jpg" alt="Antes: pantalla de progreso como una lista plana con el peso, un gráfico y un historial de registros" width="412" height="890" loading="lazy"></div></div><figcaption>Antes · lista de registros</figcaption></figure>
@@ -548,7 +546,7 @@ main:focus{outline:none}
   <section class="contact" id="contacto" aria-labelledby="h-contacto">
     <div class="wrap">
       <h2 class="display" id="h-contacto">¿Hablamos?</h2>
-      <p class="lede">Si te interesa cómo detecto problemas, documento decisiones y cuido los detalles, me encantará contártelo.</p>
+      <p class="lede">Si te pica la curiosidad por cómo lo pensé, escríbeme. Me encanta contarlo con calma.</p>
       <div class="contact-cta">
         <a class="btn" href="mailto:ffernandezalba@gmail.com">Escríbeme un email</a>
         <a class="btn alt" href="https://www.linkedin.com/in/albaff/" target="_blank" rel="noopener">LinkedIn →<span class="sr-only">, se abre en otra pestaña</span></a>
