@@ -430,6 +430,27 @@ main:focus{outline:none}
       .flujo span{color:var(--muted);font-size:.95rem}
       .reglas-nivel{margin:0;padding:0;list-style:none;display:grid;gap:14px}
       .reglas-nivel li{padding-left:18px;border-left:2px solid var(--text)}
+.linea-tiempo{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px 20px;position:relative}
+      .linea-tiempo li{position:relative;padding-top:56px}
+      .linea-tiempo li::before{content:counter(paso);counter-increment:paso;position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font:600 .95rem var(--font-mono);z-index:1}
+      .linea-tiempo{counter-reset:paso}
+      .linea-tiempo li::after{content:"";position:absolute;top:20px;left:40px;right:-20px;height:1px;background:var(--line-strong);opacity:.4}
+      .linea-tiempo li:last-child::after{display:none}
+      @media (max-width:600px){.linea-tiempo{grid-template-columns:1fr;gap:0}.linea-tiempo li{padding:0 0 28px 60px;min-height:64px}.linea-tiempo li::before{top:0;left:0}.linea-tiempo li::after{top:44px;bottom:0;left:19px;right:auto;width:1px;height:auto}.linea-tiempo li:last-child{padding-bottom:0}}
+      .linea-tiempo b{display:block;font-size:1.05rem;margin-bottom:6px}
+      .linea-tiempo span{color:var(--muted);font-size:.95rem}
+      .niveles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:40px;list-style:none;padding:0}
+      .niveles-grid li{border:1px solid var(--line);border-radius:var(--r-md);padding:22px;background:var(--bg)}
+      .niveles-grid .letra{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--r-sm);font:600 1.3rem var(--font-display);margin-bottom:14px;border:1.5px solid var(--text)}
+      .niveles-grid li.a .letra{background:var(--text);color:var(--bg)}
+      .niveles-grid li.b .letra{background:transparent;color:var(--text)}
+      .niveles-grid li.c .letra{border-style:dashed}
+      .niveles-grid li.d .letra{background:var(--block);color:var(--on-block);border-color:var(--block)}
+      .niveles-grid b{display:block;margin-bottom:8px}
+      .niveles-grid span{color:var(--muted);font-size:.95rem}
+      .cambio-pasos{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;list-style:none;padding:0}
+      .cambio-pasos li{padding:10px 16px;border:1px solid var(--line-strong);border-radius:999px;font-size:.95rem}
+      .cambio-pasos li+li::before{content:"→";margin-right:10px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -512,7 +533,7 @@ main:focus{outline:none}
   <div class="wrap">
     <p class="eyebrow rule"><span class="sec-n">04</span> Cómo trabajan</p>
     <h2 class="display" id="h-como">Cada cambio pasa por las mismas etapas</h2>
-    <ol class="flujo">
+    <ol class="linea-tiempo">
       <li><b>Vigilan</b><span>Revisan que las webs funcionen y que no aparezcan errores. Cada problema se apunta aparte.</span></li>
       <li><b>Programan</b><span>Lo que se puede arreglar sin cambiar cómo funciona se prepara aparte y se propone como cambio.</span></li>
       <li><b>Revisa el panel</b><span>Lo leen con cuatro fichas: seguridad, accesibilidad, diseño y calidad. Cada una responde OK o FALLO.</span></li>
@@ -526,11 +547,11 @@ main:focus{outline:none}
   <div class="wrap">
     <p class="eyebrow rule"><span class="sec-n">05</span> Qué deciden solos</p>
     <h2 class="display" id="h-niveles">Cada decisión tiene un dueño</h2>
-    <ul class="reglas-nivel" style="margin-top:32px">
-      <li><b>Nivel A, automático.</b> Arreglar lo que se rompe, actualizar piezas de software con fallos de seguridad, añadir pruebas y ajustar contraste, etiquetas o textos sin cambiar cómo funciona. Entra cuando el panel aprueba y las pruebas automáticas pasan.</li>
-      <li><b>Nivel B, decide Carmen (Dirección).</b> Propuestas nuevas, subidas de versión mayor, cambios pequeños de comportamiento y cerrar cambios parados.</li>
-      <li><b>Nivel C, lo hace Alba a mano.</b> Publicar en tiendas, migraciones que borran datos, crear cuentas o claves de acceso.</li>
-      <li><b>Nivel D, nunca.</b> Credenciales, pagos o cambios en las políticas de privacidad.</li>
+    <ul class="niveles-grid">
+      <li class="a"><span class="letra" aria-hidden="true">A</span><b>Automático</b><span>Arreglar lo que se rompe, actualizar piezas de software con fallos de seguridad, añadir pruebas y ajustar contraste, etiquetas o textos sin cambiar cómo funciona.</span></li>
+      <li class="b"><span class="letra" aria-hidden="true">B</span><b>Decide Carmen (Dirección)</b><span>Propuestas nuevas, cambios de versión grandes, cambios pequeños de comportamiento y cerrar cambios parados.</span></li>
+      <li class="c"><span class="letra" aria-hidden="true">C</span><b>Lo hace Alba a mano</b><span>Publicar en tiendas, migraciones que borran datos, crear cuentas o claves de acceso.</span></li>
+      <li class="d"><span class="letra" aria-hidden="true">D</span><b>Nunca</b><span>Credenciales, pagos o cambios en las políticas de privacidad.</span></li>
     </ul>
   </div>
 </section>
@@ -539,9 +560,15 @@ main:focus{outline:none}
   <div class="wrap">
     <p class="eyebrow rule"><span class="sec-n">06</span> Cómo dejan los cambios</p>
     <h2 class="display" id="h-prs">Cada cambio se puede leer sin contexto</h2>
+    <ol class="cambio-pasos" aria-label="Recorrido de un cambio">
+      <li>Copia propia</li>
+      <li>Pruebas automáticas</li>
+      <li>Panel</li>
+      <li>En la web</li>
+    </ol>
     <ul class="principios" style="margin-top:32px">
       <li>Sale de una copia propia y solo toca lo que dice su tarea. Como mucho tres cambios abiertos a la vez, y nunca sobre los mismos archivos.</li>
-      <li>Nadie revisa lo que ha hecho él mismo: lo revisa otra pieza del equipo.</li>
+      <li>Nadie revisa su propio cambio: quien lo programa, otro lo revisa.</li>
       <li>Explica qué cambia, qué comprobaron las pruebas automáticas y qué dijo el panel. Va firmado como «Revisión de Rousen &amp; Co.».</li>
       <li>Si el panel no aprueba, se queda anotado con lo que falta.</li>
       <li>Los cambios de Alba los revisa el panel y los comenta, pero no los publica.</li>
