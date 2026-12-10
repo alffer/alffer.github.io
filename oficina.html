@@ -423,6 +423,13 @@ main:focus{outline:none}
 .orbit small{color:var(--muted);font-size:.92rem}
 .principios{margin:0;padding:0;list-style:none;display:grid;gap:14px}
 .principios li{padding-left:18px;border-left:2px solid var(--text)}
+.flujo{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:paso}
+      .flujo li{counter-increment:paso;border:1px solid var(--line);border-radius:var(--r-md);background:var(--alt);padding:20px}
+      .flujo li::before{content:counter(paso);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--text);color:var(--bg);font:500 .85rem var(--font-mono);margin-bottom:12px}
+      .flujo b{display:block;margin-bottom:6px}
+      .flujo span{color:var(--muted);font-size:.95rem}
+      .reglas-nivel{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+      .reglas-nivel li{padding-left:18px;border-left:2px solid var(--text)}
 </style>
 </head>
 <body>
@@ -479,9 +486,9 @@ main:focus{outline:none}
   </div>
 </section>
 
-<section class="sec alt" aria-labelledby="h-hoy">
+<section class="sec" aria-labelledby="h-hoy">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">04</span> Instantánea</p>
+    <p class="eyebrow rule"><span class="sec-n">03</span> Instantánea</p>
     <h2 class="display" id="h-hoy">Así estaba la oficina el 7 de diciembre</h2>
     <div class="orbit">
       <div><b>88</b><small>cambios fusionados en total</small></div>
@@ -501,60 +508,51 @@ main:focus{outline:none}
   </div>
 </section>
 
-<section class="sec" aria-labelledby="h-como">
+<section class="sec alt" aria-labelledby="h-como">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">05</span> Cómo trabajan</p>
+    <p class="eyebrow rule"><span class="sec-n">04</span> Cómo trabajan</p>
     <h2 class="display" id="h-como">Cada cambio pasa por las mismas etapas</h2>
-    <style>
-      .flujo{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:paso}
-      .flujo li{counter-increment:paso;border:1px solid var(--line);border-radius:var(--r-md);background:var(--alt);padding:20px}
-      .flujo li::before{content:counter(paso);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--text);color:var(--bg);font:500 .85rem var(--font-mono);margin-bottom:12px}
-      .flujo b{display:block;margin-bottom:6px}
-      .flujo span{color:var(--muted);font-size:.95rem}
-      .reglas-nivel{margin:0;padding:0;list-style:none;display:grid;gap:14px}
-      .reglas-nivel li{padding-left:18px;border-left:2px solid var(--text)}
-    </style>
     <ol class="flujo">
-      <li><b>Vigilan</b><span>Revisan las webs, los errores de producción y las comprobaciones. Cada problema es una issue.</span></li>
-      <li><b>Programan</b><span>Lo que se puede arreglar sin cambiar el comportamiento va en una rama propia y termina en un PR.</span></li>
-      <li><b>Revisa el panel</b><span>Lee el cambio con las fichas de seguridad, accesibilidad, UX y calidad. Responde OK, FALLO o NO APLICA en cada una.</span></li>
-      <li><b>Fusionan</b><span>Si el CI está en verde y el panel aprueba, se fusiona. Si no, el PR se comenta con lo que falta.</span></li>
+      <li><b>Vigilan</b><span>Revisan que las webs funcionen y que no aparezcan errores. Cada problema se apunta aparte.</span></li>
+      <li><b>Programan</b><span>Lo que se puede arreglar sin cambiar cómo funciona se prepara aparte y se propone como cambio.</span></li>
+      <li><b>Revisa el panel</b><span>Lo leen con cuatro fichas: seguridad, accesibilidad, diseño y calidad. Cada una responde OK o FALLO.</span></li>
+      <li><b>Publican</b><span>Si las pruebas automáticas pasan y el panel aprueba, el cambio entra en la web. Si no, se anota qué falta.</span></li>
       <li><b>Informan</b><span>Cuentan qué cambió, qué queda y qué tiene que decidir Alba.</span></li>
     </ol>
   </div>
 </section>
 
-<section class="sec alt" aria-labelledby="h-niveles">
+<section class="sec" aria-labelledby="h-niveles">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">06</span> Qué deciden solos</p>
+    <p class="eyebrow rule"><span class="sec-n">05</span> Qué deciden solos</p>
     <h2 class="display" id="h-niveles">Cada decisión tiene un dueño</h2>
-    <ul class="reglas-nivel" style="margin-top:28px">
-      <li><b>Nivel A, automático.</b> Arreglar lo que se rompe, subir dependencias con vulnerabilidades, añadir tests y ajustar contraste, etiquetas o textos sin cambiar cómo funciona. Se fusiona cuando el panel aprueba y el CI está en verde.</li>
-      <li><b>Nivel B, decide Carmen (Dirección).</b> Propuestas nuevas, subidas de versión mayor, cambios pequeños de comportamiento y cerrar PRs parados.</li>
-      <li><b>Nivel C, lo hace Alba a mano.</b> Publicar en tiendas, migraciones que borran datos, crear cuentas o tokens.</li>
+    <ul class="reglas-nivel" style="margin-top:32px">
+      <li><b>Nivel A, automático.</b> Arreglar lo que se rompe, actualizar piezas de software con fallos de seguridad, añadir pruebas y ajustar contraste, etiquetas o textos sin cambiar cómo funciona. Entra cuando el panel aprueba y las pruebas automáticas pasan.</li>
+      <li><b>Nivel B, decide Carmen (Dirección).</b> Propuestas nuevas, subidas de versión mayor, cambios pequeños de comportamiento y cerrar cambios parados.</li>
+      <li><b>Nivel C, lo hace Alba a mano.</b> Publicar en tiendas, migraciones que borran datos, crear cuentas o claves de acceso.</li>
       <li><b>Nivel D, nunca.</b> Credenciales, pagos o cambios en las políticas de privacidad.</li>
     </ul>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="h-prs">
+<section class="sec alt" aria-labelledby="h-prs">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">07</span> Cómo dejan los PRs</p>
-    <h2 class="display" id="h-prs">Cada PR se puede leer sin contexto</h2>
-    <ul class="principios" style="margin-top:28px">
-      <li>Sale de una rama propia y solo toca lo que dice su issue. Como mucho tres PRs abiertos por repositorio, y nunca sobre los mismos archivos.</li>
-      <li>Nadie revisa su propio cambio: quien lo programa, otro lo revisa.</li>
-      <li>Dice qué cambia, qué comprobó el CI y qué revisó el panel. Va firmado como «Revisión de Rousen &amp; Co.».</li>
-      <li>Si el panel no aprueba, se queda abierto y comentado con lo que falta.</li>
-      <li>Los PRs de Alba los revisa el panel y los comenta, pero no los fusiona.</li>
-      <li>Al fusionarse o cerrarse, su rama se borra y su issue se cierra con un enlace al PR.</li>
+    <p class="eyebrow rule"><span class="sec-n">06</span> Cómo dejan los cambios</p>
+    <h2 class="display" id="h-prs">Cada cambio se puede leer sin contexto</h2>
+    <ul class="principios" style="margin-top:32px">
+      <li>Sale de una copia propia y solo toca lo que dice su tarea. Como mucho tres cambios abiertos a la vez, y nunca sobre los mismos archivos.</li>
+      <li>Nadie revisa lo que ha hecho él mismo: lo revisa otra pieza del equipo.</li>
+      <li>Explica qué cambia, qué comprobaron las pruebas automáticas y qué dijo el panel. Va firmado como «Revisión de Rousen &amp; Co.».</li>
+      <li>Si el panel no aprueba, se queda anotado con lo que falta.</li>
+      <li>Los cambios de Alba los revisa el panel y los comenta, pero no los publica.</li>
+      <li>Cuando se publica o se cierra, su copia se borra y su tarea se marca como hecha.</li>
     </ul>
   </div>
 </section>
 
 <section class="sec" aria-labelledby="h-reglas">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">03</span> Cómo brilla</p>
+    <p class="eyebrow rule"><span class="sec-n">07</span> Cómo brilla</p>
     <h2 class="display" id="h-reglas">Tres cosas que no negocio</h2>
     <ul class="principios">
       <li>Nada llega a la gente sin que alguien lo haya mirado antes.</li>
