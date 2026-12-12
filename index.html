@@ -511,9 +511,17 @@ main:focus{outline:none}
   .now-role p{grid-column:1}
   .now-role .resp{grid-column:2;grid-row:3/span 3;margin-top:0;grid-template-columns:1fr}
 }
+.scroll-prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--text);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:40;pointer-events:none}
+      @supports (animation-timeline: view()){
+        @media (prefers-reduced-motion: no-preference){
+          .project .mock-frame{animation:parallax-y linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+          @keyframes parallax-y{from{transform:translateY(28px)}to{transform:translateY(-28px)}}
+        }
+      }
 </style>
 </head>
 <body>
+<div class="scroll-prog" aria-hidden="true"></div>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div id="progress" aria-hidden="true"></div>
 
@@ -1108,6 +1116,22 @@ main:focus{outline:none}
   }
   var t=false; window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(function(){t=false;upd();});}},{passive:true});
   window.addEventListener('resize',upd); upd();
+})();
+</script>
+<script>
+(function(){
+  var bar=document.querySelector('.scroll-prog');
+  if(!bar)return;
+  var ticking=false;
+  function upd(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var p=h>0?Math.min(1,Math.max(0,window.scrollY/h)):0;
+    bar.style.setProperty('--p',p.toFixed(4));
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
+  window.addEventListener('resize',upd);
+  upd();
 })();
 </script>
 </body>
