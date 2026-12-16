@@ -167,7 +167,7 @@ nav.top{border-bottom-color:var(--line-strong)}
 .idx a{text-decoration:none;font-weight:600}
 .idx a:hover{text-decoration:underline;text-underline-offset:3px}
 .wire{inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:5}
-.wire path{fill:none;stroke:var(--text);stroke-width:1;vector-effect:non-scaling-stroke}
+.wire path{fill:none;stroke:var(--text);stroke-width:var(--sw,.15)}
 .wire circle{fill:var(--text)}
 /* Móviles realistas */
 .dv{display:block;text-decoration:none;transition:translate .5s var(--ease)}
@@ -184,6 +184,34 @@ nav.top{border-bottom-color:var(--line-strong)}
 .ph>div>img{border-radius:0}
 @media (max-width:1100px){.idx{display:none}}
 @media (max-width:520px){.lbl span{display:none}.xh{display:none}}
+
+
+/* Animación del hero: bloques que se levantan, líneas que se dibujan, etiquetas, cruces y pantallas que rotan */
+.ph>div{display:grid}
+.ph>div>img{grid-area:1/1}
+.ph>div>img.scr{transition:opacity .9s ease}
+.ph>div>img.scr:not(.is-on){opacity:0}
+@media (prefers-reduced-motion: no-preference){
+  .js .stage .blk{clip-path:inset(100% 0 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+  .js .stage .b1{transition-delay:.05s}.js .stage .b2{transition-delay:.2s}.js .stage .b3{transition-delay:.35s}.js .stage .b4{transition-delay:.15s}.js .stage .b5{transition-delay:.45s}
+  .js .stage.go .blk{clip-path:inset(0 0 0 0)}
+  .js .stage .dv{rotate:-2.5deg;scale:.96;transition:translate .8s var(--ease),rotate 1.1s var(--ease),scale 1.1s var(--ease),opacity .8s var(--ease);transition-delay:var(--d,0s)}
+  .js .stage.done .dv{transition:translate .5s var(--ease);transition-delay:0s}
+  .js .stage .dv-p3{rotate:2.5deg}
+  .js .stage.go .dv{rotate:0deg;scale:1}
+  .js .stage .wire path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1)}
+  .js .stage .wire path:nth-of-type(1){transition-delay:1s}.js .stage .wire path:nth-of-type(2){transition-delay:1.15s}.js .stage .wire path:nth-of-type(3){transition-delay:1.3s}
+  .js .stage.go .wire path{stroke-dashoffset:0}
+  .js .stage .wire circle{opacity:0;transition:opacity .3s ease 1.9s}
+  .js .stage.go .wire circle{opacity:1}
+  .js .stage .lbl,.js .stage .idx li{opacity:0;translate:0 8px;transition:opacity .6s ease,translate .6s var(--ease)}
+  .js .stage .l1{transition-delay:1.5s}.js .stage .l2{transition-delay:1.65s}.js .stage .l3{transition-delay:1.8s}
+  .js .stage .idx li:nth-child(1){transition-delay:1.9s}.js .stage .idx li:nth-child(2){transition-delay:2s}.js .stage .idx li:nth-child(3){transition-delay:2.1s}
+  .js .stage.go .lbl,.js .stage.go .idx li{opacity:1;translate:none}
+  .stage .xh{animation:xh-gira 14s linear infinite}
+  .stage .x2{animation-duration:18s;animation-direction:reverse}
+  @keyframes xh-gira{to{rotate:360deg}}
+}
 
 /* Portátil frontal reutilizable (Zephyra y Molorramo en sus fichas) */
 .laptop{position:relative;margin:0 0 clamp(14px,2vw,22px);width:100%}
@@ -632,10 +660,10 @@ nav.top{border-bottom-color:var(--line-strong)}
         <i class="blk con b4" aria-hidden="true" data-par="0.1"></i>
         <i class="blk bur b5" aria-hidden="true" data-par="0.04"></i>
         <i class="xh x1" aria-hidden="true"></i><i class="xh x2" aria-hidden="true"></i>
-        <a class="dv dv-p2" href="#zephyra" data-reveal="float" style="--d:.2s"><div class="ph" data-par="0.03"><div><img src="img/zephyra-movil-plan.webp" srcset="img/zephyra-movil-plan-400.webp 400w, img/zephyra-movil-plan.webp 800w" sizes="(max-width:900px) 26vw, 17vw" alt="Zephyra en el móvil: «Mi plan» del cliente con la estructura nutricional" width="800" height="1696"></div></div><span class="sr-only">Zephyra: ver el proyecto</span></a>
-        <a class="dv dv-p1" href="#belladonna" data-reveal="float" style="--d:.35s"><div class="ph" data-par="0.1"><div><img src="img/belladonna-app-1.webp" alt="Belladonna Society: inicio con los libros en curso" width="600" height="1208"></div></div><span class="sr-only">Belladonna Society: ver el proyecto</span></a>
-        <a class="dv dv-p3" href="#sandow" data-reveal="float" style="--d:.5s"><div class="ph" data-par="0.07"><div><img src="img/cs-sandow-menu.jpg" alt="Sandow: menú semanal con el día de hoy" width="412" height="890"></div></div><span class="sr-only">Sandow: ver el proyecto</span></a>
-        <svg class="wire" viewBox="0 0 125 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 21.5H10L15 33"/><circle cx="15" cy="33" r=".45"/><path d="M92 10.5H84L78.8 16"/><circle cx="78.8" cy="16" r=".45"/><path d="M125 37H113L108.8 43"/><circle cx="108.8" cy="43" r=".45"/></svg>
+        <a class="dv dv-p2" href="#zephyra" data-reveal="float" style="--d:.2s"><div class="ph" data-par="0.03"><div><img class="scr is-on" src="img/zephyra-movil-plan.webp" srcset="img/zephyra-movil-plan-400.webp 400w, img/zephyra-movil-plan.webp 800w" sizes="(max-width:900px) 26vw, 17vw" alt="Zephyra en el móvil: «Mi plan» del cliente con la estructura nutricional" width="800" height="1696"><img class="scr" data-src="img/zephyra-movil-seguimiento.webp" alt="" aria-hidden="true" width="800" height="1696" decoding="async"></div></div><span class="sr-only">Zephyra: ver el proyecto</span></a>
+        <a class="dv dv-p1" href="#belladonna" data-reveal="float" style="--d:.35s"><div class="ph" data-par="0.1"><div><img class="scr is-on" src="img/belladonna-app-1.webp" alt="Belladonna Society: inicio con los libros en curso" width="600" height="1208"><img class="scr" data-src="img/belladonna-app-2.webp" alt="" aria-hidden="true" width="600" height="1208" decoding="async"><img class="scr" data-src="img/belladonna-app-3.webp" alt="" aria-hidden="true" width="600" height="1208" decoding="async"></div></div><span class="sr-only">Belladonna Society: ver el proyecto</span></a>
+        <a class="dv dv-p3" href="#sandow" data-reveal="float" style="--d:.5s"><div class="ph" data-par="0.07"><div><img class="scr is-on" src="img/cs-sandow-menu.jpg" alt="Sandow: menú semanal con el día de hoy" width="412" height="890"><img class="scr" data-src="img/sandow-1.webp" alt="" aria-hidden="true" width="412" height="915" decoding="async"><img class="scr" data-src="img/sandow-2.webp" alt="" aria-hidden="true" width="412" height="890" decoding="async"></div></div><span class="sr-only">Sandow: ver el proyecto</span></a>
+        <svg class="wire" viewBox="0 0 125 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 21.5H10L15 33"/><circle cx="15" cy="33" r=".45"/><path pathLength="1" d="M92 10.5H84L78.8 16"/><circle cx="78.8" cy="16" r=".45"/><path pathLength="1" d="M125 37H113L108.8 43"/><circle cx="108.8" cy="43" r=".45"/></svg>
         <span class="lbl l1" aria-hidden="true"><b>01</b><span>Belladonna<br>Society</span></span>
         <span class="lbl l2" aria-hidden="true"><b>02</b><span>Zephyra</span></span>
         <span class="lbl l3" aria-hidden="true"><b>03</b><span>Sandow</span></span>
@@ -1233,6 +1261,29 @@ window.AF_D={"text": {"Ver caso de estudio de Belladonna Society →": "View cas
     if(f) f.focus({preventScroll:true});
   });
   upd();
+})();
+</script>
+<script>
+/* Hero: arranque de la animación, grosor de las líneas y pantallas que rotan */
+(function(){
+  var st=document.querySelector('.stage'); if(!st) return;
+  var wire=st.querySelector('.wire');
+  function sw(){ if(wire&&st.clientWidth) wire.style.setProperty('--sw',(125/st.clientWidth).toFixed(4)); }
+  sw(); window.addEventListener('resize',sw);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ st.classList.add('go'); setTimeout(function(){ st.classList.add('done'); },2600); }); });
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var phones=[].slice.call(st.querySelectorAll('.ph>div')).map(function(d){return [].slice.call(d.querySelectorAll('img.scr'));}).filter(function(l){return l.length>1;});
+  if(!phones.length) return;
+  function load(){ phones.forEach(function(l){ l.forEach(function(im){ var u=im.getAttribute('data-src'); if(u){ im.src=u; im.removeAttribute('data-src'); } }); }); }
+  if(document.readyState==='complete') setTimeout(load,1200); else window.addEventListener('load',function(){ setTimeout(load,1200); });
+  var visible=true, k=0, idx=phones.map(function(){return 0;});
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ visible=e[0].isIntersecting; }).observe(st);
+  setInterval(function(){
+    if(!visible||document.hidden) return;
+    var l=phones[k%phones.length], i=idx[k%phones.length], n=(i+1)%l.length;
+    if(l[n].complete&&l[n].naturalWidth){ l[i].classList.remove('is-on'); l[n].classList.add('is-on'); idx[k%phones.length]=n; }
+    k++;
+  },2600);
 })();
 </script>
 </body>
