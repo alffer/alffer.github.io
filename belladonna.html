@@ -229,8 +229,25 @@ main:focus{outline:none}
   #estado #noviembre{grid-column:2;grid-row:2;max-width:66ch}
   #estado .sub:last-child{grid-column:3;grid-row:2;max-width:66ch}
 }
-body{max-width:1600px;margin-inline:auto}
-.contact-wrap{box-shadow:0 0 0 100vmax var(--block);clip-path:inset(0 -100vmax)}
+/* ===== Ancho: el texto se contiene, lo visual llega a los bordes ===== */
+@media (min-width:1600px){.wrap{max-width:1600px;margin-inline:auto}}
+/* ===== Galería «Así se ve»: la misma en todos los casos ===== */
+.galeria{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0 clamp(16px,3vw,48px);width:100vw;position:relative;left:50%;transform:translateX(-50%);display:grid;gap:clamp(12px,1.6vw,24px);align-items:start}
+.galeria>li,.galeria figure{margin:0;min-width:0}
+.galeria img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.galeria figcaption{margin-top:10px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.galeria.movil{display:flex;justify-content:center}
+.galeria.movil>li{flex:0 0 calc((100% - (var(--n,5) - 1) * clamp(12px,1.6vw,24px)) / var(--n,5))}
+.galeria.movil img{border-radius:12px;background:#0B1014}
+.galeria.web{grid-template-columns:repeat(2,minmax(0,1fr))}
+.galeria.web .ancha{grid-column:1/-1}
+.galeria-sub{margin-top:clamp(36px,5vw,64px)}
+.galeria-sub+.galeria{margin-top:16px}
+@media (max-width:900px){
+  .galeria.movil{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:12px;-webkit-overflow-scrolling:touch}
+  .galeria.movil>li{flex:0 0 min(62vw,300px);scroll-snap-align:start}
+}
+@media (max-width:640px){.galeria.web{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -277,9 +294,26 @@ body{max-width:1600px;margin-inline:auto}
   </div>
 </section>
 
+<section class="sec" id="capturas" aria-labelledby="h-capturas">
+  <div class="wrap">
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Pantallas</p><h2 class="display" id="h-capturas">Así se ve en el móvil</h2></div>
+    <div class="prose">
+      <p>Tres pantallas de la web en el móvil, en modo oscuro y en modo claro: el inicio, una sociedad y la ficha de un libro. Datos ficticios.</p>
+    </div>
+    <ul class="galeria movil" style="--n:6" aria-label="Capturas de Belladonna Society">
+      <li><figure><img src="img/belladonna-app-1.jpg" alt="Belladonna Society, inicio en modo oscuro, con la sociedad destacada y los libros en curso" width="600" height="1208" loading="lazy" decoding="async"><figcaption>Inicio · oscuro</figcaption></figure></li>
+      <li><figure><img src="img/belladonna-app-2.jpg" alt="Belladonna Society, sociedad Midnight Thorns Book Club en modo oscuro, con las próximas lecturas ordenadas por votos" width="600" height="1208" loading="lazy" decoding="async"><figcaption>Sociedad · oscuro</figcaption></figure></li>
+      <li><figure><img src="img/belladonna-app-3.jpg" alt="Belladonna Society, ficha de libro en modo oscuro, con el botón para seguir leyendo y los datos de la lectura" width="600" height="1208" loading="lazy" decoding="async"><figcaption>Ficha de libro · oscuro</figcaption></figure></li>
+      <li><figure><img src="img/belladonna-app-4.jpg" alt="Belladonna Society, inicio en modo claro, con la sociedad destacada y los libros en curso" width="600" height="1208" loading="lazy" decoding="async"><figcaption>Inicio · claro</figcaption></figure></li>
+      <li><figure><img src="img/belladonna-app-5.jpg" alt="Belladonna Society, sociedad en modo claro, con la lectura actual y las próximas lecturas" width="600" height="1208" loading="lazy" decoding="async"><figcaption>Sociedad · claro</figcaption></figure></li>
+      <li><figure><img src="img/belladonna-app-6.jpg" alt="Belladonna Society, ficha de libro en modo claro, con las páginas, notas, fecha de inicio y sesiones" width="600" height="1208" loading="lazy" decoding="async"><figcaption>Ficha de libro · claro</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
 <section class="sec alt" id="decisiones" aria-labelledby="h-decisiones">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Decisiones</p><h2 class="display" id="h-decisiones">Qué decidí y por qué</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Decisiones</p><h2 class="display" id="h-decisiones">Qué decidí y por qué</h2></div>
     <ul class="checks">
 <li><b>Solo web, pensada para el móvil.</b> Empecé con una app y hoy mantengo solo la web, diseñada para usarse en el teléfono. Así la sociedad funciona igual en el móvil y en el ordenador, sin dos versiones que se desincronicen.</li>
 <li><b>Permisos claros.</b> Todas las personas ven quién forma parte de la sociedad, pero solo quien preside puede invitar, editar o retirar miembros.</li>
@@ -290,7 +324,7 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec" id="trabajo" aria-labelledby="h-trabajo">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Cómo lo trabajé</p><h2 class="display" id="h-trabajo">Cómo lo fui haciendo</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 4</span>Cómo lo trabajé</p><h2 class="display" id="h-trabajo">Cómo lo fui haciendo</h2></div>
     <ul class="checks">
 <li>Fui por partes y comprobé cada una antes de seguir.</li>
 <li>Lo que podía costar una cuenta o un acceso, como cerrar sesión o entrar, iba antes que el aspecto.</li>
@@ -312,7 +346,7 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec alt" id="estado" aria-labelledby="h-estado">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 4</span>Estado</p><h2 class="display" id="h-estado">Dónde está ahora</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Estado</p><h2 class="display" id="h-estado">Dónde está ahora</h2></div>
     <div class="prose">
 <p>Ahora mismo la web ya hace lo que la sociedad necesita: entrar, organizar las lecturas, votar y compartir notas.</p>
 <p>Falta probarla en un móvil real y ver si la gente la usa de verdad.</p>
@@ -350,7 +384,7 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec" id="descartes" aria-labelledby="h-descartes">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Lo que descarté</p><h2 class="display" id="h-descartes">Lo que dejé fuera</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 6</span>Lo que descarté</p><h2 class="display" id="h-descartes">Lo que dejé fuera</h2></div>
     <ul class="checks">
 <li><b>Lo que la pantalla de Inicio aún no tenía.</b> Por ejemplo, la votación pendiente: quedó para más adelante.</li>
     </ul>

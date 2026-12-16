@@ -413,16 +413,25 @@ main:focus{outline:none}
   #menos-datos .lab{grid-column:3;grid-row:2}
   #identidad .pose-band .img{max-width:160px}
 }
-body{max-width:1600px;margin-inline:auto}
-.contact-wrap{box-shadow:0 0 0 100vmax var(--block);clip-path:inset(0 -100vmax)}
-.capturas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);align-items:start;margin-top:clamp(28px,4vw,48px);width:min(1400px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%)}
-.capturas figure{margin:0;min-width:0}
-.capturas img{width:100%;height:auto;aspect-ratio:800/1696;object-fit:contain;background:#0B1014;border:1px solid var(--line);border-radius:12px;display:block}
-.capturas figcaption{margin-top:10px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-@media(max-width:900px){
-  .capturas{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;width:100vw;padding:0 clamp(16px,4vw,48px) 12px;scroll-padding-inline:clamp(16px,4vw,48px);-webkit-overflow-scrolling:touch}
-  .capturas>li{flex:0 0 min(62vw,300px);scroll-snap-align:start}
+/* ===== Ancho: el texto se contiene, lo visual llega a los bordes ===== */
+@media (min-width:1600px){.wrap{max-width:1600px;margin-inline:auto}}
+/* ===== Galería «Así se ve»: la misma en todos los casos ===== */
+.galeria{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0 clamp(16px,3vw,48px);width:100vw;position:relative;left:50%;transform:translateX(-50%);display:grid;gap:clamp(12px,1.6vw,24px);align-items:start}
+.galeria>li,.galeria figure{margin:0;min-width:0}
+.galeria img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.galeria figcaption{margin-top:10px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.galeria.movil{display:flex;justify-content:center}
+.galeria.movil>li{flex:0 0 calc((100% - (var(--n,5) - 1) * clamp(12px,1.6vw,24px)) / var(--n,5))}
+.galeria.movil img{border-radius:12px;background:#0B1014}
+.galeria.web{grid-template-columns:repeat(2,minmax(0,1fr))}
+.galeria.web .ancha{grid-column:1/-1}
+.galeria-sub{margin-top:clamp(36px,5vw,64px)}
+.galeria-sub+.galeria{margin-top:16px}
+@media (max-width:900px){
+  .galeria.movil{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:12px;-webkit-overflow-scrolling:touch}
+  .galeria.movil>li{flex:0 0 min(62vw,300px);scroll-snap-align:start}
 }
+@media (max-width:640px){.galeria.web{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -475,9 +484,25 @@ body{max-width:1600px;margin-inline:auto}
 </section>
 
 
+<section class="sec" id="capturas" aria-labelledby="h-capturas">
+  <div class="wrap">
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Pantallas</p><h2 class="display" id="h-capturas">Así se ve en el móvil</h2></div>
+    <div class="prose">
+      <p>Cinco pantallas de la app tal como la usamos hoy, con datos reales: el menú de la semana, la compra que sale de él, el progreso, los entrenos y los ajustes.</p>
+    </div>
+    <ul class="galeria movil" style="--n:5" aria-label="Capturas de Sandow">
+      <li><figure><img src="img/sandow-1-menu.jpg" alt="Sandow, Menú del día: semana del 14 al 20 de diciembre, resumen de hoy y aviso de que la semana está lista para hacer la compra" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Menú</figcaption></figure></li>
+      <li><figure><img src="img/sandow-2-lista-compra.jpg" alt="Sandow, Lista de la compra de los próximos 7 días, agrupada por carne y lácteos, con cantidades aproximadas por ingrediente" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Lista de la compra</figcaption></figure></li>
+      <li><figure><img src="img/sandow-3-progreso.jpg" alt="Sandow, Progreso del cuerpo desde el inicio: peso y cambio en cada medida" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Progreso</figcaption></figure></li>
+      <li><figure><img src="img/sandow-4-entrenos.jpg" alt="Sandow, Entrenos: racha de semanas, objetivo de entrenos por semana y calendario de diciembre con los días entrenados" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Entrenos</figcaption></figure></li>
+      <li><figure><img src="img/sandow-5-ajustes.jpg" alt="Sandow, Ajustes: perfil, conexiones e importación, avisos, privacidad y copia, y acerca de" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Ajustes</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
 <section class="sec" id="a-mi-medida" aria-labelledby="h-medida">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Hecha a mi medida</p><h2 class="display" id="h-medida">Lo que no existía, lo hice yo</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Hecha a mi medida</p><h2 class="display" id="h-medida">Lo que no existía, lo hice yo</h2></div>
     <div class="prose">
       <p>Fui construyendo justo lo que necesitábamos en casa, sin depender de varias apps sueltas. Cada mejora salió de usarla a diario.</p>
     </div>
@@ -494,25 +519,10 @@ body{max-width:1600px;margin-inline:auto}
   </div>
 </section>
 
-<section class="sec" id="capturas" aria-labelledby="h-capturas">
-  <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2b</span>Pantallas</p><h2 class="display" id="h-capturas">Así se ve en el móvil</h2></div>
-    <div class="prose">
-      <p>Cinco pantallas de la app tal como la usamos hoy, con datos reales: el menú de la semana, la compra que sale de él, el progreso, los entrenos y los ajustes.</p>
-    </div>
-    <ul class="capturas" aria-label="Capturas de Sandow">
-      <li><figure><img src="img/sandow-1-menu.jpg" alt="Sandow, Menú del día: semana del 14 al 20 de diciembre, resumen de hoy y aviso de que la semana está lista para hacer la compra" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Menú</figcaption></figure></li>
-      <li><figure><img src="img/sandow-2-lista-compra.jpg" alt="Sandow, Lista de la compra de los próximos 7 días, agrupada por carne y lácteos, con cantidades aproximadas por ingrediente" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Lista de la compra</figcaption></figure></li>
-      <li><figure><img src="img/sandow-3-progreso.jpg" alt="Sandow, Progreso del cuerpo desde el inicio: peso y cambio en cada medida" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Progreso</figcaption></figure></li>
-      <li><figure><img src="img/sandow-4-entrenos.jpg" alt="Sandow, Entrenos: racha de semanas, objetivo de entrenos por semana y calendario de diciembre con los días entrenados" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Entrenos</figcaption></figure></li>
-      <li><figure><img src="img/sandow-5-ajustes.jpg" alt="Sandow, Ajustes: perfil, conexiones e importación, avisos, privacidad y copia, y acerca de" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Ajustes</figcaption></figure></li>
-    </ul>
-  </div>
-</section>
 
 <section class="sec" id="menos-datos" aria-labelledby="h-menos">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Menos datos, más claros</p><h2 class="display" id="h-menos">Quitar para entender</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 4</span>Menos datos, más claros</p><h2 class="display" id="h-menos">Quitar para entender</h2></div>
     <div class="prose" style="margin-bottom:clamp(28px,4vw,48px)">
       <p>Al principio mostraba toda la información posible, y al final no aportaba nada. Ahora quito lo que sobra hasta que cada pantalla se entienda de un vistazo.</p>
       <p>Antes de rediseñar, hice un análisis de usabilidad. Descarté una vista de registros por semanas porque costaba encontrar un día concreto; la versión final muestra una tarjeta por mes.</p>
@@ -528,7 +538,7 @@ body{max-width:1600px;margin-inline:auto}
 </section>
 <section class="sec alt" id="identidad" aria-labelledby="h-identidad">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 4</span>Identidad</p><h2 class="display" id="h-identidad">De una letra a un personaje</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Identidad</p><h2 class="display" id="h-identidad">De una letra a un personaje</h2></div>
     <article class="idn">
       <div>
         <h3>Un gato, no una S</h3>
@@ -558,7 +568,7 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec alt" id="resultado" aria-labelledby="h-resultado">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Resultado</p><h2 class="display" id="h-resultado">Una app que ya se usa</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 6</span>Resultado</p><h2 class="display" id="h-resultado">Una app que ya se usa</h2></div>
     <div class="stats">
       <div><b>2</b><span>personas la usan: mi pareja y yo</span></div>
       <div><b>65</b><span>versiones del 16 de octubre al 14 de diciembre</span></div>
