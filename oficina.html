@@ -109,6 +109,12 @@ main:focus{outline:none}
 .ficha dd{font:400 .84rem/1.5 var(--font-mono);letter-spacing:.01em}
 .ficha .wide{grid-column:1/-1}
 .hero-mock{justify-self:center;width:100%;max-width:290px}
+/* La oficina de cerca: tres ampliaciones del mapa */
+.zooms{list-style:none;padding:0;margin:clamp(24px,3vw,40px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.zooms figure{margin:0}
+.zooms img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+.zooms figcaption{margin-top:10px;font:500 .72rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:760px){.zooms{grid-template-columns:1fr;max-width:520px}}
 /* Guiños pixel art de la oficina en cada bloque */
 .sec-top{position:relative}
 .sec-top .px{position:absolute;top:0;right:0;width:clamp(36px,4vw,64px);height:auto;image-rendering:pixelated;transition:translate .2s steps(2)}
@@ -626,6 +632,11 @@ main:focus{outline:none}
     <ul class="galeria solo" aria-label="Captura de la oficina">
       <li style="--a:1.778"><figure><div class="dev dev-pc"><img src="img/oficina-mapa.webp" alt="Ejemplo de Mi oficina: mapa en pixel art con los puestos de cada agente, servidores, comedor, descanso, recepción y baños; a la derecha, la lista del equipo, la cuota del plan y lo fusionado hoy" width="1440" height="1196" loading="lazy" decoding="async"></div><figcaption>En el ordenador · Mi oficina</figcaption></figure></li>
     </ul>
+    <ul class="zooms" aria-label="La oficina de cerca">
+      <li><figure><img src="img/oficina-zoom-descanso.webp" alt="Zona de descanso de la oficina en pixel art: Leo y Dani en el sofá, Lucía y Pablo jugando a las recreativas, Bit el gato con un corazón, la pecera y las máquinas de snacks" width="1016" height="917" loading="lazy" decoding="async"><figcaption>De cerca · Zona de descanso</figcaption></figure></li>
+      <li><figure><img src="img/oficina-zoom-banos.webp" alt="Pasillo de los baños y la pared del comedor del castillo; Sergio cuenta en un bocadillo que la web de Belladonna ya funciona con la versión nueva de Expo, comprobada en producción" width="1019" height="918" loading="lazy" decoding="async"><figcaption>De cerca · Baños y pasillo</figcaption></figure></li>
+      <li><figure><img src="img/oficina-zoom-servidores.webp" alt="Sala de servidores con hileras de racks y el comedor del castillo con chimenea y mesa larga; Bit duerme la siesta al sol junto a la cristalera" width="1022" height="925" loading="lazy" decoding="async"><figcaption>De cerca · Servidores y comedor</figcaption></figure></li>
+    </ul>
     <div class="chat-wrap">
       <p class="lab">Una tarde en el móvil</p>
       <p class="chat-intro">Así me escribieron el 16 de diciembre, en sus palabras.</p>
@@ -823,7 +834,7 @@ main:focus{outline:none}
     centro(); arranca();
   });
   // Visor para ampliar capturas
-  var imgs=[].slice.call(document.querySelectorAll('.dev img'));
+  var imgs=[].slice.call(document.querySelectorAll('.dev img, .zooms img'));
   if(!imgs.length || !window.HTMLDialogElement) return;
   var d=document.createElement('dialog'); d.className='visor'; d.setAttribute('aria-label','Captura ampliada');
   d.innerHTML='<div class="visor-in"><div class="visor-top"><button type="button" class="visor-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><figure class="visor-fig"><img alt=""></figure><div class="visor-pie"><button type="button" data-v="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><p class="visor-txt" aria-live="polite"></p><button type="button" data-v="1" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div></div>';
