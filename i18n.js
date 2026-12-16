@@ -6,6 +6,18 @@
   var C={
     text:{
       "Saltar al contenido":"Skip to content",
+      "Inicio":"Home",
+      "Proyectos":"Projects",
+      "La oficina":"The office",
+      "Experiencia":"Experience",
+      "Sobre mí":"About me",
+      "Contacto":"Contact",
+      "Web pensada para el móvil":"Web designed for mobile",
+      "App Android":"Android app",
+      "Plataforma web":"Web platform",
+      "Rediseño web":"Website redesign",
+      "Mi equipo de agentes":"My team of agents",
+      "Ver todos en la portada":"See them all on the home page",
       "← Volver al portfolio":"← Back to portfolio",
       "¿Hablamos?":"Shall we talk?",
       "Si te pica la curiosidad por cómo lo pensé, escríbeme. Me encanta contarlo con calma.":"If you’re curious about how I thought it through, write to me. I love talking about it at length.",
