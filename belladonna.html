@@ -140,10 +140,6 @@ main:focus{outline:none}
 .checks li{position:relative;padding-left:24px;color:var(--text-2);font-size:1rem}
 .checks li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:#D4AF37}
 .checks b{color:var(--text);font-weight:600}
-.big-q{margin:clamp(24px,4vw,40px) 0 0;padding:20px 24px;border-left:2px solid var(--line-strong);background:var(--alt);max-width:68ch}
-.sec.alt .big-q{background:var(--bg)}
-.big-q p{font:400 clamp(1.3rem,2.2vw,1.8rem)/1.25 var(--font-display);color:var(--text)}
-.big-q small{display:block;margin-top:10px;font:500 .72rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .note{font-size:.92rem;color:var(--muted);max-width:56ch;margin-top:16px}
 .feat{list-style:none;padding:0;margin-top:20px}
 .feat li{padding:14px 0;border-top:1px solid var(--line)}
@@ -151,9 +147,12 @@ main:focus{outline:none}
 .feat b{display:block;font-size:1.04rem;margin-bottom:2px}
 .feat span{font-size:.96rem;color:var(--text-2)}
 .feat strong{color:var(--text);font-weight:600}
-.next{list-style:none;padding:0;display:grid;gap:12px;max-width:68ch}
-.next li{padding-left:24px;position:relative;color:var(--text-2)}
-.next li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border:1px solid var(--line-strong)}
+.meses{list-style:none;padding:0;margin:0;display:grid;gap:clamp(28px,4vw,44px)}
+.mes{padding-top:16px;border-top:1px solid var(--line-strong)}
+.mes-n{font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mes h3{font:400 clamp(1.5rem,2.2vw,1.9rem)/1.15 var(--font-display);margin:2px 0 14px}
+@media (min-width:760px){.meses{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,48px) clamp(28px,4vw,56px)}}
+@media (min-width:1280px){.meses{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .sub{margin-top:clamp(32px,4.5vw,52px);max-width:68ch}
 .sub h3{font:400 clamp(1.5rem,2.2vw,1.9rem)/1.15 var(--font-display);margin-bottom:10px}
 .sub .checks+h3{margin-top:clamp(24px,3vw,36px)}
@@ -183,23 +182,6 @@ main:focus{outline:none}
   .hero-mock{width:340px;max-width:340px}
   #encargo .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0 clamp(48px,5vw,112px);align-items:start}
   #encargo .sec-top{margin-bottom:0}
-  #decisiones .checks{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(32px,3vw,56px)}
-  #decisiones .checks li{max-width:66ch}
-  #trabajo .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.08fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;gap:clamp(24px,2.5vw,40px) clamp(32px,3vw,64px);align-items:start}
-  #trabajo .sec-top{grid-column:1;grid-row:1;margin-bottom:0}
-  #trabajo .big-q{grid-column:1;grid-row:2;margin-top:0;align-self:start;max-width:44ch}
-  #trabajo .wrap>.checks{grid-column:2;grid-row:1/span 2;max-width:66ch}
-  #trabajo .sub{grid-column:3;grid-row:1/span 2;margin-top:0;max-width:66ch}
-  #estado .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,4vw,56px) clamp(48px,4.5vw,96px);align-items:start}
-  #estado .sec-top{grid-column:1;margin-bottom:0}
-  #estado .prose{grid-column:2;max-width:68ch}
-  #estado .sub{margin-top:0;max-width:68ch}
-  #estado #noviembre{grid-column:1}
-  #estado .sub:last-child{grid-column:2}
-  #descartes .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 clamp(48px,5vw,96px);align-items:start}
-  #descartes .sec-top{margin-bottom:0}
-  #descartes .checks{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(28px,3vw,48px)}
-  #descartes .checks li{max-width:66ch}
   .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(48px,5vw,112px);align-items:start}
   .contact h2{grid-column:1;grid-row:1/span 3;margin-bottom:0}
   .contact .lede,.contact .contact-cta{grid-column:2;justify-self:start}
@@ -210,12 +192,6 @@ main:focus{outline:none}
 }
 @media (min-width:2200px){
   .hero-mock{width:380px;max-width:380px}
-  #trabajo .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.05fr) minmax(0,1.1fr);gap:clamp(28px,2.5vw,44px) clamp(40px,3.5vw,72px)}
-  #estado .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(40px,3.5vw,64px)}
-  #estado .sec-top{grid-column:1/-1}
-  #estado .prose{grid-column:1;grid-row:2;max-width:66ch}
-  #estado #noviembre{grid-column:2;grid-row:2;max-width:66ch}
-  #estado .sub:last-child{grid-column:3;grid-row:2;max-width:66ch}
 }
 /* ===== Ancho: el texto se contiene, lo visual llega a los bordes ===== */
 @media (min-width:1600px){.wrap{max-width:1600px;margin-inline:auto}}
@@ -364,8 +340,8 @@ main:focus{outline:none}
   <div class="wrap">
     <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 1</span>Qué es</p><h2 class="display" id="h-encargo">Por qué lo hice</h2></div>
     <div class="prose">
-<p>Tengo una sociedad de lectura, y queríamos un sitio mejor donde dejar comentarios y votar el próximo libro. Belladonna es para sociedades de lectura privadas: un grupo lee un libro, vota el siguiente y comparte notas y debates. Con el tiempo también se convirtió en una biblioteca virtual de mis libros, tanto en ePub como en físico.</p>
-<p>Empecé haciéndola como app para el móvil, porque no sabía que una web podía hacer lo mismo. Cuando vi que las dos servían, lo unifiqué todo en la web, pensada para el móvil. Hoy solo mantengo la web y no uso la app.</p>
+<p>Tengo una sociedad de lectura y queríamos un sitio mejor donde comentar los libros sin spoilers y votar el siguiente.</p>
+<p>Empezó en septiembre como una app sencilla: un lector de ePub en el móvil donde dejar notas que el resto veía al llegar a esa página. Luego se me fueron ocurriendo más cosas y fue creciendo mes a mes. Hoy es una web pensada para el móvil, y también mi biblioteca virtual, en ePub y en papel.</p>
     </div>
   </div>
 </section>
@@ -401,86 +377,54 @@ main:focus{outline:none}
   </div>
 </section>
 
-<section class="sec alt" id="decisiones" aria-labelledby="h-decisiones">
+<section class="sec alt" id="meses" aria-labelledby="h-meses">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Decisiones</p><h2 class="display" id="h-decisiones">Qué decidí y por qué</h2></div>
-    <ul class="checks">
-<li><b>Solo web, pensada para el móvil.</b> Empecé con una app y hoy mantengo solo la web, diseñada para usarse en el teléfono. Así la sociedad funciona igual en el móvil y en el ordenador, sin dos versiones que se desincronicen.</li>
-<li><b>Permisos claros.</b> Todas las personas ven quién forma parte de la sociedad, pero solo quien preside puede invitar, editar o retirar miembros.</li>
-<li><b>Palabras normales.</b> En los formularios se usan las palabras de siempre, como contraseña o código de la sociedad. El nombre con gracia se reserva para la marca.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="trabajo" aria-labelledby="h-trabajo">
-  <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 4</span>Cómo lo trabajé</p><h2 class="display" id="h-trabajo">Cómo lo fui haciendo</h2></div>
-    <ul class="checks">
-<li>Fui por partes y comprobé cada una antes de seguir.</li>
-<li>Lo que podía costar una cuenta o un acceso, como cerrar sesión o entrar, iba antes que el aspecto.</li>
-    </ul>
-    <div class="sub">
-      <h3>Qué cambió al probar</h3>
-<p class="note">Lo que más cambió fue al probarla en pantallas de verdad.</p>
-      <ul class="feat">
-<li><b>Entrar en la web</b><span>La pantalla de carga borraba lo que una persona había escrito en el formulario. Ahora el formulario se queda quieto hasta llegar a Inicio.</span></li>
-<li><b>La biblioteca en el ordenador</b><span>Las portadas salían apretadas. Ahora ocupan el espacio que tienen.</span></li>
-      </ul>
-    </div>
-    <div class="big-q">
-<p>Lo que más ayudó fue revisar cada pantalla antes de darla por buena. Así salió un fallo real: la sesión se cerraba al pulsar atrás en Android.</p>
-      <small>Aprendizaje provisional</small>
-    </div>
-  </div>
-</section>
-
-<section class="sec alt" id="estado" aria-labelledby="h-estado">
-  <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Estado</p><h2 class="display" id="h-estado">Dónde está ahora</h2></div>
-    <div class="prose">
-<p>Ahora mismo la web ya hace lo que la sociedad necesita: entrar, organizar las lecturas, votar y compartir notas.</p>
-<p>Falta probarla en un móvil real y ver si la gente la usa de verdad.</p>
-    </div>
-    <div class="sub" id="noviembre">
-      <h3>Publicado en noviembre</h3>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Mes a mes</p><h2 class="display" id="h-meses">Cómo ha ido creciendo</h2></div>
+    <ol class="meses">
+    <li class="mes">
+      <p class="mes-n">Mes 1</p>
+      <h3>Septiembre</h3>
       <ul class="checks">
-<li><b>Lectores electrónicos.</b> Desde la web se pueden enviar lecturas a un Kindle o sincronizar con un Xteink.</li>
-<li><b>Buscar por ISBN.</b> La ficha del libro se rellena sola, para no escribir todo a mano.</li>
-<li><b>Seguir la lectura entre todos.</b> Se ve de un vistazo por dónde va cada persona.</li>
+<li>Una app de Android con lector de ePub: subir un libro y leerlo.</li>
+<li>Notas en el texto que ve toda la sociedad, ocultas hasta que llegas a esa página.</li>
+<li>Invitar a la sociedad, poner metas de lectura y valorar el libro entre todas.</li>
+<li>Mi propia biblioteca, con sagas.</li>
       </ul>
-      <h3>Publicado en diciembre</h3>
+    </li>
+    <li class="mes">
+      <p class="mes-n">Mes 2</p>
+      <h3>Octubre</h3>
       <ul class="checks">
-<li><b>Un plazo para cada lectura.</b> La sociedad ve cuánto queda para terminar.</li>
-<li><b>Reseñas sin spoilers.</b> Las reseñas de la lectura en curso se ocultan hasta llegar al final del libro.</li>
-<li><b>Un solo progreso.</b> Avanzar en tu libro o en la copia de la sociedad cuenta igual.</li>
-<li><b>Votar sin perder nada.</b> Quien preside puede parar la votación y retomarla sin perder las propuestas.</li>
-<li><b>Pantalla «Descubrir».</b> Novedades editoriales según lo que lee cada persona, una a una y a pantalla completa: se desliza a un lado para guardarla y al otro para descartarla.</li>
-<li><b>De tus autores favoritos.</b> En Inicio salen los libros que aún no tienes de los autores que mejor valoras, para seguir con lo que ya te gustó.</li>
-<li><b>Aviso el día que sale.</b> Si guardas un libro que todavía no se ha publicado, avisa el mismo día que sale.</li>
-<li><b>Escoger al azar.</b> Una ruleta elige el próximo libro entre los de «Para leer».</li>
-<li><b>Importar y exportar con Goodreads.</b> Permite traer la biblioteca desde Goodreads y exportarla de vuelta para Goodreads.</li>
-<li><b>Logros y retos mensuales.</b> Suma logros y retos de lectura cada mes.</li>
-<li><b>Calendario de lectura.</b> Muestra los días de lectura dentro de Estadísticas.</li>
-<li><b>Listas y estados más claros.</b> Separa «Para leer» de «Por conseguir», y deja marcar un libro como no terminado o como «No me gusta».</li>
+<li>Temas de lectura para el día y la noche, y marcar página.</li>
+<li>La primera web de la sociedad: seguir el progreso, comentar y votar desde el navegador.</li>
+<li>Proponer libros, con la ficha rellenada sola desde internet.</li>
+<li>Avisos en el móvil cuando alguien comenta o llega a un hito.</li>
+<li>Conectar un lector electrónico Xteink.</li>
       </ul>
-    </div>
-    <div class="sub">
-      <h3>Qué queda por probar</h3>
-      <ul class="next">
-<li>Cómo va en un móvil real.</li>
-<li>Cómo se ve la biblioteca con libros y portadas de verdad.</li>
-<li>Si la gente la usa con un lector de pantalla.</li>
+    </li>
+    <li class="mes">
+      <p class="mes-n">Mes 3</p>
+      <h3>Noviembre</h3>
+      <ul class="checks">
+<li>La web hace lo mismo que la app, y se puede leer en el navegador.</li>
+<li>Cómics y PDF, además de ePub.</li>
+<li>Libros en papel, carpetas automáticas, papelera y estadísticas.</li>
+<li>Enviar un libro al Kindle.</li>
+<li>Ver por dónde va cada persona en la lectura de la sociedad.</li>
       </ul>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="descartes" aria-labelledby="h-descartes">
-  <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 6</span>Lo que descarté</p><h2 class="display" id="h-descartes">Lo que dejé fuera</h2></div>
-    <ul class="checks">
-<li><b>Lo que la pantalla de Inicio aún no tenía.</b> Por ejemplo, la votación pendiente: quedó para más adelante.</li>
-    </ul>
+    </li>
+    <li class="mes">
+      <p class="mes-n">Mes 4</p>
+      <h3>Diciembre</h3>
+      <ul class="checks">
+<li>«Descubrir»: novedades según lo que lees, una a una.</li>
+<li>Libros de tus autores favoritos, y un aviso el día que sale uno que guardaste.</li>
+<li>Importar y exportar con Goodreads.</li>
+<li>Logros, retos del mes y un calendario de lectura.</li>
+<li>Una ruleta que elige tu próximo libro.</li>
+      </ul>
+    </li>
+    </ol>
   </div>
 </section>
 
@@ -518,7 +462,7 @@ main:focus{outline:none}
 </div>
 
 <script>
-window.AF_D={"title": ["Belladonna Society · Caso de estudio · Alba Fernández", "Belladonna Society · Case study · Alba Fernández"], "text": {"Caso de estudio / 01 · Reading & Community": "Case study / 01 · Reading & Community", "Una sociedad de lectura sin spoilers que empezó como app y hoy es una web pensada para el móvil.": "A spoiler-free reading society that started as an app and is now a mobile-first website.", "Idea, producto, UX/UI, marca y desarrollo con IA": "Idea, product, UX/UI, branding and development with AI", "Web pensada para el móvil": "Web designed for mobile", "En desarrollo, con fases cerradas": "In development, with completed phases", "Uso": "Usage", "Pendiente de medir": "Not measured yet", "Inicio · datos ficticios": "Home · fictional data", "Qué es": "What it is", "Por qué lo hice": "Why I made it", "Tengo una sociedad de lectura, y queríamos un sitio mejor donde dejar comentarios y votar el próximo libro. Belladonna es para sociedades de lectura privadas: un grupo lee un libro, vota el siguiente y comparte notas y debates. Con el tiempo también se convirtió en una biblioteca virtual de mis libros, tanto en ePub como en físico.": "I have a reading society, and we wanted a better place to leave comments and vote on the next book. Belladonna is for private reading societies: a group reads a book, votes on the next one and shares notes and discussions. Over time it also became a virtual library of my books, both ePub and physical.", "Empecé haciéndola como app para el móvil, porque no sabía que una web podía hacer lo mismo. Cuando vi que las dos servían, lo unifiqué todo en la web, pensada para el móvil. Hoy solo mantengo la web y no uso la app.": "I started building it as a mobile app, because I didn’t know a website could do the same. When I saw that both worked, I merged everything into the website, designed for mobile. Today I only maintain the website and don’t use the app.", "Inicio · oscuro": "Home · dark", "Sociedad · oscuro": "Society · dark", "Ficha de libro · oscuro": "Book page · dark", "Inicio · claro": "Home · light", "Sociedad · claro": "Society · light", "Ficha de libro · claro": "Book page · light", "Solo web, pensada para el móvil.": "Web only, designed for mobile.", "Empecé con una app y hoy mantengo solo la web, diseñada para usarse en el teléfono. Así la sociedad funciona igual en el móvil y en el ordenador, sin dos versiones que se desincronicen.": "I started with an app and now maintain only the website, designed to be used on a phone. That way the society works the same on mobile and desktop, without two versions drifting out of sync.", "Permisos claros.": "Clear permissions.", "Todas las personas ven quién forma parte de la sociedad, pero solo quien preside puede invitar, editar o retirar miembros.": "Everyone can see who belongs to the society, but only the president can invite, edit or remove members.", "Palabras normales.": "Plain words.", "En los formularios se usan las palabras de siempre, como contraseña o código de la sociedad. El nombre con gracia se reserva para la marca.": "Forms use everyday words, like password or society code. The playful naming is saved for the brand.", "Cómo lo trabajé": "How I worked on it", "Cómo lo fui haciendo": "How I built it step by step", "Fui por partes y comprobé cada una antes de seguir.": "I went piece by piece and checked each one before moving on.", "Lo que podía costar una cuenta o un acceso, como cerrar sesión o entrar, iba antes que el aspecto.": "Anything that could cost someone an account or access, like logging out or signing in, came before looks.", "Qué cambió al probar": "What changed when testing", "Lo que más cambió fue al probarla en pantallas de verdad.": "The biggest changes came from testing it on real screens.", "Entrar en la web": "Signing in", "La pantalla de carga borraba lo que una persona había escrito en el formulario. Ahora el formulario se queda quieto hasta llegar a Inicio.": "The loading screen erased what a person had typed in the form. Now the form stays put until you reach Home.", "La biblioteca en el ordenador": "The library on desktop", "Las portadas salían apretadas. Ahora ocupan el espacio que tienen.": "Covers looked cramped. Now they fill the space they have.", "Lo que más ayudó fue revisar cada pantalla antes de darla por buena. Así salió un fallo real: la sesión se cerraba al pulsar atrás en Android.": "What helped most was reviewing every screen before signing it off. That’s how a real bug surfaced: the session closed when pressing back on Android.", "Aprendizaje provisional": "Learnings so far", "Dónde está ahora": "Where it is now", "Ahora mismo la web ya hace lo que la sociedad necesita: entrar, organizar las lecturas, votar y compartir notas.": "Right now the website already does what the society needs: signing in, organizing reads, voting and sharing notes.", "Falta probarla en un móvil real y ver si la gente la usa de verdad.": "It still needs testing on a real phone and seeing whether people actually use it.", "Publicado en noviembre": "Released in November", "Lectores electrónicos.": "E-readers.", "Desde la web se pueden enviar lecturas a un Kindle o sincronizar con un Xteink.": "From the website you can send reads to a Kindle or sync with an Xteink.", "Buscar por ISBN.": "Search by ISBN.", "La ficha del libro se rellena sola, para no escribir todo a mano.": "The book page fills itself in, so you don’t have to type everything by hand.", "Seguir la lectura entre todos.": "Follow the read together.", "Se ve de un vistazo por dónde va cada persona.": "You can see at a glance where each person is.", "Publicado en diciembre": "Released in December", "Un plazo para cada lectura.": "A deadline for each read.", "La sociedad ve cuánto queda para terminar.": "The society sees how much time is left to finish.", "Reseñas sin spoilers.": "Spoiler-free reviews.", "Las reseñas de la lectura en curso se ocultan hasta llegar al final del libro.": "Reviews of the current read stay hidden until you reach the end of the book.", "Un solo progreso.": "One single progress.", "Avanzar en tu libro o en la copia de la sociedad cuenta igual.": "Progress in your own copy or the society’s copy counts the same.", "Votar sin perder nada.": "Vote without losing anything.", "Quien preside puede parar la votación y retomarla sin perder las propuestas.": "The president can pause the vote and resume it without losing the proposals.", "Pantalla «Descubrir».": "“Discover” screen.", "Importar y exportar con Goodreads.": "Import and export with Goodreads.", "Permite traer la biblioteca desde Goodreads y exportarla de vuelta para Goodreads.": "Lets you bring your library over from Goodreads and export it back to Goodreads.", "Logros y retos mensuales.": "Achievements and monthly challenges.", "Suma logros y retos de lectura cada mes.": "Adds reading achievements and challenges every month.", "Calendario de lectura.": "Reading calendar.", "Muestra los días de lectura dentro de Estadísticas.": "Shows reading days inside Statistics.", "Listas y estados más claros.": "Clearer lists and statuses.", "Separa «Para leer» de «Por conseguir», y deja marcar un libro como no terminado o como «No me gusta».": "Separates “To read” from “To get”, and lets you mark a book as unfinished or as “Didn’t like it”.", "Qué queda por probar": "What’s left to test", "Cómo va en un móvil real.": "How it runs on a real phone.", "Cómo se ve la biblioteca con libros y portadas de verdad.": "How the library looks with real books and covers.", "Si la gente la usa con un lector de pantalla.": "Whether people use it with a screen reader.", "Lo que descarté": "What I dropped", "Lo que dejé fuera": "What I left out", "Lo que la pantalla de Inicio aún no tenía.": "What the Home screen didn’t have yet.", "Por ejemplo, la votación pendiente: quedó para más adelante.": "For example, the pending vote: it was left for later.", "Siguiente caso: Sandow →": "Next case: Sandow →", "La web en el móvil tal como la usamos hoy: la biblioteca, una sociedad con el progreso de la lectura, los recién salidos, el lector Xteink y el menú.": "The website on mobile as we use it today: the library, a society with the reading progress, new releases, the Xteink reader and the menu.", "Biblioteca": "Library", "Sociedad": "Society", "Recién salidos": "New releases", "Mi Xteink": "My Xteink", "Menú": "Menu", "Un recorrido de treinta segundos": "A thirty-second walkthrough", "Del inicio a la biblioteca, una ficha de libro, la cuenta y el lector Xteink, grabado en el móvil. Sin sonido.": "From home to the library, a book page, the account and the Xteink reader, recorded on a phone. No sound.", "Novedades editoriales según lo que lee cada persona, una a una y a pantalla completa: se desliza a un lado para guardarla y al otro para descartarla.": "New releases based on what each person reads, one at a time and full screen: swipe one way to save it and the other way to dismiss it.", "De tus autores favoritos.": "From your favourite authors.", "En Inicio salen los libros que aún no tienes de los autores que mejor valoras, para seguir con lo que ya te gustó.": "Home shows the books you don’t have yet by the authors you rate highest, so you can keep going with what you already liked.", "Aviso el día que sale.": "A heads-up on release day.", "Si guardas un libro que todavía no se ha publicado, avisa el mismo día que sale.": "If you save a book that isn’t out yet, you get a notification the day it comes out.", "Escoger al azar.": "Pick at random.", "Una ruleta elige el próximo libro entre los de «Para leer».": "A spinning wheel picks your next book from your “To read” list."}, "attr": {"content|Caso de estudio de Belladonna Society: una app para sociedades de lectura sin spoilers, que empezó como app y hoy es una web pensada para el móvil. Por Alba Fernández, diseñadora de producto.": "Case study of Belladonna Society: an app for spoiler-free reading societies that started as an app and is now a mobile-first website. By Alba Fernández, product designer.", "content|Belladonna Society · Caso de estudio · Alba Fernández": "Belladonna Society · Case study · Alba Fernández", "content|Una sociedad de lectura sin spoilers que empezó como app y hoy es una web pensada para el móvil.": "A spoiler-free reading society that started as an app and is now a mobile-first website.", "alt|Belladonna Society: inicio con los libros en curso": "Belladonna Society: home screen with the books in progress", "aria-label|Capturas de Belladonna Society": "Belladonna Society screenshots", "alt|Belladonna Society, inicio en modo oscuro, con la sociedad destacada y los libros en curso": "Belladonna Society, home in dark mode, with the featured society and books in progress", "alt|Belladonna Society, sociedad Midnight Thorns Book Club en modo oscuro, con las próximas lecturas ordenadas por votos": "Belladonna Society, the Midnight Thorns Book Club society in dark mode, with upcoming reads sorted by votes", "alt|Belladonna Society, ficha de libro en modo oscuro, con el botón para seguir leyendo y los datos de la lectura": "Belladonna Society, book page in dark mode, with the continue reading button and reading details", "alt|Belladonna Society, inicio en modo claro, con la sociedad destacada y los libros en curso": "Belladonna Society, home in light mode, with the featured society and books in progress", "alt|Belladonna Society, sociedad en modo claro, con la lectura actual y las próximas lecturas": "Belladonna Society, society in light mode, with the current read and upcoming reads", "alt|Belladonna Society, ficha de libro en modo claro, con las páginas, notas, fecha de inicio y sesiones": "Belladonna Society, book page in light mode, with pages, notes, start date and sessions", "alt|Belladonna Society, biblioteca en modo oscuro, con los filtros y la cuadrícula de portadas para leer": "Belladonna Society, dark-mode library with filters and the grid of covers to read", "alt|Belladonna Society, sociedad Trinket Lovers, con la lectura actual, su progreso y los hitos de cada miembro": "Belladonna Society, the Trinket Lovers society, with the current read, its progress and each member’s milestones", "alt|Belladonna Society, recién salidos: una portada para deslizar entre «me interesa» y «no me interesa»": "Belladonna Society, new releases: a cover to swipe between “interested” and “not interested”", "alt|Belladonna Society, Mi Xteink: el lector electrónico conectado y los libros que se sincronizan con su progreso": "Belladonna Society, My Xteink: the connected e-reader and the books that sync their progress", "alt|Belladonna Society, menú lateral con sugerir una mejora, Mi Xteink, Mi Kindle y la versión": "Belladonna Society, side menu with suggest an improvement, My Xteink, My Kindle and the version", "alt|Belladonna Society: la biblioteca con los libros para leer": "Belladonna Society: the library with the books to read", "aria-label|Vídeo: recorrido por Belladonna Society en el móvil": "Video: a walkthrough of Belladonna Society on a phone", "aria-label|Pausar el vídeo": "Pause the video"}};
+window.AF_D={"title": ["Belladonna Society · Caso de estudio · Alba Fernández", "Belladonna Society · Case study · Alba Fernández"], "text": {"Caso de estudio / 01 · Reading & Community": "Case study / 01 · Reading & Community", "Una sociedad de lectura sin spoilers que empezó como app y hoy es una web pensada para el móvil.": "A spoiler-free reading society that started as an app and is now a mobile-first website.", "Idea, producto, UX/UI, marca y desarrollo con IA": "Idea, product, UX/UI, branding and development with AI", "Web pensada para el móvil": "Web designed for mobile", "En desarrollo, con fases cerradas": "In development, with completed phases", "Uso": "Usage", "Pendiente de medir": "Not measured yet", "Inicio · datos ficticios": "Home · fictional data", "Qué es": "What it is", "Por qué lo hice": "Why I made it", "Importar y exportar con Goodreads.": "Importing from and exporting to Goodreads.", "Siguiente caso: Sandow →": "Next case: Sandow →", "La web en el móvil tal como la usamos hoy: la biblioteca, una sociedad con el progreso de la lectura, los recién salidos, el lector Xteink y el menú.": "The website on mobile as we use it today: the library, a society with the reading progress, new releases, the Xteink reader and the menu.", "Biblioteca": "Library", "Sociedad": "Society", "Recién salidos": "New releases", "Mi Xteink": "My Xteink", "Menú": "Menu", "Un recorrido de treinta segundos": "A thirty-second walkthrough", "Del inicio a la biblioteca, una ficha de libro, la cuenta y el lector Xteink, grabado en el móvil. Sin sonido.": "From home to the library, a book page, the account and the Xteink reader, recorded on a phone. No sound.", "Tengo una sociedad de lectura y queríamos un sitio mejor donde comentar los libros sin spoilers y votar el siguiente.": "I have a reading society, and we wanted a better place to talk about books without spoilers and vote on the next one.", "Empezó en septiembre como una app sencilla: un lector de ePub en el móvil donde dejar notas que el resto veía al llegar a esa página. Luego se me fueron ocurriendo más cosas y fue creciendo mes a mes. Hoy es una web pensada para el móvil, y también mi biblioteca virtual, en ePub y en papel.": "It started in September as a simple app: an ePub reader on my phone where I could leave notes that the others saw when they reached that page. Then I kept coming up with more ideas and it grew month by month. Today it’s a mobile-first website, and also my virtual library, for both ePub and paper books.", "Una app de Android con lector de ePub: subir un libro y leerlo.": "An Android app with an ePub reader: upload a book and read it.", "Notas en el texto que ve toda la sociedad, ocultas hasta que llegas a esa página.": "Notes in the text that the whole society can see, hidden until you reach that page.", "Invitar a la sociedad, poner metas de lectura y valorar el libro entre todas.": "Inviting people to the society, setting reading goals and rating the book together.", "Mi propia biblioteca, con sagas.": "My own library, with series.", "Mes 1": "Month 1", "Septiembre": "September", "Temas de lectura para el día y la noche, y marcar página.": "Reading themes for day and night, and bookmarks.", "La primera web de la sociedad: seguir el progreso, comentar y votar desde el navegador.": "The society’s first website: follow progress, comment and vote from the browser.", "Proponer libros, con la ficha rellenada sola desde internet.": "Suggesting books, with the details filled in automatically from the internet.", "Avisos en el móvil cuando alguien comenta o llega a un hito.": "Phone notifications when someone comments or reaches a milestone.", "Conectar un lector electrónico Xteink.": "Connecting an Xteink e-reader.", "Mes 2": "Month 2", "Octubre": "October", "La web hace lo mismo que la app, y se puede leer en el navegador.": "The website does the same as the app, and you can read in the browser.", "Cómics y PDF, además de ePub.": "Comics and PDFs, as well as ePub.", "Libros en papel, carpetas automáticas, papelera y estadísticas.": "Paper books, automatic folders, a trash bin and statistics.", "Enviar un libro al Kindle.": "Sending a book to a Kindle.", "Ver por dónde va cada persona en la lectura de la sociedad.": "Seeing where each person is in the society’s current read.", "Mes 3": "Month 3", "Noviembre": "November", "«Descubrir»: novedades según lo que lees, una a una.": "“Discover”: new releases based on what you read, one at a time.", "Libros de tus autores favoritos, y un aviso el día que sale uno que guardaste.": "Books by your favorite authors, and a notice on the day one you saved comes out.", "Logros, retos del mes y un calendario de lectura.": "Achievements, monthly challenges and a reading calendar.", "Una ruleta que elige tu próximo libro.": "A wheel that picks your next book.", "Mes 4": "Month 4", "Diciembre": "December", "Mes a mes": "Month by month", "Cómo ha ido creciendo": "How it has grown", "Pantallas": "Screens"}, "attr": {"content|Caso de estudio de Belladonna Society: una app para sociedades de lectura sin spoilers, que empezó como app y hoy es una web pensada para el móvil. Por Alba Fernández, diseñadora de producto.": "Case study of Belladonna Society: an app for spoiler-free reading societies that started as an app and is now a mobile-first website. By Alba Fernández, product designer.", "content|Belladonna Society · Caso de estudio · Alba Fernández": "Belladonna Society · Case study · Alba Fernández", "content|Una sociedad de lectura sin spoilers que empezó como app y hoy es una web pensada para el móvil.": "A spoiler-free reading society that started as an app and is now a mobile-first website.", "alt|Belladonna Society: inicio con los libros en curso": "Belladonna Society: home screen with the books in progress", "aria-label|Capturas de Belladonna Society": "Belladonna Society screenshots", "alt|Belladonna Society, inicio en modo oscuro, con la sociedad destacada y los libros en curso": "Belladonna Society, home in dark mode, with the featured society and books in progress", "alt|Belladonna Society, sociedad Midnight Thorns Book Club en modo oscuro, con las próximas lecturas ordenadas por votos": "Belladonna Society, the Midnight Thorns Book Club society in dark mode, with upcoming reads sorted by votes", "alt|Belladonna Society, ficha de libro en modo oscuro, con el botón para seguir leyendo y los datos de la lectura": "Belladonna Society, book page in dark mode, with the continue reading button and reading details", "alt|Belladonna Society, inicio en modo claro, con la sociedad destacada y los libros en curso": "Belladonna Society, home in light mode, with the featured society and books in progress", "alt|Belladonna Society, sociedad en modo claro, con la lectura actual y las próximas lecturas": "Belladonna Society, society in light mode, with the current read and upcoming reads", "alt|Belladonna Society, ficha de libro en modo claro, con las páginas, notas, fecha de inicio y sesiones": "Belladonna Society, book page in light mode, with pages, notes, start date and sessions", "alt|Belladonna Society, biblioteca en modo oscuro, con los filtros y la cuadrícula de portadas para leer": "Belladonna Society, dark-mode library with filters and the grid of covers to read", "alt|Belladonna Society, sociedad Trinket Lovers, con la lectura actual, su progreso y los hitos de cada miembro": "Belladonna Society, the Trinket Lovers society, with the current read, its progress and each member’s milestones", "alt|Belladonna Society, recién salidos: una portada para deslizar entre «me interesa» y «no me interesa»": "Belladonna Society, new releases: a cover to swipe between “interested” and “not interested”", "alt|Belladonna Society, Mi Xteink: el lector electrónico conectado y los libros que se sincronizan con su progreso": "Belladonna Society, My Xteink: the connected e-reader and the books that sync their progress", "alt|Belladonna Society, menú lateral con sugerir una mejora, Mi Xteink, Mi Kindle y la versión": "Belladonna Society, side menu with suggest an improvement, My Xteink, My Kindle and the version", "alt|Belladonna Society: la biblioteca con los libros para leer": "Belladonna Society: the library with the books to read", "aria-label|Vídeo: recorrido por Belladonna Society en el móvil": "Video: a walkthrough of Belladonna Society on a phone", "aria-label|Pausar el vídeo": "Pause the video"}};
 </script>
 <script src="i18n.js"></script>
 <script src="nav.js" defer></script>
