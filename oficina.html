@@ -115,9 +115,10 @@ main:focus{outline:none}
 .sec:hover .sec-top .px{translate:0 -4px}
 .px-bit{display:inline-block;width:.9em;height:auto;vertical-align:-.05em;margin-left:.15em;image-rendering:pixelated;filter:drop-shadow(2px 0 0 #fbfaf4) drop-shadow(-2px 0 0 #fbfaf4) drop-shadow(0 2px 0 #fbfaf4) drop-shadow(0 -2px 0 #fbfaf4)}
 @media (prefers-reduced-motion: reduce){.sec-top .px{transition:none}.sec:hover .sec-top .px{translate:none}}
-/* Escena pixel art de la oficina (80x44 px ampliada sin suavizar) */
-.escena{margin:0;justify-self:end;width:100%;max-width:560px}
-.escena img{display:block;width:100%;height:auto;image-rendering:pixelated;border:4px solid #23222b;border-radius:6px;box-shadow:6px 6px 0 rgba(35,34,43,.18);background:#dfe6ec}
+/* Escena pixel art de la oficina (240x112 px ampliada sin suavizar) */
+.escena{margin:0;justify-self:end;width:100%;max-width:720px}
+.escena img{display:block;width:100%;height:auto;image-rendering:pixelated;border:4px solid #23222b;border-radius:6px;box-shadow:6px 6px 0 rgba(35,34,43,.18);background:#a8744a}
+@media (min-width:861px){.hero-grid:has(.escena){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 .escena figcaption{margin-top:12px;font:500 .72rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
 /* Móvil (componente del portfolio) */
@@ -375,7 +376,7 @@ main:focus{outline:none}
   .tagline{max-width:36ch}
   .ficha{grid-template-columns:repeat(4,minmax(0,1fr))}
   .hero-mock{width:340px;max-width:340px}
-  .escena{max-width:680px}
+  .escena{max-width:960px}
   #problema .wrap,#a-mi-medida .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,4vw,56px) clamp(48px,4.5vw,96px);align-items:start}
   #a-mi-medida .wrap{align-items:end}
   #problema .sec-top,#a-mi-medida .sec-top{grid-column:1;margin-bottom:0}
@@ -589,7 +590,7 @@ main:focus{outline:none}
     <figure class="escena">
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="img/oficina-escena.png">
-        <img src="img/oficina-escena.webp" alt="Escena en pixel art de la oficina: Carmen, Lucía y Leo saludan con la mano delante de una mesa con tres monitores; Lucía dice «¡Hola!»" width="80" height="44" decoding="async">
+        <img src="img/oficina-escena.webp" alt="Escena en pixel art de la zona de descanso de la oficina: Carmen, Lucía y Leo saludan con la mano sobre la alfombra, delante de la máquina de snacks, la pecera y las recreativas; Lucía dice «¡Hola!» y Bit, el gato, lleva un corazón" width="240" height="112" decoding="async">
       </picture>
       <figcaption>Carmen, Lucía y Leo saludan</figcaption>
     </figure>
