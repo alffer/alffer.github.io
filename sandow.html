@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-caso="sandow">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,7 +20,8 @@
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css">
 <style>
 /* ===== Tokens (mismos que el portfolio) ===== */
 :root{
@@ -64,20 +65,9 @@ a{color:inherit}
 .sig::before{content:"";flex:0 0 28px;height:1px;background:currentColor;opacity:.6}
 
 /* Nav */
-nav.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .4s ease,border-color .4s ease}
-nav.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.brand{display:inline-flex;align-items:center;gap:12px;font:600 .98rem var(--font-body);text-decoration:none;min-height:44px;margin-right:auto}
-.brand svg{width:44px;height:32px;flex:0 0 auto}
-.back{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(50% + 12px)/0 1px no-repeat;transition:background-size .3s var(--ease)}
-.back:hover{background-size:100% 1px}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;border-radius:var(--r-sm)}
 .skip:focus{top:12px}
 main:focus{outline:none}
-.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-control);border-radius:var(--r-sm);background:transparent;color:var(--text);cursor:pointer;transition:background-color .25s,border-color .25s}
-.theme-btn:hover{border-color:var(--text)}
-.theme-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
-.theme-btn svg path{fill:currentColor;stroke:none}
-.theme-btn[data-dark="true"] svg{transform:scaleX(-1)}
 
 /* Botones */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:var(--r-sm);font:500 .95rem var(--font-body);text-decoration:none;border:1px solid var(--text);transition:background-color .25s,color .25s,transform .25s var(--ease)}
@@ -166,8 +156,8 @@ main:focus{outline:none}
 .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);justify-items:center;max-width:640px;margin:0 auto}
 .ba .mock{--mw:100%;max-width:250px}
 .feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(18px,2.4vw,32px);margin-top:clamp(40px,5vw,64px);list-style:none;padding:0;counter-reset:fn}
-.feats li{counter-increment:fn;border-top:1px solid var(--line-strong);padding-top:18px}
-.feats li::before{content:"0" counter(fn);display:block;font:400 clamp(2.2rem,3.4vw,3rem)/1 var(--font-display);margin-bottom:14px;color:var(--text)}
+.feats li{border-top:1px solid var(--line-strong);padding-top:20px}
+.feats .ic{display:block;width:clamp(30px,2.6vw,38px);height:auto;margin-bottom:16px;fill:none;stroke:var(--text);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .feats b{display:block;font:400 clamp(1.35rem,1.9vw,1.65rem)/1.15 var(--font-display);margin-bottom:8px;letter-spacing:-.01em}
 .feats p{font-size:.94rem;color:var(--text-2);max-width:42ch}
 /* Identidad */
@@ -310,8 +300,6 @@ main:focus{outline:none}
   .pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:620px){
-  nav.top .wrap{gap:12px}
-  .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .ficha{grid-template-columns:1fr}
   .needs,.pains,.feats{grid-template-columns:1fr}
   .palette{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -413,20 +401,108 @@ main:focus{outline:none}
   #menos-datos .lab{grid-column:3;grid-row:2}
   #identidad .pose-band .img{max-width:160px}
 }
-body{max-width:1600px;margin-inline:auto}
-.capturas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);align-items:start;margin-top:clamp(28px,4vw,48px)}
-.capturas img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
-@media(max-width:1000px){.capturas{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.capturas{grid-template-columns:1fr}}
+/* ===== Ancho: el texto se contiene, lo visual llega a los bordes ===== */
+@media (min-width:1600px){.wrap{max-width:1600px;margin-inline:auto}}
+/* ===== Galería «Así se ve»: la misma en todos los casos ===== */
+.galeria{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0 clamp(16px,3vw,48px);width:min(100vw,1800px);position:relative;left:50%;transform:translateX(-50%);display:grid;gap:clamp(12px,1.6vw,24px);align-items:start}
+.galeria>li,.galeria figure{margin:0;min-width:0}
+.galeria img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.galeria figcaption{margin-top:10px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.galeria.movil{display:flex;justify-content:center}
+.galeria.movil>li{flex:0 0 calc((100% - (var(--n,5) - 1) * clamp(12px,1.6vw,24px)) / var(--n,5))}
+.galeria.movil img{border-radius:12px;background:#0B1014}
+.galeria.web{grid-template-columns:repeat(2,minmax(0,1fr))}
+.galeria.web .ancha{grid-column:1/-1}
+.galeria-sub{margin-top:clamp(36px,5vw,64px)}
+.galeria-sub+.galeria{margin-top:16px}
+@media (max-width:900px){
+  .galeria.movil{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:12px;-webkit-overflow-scrolling:touch}
+  .galeria.movil>li{flex:0 0 min(62vw,300px);scroll-snap-align:start}
+}
+@media (max-width:640px){.galeria.web{grid-template-columns:1fr}}
+/* Mockups de las galerías: móvil y ordenador, sin recortar ni deformar */
+.dev{position:relative;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5)}
+.galeria .dev img{border:0;border-radius:0;background:#0B1014}
+.dev-movil{border-radius:clamp(22px,2.4vw,40px);padding:clamp(22px,2.2vw,34px) clamp(6px,.6vw,10px) clamp(14px,1.4vw,22px)}
+.dev-movil::before{content:"";position:absolute;top:clamp(7px,.75vw,11px);left:50%;translate:-50% 0;width:28%;height:clamp(8px,.85vw,13px);border-radius:99px;background:#000}
+.dev-movil::after{content:"";position:absolute;bottom:clamp(5px,.5vw,8px);left:50%;translate:-50% 0;width:32%;height:3px;border-radius:99px;background:#3a3a3a}
+.galeria .dev-movil img{border-radius:clamp(6px,.8vw,12px)}
+/* MacBook: tapa negra con borde de aluminio, muesca con cámara y base plateada */
+.dev-pc{background:#0a0a0b;border-radius:clamp(10px,1.3vw,20px) clamp(10px,1.3vw,20px) clamp(3px,.3vw,5px) clamp(3px,.3vw,5px);padding:2.3% 1.7% 1.9%;margin:0 7.5% 4.2%;box-shadow:0 0 0 1px #c4c5c8,0 0 0 2px #e6e7e9,inset 0 0 0 1px #262628,0 22px 40px -26px rgba(0,0,0,.55)}
+.dev-pc::before{content:"";position:absolute;z-index:2;top:2.3%;left:50%;translate:-50% 0;width:11%;height:0;padding-top:1.9%;border-radius:0 0 clamp(4px,.5vw,8px) clamp(4px,.5vw,8px);background:radial-gradient(circle at 50% 45%,#2b3a4a 0 9%,#151618 10% 17%,#0a0a0b 18%)}
+.dev-pc::after{content:"";position:absolute;top:100%;left:-9%;right:-9%;height:0;padding-top:3.4%;border-radius:0 0 46% 46% / 0 0 100% 100%;background:radial-gradient(ellipse 8% 52% at 50% 0,#a3a4a7 96%,transparent 100%),linear-gradient(#f1f2f3 0,#d9dadc 22%,#b9babd 70%,#9a9b9e 100%);box-shadow:inset 0 1px 0 #8c8d90,0 14px 24px -14px rgba(0,0,0,.5)}
+.galeria .dev-pc img,.hero-shot .dev-pc img{border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0}
+/* Pantalla de Mac siempre 16:9: la captura se recorta, nunca se estira */
+.dev-pc img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;object-position:top center}
+/* «Así se ve»: una sola tira con móvil y ordenador, siempre de la misma altura */
+.galeria.tira{--h:clamp(300px,28vw,580px);--hp:min(var(--h),calc((100vw - 96px) * .5));display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:flex-end;gap:clamp(20px,2.4vw,44px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:16px;scrollbar-width:thin;grid-template-columns:none}
+.galeria.tira>li{flex:0 0 auto;max-width:none;scroll-snap-align:center;transition:opacity .5s}
+.galeria.tira>li:not(.es-centro){opacity:.55}
+.galeria.tira>li:hover{opacity:1}
+.galeria.tira .dev-movil img{height:var(--h);width:auto;max-width:none}
+.galeria.tira .dev-pc{padding:calc(var(--hp) * .045) calc(var(--hp) * .035) calc(var(--hp) * .038);margin:0 calc(var(--hp) * .16) calc(var(--hp) * .07)}
+.galeria.tira .dev-pc img{height:var(--hp);width:auto;max-width:none;aspect-ratio:16/9}
+.galeria.tira figcaption{max-width:32ch}
+.tira-ctrl{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.tira-ctrl button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-control);border-radius:4px;background:transparent;color:var(--text);cursor:pointer}
+.tira-ctrl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tira-ctrl .i-play{display:none}
+.tira-ctrl [aria-pressed="true"] .i-play{display:block}
+.tira-ctrl [aria-pressed="true"] .i-pausa{display:none}
+@media (min-width:901px){.galeria.tira{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}}
+@media (max-width:900px){.galeria.tira{--h:clamp(300px,90vw,480px);justify-content:flex-start}.galeria.tira>li:not(.es-centro){opacity:1}}
+@media (prefers-reduced-motion:reduce){.galeria.tira>li{transition:none}}
+/* Visor: ampliar capturas */
+.ampliable{cursor:zoom-in}
+.ampliable:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+.visor{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}
+.visor::backdrop{background:rgba(10,10,11,.9)}
+.visor-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:clamp(12px,2vw,28px);gap:12px;color:#fff}
+.visor-top{display:flex;justify-content:flex-end}
+.visor-fig{margin:0;display:grid;place-items:center;min-height:0}
+.visor-fig img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.visor-pie{display:flex;align-items:center;justify-content:center;gap:16px;font:500 .78rem/1.5 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.visor button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);border-radius:4px;background:rgba(0,0,0,.3);color:#fff;cursor:pointer}
+.visor button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.visor button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.visor-txt{max-width:60ch;text-align:center}
+
+/* Volver arriba: aparece tras bajar dos pantallas */
+.to-top{position:fixed;right:clamp(16px,2.4vw,40px);bottom:clamp(16px,2.4vw,40px);z-index:35;display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--text);border-radius:var(--r-sm,2px);background:var(--bg);color:var(--text);text-decoration:none;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s ease,translate .3s ease,visibility 0s .3s,background-color .25s,color .25s}
+.to-top.is-on{opacity:1;visibility:visible;translate:none;transition:opacity .3s ease,translate .3s ease,visibility 0s,background-color .25s,color .25s}
+.to-top:hover{background:var(--text);color:var(--bg)}
+.to-top:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
+@media (prefers-reduced-motion: reduce){.to-top,.to-top.is-on{transition:none;translate:none}}
+@media print{.to-top{display:none}}
 </style>
+<link rel="stylesheet" href="deco.css">
+<script src="deco.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="af-mark" viewBox="0 0 72 52"><text x="36" y="38" text-anchor="middle" font-family="Gloock,Georgia,serif" font-size="40" fill="currentColor">AF</text><path d="M7 46.5H65" stroke="currentColor" stroke-width="1.2" fill="none"/></symbol></defs></svg>
 
 <nav class="top" aria-label="Principal"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Alba Fernández, inicio"><svg viewBox="0 0 72 52" aria-hidden="true" focusable="false"><use href="#af-mark"/></svg><span>Alba Fernández</span></a>
-  <a class="back" href="index.html#sandow">← Volver al portfolio</a>
+  <a class="brand" href="index.html" aria-label="Alba Fernández, inicio"><span class="af-sig" data-af><span class="sr-only">Creative AF.</span><span class="af-words" aria-hidden="true"><span class="af-w is-on"><span class="af-adj">Creative</span></span><span class="af-w"><span class="af-adj">Curious</span></span><span class="af-w"><span class="af-adj">Inventive</span></span><span class="af-w"><span class="af-adj">Nerdy</span></span><span class="af-w"><span class="af-adj">Hands-on</span></span><span class="af-w"><span class="af-adj">Thoughtful</span></span><span class="af-w"><span class="af-adj">Resourceful</span></span><span class="af-w"><span class="af-adj">Restless</span></span></span><span class="af-af" aria-hidden="true">AF.</span></span></a>
+  <div class="links">
+    <a href="index.html#contenido">Inicio</a>
+    <div class="nav-dd">
+      <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-proyectos" data-section="proyectos">Proyectos<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
+      <ul class="nav-dd-menu" id="nav-proyectos" hidden>
+        <li><a href="belladonna.html"><span class="nav-dd-name">Belladonna Society</span><span class="nav-dd-sub">Web pensada para el móvil</span></a></li>
+        <li><a href="sandow.html" aria-current="page"><span class="nav-dd-name">Sandow</span><span class="nav-dd-sub">App Android</span></a></li>
+        <li><a href="zephyra.html"><span class="nav-dd-name">Zephyra</span><span class="nav-dd-sub">Plataforma web</span></a></li>
+        <li><a href="index.html#molorramo"><span class="nav-dd-name">Molorramo</span><span class="nav-dd-sub">Rediseño web</span></a></li>
+        <li><a href="oficina.html"><span class="nav-dd-name">La oficina</span><span class="nav-dd-sub">Mi equipo de agentes</span></a></li>
+        <li class="nav-dd-all"><a href="index.html#proyectos">Ver todos en la portada</a></li>
+      </ul>
+    </div>
+    <a href="oficina.html">La oficina</a>
+    <a href="index.html#trayectoria">Experiencia</a>
+    <a href="index.html#sobre-mi">Sobre mí</a>
+    <a href="index.html#contacto">Contacto</a>
+  </div>
   <button class="theme-btn" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" data-dark="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
 </div></nav>
 
@@ -447,7 +523,7 @@ body{max-width:1600px;margin-inline:auto}
       </dl>
     </div>
     <figure class="mock hero-mock" style="--mw:290px">
-      <div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/sandow-2.jpg" alt="Sandow, pantalla Menú del día con las comidas y sus opciones" width="412" height="890"></div></div>
+      <div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/sandow-2.webp" alt="Sandow, pantalla Menú del día con las comidas y sus opciones" width="412" height="890"></div></div>
       <figcaption>Menú del día · datos ficticios</figcaption>
     </figure>
   </div>
@@ -470,30 +546,50 @@ body{max-width:1600px;margin-inline:auto}
 </section>
 
 
+<section class="sec" id="capturas" aria-labelledby="h-capturas">
+  <div class="wrap">
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Pantallas</p><h2 class="display" id="h-capturas">Así se ve en el móvil</h2></div>
+    <div class="prose">
+      <p>Cinco pantallas de la app tal como la usamos hoy, con datos reales: el menú de la semana, la compra que sale de él, el progreso, los entrenos y los ajustes.</p>
+    </div>
+    <ul class="galeria tira" aria-label="Capturas de Sandow" tabindex="0">
+      <li><figure><div class="dev dev-movil"><img src="img/sandow-1-menu.webp" srcset="img/sandow-1-menu-400.webp 400w, img/sandow-1-menu.webp 800w" sizes="(max-width: 900px) 90vw, 1100px" alt="Sandow, Menú del día: semana del 14 al 20 de diciembre, resumen de hoy y aviso de que la semana está lista para hacer la compra" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Menú</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/sandow-2-lista-compra.webp" srcset="img/sandow-2-lista-compra-400.webp 400w, img/sandow-2-lista-compra.webp 800w" sizes="(max-width: 900px) 90vw, 1100px" alt="Sandow, Lista de la compra de los próximos 7 días, agrupada por carne y lácteos, con cantidades aproximadas por ingrediente" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Lista de la compra</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/sandow-3-progreso.webp" srcset="img/sandow-3-progreso-400.webp 400w, img/sandow-3-progreso.webp 800w" sizes="(max-width: 900px) 90vw, 1100px" alt="Sandow, Progreso del cuerpo desde el inicio: peso y cambio en cada medida" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Progreso</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/sandow-4-entrenos.webp" srcset="img/sandow-4-entrenos-400.webp 400w, img/sandow-4-entrenos.webp 800w" sizes="(max-width: 900px) 90vw, 1100px" alt="Sandow, Entrenos: racha de semanas, objetivo de entrenos por semana y calendario de diciembre con los días entrenados" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Entrenos</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/sandow-5-ajustes.webp" srcset="img/sandow-5-ajustes-400.webp 400w, img/sandow-5-ajustes.webp 800w" sizes="(max-width: 900px) 90vw, 1100px" alt="Sandow, Ajustes: perfil, conexiones e importación, avisos, privacidad y copia, y acerca de" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Ajustes</figcaption></figure></li>
+    </ul>
+    <div class="tira-ctrl">
+      <button type="button" data-t="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6"/></svg></button>
+      <button type="button" class="tira-pausa" aria-pressed="false" aria-label="Pausar el avance automático"><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+      <button type="button" data-t="1" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="a-mi-medida" aria-labelledby="h-medida">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Hecha a mi medida</p><h2 class="display" id="h-medida">Lo que no existía, lo hice yo</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Hecha a mi medida</p><h2 class="display" id="h-medida">Lo que no existía, lo hice yo</h2></div>
     <div class="prose">
       <p>Fui construyendo justo lo que necesitábamos en casa, sin depender de varias apps sueltas. Cada mejora salió de usarla a diario.</p>
     </div>
     <ul class="feats">
-<li><b>Cada perfil ve lo suyo</b><p>Quien solo quiere el plan de comidas no tiene que pasar por medidas ni fotos. La app oculta lo demás sin borrar nada.</p></li>
-<li><b>Lo de antes, sin perderlo</b><p>Importar la báscula, los entrenos o las notas no pisa nada de lo que ya estaba guardado.</p></li>
-<li><b>Un informe para el entrenador</b><p>Peso, medidas y las fotos recientes, en un solo resumen para hablar del progreso.</p></li>
-<li><b>Recordatorios que ayudan</b><p>Avisa si pasan semanas sin medirse, para no perder el hilo.</p></li>
-<li><b>Menús que se pueden editar</b><p>Lee la plantilla nueva del menú y deja editar los menús guardados.</p></li>
-<li><b>Conectada con Hevy</b><p>Envía el plan de entreno del PDF a la app de entrenamiento Hevy y trae los entrenos hechos en ella.</p></li>
-<li><b>Comparar desde la última revisión</b><p>Permite ver el cambio en el progreso desde la última revisión de un vistazo.</p></li>
-<li><b>Calendario por tipo de actividad</b><p>Muestra también días de andar y de cardio, con una forma por cada tipo de marca.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.3 6-5.3s5.4 2 6 5.3"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.4c2.4.2 4.2 1.9 4.8 4.6"/></svg><b>Cada perfil ve lo suyo</b><p>Quien solo quiere el plan de comidas no tiene que pasar por medidas ni fotos. La app oculta lo demás sin borrar nada.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v10"/><path d="m8 9.8 4 4 4-4"/><path d="M4 14.5v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><b>Lo de antes, sin perderlo</b><p>Importar la báscula, los entrenos o las notas no pisa nada de lo que ya estaba guardado.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h7.5l4.5 4.5v12.5h-12z"/><path d="M14 3.5V8h4.5"/><path d="M9 12.5h6M9 15.5h6M9 18h3.5"/></svg><b>Un informe para el entrenador</b><p>Peso, medidas y las fotos recientes, en un solo resumen para hablar del progreso.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><b>Recordatorios que ayudan</b><p>Avisa si pasan semanas sin medirse, para no perder el hilo.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15.5 4.5 4 4L9 19l-4.5 1 1-4.5z"/><path d="m13.5 6.5 4 4"/></svg><b>Menús que se pueden editar</b><p>Lee el PDF del entrenador dentro de la app, sin conexión, y deja editar los menús guardados.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7L11.6 6.7"/><path d="M14 10a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg><b>Conectada con Hevy</b><p>Envía el plan de entreno del PDF a la app de entrenamiento Hevy y trae los entrenos hechos en ella.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 19.5h17"/><path d="M5 15.5l4.5-4.5 3.5 3 6-6.5"/><path d="M15 7.5h4v4"/></svg><b>Comparar desde la última revisión</b><p>Permite ver el cambio en el progreso desde la última revisión de un vistazo.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r="1.2"/><path d="m15.5 12.8 1.6 2.6h-3.2z"/></svg><b>Calendario por tipo de actividad</b><p>Muestra también días de andar y de cardio, con una forma por cada tipo de marca.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="sec" id="capturas" aria-labelledby="h-capturas"><div class="wrap"><div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2b</span>Pantallas</p><h2 class="display" id="h-capturas">Así se ve en el móvil</h2></div><div class="capturas"><img src="img/sandow-1-menu.jpg" alt="Sandow, menú del día" width="800" height="1696" loading="lazy"><img src="img/sandow-2-lista-compra.jpg" alt="Sandow, lista de la compra" width="800" height="1696" loading="lazy"><img src="img/sandow-3-progreso.jpg" alt="Sandow, progreso corporal desde el inicio" width="800" height="1696" loading="lazy"><img src="img/sandow-4-entrenos.jpg" alt="Sandow, calendario de entrenos" width="800" height="1696" loading="lazy"><img src="img/sandow-5-ajustes.jpg" alt="Sandow, ajustes" width="800" height="1696" loading="lazy"></div></div></section>
 
 <section class="sec" id="menos-datos" aria-labelledby="h-menos">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Menos datos, más claros</p><h2 class="display" id="h-menos">Quitar para entender</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 4</span>Menos datos, más claros</p><h2 class="display" id="h-menos">Quitar para entender</h2></div>
     <div class="prose" style="margin-bottom:clamp(28px,4vw,48px)">
       <p>Al principio mostraba toda la información posible, y al final no aportaba nada. Ahora quito lo que sobra hasta que cada pantalla se entienda de un vistazo.</p>
       <p>Antes de rediseñar, hice un análisis de usabilidad. Descarté una vista de registros por semanas porque costaba encontrar un día concreto; la versión final muestra una tarjeta por mes.</p>
@@ -501,34 +597,34 @@ body{max-width:1600px;margin-inline:auto}
 <p>También quité la pantalla de bienvenida diaria: al abrir la app se entra directamente, sin pasos extra.</p>
     </div>
     <div class="ba">
-      <figure class="mock sm"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/cs-sandow-antes-progreso.jpg" alt="Antes: pantalla de progreso como una lista plana con el peso, un gráfico y un historial de registros" width="412" height="890" loading="lazy"></div></div><figcaption>Antes · lista de registros</figcaption></figure>
-      <figure class="mock sm"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/sandow-3.jpg" alt="Rediseño de Progreso con tu fase, tu enfoque, la tendencia por semana y un enlace a cómo se calcula" width="412" height="890" loading="lazy"></div></div><figcaption>Rediseño · fase, enfoque y tendencia</figcaption></figure>
+      <figure class="mock sm"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/cs-sandow-antes-progreso.webp" alt="Antes: pantalla de progreso como una lista plana con el peso, un gráfico y un historial de registros" width="412" height="890" loading="lazy"></div></div><figcaption>Antes · lista de registros</figcaption></figure>
+      <figure class="mock sm"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/sandow-3.webp" alt="Rediseño de Progreso con tu fase, tu enfoque, la tendencia por semana y un enlace a cómo se calcula" width="412" height="890" loading="lazy"></div></div><figcaption>Rediseño · fase, enfoque y tendencia</figcaption></figure>
     </div>
     <p class="lab" style="text-align:center;margin-top:18px">Capturas con datos ficticios</p>
   </div>
 </section>
 <section class="sec alt" id="identidad" aria-labelledby="h-identidad">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 4</span>Identidad</p><h2 class="display" id="h-identidad">De una letra a un personaje</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Identidad</p><h2 class="display" id="h-identidad">De una letra a un personaje</h2></div>
     <article class="idn">
       <div>
         <h3>Un gato, no una S</h3>
         <p>Empecé con una S metálica, pero una letra no transmitía lo que quería. Propuse un felino robótico, tecnológico pero cercano, para que el seguimiento no resultara frío. Nada de pesas ni siluetas de gimnasio.</p>
       </div>
-      <figure class="idn-fig"><img src="img/cs-sandow-icono-gato.png" alt="Icono actual de Sandow: un gato negro robótico con casco blanco y cobre, ojos ámbar y cola turquesa, en una baldosa oscura con borde turquesa" width="360" height="360" loading="lazy"><figcaption>El icono · el gato</figcaption></figure>
+      <figure class="idn-fig"><img src="img/cs-sandow-icono-gato.webp" alt="Icono actual de Sandow: un gato negro robótico con casco blanco y cobre, ojos ámbar y cola turquesa, en una baldosa oscura con borde turquesa" width="360" height="360" loading="lazy"><figcaption>El icono · el gato</figcaption></figure>
     </article>
     <div class="poses">
       <h3>Un personaje para cada momento</h3>
       <p>El gato no es solo el icono: cambia de pose según lo que pasa en la app. Estas son ocho de sus poses actuales.</p>
-      <ul class="pose-band" aria-label="Poses de la mascota">
-        <li><div class="img"><img src="img/cs-sandow-mascota-hola.webp" alt="El gato saluda alegre con una pata levantada, rodeado de burbujas y una estela turquesa" width="600" height="547" loading="lazy"></div><span>Bienvenida</span></li>
-        <li><div class="img"><img src="img/cs-sandow-mascota-escaner.webp" alt="El gato mira a través de una lupa grande mientras una cinta métrica de cobre se enrosca a su alrededor" width="600" height="537" loading="lazy"></div><span>Medidas</span></li>
-        <li><div class="img"><img src="img/cs-sandow-mascota-fotos.webp" alt="El gato guiña un ojo mientras sujeta una cámara de fotos negra con detalles turquesa" width="600" height="600" loading="lazy"></div><span>Fotos</span></li>
-        <li><div class="img"><img src="img/cs-sandow-mascota-compra.webp" alt="El gato camina contento con una cesta de la compra con una manzana, un huevo y una botella de leche" width="600" height="547" loading="lazy"></div><span>Compra</span></li>
-        <li><div class="img"><img src="img/cs-sandow-mascota-importar.webp" alt="El gato lee con gesto de curiosidad un papel largo con gráficas, como un informe" width="600" height="547" loading="lazy"></div><span>Importar menú</span></li>
-        <li><div class="img"><img src="img/cs-sandow-mascota-durmiendo.webp" alt="El gato duerme hecho un ovillo sobre su cola de energía, con burbujas turquesa en espiral" width="600" height="527" loading="lazy"></div><span>Sin datos todavía</span></li>
-        <li><div class="img"><img src="img/cs-sandow-mascota-duda.webp" alt="El gato se rasca la cabeza con cara de confusión y un signo de interrogación turquesa flotando" width="600" height="547" loading="lazy"></div><span>Errores y avisos</span></li>
-        <li><div class="img"><img src="img/cs-sandow-mascota-logro.webp" alt="El gato levanta un trofeo de cobre con los ojos cerrados de alegría, entre chispas doradas y turquesas" width="600" height="567" loading="lazy"></div><span>Logro</span></li>
+      <ul class="pose-band" aria-label="Poses de la mascota" tabindex="0">
+        <li><div class="img"><img src="img/cs-sandow-mascota-hola.webp" alt="El gato saluda alegre con una pata levantada, rodeado de burbujas y una estela turquesa" width="600" height="548" loading="lazy"></div><span>Bienvenida</span></li>
+        <li><div class="img"><img src="img/cs-sandow-mascota-escaner.webp" alt="El gato mira a través de una lupa grande mientras una cinta métrica de cobre se enrosca a su alrededor" width="600" height="536" loading="lazy"></div><span>Medidas</span></li>
+        <li><div class="img"><img src="img/cs-sandow-mascota-fotos.webp" alt="El gato guiña un ojo mientras sujeta una cámara de fotos negra con detalles turquesa" width="581" height="600" loading="lazy"></div><span>Fotos</span></li>
+        <li><div class="img"><img src="img/cs-sandow-mascota-compra.webp" alt="El gato camina contento con una cesta de la compra con una manzana, un huevo y una botella de leche" width="600" height="546" loading="lazy"></div><span>Compra</span></li>
+        <li><div class="img"><img src="img/cs-sandow-mascota-importar.webp" alt="El gato lee con gesto de curiosidad un papel largo con gráficas, como un informe" width="600" height="553" loading="lazy"></div><span>Importar menú</span></li>
+        <li><div class="img"><img src="img/cs-sandow-mascota-durmiendo.webp" alt="El gato duerme hecho un ovillo sobre su cola de energía, con burbujas turquesa en espiral" width="600" height="529" loading="lazy"></div><span>Sin datos todavía</span></li>
+        <li><div class="img"><img src="img/cs-sandow-mascota-duda.webp" alt="El gato se rasca la cabeza con cara de confusión y un signo de interrogación turquesa flotando" width="600" height="550" loading="lazy"></div><span>Errores y avisos</span></li>
+        <li><div class="img"><img src="img/cs-sandow-mascota-logro.webp" alt="El gato levanta un trofeo de cobre con los ojos cerrados de alegría, entre chispas doradas y turquesas" width="600" height="566" loading="lazy"></div><span>Logro</span></li>
       </ul>
     </div>
   </div>
@@ -539,11 +635,11 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec alt" id="resultado" aria-labelledby="h-resultado">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Resultado</p><h2 class="display" id="h-resultado">Una app que ya se usa</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 6</span>Resultado</p><h2 class="display" id="h-resultado">Una app que ya se usa</h2></div>
     <div class="stats">
       <div><b>2</b><span>personas la usan: mi pareja y yo</span></div>
-      <div><b>65</b><span>versiones del 16 de octubre al 14 de diciembre</span></div>
-      <div><b>133</b><span>decisiones documentadas</span></div>
+      <div><b>69</b><span>versiones del 16 de octubre al 15 de diciembre</span></div>
+      <div><b>136</b><span>decisiones documentadas</span></div>
       <div><b>AAA</b><span>accesibilidad alta: contraste pensado para leer el texto con facilidad</span></div>
     </div>
     <div class="chips result-chips"><span class="role">Producto</span><span class="role">UX/UI</span><span class="role">Marca</span><span>Construida con IA</span></div>
@@ -587,11 +683,16 @@ body{max-width:1600px;margin-inline:auto}
 </div>
 
 <script>
+window.AF_D={"title": ["Sandow · Caso de estudio · Alba Fernández", "Sandow · Case study · Alba Fernández"], "text": {"Caso de estudio / 03 · Health & Routines": "Case study / 03 · Health & Routines", "Una app para seguir la dieta y el entreno en casa, sin juzgar.": "An app to keep track of diet and training at home, without judgment.", "Idea, producto, UX/UI, marca y construcción con IA": "Idea, product, UX/UI, branding and building with AI", "Periodo": "Period", "oct – dic 2026": "Oct – Dec 2026", "Uso privado · sin Play Store": "Private use · not on the Play Store", "Claude Code, ChatGPT (imagen y logos)": "Claude Code, ChatGPT (images and logos)", "Menú del día · datos ficticios": "Today’s menu · fictional data", "El problema": "The problem", "Cada día era un lío": "Every day was a mess", "Sandow nació de una necesidad concreta. Mi pareja hace un entrenamiento personal y su entrenador le entregaba el plan en PDF. Quería poder coger ese PDF y conectarlo con la báscula personal, para ver cómo afectaban los cambios de alimentación al peso, y organizar las comidas y la lista de la compra a partir de él. Ese fue el motivo principal.": "Sandow was born from a specific need. My partner does personal training, and the trainer handed over the plan as a PDF. I wanted to take that PDF and connect it to our bathroom scale, to see how changes in diet affected weight, and to plan meals and the shopping list from it. That was the main reason.", "Después quisimos tener registros de las fotos y de las medidas corporales, para un seguimiento más preciso y más motivador. Como cada uno tenía su objetivo, cada perfil necesitaba el suyo.": "Later we wanted to log photos and body measurements, for more accurate and more motivating tracking. Since each of us had our own goal, each profile needed its own.", "¿Qué toca hoy?": "What’s on today?", "El menú estaba en un PDF, no en el día a día.": "The menu lived in a PDF, not in our daily routine.", "¿Está en la nevera?": "Is it in the fridge?", "Saber si lo tenemos antes de ir a comprar.": "Knowing whether we have it before going shopping.", "¿Qué compramos?": "What do we buy?", "Una lista que saliera del menú, no de la memoria.": "A list that comes from the menu, not from memory.", "¿Qué dejo preparado?": "What should I prep ahead?", "Adelantar cocina para los días que vienen.": "Cooking ahead for the coming days.", "Cinco pantallas de la app tal como la usamos hoy, con datos reales: el menú de la semana, la compra que sale de él, el progreso, los entrenos y los ajustes.": "Five screens of the app as we use it today, with real data: the weekly menu, the shopping list that comes from it, progress, workouts and settings.", "Menú": "Menu", "Lista de la compra": "Shopping list", "Progreso": "Progress", "Entrenos": "Workouts", "Ajustes": "Settings", "Hecha a mi medida": "Made to measure", "Lo que no existía, lo hice yo": "What didn’t exist, I built", "Fui construyendo justo lo que necesitábamos en casa, sin depender de varias apps sueltas. Cada mejora salió de usarla a diario.": "I built exactly what we needed at home, without relying on a bunch of separate apps. Every improvement came from using it daily.", "Cada perfil ve lo suyo": "Each profile sees what’s theirs", "Quien solo quiere el plan de comidas no tiene que pasar por medidas ni fotos. La app oculta lo demás sin borrar nada.": "Someone who only wants the meal plan doesn’t have to go through measurements or photos. The app hides the rest without deleting anything.", "Lo de antes, sin perderlo": "Keep what came before", "Importar la báscula, los entrenos o las notas no pisa nada de lo que ya estaba guardado.": "Importing scale data, workouts or notes never overwrites anything already saved.", "Un informe para el entrenador": "A report for the trainer", "Peso, medidas y las fotos recientes, en un solo resumen para hablar del progreso.": "Weight, measurements and recent photos in a single summary to talk about progress.", "Recordatorios que ayudan": "Reminders that help", "Avisa si pasan semanas sin medirse, para no perder el hilo.": "It lets you know if weeks go by without measuring, so you don’t lose track.", "Menús que se pueden editar": "Editable menus", "Conectada con Hevy": "Connected to Hevy", "Envía el plan de entreno del PDF a la app de entrenamiento Hevy y trae los entrenos hechos en ella.": "It sends the workout plan from the PDF to the Hevy training app and brings back the workouts logged there.", "Comparar desde la última revisión": "Compare since the last check-in", "Permite ver el cambio en el progreso desde la última revisión de un vistazo.": "Shows the change in progress since the last check-in at a glance.", "Calendario por tipo de actividad": "Calendar by activity type", "Muestra también días de andar y de cardio, con una forma por cada tipo de marca.": "Also shows walking and cardio days, with a different shape for each type of mark.", "Menos datos, más claros": "Less data, more clarity", "Quitar para entender": "Remove to understand", "Al principio mostraba toda la información posible, y al final no aportaba nada. Ahora quito lo que sobra hasta que cada pantalla se entienda de un vistazo.": "At first I showed all the information I could, and in the end it added nothing. Now I remove what’s not needed until each screen makes sense at a glance.", "Antes de rediseñar, hice un análisis de usabilidad. Descarté una vista de registros por semanas porque costaba encontrar un día concreto; la versión final muestra una tarjeta por mes.": "Before redesigning, I did a usability review. I dropped a weekly log view because it was hard to find a specific day; the final version shows one card per month.", "Hoy la gráfica va primero, y el resto se mira en una pantalla aparte para no recargar la principal.": "Now the chart comes first, and the rest lives on a separate screen so the main one isn’t overloaded.", "También quité la pantalla de bienvenida diaria: al abrir la app se entra directamente, sin pasos extra.": "I also removed the daily welcome screen: opening the app takes you straight in, with no extra steps.", "Antes · lista de registros": "Before · list of entries", "Rediseño · fase, enfoque y tendencia": "Redesign · phase, focus and trend", "Capturas con datos ficticios": "Screenshots with fictional data", "Identidad": "Identity", "De una letra a un personaje": "From a letter to a character", "Un gato, no una S": "A cat, not an S", "Empecé con una S metálica, pero una letra no transmitía lo que quería. Propuse un felino robótico, tecnológico pero cercano, para que el seguimiento no resultara frío. Nada de pesas ni siluetas de gimnasio.": "I started with a metallic S, but a letter didn’t convey what I wanted. I proposed a robotic cat, techy but friendly, so tracking wouldn’t feel cold. No dumbbells or gym silhouettes.", "El icono · el gato": "The icon · the cat", "Un personaje para cada momento": "A character for every moment", "El gato no es solo el icono: cambia de pose según lo que pasa en la app. Estas son ocho de sus poses actuales.": "The cat isn’t just the icon: it changes pose depending on what’s happening in the app. These are eight of its current poses.", "Bienvenida": "Welcome", "Medidas": "Measurements", "Fotos": "Photos", "Compra": "Shopping", "Importar menú": "Import menu", "Sin datos todavía": "No data yet", "Errores y avisos": "Errors and warnings", "Logro": "Achievement", "Resultado": "Outcome", "Una app que ya se usa": "An app that’s already in use", "personas la usan: mi pareja y yo": "people use it: my partner and me", "decisiones documentadas": "documented decisions", "accesibilidad alta: contraste pensado para leer el texto con facilidad": "high accessibility: contrast designed to make text easy to read", "Producto": "Product", "Marca": "Branding", "Construida con IA": "Built with AI", "En el día a día:": "Day to day:", "organizar las comidas es mucho más fácil. Ya no improvisamos sobre la marcha («esto no lo tengo descongelado», «esto no lo tengo»): todo está planificado.": "planning meals is much easier. We no longer improvise on the fly (“this isn’t thawed”, “we don’t have this”): everything is planned.", "Es una app privada para Android, fuera de Google Play. Los datos se guardan en el móvil, salvo el plan de entreno cuando se envía a Hevy. Las actualizaciones llegan al abrir la app, sin tener que reinstalarla.": "It’s a private Android app, outside Google Play. Data is stored on the phone, except the workout plan when it’s sent to Hevy. Updates arrive when you open the app, with no need to reinstall it.", "Lo que me llevo:": "What I take away:", "mostrar toda la información posible no aportaba nada; quitar lo que sobra hizo que cada pantalla se entienda de un vistazo. Y en la marca, una letra no bastaba: hacía falta un personaje.": "showing all the information I could added nothing; removing what wasn’t needed made each screen clear at a glance. And for the brand, a letter wasn’t enough: it needed a character.", "Lee el PDF del entrenador dentro de la app, sin conexión, y deja editar los menús guardados.": "It reads the trainer’s PDF inside the app, offline, and lets you edit saved menus.", "versiones del 16 de octubre al 15 de diciembre": "releases from October 16 to December 15"}, "attr": {"content|Caso de estudio de Sandow, una app Android para seguir el progreso sin juzgar: cómo detecté el problema, qué decidí y por qué, el sistema de diseño y cómo lo documenté. Por Alba Fernández, diseñadora de producto.": "Case study of Sandow, an Android app to track progress without judgment: how I spotted the problem, what I decided and why, the design system and how I documented it. By Alba Fernández, product designer.", "content|Sandow · Caso de estudio · Alba Fernández": "Sandow · Case study · Alba Fernández", "content|Una app Android para seguir la dieta y el entreno en casa, sin juzgar.": "An Android app to keep track of diet and training at home, without judgment.", "alt|Sandow, pantalla Menú del día con las comidas y sus opciones": "Sandow, Today’s menu screen with meals and their options", "aria-label|Capturas de Sandow": "Sandow screenshots", "alt|Sandow, Menú del día: semana del 14 al 20 de diciembre, resumen de hoy y aviso de que la semana está lista para hacer la compra": "Sandow, Today’s menu: week of December 14 to 20, today’s summary and a notice that the week is ready for shopping", "alt|Sandow, Lista de la compra de los próximos 7 días, agrupada por carne y lácteos, con cantidades aproximadas por ingrediente": "Sandow, Shopping list for the next 7 days, grouped into meat and dairy, with approximate quantities per ingredient", "alt|Sandow, Progreso del cuerpo desde el inicio: peso y cambio en cada medida": "Sandow, Body progress since the start: weight and change in each measurement", "alt|Sandow, Entrenos: racha de semanas, objetivo de entrenos por semana y calendario de diciembre con los días entrenados": "Sandow, Workouts: weekly streak, weekly workout goal and a December calendar with training days", "alt|Sandow, Ajustes: perfil, conexiones e importación, avisos, privacidad y copia, y acerca de": "Sandow, Settings: profile, connections and import, notifications, privacy and backup, and about", "alt|Antes: pantalla de progreso como una lista plana con el peso, un gráfico y un historial de registros": "Before: progress screen as a flat list with weight, a chart and a log history", "alt|Rediseño de Progreso con tu fase, tu enfoque, la tendencia por semana y un enlace a cómo se calcula": "Progress redesign with your phase, your focus, the weekly trend and a link explaining how it’s calculated", "alt|Icono actual de Sandow: un gato negro robótico con casco blanco y cobre, ojos ámbar y cola turquesa, en una baldosa oscura con borde turquesa": "Current Sandow icon: a black robotic cat with a white and copper helmet, amber eyes and a turquoise tail, on a dark tile with a turquoise border", "aria-label|Poses de la mascota": "Mascot poses", "alt|El gato saluda alegre con una pata levantada, rodeado de burbujas y una estela turquesa": "The cat waves happily with one paw raised, surrounded by bubbles and a turquoise trail", "alt|El gato mira a través de una lupa grande mientras una cinta métrica de cobre se enrosca a su alrededor": "The cat looks through a big magnifying glass while a copper measuring tape curls around it", "alt|El gato guiña un ojo mientras sujeta una cámara de fotos negra con detalles turquesa": "The cat winks while holding a black camera with turquoise details", "alt|El gato camina contento con una cesta de la compra con una manzana, un huevo y una botella de leche": "The cat walks happily with a shopping basket holding an apple, an egg and a bottle of milk", "alt|El gato lee con gesto de curiosidad un papel largo con gráficas, como un informe": "The cat curiously reads a long sheet of charts, like a report", "alt|El gato duerme hecho un ovillo sobre su cola de energía, con burbujas turquesa en espiral": "The cat sleeps curled up on its energy tail, with turquoise bubbles spiraling around", "alt|El gato se rasca la cabeza con cara de confusión y un signo de interrogación turquesa flotando": "The cat scratches its head looking confused, with a turquoise question mark floating above", "alt|El gato levanta un trofeo de cobre con los ojos cerrados de alegría, entre chispas doradas y turquesas": "The cat lifts a copper trophy with its eyes closed in joy, among golden and turquoise sparkles"}};
+</script>
+<script src="i18n.js"></script>
+<script src="nav.js" defer></script>
+<script>
 (function(){
   var root=document.documentElement;
   var tbtn=document.getElementById('theme-toggle'), tmq=window.matchMedia('(prefers-color-scheme: dark)');
   function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':tmq.matches;}
-  function syncTheme(){if(!tbtn)return;var d=isDark();tbtn.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');tbtn.setAttribute('data-dark',String(d));}
+  function syncTheme(){if(!tbtn)return;var d=isDark();tbtn.setAttribute('aria-label',d?AF_T(AF_T(AF_T('Cambiar a modo claro'))):AF_T(AF_T(AF_T('Cambiar a modo oscuro'))));tbtn.setAttribute('data-dark',String(d));}
   if(tbtn){
     tbtn.addEventListener('click',function(){
       var n=isDark()?'light':'dark'; root.setAttribute('data-theme',n);
@@ -602,6 +703,78 @@ body{max-width:1600px;margin-inline:auto}
     syncTheme();
   }
   var yr=document.getElementById('year'); if(yr) yr.textContent=new Date().getFullYear();
+})();
+</script>
+<script>
+(function(){
+  var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches, ancho=window.matchMedia('(min-width: 901px)');
+  // Tira de capturas: misma altura siempre; avanza sola y centra cada captura
+  [].forEach.call(document.querySelectorAll('.galeria.tira'),function(g){
+    var items=[].slice.call(g.children), cur=0, timer=null, dentro=false, parado=quieto;
+    var ctrl=g.nextElementSibling&&g.nextElementSibling.classList.contains('tira-ctrl')?g.nextElementSibling:null;
+    var pausa=ctrl&&ctrl.querySelector('.tira-pausa');
+    function centro(){ var mid=g.scrollLeft+g.clientWidth/2, best=0, bd=1e9; items.forEach(function(li,k){ var c=li.offsetLeft+li.offsetWidth/2, dd=Math.abs(c-mid); if(dd<bd){bd=dd;best=k;} }); cur=best; items.forEach(function(li,k){ li.classList.toggle('es-centro',k===cur); }); }
+    function cabe(){ return g.scrollWidth<=g.clientWidth+2; }
+    function ve(i){ cur=(i+items.length)%items.length; var li=items[cur]; g.scrollTo({left:li.offsetLeft-(g.clientWidth-li.offsetWidth)/2,behavior:quieto?'auto':'smooth'}); }
+    function para(){ clearInterval(timer); timer=null; }
+    function arranca(){ para(); if(!parado && !dentro && !document.hidden && !cabe()) timer=setInterval(function(){ ve(cur+1); },4000); }
+    var t=null; g.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(centro,80); },{passive:true});
+    g.addEventListener('mouseenter',function(){ dentro=true; para(); });
+    g.addEventListener('mouseleave',function(){ dentro=false; arranca(); });
+    g.addEventListener('focusin',function(){ dentro=true; para(); });
+    g.addEventListener('focusout',function(e){ if(!g.contains(e.relatedTarget)){ dentro=false; arranca(); } });
+    document.addEventListener('visibilitychange',arranca);
+    window.addEventListener('resize',function(){ centro(); if(ctrl) ctrl.hidden=cabe(); arranca(); });
+    if(ctrl){
+      ctrl.hidden=cabe();
+      [].forEach.call(ctrl.querySelectorAll('[data-t]'),function(b){ b.addEventListener('click',function(){ ve(cur+ +b.getAttribute('data-t')); }); });
+      if(pausa){ if(parado){pausa.setAttribute('aria-pressed','true');pausa.setAttribute('aria-label',AF_T(AF_T(AF_T('Reanudar el avance automático'))));}
+        pausa.addEventListener('click',function(){ parado=!parado; pausa.setAttribute('aria-pressed',String(parado)); pausa.setAttribute('aria-label',parado?AF_T(AF_T(AF_T('Reanudar el avance automático'))):AF_T(AF_T(AF_T('Pausar el avance automático')))); arranca(); }); }
+    }
+    centro(); arranca();
+  });
+  // Visor para ampliar capturas
+  var imgs=[].slice.call(document.querySelectorAll('.dev img'));
+  if(!imgs.length || !window.HTMLDialogElement) return;
+  var d=document.createElement('dialog'); d.className='visor'; d.setAttribute('aria-label',AF_T(AF_T(AF_T('Captura ampliada'))));
+  d.innerHTML='<div class="visor-in"><div class="visor-top"><button type="button" class="visor-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><figure class="visor-fig"><img alt=""></figure><div class="visor-pie"><button type="button" data-v="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><p class="visor-txt" aria-live="polite"></p><button type="button" data-v="1" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div></div>';
+  if(window.AF_tr) AF_tr(d);
+  document.body.appendChild(d);
+  var vi=d.querySelector('.visor-fig img'), vt=d.querySelector('.visor-txt'), idx=0, origen=null;
+  function muestra(i){
+    idx=(i+imgs.length)%imgs.length; var im=imgs[idx], fig=im.closest('figure'), cap=fig&&fig.querySelector('figcaption');
+    vi.src=im.getAttribute('src'); vi.alt=im.alt;
+    vt.textContent=(cap?cap.textContent+' · ':'')+(idx+1)+AF_T(' de ')+imgs.length;
+  }
+  imgs.forEach(function(im,i){
+    im.classList.add('ampliable'); im.tabIndex=0; im.setAttribute('role','button');
+    im.setAttribute('aria-label',AF_T(AF_T(AF_T('Ampliar captura: ')))+im.alt);
+    function abre(){ origen=im; muestra(i); d.showModal(); }
+    im.addEventListener('click',abre);
+    im.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abre(); } });
+  });
+  d.querySelector('.visor-cerrar').addEventListener('click',function(){ d.close(); });
+  [].forEach.call(d.querySelectorAll('[data-v]'),function(b){ b.addEventListener('click',function(){ muestra(idx+ +b.getAttribute('data-v')); }); });
+  d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') muestra(idx+1); if(e.key==='ArrowLeft') muestra(idx-1); });
+  d.addEventListener('click',function(e){ if(e.target===d||e.target.classList.contains('visor-fig')||e.target.classList.contains('visor-in')) d.close(); });
+  d.addEventListener('close',function(){ if(origen) origen.focus(); });
+})();
+</script>
+<a class="to-top" href="#" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+<script>
+(function(){
+  var b=document.querySelector('.to-top'); if(!b) return;
+  if(window.AF_EN) b.setAttribute('aria-label','Back to top');
+  var red=window.matchMedia('(prefers-reduced-motion: reduce)'), on=false, t=false;
+  function upd(){t=false; var v=window.scrollY>window.innerHeight*1.5; if(v!==on){on=v; b.classList.toggle('is-on',v);}}
+  window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});
+  b.addEventListener('click',function(e){
+    e.preventDefault();
+    window.scrollTo({top:0,behavior:red.matches?'auto':'smooth'});
+    var f=document.querySelector('nav a')||document.querySelector('main');
+    if(f) f.focus({preventScroll:true});
+  });
+  upd();
 })();
 </script>
 </body>
