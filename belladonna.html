@@ -150,10 +150,6 @@ main:focus{outline:none}
 .checks li{position:relative;padding-left:24px;color:var(--text-2);font-size:1rem}
 .checks li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:#D4AF37}
 .checks b{color:var(--text);font-weight:600}
-.big-q{margin:clamp(24px,4vw,40px) 0 0;padding:20px 24px;border-left:2px solid var(--line-strong);background:var(--alt);max-width:68ch}
-.sec.alt .big-q{background:var(--bg)}
-.big-q p{font:400 clamp(1.3rem,2.2vw,1.8rem)/1.25 var(--font-display);color:var(--text)}
-.big-q small{display:block;margin-top:10px;font:500 .72rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .note{font-size:.92rem;color:var(--muted);max-width:56ch;margin-top:16px}
 .feat{list-style:none;padding:0;margin-top:20px}
 .feat li{padding:14px 0;border-top:1px solid var(--line)}
@@ -195,13 +191,6 @@ main:focus{outline:none}
   .hero-mock{width:340px;max-width:340px}
   #encargo .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0 clamp(48px,5vw,112px);align-items:start}
   #encargo .sec-top{margin-bottom:0}
-  #decisiones .checks{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(32px,3vw,56px)}
-  #decisiones .checks li{max-width:66ch}
-  #trabajo .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.08fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;gap:clamp(24px,2.5vw,40px) clamp(32px,3vw,64px);align-items:start}
-  #trabajo .sec-top{grid-column:1;grid-row:1;margin-bottom:0}
-  #trabajo .big-q{grid-column:1;grid-row:2;margin-top:0;align-self:start;max-width:44ch}
-  #trabajo .wrap>.checks{grid-column:2;grid-row:1/span 2;max-width:66ch}
-  #trabajo .sub{grid-column:3;grid-row:1/span 2;margin-top:0;max-width:66ch}
   #estado .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,4vw,56px) clamp(48px,4.5vw,96px);align-items:start}
   #estado .sec-top{grid-column:1;margin-bottom:0}
   #estado .prose{grid-column:2;max-width:68ch}
@@ -222,7 +211,6 @@ main:focus{outline:none}
 }
 @media (min-width:2200px){
   .hero-mock{width:380px;max-width:380px}
-  #trabajo .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.05fr) minmax(0,1.1fr);gap:clamp(28px,2.5vw,44px) clamp(40px,3.5vw,72px)}
   #estado .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(40px,3.5vw,64px)}
   #estado .sec-top{grid-column:1/-1}
   #estado .prose{grid-column:1;grid-row:2;max-width:66ch}
@@ -276,42 +264,9 @@ body{max-width:1600px;margin-inline:auto}
   </div>
 </section>
 
-<section class="sec alt" id="decisiones" aria-labelledby="h-decisiones">
-  <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Decisiones</p><h2 class="display" id="h-decisiones">Qué decidí y por qué</h2></div>
-    <ul class="checks">
-<li><b>Solo web, pensada para el móvil.</b> Empecé con una app y hoy mantengo solo la web, diseñada para usarse en el teléfono. Así la sociedad funciona igual en el móvil y en el ordenador, sin dos versiones que se desincronicen.</li>
-<li><b>Permisos claros.</b> Todas las personas ven quién forma parte de la sociedad, pero solo quien preside puede invitar, editar o retirar miembros.</li>
-<li><b>Palabras normales.</b> En los formularios se usan las palabras de siempre, como contraseña o código de la sociedad. El nombre con gracia se reserva para la marca.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="trabajo" aria-labelledby="h-trabajo">
-  <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Cómo lo trabajé</p><h2 class="display" id="h-trabajo">Cómo lo fui haciendo</h2></div>
-    <ul class="checks">
-<li>Fui por partes y comprobé cada una antes de seguir.</li>
-<li>Lo que podía costar una cuenta o un acceso, como cerrar sesión o entrar, iba antes que el aspecto.</li>
-    </ul>
-    <div class="sub">
-      <h3>Qué cambió al probar</h3>
-<p class="note">Lo que más cambió fue al probarla en pantallas de verdad.</p>
-      <ul class="feat">
-<li><b>Entrar en la web</b><span>La pantalla de carga borraba lo que una persona había escrito en el formulario. Ahora el formulario se queda quieto hasta llegar a Inicio.</span></li>
-<li><b>La biblioteca en el ordenador</b><span>Las portadas salían apretadas. Ahora ocupan el espacio que tienen.</span></li>
-      </ul>
-    </div>
-    <div class="big-q">
-<p>Lo que más ayudó fue revisar cada pantalla antes de darla por buena. Así salió un fallo real: la sesión se cerraba al pulsar atrás en Android.</p>
-      <small>Aprendizaje provisional</small>
-    </div>
-  </div>
-</section>
-
 <section class="sec alt" id="estado" aria-labelledby="h-estado">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 4</span>Estado</p><h2 class="display" id="h-estado">Dónde está ahora</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Estado</p><h2 class="display" id="h-estado">Dónde está ahora</h2></div>
     <div class="prose">
 <p>Ahora mismo la web ya hace lo que la sociedad necesita: entrar, organizar las lecturas, votar y compartir notas.</p>
 <p>Falta probarla en un móvil real y ver si la gente la usa de verdad.</p>
@@ -349,7 +304,7 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec" id="descartes" aria-labelledby="h-descartes">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Lo que descarté</p><h2 class="display" id="h-descartes">Lo que dejé fuera</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Lo que descarté</p><h2 class="display" id="h-descartes">Lo que dejé fuera</h2></div>
     <ul class="checks">
 <li><b>Lo que la pantalla de Inicio aún no tenía.</b> Por ejemplo, la votación pendiente: quedó para más adelante.</li>
     </ul>
