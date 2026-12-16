@@ -628,15 +628,15 @@ nav.top{border-bottom-color:var(--line-strong)}
 .z-phone .mock-frame{padding:5px;border-radius:18px}
 .z-phone .mock-frame .mock-screen{aspect-ratio:800/1696;border-radius:14px;background:#111}
 .z-phone .mock-screen>img.shot{top:0;height:100%;object-fit:cover}
-/* En el móvil no hay carrusel: las fichas van una debajo de otra, sin pestañas ni botones */
+/* En el móvil: carrusel solo con pestañas (sin flechas ni pausa), se cambia tocando o deslizando, y no avanza solo */
 @media (max-width:800px){
-  .c-top{display:none}
-  .c-stage{display:block}
-  .c-slide{opacity:1;visibility:visible;transition:none;scroll-margin-top:0;padding-top:clamp(56px,12vw,80px)}
-  .c-slide+.c-slide{border-top:1px solid var(--line)}
-  .c-slide:nth-child(even){background:var(--bg)!important}
+  .c-ctrl{display:none}
+  .c-top{padding-top:clamp(20px,5vw,32px)}
+  .c-tabs{width:100%;justify-content:space-between}
+  .c-slide{padding-top:clamp(28px,7vw,44px)}
+  .c-stage{touch-action:pan-y}
 }
-@media (min-width:801px){.c-slide{scroll-margin-top:clamp(96px,14vw,150px)}}
+.c-slide{scroll-margin-top:clamp(80px,14vw,150px)}
 
 /* La oficina en la portada */
 .ofi-sec{padding:clamp(72px,10vw,130px) 0;background:var(--bg);color:var(--text);border-top:1px solid var(--line)}
@@ -1409,8 +1409,8 @@ window.AF_D={"text": {"Ver caso de estudio de Belladonna Society →": "View cas
   var T=window.AF_T||function(s){return s;};
   var tabs=[].slice.call(c.querySelectorAll('.c-tab')), slides=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'));});
   c.setAttribute('aria-roledescription',T('carrusel'));
-  var play=c.querySelector('.c-play'), cur=0, movil=window.matchMedia('(max-width: 800px)');
-  /* En el móvil no hay carrusel: las fichas se apilan (ver CSS) */
+  var play=c.querySelector('.c-play'), cur=0;
+  /* En el móvil no avanza solo: no hay botón de pausa, y la ficha se lee bajando */
   var stopped=window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 800px)').matches;
   var hover=false, focus=false, visible=true;
   function sync(){
@@ -1425,7 +1425,7 @@ window.AF_D={"text": {"Ver caso de estudio de Belladonna Society →": "View cas
       var on=k===cur;
       t.setAttribute('aria-selected',String(on)); t.tabIndex=on?0:-1;
       slides[k].classList.toggle('is-on',on);
-      if(on||movil.matches) slides[k].removeAttribute('inert'); else slides[k].setAttribute('inert','');
+      if(on) slides[k].removeAttribute('inert'); else slides[k].setAttribute('inert','');
     });
     if(moveFocus) tabs[cur].focus();
   }
@@ -1450,15 +1450,24 @@ window.AF_D={"text": {"Ver caso de estudio de Belladonna Society →": "View cas
   /* Los enlaces #belladonna, #sandow y #zephyra (cabecera y otras páginas) abren su ficha y paran el avance */
   function fromHash(){
     var k=slides.findIndex(function(s){return '#'+s.id===location.hash;});
-    if(k>-1&&!movil.matches){go(k);stopped=true;sync();}
+    if(k>-1){go(k);stopped=true;sync();}
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]');
     if(a&&slides.some(function(s){return '#'+s.id===a.getAttribute('href');})) setTimeout(fromHash,0);
   });
   window.addEventListener('hashchange',fromHash);
-  if(movil.addEventListener) movil.addEventListener('change',function(){go(cur);});
-  go(0); if(!movil.matches) fromHash(); sync();
+  /* Deslizar con el dedo cambia de ficha; si la parte de arriba quedó fuera de pantalla, vuelve a las pestañas */
+  var sx=null, sy=0, stage=c.querySelector('.c-stage');
+  stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(sx===null) return;
+    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5) return;
+    go(cur+(dx<0?1:-1));
+    if(c.getBoundingClientRect().top<0) c.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  },{passive:true});
+  go(0); fromHash(); sync();
 })();
 </script>
 <script>
