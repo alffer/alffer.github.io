@@ -1,0 +1,156 @@
+/* =====================================================================
+   Decoración animada de los casos de estudio.
+   Cada caso hace un guiño a su identidad (html[data-caso]):
+   · zephyra    → geometría y acentos rojos
+   · belladonna → motivos botánicos, dorado y estrellas
+   · sandow     → futurismo, circuitos, robot y azul eléctrico
+   Las capas .deco las añade deco.js (aria-hidden, sin eventos de ratón).
+   Solo se animan transform y opacity: nada mueve el texto de sitio.
+   Con prefers-reduced-motion todo queda quieto en su estado final.
+   ===================================================================== */
+
+/* ---------- Colores de cada caso ---------- */
+[data-caso="zephyra"]{--c1:#C8102E;--c2:#171717;--c-soft:rgba(200,16,46,.10)}
+[data-caso="belladonna"]{--c1:#A8841F;--c2:#4E6B4A;--c-soft:rgba(168,132,31,.10)}
+[data-caso="sandow"]{--c1:#1F5BFF;--c2:#00B8D9;--c-soft:rgba(31,91,255,.10)}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"])[data-caso="zephyra"]{--c1:#F0304D;--c2:#FFFFFF;--c-soft:rgba(240,48,77,.14)}
+  :root:not([data-theme="light"])[data-caso="belladonna"]{--c1:#D4AF37;--c2:#8FB38A;--c-soft:rgba(212,175,55,.12)}
+  :root:not([data-theme="light"])[data-caso="sandow"]{--c1:#3D7BFF;--c2:#27D6CC;--c-soft:rgba(61,123,255,.16)}
+}
+:root[data-theme="dark"][data-caso="zephyra"]{--c1:#F0304D;--c2:#FFFFFF;--c-soft:rgba(240,48,77,.14)}
+:root[data-theme="dark"][data-caso="belladonna"]{--c1:#D4AF37;--c2:#8FB38A;--c-soft:rgba(212,175,55,.12)}
+:root[data-theme="dark"][data-caso="sandow"]{--c1:#3D7BFF;--c2:#27D6CC;--c-soft:rgba(61,123,255,.16)}
+/* El bloque «¿Hablamos?» siempre es oscuro */
+[data-caso="zephyra"] .contact{--c1:#F0304D;--c2:#FFFFFF}
+[data-caso="belladonna"] .contact{--c1:#D4AF37;--c2:#8FB38A}
+[data-caso="sandow"] .contact{--c1:#3D7BFF;--c2:#27D6CC}
+
+/* ---------- Capas ---------- */
+[data-caso] main .hero,[data-caso] main .sec,[data-caso] .contact{position:relative;overflow:clip;isolation:isolate}
+[data-caso] main .hero>.wrap,[data-caso] main .sec>.wrap,[data-caso] .contact>.wrap{position:relative;z-index:1}
+.deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.deco svg{position:absolute;display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.deco .k1{stroke:var(--c1)}.deco .k2{stroke:var(--c2)}.deco .kt{stroke:var(--text)}
+.deco .f1{fill:var(--c1)}.deco .f2{fill:var(--c2)}.deco .ft{fill:var(--text)}.deco .fb{fill:var(--bg)}
+.deco .s1{stroke-width:1}.deco .s2{stroke-width:2}.deco .s3{stroke-width:3}
+.deco [class*="a-"]{transform-box:fill-box;transform-origin:center}
+
+/* Posiciones */
+.d-tr{top:clamp(-40px,-2vw,-10px);right:clamp(-120px,-4vw,-20px);width:clamp(180px,26vw,460px)}
+.d-br{bottom:clamp(-60px,-3vw,-10px);right:clamp(-80px,-3vw,-10px);width:clamp(160px,22vw,400px)}
+.d-bl{--w:clamp(140px,18vw,340px);bottom:clamp(-60px,-3vw,-10px);left:calc(var(--w) * -.55);width:var(--w)}
+.d-tl{--w:clamp(120px,14vw,260px);top:clamp(-30px,-2vw,-8px);left:calc(var(--w) * -.45);width:var(--w)}
+.d-hero{top:50%;right:clamp(-160px,-6vw,-40px);translate:0 -50%;width:clamp(320px,52vw,980px)}
+.d-robot{bottom:clamp(16px,4vw,60px);right:clamp(12px,3vw,64px);width:clamp(70px,7vw,140px)}
+.d-mid{top:50%;right:clamp(16px,5vw,120px);translate:0 -50%;width:clamp(120px,16vw,280px)}
+@media (max-width:860px){
+  .d-hero{top:auto;bottom:-6%;translate:none;right:-30%;width:120vw}
+  .d-tr,.d-br{--w:clamp(120px,36vw,200px);width:var(--w);right:calc(var(--w) * -.45);opacity:.45}
+  .d-tr{top:-24px}
+  .d-bl,.d-tl{--w:clamp(110px,32vw,200px);opacity:.4}
+  .d-mid{display:none}
+}
+
+/* ---------- Animaciones (pausadas fuera de pantalla) ---------- */
+.deco *{animation-play-state:paused}
+.en-vista>.deco *{animation-play-state:running}
+@keyframes d-gira{to{rotate:360deg}}
+@keyframes d-flota{from{translate:0 -10px}to{translate:0 10px}}
+@keyframes d-deriva{from{translate:-8px 6px}to{translate:10px -10px}}
+@keyframes d-dibuja{from{stroke-dashoffset:1}}
+@keyframes d-aparece{from{opacity:0;scale:.3}}
+@keyframes d-titila{0%,100%{opacity:1;scale:1}50%{opacity:.25;scale:.6}}
+@keyframes d-mece{from{rotate:-3deg}to{rotate:3deg}}
+@keyframes d-pulso{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes d-parpadea{0%,92%,100%{scale:1 1}95%{scale:1 .1}}
+@keyframes d-led{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes d-barre{from{translate:0 -100%}to{translate:0 100vh}}
+@keyframes d-suelo{to{background-position:0 64px,0 0}}
+@keyframes d-cursor{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes d-saluda{from{rotate:-14deg}to{rotate:16deg}}
+@keyframes d-late{0%,100%{scale:1}50%{scale:1.12}}
+.a-gira{animation:d-gira 70s linear infinite}
+.a-gira-r{animation:d-gira 90s linear infinite reverse}
+.a-gira-rapido{animation:d-gira 26s linear infinite}
+.a-flota{animation:d-flota 6s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.a-deriva{animation:d-deriva 9s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.a-dibuja{stroke-dasharray:1;stroke-dashoffset:0;animation:d-dibuja 2.4s cubic-bezier(.4,.1,.2,1) both;animation-delay:var(--d,0s)}
+.a-aparece{animation:d-aparece .9s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:var(--d,0s)}
+.a-titila{animation:d-titila 3.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.a-mece{animation:d-mece 7s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.a-pulso{stroke-dasharray:.07 .93;animation:d-pulso 3.2s linear infinite;animation-delay:var(--d,0s)}
+.a-parpadea{animation:d-parpadea 5s ease-in-out infinite}
+.a-led{animation:d-led 1.6s ease-in-out infinite}
+.a-saluda{transform-origin:0% 100%;animation:d-saluda 1.4s ease-in-out infinite alternate}
+.a-late{animation:d-late 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.o-bajo{opacity:.35}.o-medio{opacity:.6}
+
+/* ---------- Entrada de los bloques al hacer scroll ---------- */
+.rv{opacity:0;translate:0 22px;transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rv,0s)}
+.rv.rv-on{opacity:1;translate:none}
+[data-caso] .sec-top .eyebrow.rule::after{transform-origin:left center;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .25s}
+[data-caso] .sec-top.rv .eyebrow.rule::after{transform:scaleX(0)}
+[data-caso] .sec-top.rv-on .eyebrow.rule::after{transform:none}
+[data-caso] .eyebrow .sec-n{color:var(--c1)}
+[data-caso="belladonna"] .eyebrow .sec-n{color:var(--text)} /* el dorado no llega a 4,5:1 en texto pequeño */
+[data-caso] .eyebrow.rule::after{background:var(--c1);opacity:1}
+[data-caso] .contact h2{position:relative}
+
+/* =====================================================================
+   ZEPHYRA · geometrismo en rojo
+   ===================================================================== */
+[data-caso="zephyra"] .checks li::before{background:var(--c1);transition:transform .6s cubic-bezier(.2,.9,.3,1.3) .2s}
+[data-caso="zephyra"] .checks li.rv-on::before,[data-caso="zephyra"] .checks li:hover::before{transform:rotate(45deg)}
+[data-caso="zephyra"] .next li::before{border-color:var(--c1);border-width:2px;transition:transform .6s cubic-bezier(.2,.9,.3,1.3) .2s}
+[data-caso="zephyra"] .next li.rv-on::before{transform:rotate(45deg)}
+[data-caso="zephyra"] .feat li{position:relative}
+[data-caso="zephyra"] .feat li::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--c1);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1) .15s}
+[data-caso="zephyra"] .feat li.rv-on::after{transform:scaleX(.18)}
+[data-caso="zephyra"] .feat li:hover::after{transform:scaleX(1)}
+[data-caso="zephyra"] .hero h1::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.06em;background:var(--c1);vertical-align:baseline;animation:d-late 2.6s ease-in-out infinite}
+[data-caso="zephyra"] .contact h2::after{content:"";position:absolute;left:0;bottom:-10px;width:72px;height:6px;background:var(--c1)}
+
+/* =====================================================================
+   BELLADONNA · botánica, dorado, elegancia y estrellas
+   ===================================================================== */
+[data-caso="belladonna"] .checks li::before{left:0;top:.42em;width:13px;height:13px;background:var(--c1);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);transition:transform .8s cubic-bezier(.2,.9,.3,1.3) .2s}
+[data-caso="belladonna"] .checks li.rv:not(.rv-on)::before{transform:scale(.2) rotate(-90deg)}
+[data-caso="belladonna"] .checks li:hover::before{transform:rotate(90deg) scale(1.2)}
+[data-caso="belladonna"] .next li::before{border-color:var(--c1);transform:rotate(45deg);width:7px;height:7px}
+[data-caso="belladonna"] .big-q{border-left-color:var(--c1);position:relative}
+[data-caso="belladonna"] .big-q::after{content:"";position:absolute;right:14px;top:12px;width:18px;height:18px;background:var(--c1);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:d-titila 3.4s ease-in-out infinite}
+[data-caso="belladonna"] .feat li:first-child{border-top-color:var(--c1)}
+[data-caso="belladonna"] .hero h1{background:linear-gradient(100deg,var(--text) 0 40%,var(--c1) 50%,var(--text) 60% 100%) 0 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.14em;margin-bottom:calc(20px - .14em);animation:b-brillo 7s ease-in-out infinite}
+@keyframes b-brillo{0%,55%{background-position:100% 0}100%{background-position:0 0}}
+[data-caso="belladonna"] .contact h2::after{content:"";position:absolute;left:0;bottom:-20px;width:120px;height:9px;background:radial-gradient(circle,var(--c1) 2.5px,transparent 3px) center/9px 9px no-repeat,linear-gradient(var(--c1),var(--c1)) left center/50px 1px no-repeat,linear-gradient(var(--c1),var(--c1)) right center/50px 1px no-repeat}
+
+/* =====================================================================
+   SANDOW · futurismo, robot y azul eléctrico
+   ===================================================================== */
+[data-caso="sandow"] .sec-top h2::after{content:"";display:inline-block;width:.42em;height:.1em;margin-left:.12em;background:var(--c1);vertical-align:baseline;animation:d-cursor 1.1s steps(1) infinite}
+[data-caso="sandow"] .hero h1{text-shadow:0 0 28px var(--c-soft)}
+[data-caso="sandow"] .pains li,[data-caso="sandow"] .feats li,[data-caso="sandow"] .stats div{position:relative}
+[data-caso="sandow"] .pains li::after,[data-caso="sandow"] .feats li::after,[data-caso="sandow"] .stats div::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--c1),var(--c2));box-shadow:0 0 12px var(--c1);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1) .2s}
+[data-caso="sandow"] .pains li.rv-on::after,[data-caso="sandow"] .feats li.rv-on::after,[data-caso="sandow"] .stats div.rv-on::after{transform:scaleX(.25)}
+[data-caso="sandow"] .pains li:hover::after,[data-caso="sandow"] .feats li:hover::after,[data-caso="sandow"] .stats div:hover::after{transform:scaleX(1)}
+[data-caso="sandow"] .pains li::before{color:var(--c1)}
+[data-caso="sandow"] .feats .ic{stroke:var(--c1);transition:filter .4s,transform .4s}
+[data-caso="sandow"] .feats li:hover .ic{filter:drop-shadow(0 0 6px var(--c1));transform:translateY(-2px)}
+[data-caso="sandow"] .stats b{font-variant-numeric:tabular-nums}
+[data-caso="sandow"] .pose-band{box-shadow:0 0 0 1px rgba(39,214,204,.25),0 0 40px -12px rgba(61,123,255,.6)}
+[data-caso="sandow"] .contact h2::after{content:"";position:absolute;left:0;bottom:-12px;width:90px;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2));box-shadow:0 0 14px var(--c1)}
+/* Suelo de rejilla y línea de escáner en la cabecera */
+.s-suelo{position:absolute;left:-20%;right:-20%;bottom:0;height:46%;background:linear-gradient(var(--c1) 1px,transparent 1px) 0 0/100% 64px,linear-gradient(90deg,var(--c1) 1px,transparent 1px) 0 0/64px 100%;opacity:.16;transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);animation:d-suelo 2.4s linear infinite}
+.s-escaner{position:absolute;left:0;right:0;top:0;height:80px;background:linear-gradient(transparent,var(--c-soft) 85%,var(--c1) 99%,transparent);opacity:.3;animation:d-barre 7s linear infinite}
+.contact .s-escaner{opacity:.25}
+
+/* ---------- Movimiento reducido: todo quieto y visible ---------- */
+@media (prefers-reduced-motion: reduce){
+  .deco *,.deco{animation:none!important}
+  .rv{opacity:1!important;translate:none!important;transition:none!important}
+  [data-caso] .sec-top .eyebrow.rule::after{transform:none!important}
+  [data-caso="belladonna"] .hero h1{animation:none!important;background:none;color:var(--text)}
+  [data-caso="belladonna"] .checks li::before{transform:none!important}
+}
+@media print{.deco{display:none}.rv{opacity:1;translate:none}}
