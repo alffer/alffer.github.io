@@ -414,6 +414,10 @@ main:focus{outline:none}
   #identidad .pose-band .img{max-width:160px}
 }
 body{max-width:1600px;margin-inline:auto}
+.capturas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.capturas img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+@media(max-width:1000px){.capturas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.capturas{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -484,6 +488,8 @@ body{max-width:1600px;margin-inline:auto}
     </ul>
   </div>
 </section>
+
+<section class="sec" id="capturas" aria-labelledby="h-capturas"><div class="wrap"><div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2b</span>Pantallas</p><h2 class="display" id="h-capturas">Así se ve en el móvil</h2></div><div class="capturas"><img src="img/sandow-1-menu.jpg" alt="Sandow, menú del día" width="800" height="1696" loading="lazy"><img src="img/sandow-2-lista-compra.jpg" alt="Sandow, lista de la compra" width="800" height="1696" loading="lazy"><img src="img/sandow-3-progreso.jpg" alt="Sandow, progreso corporal desde el inicio" width="800" height="1696" loading="lazy"><img src="img/sandow-4-entrenos.jpg" alt="Sandow, calendario de entrenos" width="800" height="1696" loading="lazy"><img src="img/sandow-5-ajustes.jpg" alt="Sandow, ajustes" width="800" height="1696" loading="lazy"></div></div></section>
 
 <section class="sec" id="menos-datos" aria-labelledby="h-menos">
   <div class="wrap">
