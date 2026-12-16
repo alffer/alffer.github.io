@@ -461,7 +461,7 @@ main:focus{outline:none}
 .galeria.movil{display:flex;justify-content:center}
 .galeria.movil>li{flex:0 0 calc((100% - (var(--n,5) - 1) * clamp(12px,1.6vw,24px)) / var(--n,5))}
 .galeria.movil img{border-radius:12px;background:#0B1014}
-.galeria.mixta{grid-template-columns:minmax(0,1.204fr) minmax(0,.59fr)}
+.galeria.mixta{grid-template-columns:minmax(0,1.204fr) minmax(0,.59fr) minmax(0,.6fr)}
 .galeria.web{grid-template-columns:repeat(2,minmax(0,1fr))}
 .galeria.web .ancha{grid-column:1/-1}
 .galeria-sub{margin-top:clamp(36px,5vw,64px)}
@@ -470,7 +470,7 @@ main:focus{outline:none}
   .galeria.movil{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:12px;-webkit-overflow-scrolling:touch}
   .galeria.movil>li{flex:0 0 min(62vw,300px);scroll-snap-align:start}
 }
-@media (max-width:640px){.galeria.web,.galeria.mixta{grid-template-columns:1fr}.galeria.mixta>li:last-child{max-width:340px}}
+@media (max-width:640px){.galeria.web,.galeria.mixta{grid-template-columns:1fr}.galeria.mixta>li+li{max-width:340px}}
 </style>
 </head>
 <body>
@@ -522,6 +522,7 @@ main:focus{outline:none}
     <ul class="galeria mixta" aria-label="Capturas de la oficina">
       <li><figure><img src="img/oficina-mapa.webp" alt="Ejemplo de Mi oficina: mapa en pixel art con los puestos de cada agente, servidores, comedor, descanso, recepción y baños; a la derecha, la lista del equipo, la cuota del plan y lo fusionado hoy" width="1440" height="1196" loading="lazy" decoding="async"><figcaption>En el ordenador · Mi oficina</figcaption></figure></li>
       <li><figure><img src="img/oficina-ntfy.webp" alt="Avisos de ntfy en el móvil: Rober, de Vigilancia, cuenta que las webs están arriba y la cola vacía; Marta, de Seguridad, confirma un arreglo en Sandow; Dani, de Ingeniería, resume dos arreglos hechos y uno a medias" width="800" height="1356" loading="lazy" decoding="async"><figcaption>En el móvil · avisos de ntfy</figcaption></figure></li>
+      <li><figure><img src="img/oficina-ntfy-2.webp" alt="Más avisos de ntfy: Dani, de Ingeniería, cuenta que en Zephyra ya se ven las comidas de los días de descanso, una idea de Inés; Rober, de Vigilancia, ve las tres webs arriba; Marta, de Seguridad, confirma que en Sandow el bloqueo con huella tapa también las ventanas emergentes" width="800" height="1333" loading="lazy" decoding="async"><figcaption>En el móvil · una tarde cualquiera</figcaption></figure></li>
     </ul>
   </div>
 </section>
