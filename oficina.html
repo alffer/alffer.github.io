@@ -464,6 +464,7 @@ main:focus{outline:none}
 .galeria.mixta{grid-template-columns:minmax(0,1.3fr) minmax(0,.55fr) minmax(0,.55fr);align-items:end}
 .galeria.web{grid-template-columns:repeat(2,minmax(0,1fr))}
 .galeria.web .ancha{grid-column:1/-1}
+.galeria.solo{width:min(100vw,1200px)}
 .galeria-sub{margin-top:clamp(36px,5vw,64px)}
 .galeria-sub+.galeria{margin-top:16px}
 @media (max-width:900px){
@@ -594,10 +595,8 @@ main:focus{outline:none}
     <div class="prose">
       <p>En el ordenador veo la oficina entera: dónde está cada agente, cuánta cuota queda y qué se ha fusionado hoy. Los informes me llegan al móvil como avisos de ntfy, firmados por cada agente con su departamento.</p>
     </div>
-    <ul class="galeria prota mixta" aria-label="Capturas de la oficina">
+    <ul class="galeria solo" aria-label="Captura de la oficina">
       <li style="--a:1.778"><figure><div class="dev dev-pc"><img src="img/oficina-mapa.webp" alt="Ejemplo de Mi oficina: mapa en pixel art con los puestos de cada agente, servidores, comedor, descanso, recepción y baños; a la derecha, la lista del equipo, la cuota del plan y lo fusionado hoy" width="1440" height="1196" loading="lazy" decoding="async"></div><figcaption>En el ordenador · Mi oficina</figcaption></figure></li>
-      <li style="--a:0.590"><figure><div class="dev dev-movil"><img src="img/oficina-ntfy.webp" alt="Avisos de ntfy en el móvil: Rober, de Vigilancia, cuenta que las webs están arriba y la cola vacía; Marta, de Seguridad, confirma un arreglo en Sandow; Dani, de Ingeniería, resume dos arreglos hechos y uno a medias" width="800" height="1356" loading="lazy" decoding="async"></div><figcaption>En el móvil · avisos de ntfy</figcaption></figure></li>
-      <li style="--a:0.600"><figure><div class="dev dev-movil"><img src="img/oficina-ntfy-2.webp" alt="Más avisos de ntfy: Dani, de Ingeniería, cuenta que en Zephyra ya se ven las comidas de los días de descanso, una idea de Inés; Rober, de Vigilancia, ve las tres webs arriba; Marta, de Seguridad, confirma que en Sandow el bloqueo con huella tapa también las ventanas emergentes" width="800" height="1333" loading="lazy" decoding="async"></div><figcaption>En el móvil · una tarde cualquiera</figcaption></figure></li>
     </ul>
     <div class="chat-wrap">
       <p class="lab">Una tarde en el móvil</p>
