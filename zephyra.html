@@ -41,6 +41,8 @@ li{margin:6px 0}
 figure img{width:100%;border-radius:4px;border:1px solid var(--line)}
 figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
 @media(max-width:640px){.shots{grid-template-columns:1fr}}
+.shots{width:min(1400px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%)}
+@media(max-width:640px){.shots{width:calc(100vw - 32px)}}
 </style>
 </head>
 <body>
