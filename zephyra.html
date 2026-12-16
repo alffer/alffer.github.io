@@ -39,6 +39,8 @@ li{margin:6px 0}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
 .shots figure.wide{grid-column:1/-1}
 figure img{width:100%;border-radius:4px;border:1px solid var(--line)}
+.zoom{display:block;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
 @media(max-width:640px){.shots{grid-template-columns:1fr}}
 .shots{width:min(1400px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%)}
@@ -51,7 +53,7 @@ figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
   <p class="kicker">Caso de estudio · Fase 2</p>
   <h1>Zephyra</h1>
   <p class="lead">Plataforma para entrenadores personales: gestión de clientes, planes personalizados y seguimiento mensual. El entrenador invita a sus clientes, recoge sus datos de salud con consentimiento, prepara su plan y revisa su progreso cada mes. El cliente lo sigue desde un portal móvil instalable.</p>
-  <p class="nota">Nombre provisional. Capturas con datos ficticios.</p>
+  <p class="nota">Nombre provisional. Capturas con datos ficticios; ábrelas para verlas a tamaño completo.</p>
 
   <h2>Resumen</h2>
   <p>La fase 1 fue un prototipo navegable con datos de ejemplo. La fase 2 conectó el prototipo a una base de datos real con seguridad por fila, invitaciones por email, el cuestionario de alta y el portal del cliente. Todavía no se usa con clientes reales.</p>
@@ -87,15 +89,15 @@ figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
   <h2>Capturas</h2>
   <div class="shots">
     <figure class="wide">
-      <img src="img/zephyra-seguimiento.webp" alt="Ficha de cliente en la pestaña Seguimiento, con la revisión de noviembre pendiente" width="2000" height="1724" loading="lazy">
+      <a class="zoom" href="img/zephyra-seguimiento.webp"><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="min(1400px, 100vw - 32px)" alt="Ficha del cliente Carlos Ruiz en la pestaña Seguimiento: peso actual, variación mensual, historial de revisiones y la revisión de noviembre pendiente, con las cuatro fotos de progreso sin enviar" width="2000" height="1046" loading="lazy"><span class="sr-only"> (abrir a tamaño completo)</span></a>
       <figcaption>Ficha del cliente, pestaña Seguimiento.</figcaption>
     </figure>
     <figure>
-      <img src="img/zephyra-plan.webp" alt="Plan actual del cliente con la tabla de alimentación" width="2000" height="1196" loading="lazy">
+      <a class="zoom" href="img/zephyra-plan.webp"><img src="img/zephyra-plan.webp" srcset="img/zephyra-plan-1000.webp 1000w, img/zephyra-plan.webp 2000w" sizes="(max-width: 640px) calc(100vw - 32px), min(690px, 50vw - 34px)" alt="Pestaña Plan actual: tabla de alimentación con desayuno, comida y cena, sus opciones y los objetivos diarios de calorías y macronutrientes" width="2000" height="1046" loading="lazy"><span class="sr-only"> (abrir a tamaño completo)</span></a>
       <figcaption>Plan actual: alimentación por comidas y opciones.</figcaption>
     </figure>
     <figure>
-      <img src="img/zephyra-cuestionarios.png" alt="Configuración del cuestionario de revisión mensual" width="2000" height="1046" loading="lazy">
+      <a class="zoom" href="img/zephyra-cuestionarios.webp"><img src="img/zephyra-cuestionarios.webp" srcset="img/zephyra-cuestionarios-1000.webp 1000w, img/zephyra-cuestionarios.webp 2000w" sizes="(max-width: 640px) calc(100vw - 32px), min(690px, 50vw - 34px)" alt="Editor del cuestionario de revisión mensual: preguntas con su tipo de respuesta a la izquierda y, a la derecha, la vista previa de cómo lo verá el cliente" width="2000" height="1046" loading="lazy"><span class="sr-only"> (abrir a tamaño completo)</span></a>
       <figcaption>Cuestionarios: el entrenador define las preguntas de la revisión mensual.</figcaption>
     </figure>
   </div>
