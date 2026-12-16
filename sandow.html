@@ -416,7 +416,7 @@ main:focus{outline:none}
 /* ===== Ancho: el texto se contiene, lo visual llega a los bordes ===== */
 @media (min-width:1600px){.wrap{max-width:1600px;margin-inline:auto}}
 /* ===== Galería «Así se ve»: la misma en todos los casos ===== */
-.galeria{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0 clamp(16px,3vw,48px);width:100vw;position:relative;left:50%;transform:translateX(-50%);display:grid;gap:clamp(12px,1.6vw,24px);align-items:start}
+.galeria{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0 clamp(16px,3vw,48px);width:min(100vw,1800px);position:relative;left:50%;transform:translateX(-50%);display:grid;gap:clamp(12px,1.6vw,24px);align-items:start}
 .galeria>li,.galeria figure{margin:0;min-width:0}
 .galeria img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
 .galeria figcaption{margin-top:10px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
