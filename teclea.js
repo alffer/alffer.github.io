@@ -35,7 +35,7 @@
       i++;
       tz.vis.textContent=tz.texto.slice(0,i); tz.resto.textContent=tz.texto.slice(i);
       if(i>=tz.texto.length){ t++; i=0;
-        if(t>=trozos.length){ h.classList.remove('tw-activo'); setTimeout(function(){ h.classList.add('tw-hecho'); },2000); return; }
+        if(t>=trozos.length){ h.classList.remove('tw-activo'); setTimeout(function(){ h.classList.add('tw-hecho'); guino(h); },2000); return; }
         tz.cur.classList.add('tw-fin'); trozos[t].cur.classList.remove('tw-fin');
       }
       var c=tz.texto.charAt(i-1);
@@ -43,6 +43,23 @@
     }
     trozos.forEach(function(tz,k){ if(k) tz.cur.classList.add('tw-fin'); });
     setTimeout(paso,220);
+  }
+
+  /* Al acabar, una letra de cada título hace un guiño de vez en cuando (distinto en cada uno). */
+  var GUINOS=['neon','salto','giro','tiembla','cae','color'], nGuino=0;
+  function guino(h){
+    var tz=h._tw&&h._tw[h._tw.length-1]; if(!tz) return;
+    var txt=tz.texto, letras=[], m, re=/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g;
+    while((m=re.exec(txt))) letras.push(m.index);
+    if(!letras.length) return;
+    var i=letras[Math.floor(letras.length*(0.45+Math.random()*0.5))]||letras[letras.length-1];
+    var g=document.createElement('span');
+    g.className='tw-g tw-g-'+GUINOS[nGuino++%GUINOS.length];
+    g.style.setProperty('--tw-d',(Math.random()*4).toFixed(2)+'s');
+    g.textContent=txt.charAt(i);
+    tz.vis.textContent=txt.slice(0,i);
+    tz.vis.appendChild(g);
+    tz.vis.appendChild(document.createTextNode(txt.slice(i+1)));
   }
 
   titulos.forEach(prepara);
