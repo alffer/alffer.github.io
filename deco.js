@@ -68,13 +68,13 @@
   function estrella(x,y,s,del,cls){
     return '<path class="'+(cls||'f1')+' a-titila" d="M'+x+' '+(y-s)+'C'+(x+s*.12)+' '+(y-s*.2)+' '+(x+s*.2)+' '+(y-s*.12)+' '+(x+s)+' '+y+'C'+(x+s*.2)+' '+(y+s*.12)+' '+(x+s*.12)+' '+(y+s*.2)+' '+x+' '+(y+s)+'C'+(x-s*.12)+' '+(y+s*.2)+' '+(x-s*.2)+' '+(y+s*.12)+' '+(x-s)+' '+y+'C'+(x-s*.2)+' '+(y-s*.12)+' '+(x-s*.12)+' '+(y-s*.2)+' '+x+' '+(y-s)+'Z"'+d(del)+'/>';
   }
-  function esquina(cls){
-    return svg(cls,'0 0 200 200',
-      '<path class="k1 s1 a-dibuja" pathLength="1" d="M20 180V20H180"/>'+
-      '<path class="k1 s1 a-dibuja" pathLength="1" d="M34 180V34H180"'+d(.3)+'/>'+
-      '<path class="f1 a-aparece" d="M20 8 28 20 20 32 12 20Z"'+d(1)+'/>'+
-      estrella(120,60,9,.4)+estrella(70,130,6,1.6));
+  // Piezas reales de los assets de Belladonna (img/belladonna-deco)
+  function pieza(cls,nombre,w,h,anim,envoltura){
+    return '<div class="d-img '+cls+(envoltura?' '+envoltura:'')+'"><img class="'+anim+'" src="img/belladonna-deco/'+nombre+'.webp" alt="" width="'+w+'" height="'+h+'" loading="lazy" decoding="async"></div>';
   }
+  function medalla(n,dl){ var m={alma:[240,281],baya:[240,278],floracion:[240,283]}[n]; return pieza('p-medalla','medalla-'+n,m[0],m[1],'a-mece').replace('class="a-mece"','class="a-mece" style="--d:'+(dl||0)+'s"'); }
+  var esquina=pieza('p-esquina','esquina',256,256,'a-aparece');
+  var mariposa=function(cls){ return pieza(cls,'mariposa',222,222,'a-aleteo','a-deriva'); };
   function cielo(cls,n,semilla){
     var o='',x=semilla;
     function r(){ x=(x*9301+49297)%233280; return x/233280; }
@@ -85,12 +85,15 @@
     hero: svg('d-hero','0 0 800 700',
         '<circle class="k1 s1 a-dibuja" pathLength="1" cx="460" cy="340" r="290"/>'+
         '<circle class="k1 s1 o-medio" cx="460" cy="340" r="268" stroke-dasharray="1 9"/>'+
-        estrella(140,90,16,.2)+estrella(720,120,10,1.1)+estrella(760,560,14,.6)+estrella(200,620,8,1.8)+estrella(640,40,6,2.4)+estrella(90,400,7,1.4)),
+        estrella(140,90,16,.2)+estrella(720,120,10,1.1)+estrella(760,560,14,.6)+estrella(200,620,8,1.8)+estrella(640,40,6,2.4)+estrella(90,400,7,1.4))+
+      pieza('p-flor','flor-belladonna',460,586,'a-mece')+mariposa('p-mariposa'),
     secs:[
-      cielo('d-tr',8,41),
-      esquina('d-tl')+cielo('d-br',9,7),
-      cielo('d-tr',7,23),
-      esquina('d-tl')+cielo('d-br',8,59)
+      medalla('alma')+cielo('d-br',7,41),
+      esquina+cielo('d-br',9,7),
+      pieza('p-hojas','hojas',400,550,'a-mece')+cielo('d-tr',6,23),
+      medalla('baya',.8)+cielo('d-br',6,59),
+      esquina+cielo('d-br',8,13),
+      medalla('floracion',.4)
     ],
     contact: (function(){
       var p=[[60,300],[130,210],[220,240],[290,140],[360,180],[330,60]], l='', s='';
@@ -99,11 +102,11 @@
         s+=estrella(p[i][0],p[i][1],i%2?9:13,i*.5);
       }
       return svg('d-tr','0 0 400 400',l+s)+cielo('d-bl',10,91)+
-        svg('d-mid','0 0 200 200','<g class="a-flota"><path class="f1" d="M120 30A72 72 0 1 0 170 150 60 60 0 1 1 120 30Z"/></g>');
+        svg('d-mid','0 0 200 200','<g class="a-flota"><path class="f1" d="M120 30A72 72 0 1 0 170 150 60 60 0 1 1 120 30Z"/></g>')+mariposa('p-mariposa-c');
     })()
   };
 
-  /* ---------- SANDOW: circuitos, robot y azul eléctrico ---------- */
+  /* ---------- SANDOW: circuitos, la mascota y turquesa ---------- */
   function circuito(cls){
     var pistas=['M0 60H120L150 90H260L290 60H400','M0 160H80L110 130H200V220L230 250H400','M60 400V330L90 300H170L200 270','M400 330H320L300 350H240'];
     var o='';
@@ -127,24 +130,14 @@
       '<path class="k1 s1 o-medio" d="M200 70V330M70 200H330"/>'+
       '<circle class="f2 a-late" cx="200" cy="200" r="10"/>');
   }
-  function robot(cls,saluda){
-    return svg(cls,'0 0 140 170','<g class="a-flota">'+
-      '<path class="k1 s3" d="M70 30V12"/><circle class="f2 a-led" cx="70" cy="9" r="7"/>'+
-      '<rect class="k1 s3" x="26" y="30" width="88" height="64" rx="16"/>'+
-      '<rect class="fb" x="37" y="43" width="66" height="36" rx="10" opacity=".9"/>'+
-      '<rect class="k2 s1" x="37" y="43" width="66" height="36" rx="10"/>'+
-      '<g class="a-parpadea"><circle class="f2" cx="55" cy="61" r="7"/><circle class="f2" cx="85" cy="61" r="7"/></g>'+
-      '<path class="k1 s3" d="M18 52v20M122 52v20"/>'+
-      '<rect class="k1 s3" x="40" y="104" width="60" height="46" rx="10"/>'+
-      '<path class="k2 s3 a-pulso" pathLength="1" d="M52 118H88M52 130H74" style="stroke-dasharray:.5 .5;animation-duration:2s"/>'+
-      '<path class="k1 s3" d="M40 116 24 132"/>'+
-      (saluda?'<path class="k1 s3 a-saluda" d="M100 116 118 96"/>':'<path class="k1 s3" d="M100 116 116 132"/>')+
-      '<path class="k1 s3" d="M56 150v14M84 150v14"/></g>');
+  // La mascota real de Sandow (el gato), flotando con un halo turquesa
+  function gato(cls,pose){
+    return '<div class="'+cls+' s-gato"><img class="a-flota" src="img/cs-sandow-mascota-'+pose+'.webp" alt="" width="600" height="548" loading="lazy" decoding="async"></div>';
   }
   var S={
-    hero: '<div class="s-suelo"></div><div class="s-escaner"></div>'+circuito('d-tr')+robot('d-robot',true),
+    hero: '<div class="s-suelo"></div><div class="s-escaner"></div>'+circuito('d-tr')+gato('d-robot','hola'),
     secs:[ circuito('d-tr'), radar('d-br'), circuito('d-bl')+radar('d-tr'), radar('d-tr') ],
-    contact: '<div class="s-escaner"></div>'+circuito('d-tr')+robot('d-mid',true)
+    contact: '<div class="s-escaner"></div>'+circuito('d-tr')+gato('d-mid','logro')
   };
 
   var ARTE={zephyra:Z,belladonna:B,sandow:S}[caso];
