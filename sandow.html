@@ -121,10 +121,11 @@ main:focus{outline:none}
 .mock figcaption{text-align:center;font:400 .72rem/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;margin-top:16px;color:var(--muted)}
 
 /* El problema */
-.pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(16px,2.5vw,32px);margin-top:clamp(28px,4vw,48px);list-style:none;padding:0}
-.pains li{border-top:1px solid var(--line-strong);padding-top:14px}
-.pains b{display:block;font:400 clamp(1.4rem,2vw,1.7rem)/1.15 var(--font-display);margin-bottom:6px;letter-spacing:-.01em}
-.pains span{font-size:.92rem;color:var(--text-2)}
+.pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(16px,2.5vw,32px);margin-top:clamp(40px,5vw,64px);list-style:none;padding:0;counter-reset:pn}
+.pains li{counter-increment:pn;border-top:1px solid var(--line-strong);padding-top:18px}
+.pains li::before{content:"0" counter(pn);display:block;font:400 clamp(2.2rem,3.4vw,3rem)/1 var(--font-display);margin-bottom:14px;color:var(--text)}
+.pains b{display:block;font:400 clamp(1.3rem,1.8vw,1.55rem)/1.2 var(--font-display);margin-bottom:8px;letter-spacing:-.01em}
+.pains span{display:block;font-size:.94rem;line-height:1.55;color:var(--text-2);max-width:30ch}
 
 /* Necesidades */
 .needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(16px,2.5vw,32px);list-style:none;padding:0;counter-reset:n}
@@ -164,8 +165,9 @@ main:focus{outline:none}
 .dated time{font:400 .78rem/1.8 var(--font-mono);letter-spacing:.04em;color:var(--muted)}
 .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);justify-items:center;max-width:640px;margin:0 auto}
 .ba .mock{--mw:100%;max-width:250px}
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(18px,2.8vw,36px);margin-top:clamp(28px,4vw,48px);list-style:none;padding:0}
-.feats li{border-top:1px solid var(--line-strong);padding-top:14px}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(18px,2.4vw,32px);margin-top:clamp(40px,5vw,64px);list-style:none;padding:0;counter-reset:fn}
+.feats li{counter-increment:fn;border-top:1px solid var(--line-strong);padding-top:18px}
+.feats li::before{content:"0" counter(fn);display:block;font:400 clamp(2.2rem,3.4vw,3rem)/1 var(--font-display);margin-bottom:14px;color:var(--text)}
 .feats b{display:block;font:400 clamp(1.35rem,1.9vw,1.65rem)/1.15 var(--font-display);margin-bottom:8px;letter-spacing:-.01em}
 .feats p{font-size:.94rem;color:var(--text-2);max-width:42ch}
 /* Identidad */
@@ -411,6 +413,7 @@ main:focus{outline:none}
   #menos-datos .lab{grid-column:3;grid-row:2}
   #identidad .pose-band .img{max-width:160px}
 }
+body{max-width:1600px;margin-inline:auto}
 </style>
 </head>
 <body>
