@@ -109,6 +109,8 @@
     document.documentElement.lang='en';
     if(P.title&&document.title===P.title[0]) document.title=P.title[1];
     tr(document.body);
+    /* El CV descargable también en inglés */
+    [].forEach.call(document.querySelectorAll('a[href="Alba-Fernandez-CV.pdf"]'),function(a){a.setAttribute('href','Alba-Fernandez-CV-EN.pdf');});
     [].forEach.call(document.head.querySelectorAll('meta[content]'),function(m){
       var key='content|'+m.getAttribute('content');
       if(D.attr[key]!==undefined) m.setAttribute('content',D.attr[key]);
