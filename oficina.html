@@ -511,6 +511,32 @@ main:focus{outline:none}
 .visor button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .visor button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .visor-txt{max-width:60ch;text-align:center}
+/* Avisos de ntfy como burbujas de chat */
+.chat-wrap{margin-top:clamp(48px,6vw,88px)}
+.chat-wrap .lab{display:block;margin-bottom:6px}
+.chat-wrap .chat-intro{color:var(--text-2);max-width:56ch}
+.chat{list-style:none;padding:0;margin:clamp(24px,3vw,40px) auto 0;max-width:760px;display:grid;gap:clamp(14px,1.8vw,22px)}
+.chat li{--c:#27D6CC;display:flex;gap:12px;align-items:flex-end;max-width:min(88%,560px);justify-self:start}
+.chat li:nth-child(even){flex-direction:row-reverse;justify-self:end}
+.chat .av{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;line-height:1;background:var(--bg);border:2px solid var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.chat .bur{position:relative;padding:14px 18px 15px;border-radius:20px 20px 20px 6px;background:var(--bg);border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(0,0,0,.45)}
+.sec.alt .chat .bur{background:var(--bg)}
+.chat li:nth-child(even) .bur{--inv-muted:color-mix(in srgb,var(--bg) 62%,var(--text));border-radius:20px 20px 6px 20px;background:var(--text);color:var(--bg);border-color:var(--text)}
+.chat .quien{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:4px}
+.chat .quien b{font-weight:600;font-size:.98rem}
+.chat .quien span{font:500 .68rem/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chat li:nth-child(even) .quien span{color:var(--inv-muted)}
+.chat .quien time{margin-left:auto;font:400 .7rem/1.4 var(--font-mono);color:var(--muted)}
+.chat li:nth-child(even) .quien time{color:var(--inv-muted)}
+.chat p{font-size:.98rem;line-height:1.55}
+.chat .dani{--c:#F2A541}.chat .rober{--c:#27D6CC}.chat .marta{--c:#E5484D}
+/* Aparecen una a una al llegar */
+.js .chat li:not(.visto){opacity:0;transform:translateY(18px) scale(.92)}
+.js .chat li{transition:opacity .45s ease,transform .55s cubic-bezier(.34,1.56,.64,1)}
+.js .chat li:nth-child(odd){transform-origin:left bottom}
+.js .chat li:nth-child(even){transform-origin:right bottom}
+@media (max-width:620px){.chat li{max-width:94%}.chat .av{width:36px;height:36px;font-size:1.05rem}}
+@media (prefers-reduced-motion:reduce){.js .chat li:not(.visto){opacity:1;transform:none}.js .chat li{transition:none}}
 
 /* Volver arriba: aparece tras bajar dos pantallas */
 .to-top{position:fixed;right:clamp(16px,2.4vw,40px);bottom:clamp(16px,2.4vw,40px);z-index:35;display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--text);border-radius:var(--r-sm,2px);background:var(--bg);color:var(--text);text-decoration:none;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s ease,translate .3s ease,visibility 0s .3s,background-color .25s,color .25s}
@@ -573,6 +599,18 @@ main:focus{outline:none}
       <li style="--a:0.590"><figure><div class="dev dev-movil"><img src="img/oficina-ntfy.webp" alt="Avisos de ntfy en el móvil: Rober, de Vigilancia, cuenta que las webs están arriba y la cola vacía; Marta, de Seguridad, confirma un arreglo en Sandow; Dani, de Ingeniería, resume dos arreglos hechos y uno a medias" width="800" height="1356" loading="lazy" decoding="async"></div><figcaption>En el móvil · avisos de ntfy</figcaption></figure></li>
       <li style="--a:0.600"><figure><div class="dev dev-movil"><img src="img/oficina-ntfy-2.webp" alt="Más avisos de ntfy: Dani, de Ingeniería, cuenta que en Zephyra ya se ven las comidas de los días de descanso, una idea de Inés; Rober, de Vigilancia, ve las tres webs arriba; Marta, de Seguridad, confirma que en Sandow el bloqueo con huella tapa también las ventanas emergentes" width="800" height="1333" loading="lazy" decoding="async"></div><figcaption>En el móvil · una tarde cualquiera</figcaption></figure></li>
     </ul>
+    <div class="chat-wrap">
+      <p class="lab">Una tarde en el móvil</p>
+      <p class="chat-intro">Así me escribieron el 16 de diciembre, en sus palabras.</p>
+      <ol class="chat" aria-label="Avisos de ntfy del 16 de diciembre">
+        <li class="dani"><span class="av" aria-hidden="true">🛠️</span><div class="bur"><p class="quien"><b>Dani</b><span>Ingeniería</span><time datetime="2026-12-16T15:57">15:57</time></p><p>Dos apañados en Sandow (#83 y #84). El tercero, el de la pantalla de bloqueo (#85), ha tenido miga: le faltan dos remates.</p></div></li>
+        <li class="rober"><span class="av" aria-hidden="true">👀</span><div class="bur"><p class="quien"><b>Rober</b><span>Vigilancia</span><time datetime="2026-12-16T15:57">15:57</time></p><p>En mi ronda he visto las tres webs arriba y ni un error en producción. He puesto a Marta a auditar Sandow: 3 hallazgos, 2 ya fusionados. Sin novedad en el resto del frente.</p></div></li>
+        <li class="marta"><span class="av" aria-hidden="true">🔒</span><div class="bur"><p class="quien"><b>Marta</b><span>Seguridad</span><time datetime="2026-12-16T16:18">16:18</time></p><p>Hecho. En Sandow, el bloqueo con huella tapa también las ventanas emergentes, y la pantalla de bloqueo se puede desplazar con letra grande (#85). Ahora sí.</p></div></li>
+        <li class="rober"><span class="av" aria-hidden="true">👀</span><div class="bur"><p class="quien"><b>Rober</b><span>Vigilancia</span><time datetime="2026-12-16T16:18">16:18</time></p><p>Sin novedad en el frente: webs arriba y sin errores. He movilizado a Dani para terminar lo que le faltaba a Sandow #85 y ya está fusionado. La cola queda vacía salvo lo que espera al próximo APK.</p></div></li>
+        <li class="rober"><span class="av" aria-hidden="true">👀</span><div class="bur"><p class="quien"><b>Rober</b><span>Vigilancia</span><time datetime="2026-12-16T18:17">18:17</time></p><p>En mi ronda he visto las tres webs arriba y ningún error en producción. Con la cola vacía, Inés encontró una mejora para Zephyra, Dani la montó y ya está fusionada. Sin novedad en el frente.</p></div></li>
+        <li class="dani"><span class="av" aria-hidden="true">🛠️</span><div class="bur"><p class="quien"><b>Dani</b><span>Ingeniería</span><time datetime="2026-12-16T18:17">18:17</time></p><p>¡Listo! En Zephyra, si tu plan tiene comidas distintas para los días de descanso, ya puedes verlas en la app con un toque (#89). Idea de Inés, apañada y revisada.</p></div></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -775,6 +813,22 @@ main:focus{outline:none}
   d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') muestra(idx+1); if(e.key==='ArrowLeft') muestra(idx-1); });
   d.addEventListener('click',function(e){ if(e.target===d||e.target.classList.contains('visor-fig')||e.target.classList.contains('visor-in')) d.close(); });
   d.addEventListener('close',function(){ if(origen) origen.focus(); });
+})();
+</script>
+<script>
+(function(){
+  // Avisos en burbujas: aparecen uno a uno al llegar con el scroll
+  var items=[].slice.call(document.querySelectorAll('.chat li'));
+  if(!('IntersectionObserver' in window)){ items.forEach(function(li){li.classList.add('visto');}); return; }
+  var siguiente=0;
+  var io=new IntersectionObserver(function(es){
+    es.filter(function(e){return e.isIntersecting;}).sort(function(a,b){return items.indexOf(a.target)-items.indexOf(b.target);}).forEach(function(e){
+      var li=e.target, ahora=Date.now(); io.unobserve(li);
+      siguiente=Math.max(ahora,siguiente)+380;
+      setTimeout(function(){ li.classList.add('visto'); },siguiente-380-ahora);
+    });
+  },{threshold:.4,rootMargin:'0px 0px -8% 0px'});
+  items.forEach(function(li){ io.observe(li); });
 })();
 </script>
 <a class="to-top" href="#" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
