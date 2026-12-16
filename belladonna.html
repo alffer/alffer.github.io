@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-caso="belladonna">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,7 +20,8 @@
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css">
 <style>
 /* ===== Tokens (mismos que el portfolio) ===== */
 :root{
@@ -64,20 +65,9 @@ a{color:inherit}
 .sig::before{content:"";flex:0 0 28px;height:1px;background:currentColor;opacity:.6}
 
 /* Nav */
-nav.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .4s ease,border-color .4s ease}
-nav.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.brand{display:inline-flex;align-items:center;gap:12px;font:600 .98rem var(--font-body);text-decoration:none;min-height:44px;margin-right:auto}
-.brand svg{width:44px;height:32px;flex:0 0 auto}
-.back{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(50% + 12px)/0 1px no-repeat;transition:background-size .3s var(--ease)}
-.back:hover{background-size:100% 1px}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;border-radius:var(--r-sm)}
 .skip:focus{top:12px}
 main:focus{outline:none}
-.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-control);border-radius:var(--r-sm);background:transparent;color:var(--text);cursor:pointer;transition:background-color .25s,border-color .25s}
-.theme-btn:hover{border-color:var(--text)}
-.theme-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
-.theme-btn svg path{fill:currentColor;stroke:none}
-.theme-btn[data-dark="true"] svg{transform:scaleX(-1)}
 
 /* Botones */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:var(--r-sm);font:500 .95rem var(--font-body);text-decoration:none;border:1px solid var(--text);transition:background-color .25s,color .25s,transform .25s var(--ease)}
@@ -163,8 +153,6 @@ main:focus{outline:none}
 .sub .note{margin-top:0}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-mock{justify-self:start}}
 @media (max-width:620px){
-  nav.top .wrap{gap:12px}
-  .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .ficha{grid-template-columns:1fr}
   .mock{--mw:230px}
   .mock-frame{border-radius:38px;padding:8px}
@@ -212,8 +200,97 @@ main:focus{outline:none}
   #estado .prose{grid-column:1;grid-row:2;max-width:66ch}
   #estado #noviembre{grid-column:2;grid-row:2;max-width:66ch}
 }
-body{max-width:1600px;margin-inline:auto}
+/* ===== Ancho: el texto se contiene, lo visual llega a los bordes ===== */
+@media (min-width:1600px){.wrap{max-width:1600px;margin-inline:auto}}
+/* ===== Galería «Así se ve»: la misma en todos los casos ===== */
+.galeria{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0 clamp(16px,3vw,48px);width:min(100vw,1800px);position:relative;left:50%;transform:translateX(-50%);display:grid;gap:clamp(12px,1.6vw,24px);align-items:start}
+.galeria>li,.galeria figure{margin:0;min-width:0}
+.galeria img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.galeria figcaption{margin-top:10px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.galeria.movil{display:flex;justify-content:center}
+.galeria.movil>li{flex:0 0 calc((100% - (var(--n,5) - 1) * clamp(12px,1.6vw,24px)) / var(--n,5))}
+.galeria.movil img{border-radius:12px;background:#0B1014}
+.galeria.web{grid-template-columns:repeat(2,minmax(0,1fr))}
+.galeria.web .ancha{grid-column:1/-1}
+.galeria-sub{margin-top:clamp(36px,5vw,64px)}
+.galeria-sub+.galeria{margin-top:16px}
+@media (max-width:900px){
+  .galeria.movil{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:12px;-webkit-overflow-scrolling:touch}
+  .galeria.movil>li{flex:0 0 min(62vw,300px);scroll-snap-align:start}
+}
+@media (max-width:640px){.galeria.web{grid-template-columns:1fr}}
+/* Mockups de las galerías: móvil y ordenador, sin recortar ni deformar */
+.dev{position:relative;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5)}
+.galeria .dev img{border:0;border-radius:0;background:#0B1014}
+.dev-movil{border-radius:clamp(22px,2.4vw,40px);padding:clamp(22px,2.2vw,34px) clamp(6px,.6vw,10px) clamp(14px,1.4vw,22px)}
+.dev-movil::before{content:"";position:absolute;top:clamp(7px,.75vw,11px);left:50%;translate:-50% 0;width:28%;height:clamp(8px,.85vw,13px);border-radius:99px;background:#000}
+.dev-movil::after{content:"";position:absolute;bottom:clamp(5px,.5vw,8px);left:50%;translate:-50% 0;width:32%;height:3px;border-radius:99px;background:#3a3a3a}
+.galeria .dev-movil img{border-radius:clamp(6px,.8vw,12px)}
+/* MacBook: tapa negra con borde de aluminio, muesca con cámara y base plateada */
+.dev-pc{background:#0a0a0b;border-radius:clamp(10px,1.3vw,20px) clamp(10px,1.3vw,20px) clamp(3px,.3vw,5px) clamp(3px,.3vw,5px);padding:2.3% 1.7% 1.9%;margin:0 7.5% 4.2%;box-shadow:0 0 0 1px #c4c5c8,0 0 0 2px #e6e7e9,inset 0 0 0 1px #262628,0 22px 40px -26px rgba(0,0,0,.55)}
+.dev-pc::before{content:"";position:absolute;z-index:2;top:2.3%;left:50%;translate:-50% 0;width:11%;height:0;padding-top:1.9%;border-radius:0 0 clamp(4px,.5vw,8px) clamp(4px,.5vw,8px);background:radial-gradient(circle at 50% 45%,#2b3a4a 0 9%,#151618 10% 17%,#0a0a0b 18%)}
+.dev-pc::after{content:"";position:absolute;top:100%;left:-9%;right:-9%;height:0;padding-top:3.4%;border-radius:0 0 46% 46% / 0 0 100% 100%;background:radial-gradient(ellipse 8% 52% at 50% 0,#a3a4a7 96%,transparent 100%),linear-gradient(#f1f2f3 0,#d9dadc 22%,#b9babd 70%,#9a9b9e 100%);box-shadow:inset 0 1px 0 #8c8d90,0 14px 24px -14px rgba(0,0,0,.5)}
+.galeria .dev-pc img,.hero-shot .dev-pc img{border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0}
+/* Pantalla de Mac siempre 16:9: la captura se recorta, nunca se estira */
+.dev-pc img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;object-position:top center}
+/* «Así se ve»: una sola tira con móvil y ordenador, siempre de la misma altura */
+.galeria.tira{--h:clamp(300px,28vw,580px);--hp:min(var(--h),calc((100vw - 96px) * .5));display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:flex-end;gap:clamp(20px,2.4vw,44px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:16px;scrollbar-width:thin;grid-template-columns:none}
+.galeria.tira>li{flex:0 0 auto;max-width:none;scroll-snap-align:center;transition:opacity .5s}
+.galeria.tira>li:not(.es-centro){opacity:.55}
+.galeria.tira>li:hover{opacity:1}
+.galeria.tira .dev-movil img{height:var(--h);width:auto;max-width:none}
+.galeria.tira .dev-pc{padding:calc(var(--hp) * .045) calc(var(--hp) * .035) calc(var(--hp) * .038);margin:0 calc(var(--hp) * .16) calc(var(--hp) * .07)}
+.galeria.tira .dev-pc img{height:var(--hp);width:auto;max-width:none;aspect-ratio:16/9}
+.galeria.tira figcaption{max-width:32ch}
+.tira-ctrl{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.tira-ctrl button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-control);border-radius:4px;background:transparent;color:var(--text);cursor:pointer}
+.tira-ctrl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tira-ctrl .i-play{display:none}
+.tira-ctrl [aria-pressed="true"] .i-play{display:block}
+.tira-ctrl [aria-pressed="true"] .i-pausa{display:none}
+@media (min-width:901px){.galeria.tira{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}}
+@media (max-width:900px){.galeria.tira{--h:clamp(300px,90vw,480px);justify-content:flex-start}.galeria.tira>li:not(.es-centro){opacity:1}}
+@media (prefers-reduced-motion:reduce){.galeria.tira>li{transition:none}}
+/* Visor: ampliar capturas */
+.ampliable{cursor:zoom-in}
+.ampliable:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+.visor{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}
+.visor::backdrop{background:rgba(10,10,11,.9)}
+.visor-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:clamp(12px,2vw,28px);gap:12px;color:#fff}
+.visor-top{display:flex;justify-content:flex-end}
+.visor-fig{margin:0;display:grid;place-items:center;min-height:0}
+.visor-fig img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.visor-pie{display:flex;align-items:center;justify-content:center;gap:16px;font:500 .78rem/1.5 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.visor button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);border-radius:4px;background:rgba(0,0,0,.3);color:#fff;cursor:pointer}
+.visor button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.visor button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.visor-txt{max-width:60ch;text-align:center}
+
+/* Volver arriba: aparece tras bajar dos pantallas */
+.to-top{position:fixed;right:clamp(16px,2.4vw,40px);bottom:clamp(16px,2.4vw,40px);z-index:35;display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--text);border-radius:var(--r-sm,2px);background:var(--bg);color:var(--text);text-decoration:none;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s ease,translate .3s ease,visibility 0s .3s,background-color .25s,color .25s}
+.to-top.is-on{opacity:1;visibility:visible;translate:none;transition:opacity .3s ease,translate .3s ease,visibility 0s,background-color .25s,color .25s}
+.to-top:hover{background:var(--text);color:var(--bg)}
+.to-top:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
+@media (prefers-reduced-motion: reduce){.to-top,.to-top.is-on{transition:none;translate:none}}
+@media print{.to-top{display:none}}
+
+/* Recorrido en vídeo */
+.recorrido{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(48px,6vw,88px)}
+.recorrido .dev-movil{width:clamp(220px,22vw,340px)}
+.recorrido h3{font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.05;margin-bottom:14px}
+.recorrido video{display:block;width:100%;height:auto;aspect-ratio:540/1088;border-radius:clamp(6px,.8vw,12px);background:#0B1014}
+.recorrido-ctrl{display:flex;justify-content:center;margin-top:16px}
+.recorrido-ctrl button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-control);border-radius:var(--r-sm,2px);background:transparent;color:var(--text);cursor:pointer}
+.recorrido-ctrl button:hover{border-color:var(--text)}
+.recorrido-ctrl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.recorrido-ctrl .i-play{display:none}
+.recorrido-ctrl [aria-pressed="true"] .i-play{display:block}
+.recorrido-ctrl [aria-pressed="true"] .i-pausa{display:none}
+@media (max-width:760px){.recorrido{grid-template-columns:1fr;justify-items:center}}
 </style>
+<link rel="stylesheet" href="deco.css">
+<script src="deco.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -221,8 +298,25 @@ body{max-width:1600px;margin-inline:auto}
 
 
 <nav class="top" aria-label="Principal"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Alba Fernández, inicio"><svg viewBox="0 0 72 52" aria-hidden="true" focusable="false"><use href="#af-mark"/></svg><span>Alba Fernández</span></a>
-  <a class="back" href="index.html#belladonna">← Volver al portfolio</a>
+  <a class="brand" href="index.html" aria-label="Alba Fernández, inicio"><span class="af-sig" data-af><span class="sr-only">Creative AF.</span><span class="af-words" aria-hidden="true"><span class="af-w is-on"><span class="af-adj">Creative</span></span><span class="af-w"><span class="af-adj">Curious</span></span><span class="af-w"><span class="af-adj">Inventive</span></span><span class="af-w"><span class="af-adj">Nerdy</span></span><span class="af-w"><span class="af-adj">Hands-on</span></span><span class="af-w"><span class="af-adj">Thoughtful</span></span><span class="af-w"><span class="af-adj">Resourceful</span></span><span class="af-w"><span class="af-adj">Restless</span></span></span><span class="af-af" aria-hidden="true">AF.</span></span></a>
+  <div class="links">
+    <a href="index.html#contenido">Inicio</a>
+    <div class="nav-dd">
+      <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-proyectos" data-section="proyectos">Proyectos<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
+      <ul class="nav-dd-menu" id="nav-proyectos" hidden>
+        <li><a href="belladonna.html" aria-current="page"><span class="nav-dd-name">Belladonna Society</span><span class="nav-dd-sub">Web pensada para el móvil</span></a></li>
+        <li><a href="sandow.html"><span class="nav-dd-name">Sandow</span><span class="nav-dd-sub">App Android</span></a></li>
+        <li><a href="zephyra.html"><span class="nav-dd-name">Zephyra</span><span class="nav-dd-sub">Plataforma web</span></a></li>
+        <li><a href="index.html#molorramo"><span class="nav-dd-name">Molorramo</span><span class="nav-dd-sub">Rediseño web</span></a></li>
+        <li><a href="oficina.html"><span class="nav-dd-name">La oficina</span><span class="nav-dd-sub">Mi equipo de agentes</span></a></li>
+        <li class="nav-dd-all"><a href="index.html#proyectos">Ver todos en la portada</a></li>
+      </ul>
+    </div>
+    <a href="oficina.html">La oficina</a>
+    <a href="index.html#trayectoria">Experiencia</a>
+    <a href="index.html#sobre-mi">Sobre mí</a>
+    <a href="index.html#contacto">Contacto</a>
+  </div>
   <button class="theme-btn" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" data-dark="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
 </div></nav>
 
@@ -243,7 +337,7 @@ body{max-width:1600px;margin-inline:auto}
       </dl>
     </div>
     <figure class="mock hero-mock" style="--mw:290px">
-      <div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/belladonna-app-1.jpg" alt="Belladonna Society: inicio con los libros en curso" width="600" height="1208"></div></div>
+      <div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/belladonna-biblioteca.webp" srcset="img/belladonna-biblioteca-400.webp 400w, img/belladonna-biblioteca.webp 800w" sizes="(max-width:900px) 70vw, 380px" alt="Belladonna Society: la biblioteca con los libros para leer" width="800" height="1611"></div></div>
       <figcaption>Inicio · datos ficticios</figcaption>
     </figure>
   </div>
@@ -259,9 +353,73 @@ body{max-width:1600px;margin-inline:auto}
   </div>
 </section>
 
+<section class="sec" id="capturas" aria-labelledby="h-capturas">
+  <div class="wrap">
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Pantallas</p><h2 class="display" id="h-capturas">Así se ve en el móvil</h2></div>
+    <div class="prose">
+      <p>La web en el móvil tal como la usamos hoy: la biblioteca, una sociedad con el progreso de la lectura, los recién salidos, el lector Xteink y el menú.</p>
+    </div>
+    <ul class="galeria tira" aria-label="Capturas de Belladonna Society" tabindex="0">
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-biblioteca.webp" srcset="img/belladonna-biblioteca-400.webp 400w, img/belladonna-biblioteca.webp 800w" sizes="(max-width:900px) 90vw, 30vw" alt="Belladonna Society, biblioteca en modo oscuro, con los filtros y la cuadrícula de portadas para leer" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Biblioteca</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-sociedad-trinket.webp" srcset="img/belladonna-sociedad-trinket-400.webp 400w, img/belladonna-sociedad-trinket.webp 800w" sizes="(max-width:900px) 90vw, 30vw" alt="Belladonna Society, sociedad Trinket Lovers, con la lectura actual, su progreso y los hitos de cada miembro" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Sociedad</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-recien-salidos.webp" srcset="img/belladonna-recien-salidos-400.webp 400w, img/belladonna-recien-salidos.webp 800w" sizes="(max-width:900px) 90vw, 30vw" alt="Belladonna Society, recién salidos: una portada para deslizar entre «me interesa» y «no me interesa»" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Recién salidos</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-xteink.webp" srcset="img/belladonna-xteink-400.webp 400w, img/belladonna-xteink.webp 800w" sizes="(max-width:900px) 90vw, 30vw" alt="Belladonna Society, Mi Xteink: el lector electrónico conectado y los libros que se sincronizan con su progreso" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Mi Xteink</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-menu.webp" srcset="img/belladonna-menu-400.webp 400w, img/belladonna-menu.webp 800w" sizes="(max-width:900px) 90vw, 30vw" alt="Belladonna Society, menú lateral con sugerir una mejora, Mi Xteink, Mi Kindle y la versión" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Menú</figcaption></figure></li>
+    </ul>
+    <div class="tira-ctrl">
+      <button type="button" data-t="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6"/></svg></button>
+      <button type="button" class="tira-pausa" aria-pressed="false" aria-label="Pausar el avance automático"><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+      <button type="button" data-t="1" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="recorrido">
+      <div class="prose">
+        <h3 class="display">Un recorrido de treinta segundos</h3>
+        <p>Del inicio a la biblioteca, una ficha de libro, la cuenta y el lector Xteink, grabado en el móvil. Sin sonido.</p>
+      </div>
+      <figure>
+        <div class="dev dev-movil"><video muted loop playsinline preload="none" poster="img/belladonna-recorrido-poster.webp" width="540" height="1088" aria-label="Vídeo: recorrido por Belladonna Society en el móvil"><source src="img/belladonna-recorrido.mp4" type="video/mp4"></video></div>
+        <div class="recorrido-ctrl"><button type="button" aria-pressed="false" aria-label="Pausar el vídeo"><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="decisiones" aria-labelledby="h-decisiones">
+  <div class="wrap">
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Decisiones</p><h2 class="display" id="h-decisiones">Qué decidí y por qué</h2></div>
+    <ul class="checks">
+<li><b>Solo web, pensada para el móvil.</b> Empecé con una app y hoy mantengo solo la web, diseñada para usarse en el teléfono. Así la sociedad funciona igual en el móvil y en el ordenador, sin dos versiones que se desincronicen.</li>
+<li><b>Permisos claros.</b> Todas las personas ven quién forma parte de la sociedad, pero solo quien preside puede invitar, editar o retirar miembros.</li>
+<li><b>Palabras normales.</b> En los formularios se usan las palabras de siempre, como contraseña o código de la sociedad. El nombre con gracia se reserva para la marca.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="trabajo" aria-labelledby="h-trabajo">
+  <div class="wrap">
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 4</span>Cómo lo trabajé</p><h2 class="display" id="h-trabajo">Cómo lo fui haciendo</h2></div>
+    <ul class="checks">
+<li>Fui por partes y comprobé cada una antes de seguir.</li>
+<li>Lo que podía costar una cuenta o un acceso, como cerrar sesión o entrar, iba antes que el aspecto.</li>
+    </ul>
+    <div class="sub">
+      <h3>Qué cambió al probar</h3>
+<p class="note">Lo que más cambió fue al probarla en pantallas de verdad.</p>
+      <ul class="feat">
+<li><b>Entrar en la web</b><span>La pantalla de carga borraba lo que una persona había escrito en el formulario. Ahora el formulario se queda quieto hasta llegar a Inicio.</span></li>
+<li><b>La biblioteca en el ordenador</b><span>Las portadas salían apretadas. Ahora ocupan el espacio que tienen.</span></li>
+      </ul>
+    </div>
+    <div class="big-q">
+<p>Lo que más ayudó fue revisar cada pantalla antes de darla por buena. Así salió un fallo real: la sesión se cerraba al pulsar atrás en Android.</p>
+      <small>Aprendizaje provisional</small>
+    </div>
+  </div>
+</section>
+
 <section class="sec alt" id="estado" aria-labelledby="h-estado">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Estado</p><h2 class="display" id="h-estado">Dónde está ahora</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Estado</p><h2 class="display" id="h-estado">Dónde está ahora</h2></div>
     <div class="prose">
 <p>Ahora mismo la web ya hace lo que la sociedad necesita: entrar, organizar las lecturas, votar y compartir notas.</p>
 <p>Falta probarla en un móvil real y ver si la gente la usa de verdad.</p>
@@ -279,7 +437,10 @@ body{max-width:1600px;margin-inline:auto}
 <li><b>Reseñas sin spoilers.</b> Las reseñas de la lectura en curso se ocultan hasta llegar al final del libro.</li>
 <li><b>Un solo progreso.</b> Avanzar en tu libro o en la copia de la sociedad cuenta igual.</li>
 <li><b>Votar sin perder nada.</b> Quien preside puede parar la votación y retomarla sin perder las propuestas.</li>
-<li><b>Pantalla «Descubrir».</b> Muestra novedades editoriales según lo que lee cada persona.</li>
+<li><b>Pantalla «Descubrir».</b> Novedades editoriales según lo que lee cada persona, una a una y a pantalla completa: se desliza a un lado para guardarla y al otro para descartarla.</li>
+<li><b>De tus autores favoritos.</b> En Inicio salen los libros que aún no tienes de los autores que mejor valoras, para seguir con lo que ya te gustó.</li>
+<li><b>Aviso el día que sale.</b> Si guardas un libro que todavía no se ha publicado, avisa el mismo día que sale.</li>
+<li><b>Escoger al azar.</b> Una ruleta elige el próximo libro entre los de «Para leer».</li>
 <li><b>Importar y exportar con Goodreads.</b> Permite traer la biblioteca desde Goodreads y exportarla de vuelta para Goodreads.</li>
 <li><b>Logros y retos mensuales.</b> Suma logros y retos de lectura cada mes.</li>
 <li><b>Calendario de lectura.</b> Muestra los días de lectura dentro de Estadísticas.</li>
@@ -291,7 +452,7 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec" id="descartes" aria-labelledby="h-descartes">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Lo que descarté</p><h2 class="display" id="h-descartes">Lo que dejé fuera</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 6</span>Lo que descarté</p><h2 class="display" id="h-descartes">Lo que dejé fuera</h2></div>
     <ul class="checks">
 <li><b>Lo que la pantalla de Inicio aún no tenía.</b> Por ejemplo, la votación pendiente: quedó para más adelante.</li>
     </ul>
@@ -332,11 +493,16 @@ body{max-width:1600px;margin-inline:auto}
 </div>
 
 <script>
+window.AF_D={"title": ["Belladonna Society · Caso de estudio · Alba Fernández", "Belladonna Society · Case study · Alba Fernández"], "text": {"Caso de estudio / 01 · Reading & Community": "Case study / 01 · Reading & Community", "Una sociedad de lectura sin spoilers que empezó como app y hoy es una web pensada para el móvil.": "A spoiler-free reading society that started as an app and is now a mobile-first website.", "Idea, producto, UX/UI, marca y desarrollo con IA": "Idea, product, UX/UI, branding and development with AI", "Web pensada para el móvil": "Web designed for mobile", "En desarrollo, con fases cerradas": "In development, with completed phases", "Uso": "Usage", "Pendiente de medir": "Not measured yet", "Inicio · datos ficticios": "Home · fictional data", "Qué es": "What it is", "Por qué lo hice": "Why I made it", "Tengo una sociedad de lectura, y queríamos un sitio mejor donde dejar comentarios y votar el próximo libro. Belladonna es para sociedades de lectura privadas: un grupo lee un libro, vota el siguiente y comparte notas y debates. Con el tiempo también se convirtió en una biblioteca virtual de mis libros, tanto en ePub como en físico.": "I have a reading society, and we wanted a better place to leave comments and vote on the next book. Belladonna is for private reading societies: a group reads a book, votes on the next one and shares notes and discussions. Over time it also became a virtual library of my books, both ePub and physical.", "Empecé haciéndola como app para el móvil, porque no sabía que una web podía hacer lo mismo. Cuando vi que las dos servían, lo unifiqué todo en la web, pensada para el móvil. Hoy solo mantengo la web y no uso la app.": "I started building it as a mobile app, because I didn’t know a website could do the same. When I saw that both worked, I merged everything into the website, designed for mobile. Today I only maintain the website and don’t use the app.", "Inicio · oscuro": "Home · dark", "Sociedad · oscuro": "Society · dark", "Ficha de libro · oscuro": "Book page · dark", "Inicio · claro": "Home · light", "Sociedad · claro": "Society · light", "Ficha de libro · claro": "Book page · light", "Solo web, pensada para el móvil.": "Web only, designed for mobile.", "Empecé con una app y hoy mantengo solo la web, diseñada para usarse en el teléfono. Así la sociedad funciona igual en el móvil y en el ordenador, sin dos versiones que se desincronicen.": "I started with an app and now maintain only the website, designed to be used on a phone. That way the society works the same on mobile and desktop, without two versions drifting out of sync.", "Permisos claros.": "Clear permissions.", "Todas las personas ven quién forma parte de la sociedad, pero solo quien preside puede invitar, editar o retirar miembros.": "Everyone can see who belongs to the society, but only the president can invite, edit or remove members.", "Palabras normales.": "Plain words.", "En los formularios se usan las palabras de siempre, como contraseña o código de la sociedad. El nombre con gracia se reserva para la marca.": "Forms use everyday words, like password or society code. The playful naming is saved for the brand.", "Cómo lo trabajé": "How I worked on it", "Cómo lo fui haciendo": "How I built it step by step", "Fui por partes y comprobé cada una antes de seguir.": "I went piece by piece and checked each one before moving on.", "Lo que podía costar una cuenta o un acceso, como cerrar sesión o entrar, iba antes que el aspecto.": "Anything that could cost someone an account or access, like logging out or signing in, came before looks.", "Qué cambió al probar": "What changed when testing", "Lo que más cambió fue al probarla en pantallas de verdad.": "The biggest changes came from testing it on real screens.", "Entrar en la web": "Signing in", "La pantalla de carga borraba lo que una persona había escrito en el formulario. Ahora el formulario se queda quieto hasta llegar a Inicio.": "The loading screen erased what a person had typed in the form. Now the form stays put until you reach Home.", "La biblioteca en el ordenador": "The library on desktop", "Las portadas salían apretadas. Ahora ocupan el espacio que tienen.": "Covers looked cramped. Now they fill the space they have.", "Lo que más ayudó fue revisar cada pantalla antes de darla por buena. Así salió un fallo real: la sesión se cerraba al pulsar atrás en Android.": "What helped most was reviewing every screen before signing it off. That’s how a real bug surfaced: the session closed when pressing back on Android.", "Aprendizaje provisional": "Learnings so far", "Dónde está ahora": "Where it is now", "Ahora mismo la web ya hace lo que la sociedad necesita: entrar, organizar las lecturas, votar y compartir notas.": "Right now the website already does what the society needs: signing in, organizing reads, voting and sharing notes.", "Falta probarla en un móvil real y ver si la gente la usa de verdad.": "It still needs testing on a real phone and seeing whether people actually use it.", "Publicado en noviembre": "Released in November", "Lectores electrónicos.": "E-readers.", "Desde la web se pueden enviar lecturas a un Kindle o sincronizar con un Xteink.": "From the website you can send reads to a Kindle or sync with an Xteink.", "Buscar por ISBN.": "Search by ISBN.", "La ficha del libro se rellena sola, para no escribir todo a mano.": "The book page fills itself in, so you don’t have to type everything by hand.", "Seguir la lectura entre todos.": "Follow the read together.", "Se ve de un vistazo por dónde va cada persona.": "You can see at a glance where each person is.", "Publicado en diciembre": "Released in December", "Un plazo para cada lectura.": "A deadline for each read.", "La sociedad ve cuánto queda para terminar.": "The society sees how much time is left to finish.", "Reseñas sin spoilers.": "Spoiler-free reviews.", "Las reseñas de la lectura en curso se ocultan hasta llegar al final del libro.": "Reviews of the current read stay hidden until you reach the end of the book.", "Un solo progreso.": "One single progress.", "Avanzar en tu libro o en la copia de la sociedad cuenta igual.": "Progress in your own copy or the society’s copy counts the same.", "Votar sin perder nada.": "Vote without losing anything.", "Quien preside puede parar la votación y retomarla sin perder las propuestas.": "The president can pause the vote and resume it without losing the proposals.", "Pantalla «Descubrir».": "“Discover” screen.", "Importar y exportar con Goodreads.": "Import and export with Goodreads.", "Permite traer la biblioteca desde Goodreads y exportarla de vuelta para Goodreads.": "Lets you bring your library over from Goodreads and export it back to Goodreads.", "Logros y retos mensuales.": "Achievements and monthly challenges.", "Suma logros y retos de lectura cada mes.": "Adds reading achievements and challenges every month.", "Calendario de lectura.": "Reading calendar.", "Muestra los días de lectura dentro de Estadísticas.": "Shows reading days inside Statistics.", "Listas y estados más claros.": "Clearer lists and statuses.", "Separa «Para leer» de «Por conseguir», y deja marcar un libro como no terminado o como «No me gusta».": "Separates “To read” from “To get”, and lets you mark a book as unfinished or as “Didn’t like it”.", "Qué queda por probar": "What’s left to test", "Cómo va en un móvil real.": "How it runs on a real phone.", "Cómo se ve la biblioteca con libros y portadas de verdad.": "How the library looks with real books and covers.", "Si la gente la usa con un lector de pantalla.": "Whether people use it with a screen reader.", "Lo que descarté": "What I dropped", "Lo que dejé fuera": "What I left out", "Lo que la pantalla de Inicio aún no tenía.": "What the Home screen didn’t have yet.", "Por ejemplo, la votación pendiente: quedó para más adelante.": "For example, the pending vote: it was left for later.", "Siguiente caso: Sandow →": "Next case: Sandow →", "La web en el móvil tal como la usamos hoy: la biblioteca, una sociedad con el progreso de la lectura, los recién salidos, el lector Xteink y el menú.": "The website on mobile as we use it today: the library, a society with the reading progress, new releases, the Xteink reader and the menu.", "Biblioteca": "Library", "Sociedad": "Society", "Recién salidos": "New releases", "Mi Xteink": "My Xteink", "Menú": "Menu", "Un recorrido de treinta segundos": "A thirty-second walkthrough", "Del inicio a la biblioteca, una ficha de libro, la cuenta y el lector Xteink, grabado en el móvil. Sin sonido.": "From home to the library, a book page, the account and the Xteink reader, recorded on a phone. No sound.", "Novedades editoriales según lo que lee cada persona, una a una y a pantalla completa: se desliza a un lado para guardarla y al otro para descartarla.": "New releases based on what each person reads, one at a time and full screen: swipe one way to save it and the other way to dismiss it.", "De tus autores favoritos.": "From your favourite authors.", "En Inicio salen los libros que aún no tienes de los autores que mejor valoras, para seguir con lo que ya te gustó.": "Home shows the books you don’t have yet by the authors you rate highest, so you can keep going with what you already liked.", "Aviso el día que sale.": "A heads-up on release day.", "Si guardas un libro que todavía no se ha publicado, avisa el mismo día que sale.": "If you save a book that isn’t out yet, you get a notification the day it comes out.", "Escoger al azar.": "Pick at random.", "Una ruleta elige el próximo libro entre los de «Para leer».": "A spinning wheel picks your next book from your “To read” list."}, "attr": {"content|Caso de estudio de Belladonna Society: una app para sociedades de lectura sin spoilers, que empezó como app y hoy es una web pensada para el móvil. Por Alba Fernández, diseñadora de producto.": "Case study of Belladonna Society: an app for spoiler-free reading societies that started as an app and is now a mobile-first website. By Alba Fernández, product designer.", "content|Belladonna Society · Caso de estudio · Alba Fernández": "Belladonna Society · Case study · Alba Fernández", "content|Una sociedad de lectura sin spoilers que empezó como app y hoy es una web pensada para el móvil.": "A spoiler-free reading society that started as an app and is now a mobile-first website.", "alt|Belladonna Society: inicio con los libros en curso": "Belladonna Society: home screen with the books in progress", "aria-label|Capturas de Belladonna Society": "Belladonna Society screenshots", "alt|Belladonna Society, inicio en modo oscuro, con la sociedad destacada y los libros en curso": "Belladonna Society, home in dark mode, with the featured society and books in progress", "alt|Belladonna Society, sociedad Midnight Thorns Book Club en modo oscuro, con las próximas lecturas ordenadas por votos": "Belladonna Society, the Midnight Thorns Book Club society in dark mode, with upcoming reads sorted by votes", "alt|Belladonna Society, ficha de libro en modo oscuro, con el botón para seguir leyendo y los datos de la lectura": "Belladonna Society, book page in dark mode, with the continue reading button and reading details", "alt|Belladonna Society, inicio en modo claro, con la sociedad destacada y los libros en curso": "Belladonna Society, home in light mode, with the featured society and books in progress", "alt|Belladonna Society, sociedad en modo claro, con la lectura actual y las próximas lecturas": "Belladonna Society, society in light mode, with the current read and upcoming reads", "alt|Belladonna Society, ficha de libro en modo claro, con las páginas, notas, fecha de inicio y sesiones": "Belladonna Society, book page in light mode, with pages, notes, start date and sessions", "alt|Belladonna Society, biblioteca en modo oscuro, con los filtros y la cuadrícula de portadas para leer": "Belladonna Society, dark-mode library with filters and the grid of covers to read", "alt|Belladonna Society, sociedad Trinket Lovers, con la lectura actual, su progreso y los hitos de cada miembro": "Belladonna Society, the Trinket Lovers society, with the current read, its progress and each member’s milestones", "alt|Belladonna Society, recién salidos: una portada para deslizar entre «me interesa» y «no me interesa»": "Belladonna Society, new releases: a cover to swipe between “interested” and “not interested”", "alt|Belladonna Society, Mi Xteink: el lector electrónico conectado y los libros que se sincronizan con su progreso": "Belladonna Society, My Xteink: the connected e-reader and the books that sync their progress", "alt|Belladonna Society, menú lateral con sugerir una mejora, Mi Xteink, Mi Kindle y la versión": "Belladonna Society, side menu with suggest an improvement, My Xteink, My Kindle and the version", "alt|Belladonna Society: la biblioteca con los libros para leer": "Belladonna Society: the library with the books to read", "aria-label|Vídeo: recorrido por Belladonna Society en el móvil": "Video: a walkthrough of Belladonna Society on a phone", "aria-label|Pausar el vídeo": "Pause the video"}};
+</script>
+<script src="i18n.js"></script>
+<script src="nav.js" defer></script>
+<script>
 (function(){
   var root=document.documentElement;
   var tbtn=document.getElementById('theme-toggle'), tmq=window.matchMedia('(prefers-color-scheme: dark)');
   function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':tmq.matches;}
-  function syncTheme(){if(!tbtn)return;var d=isDark();tbtn.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');tbtn.setAttribute('data-dark',String(d));}
+  function syncTheme(){if(!tbtn)return;var d=isDark();tbtn.setAttribute('aria-label',d?AF_T(AF_T(AF_T('Cambiar a modo claro'))):AF_T(AF_T(AF_T('Cambiar a modo oscuro'))));tbtn.setAttribute('data-dark',String(d));}
   if(tbtn){
     tbtn.addEventListener('click',function(){
       var n=isDark()?'light':'dark'; root.setAttribute('data-theme',n);
@@ -347,6 +513,91 @@ body{max-width:1600px;margin-inline:auto}
     syncTheme();
   }
   var yr=document.getElementById('year'); if(yr) yr.textContent=new Date().getFullYear();
+})();
+</script>
+<script>
+(function(){
+  var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches, ancho=window.matchMedia('(min-width: 901px)');
+  // Tira de capturas: misma altura siempre; avanza sola y centra cada captura
+  [].forEach.call(document.querySelectorAll('.galeria.tira'),function(g){
+    var items=[].slice.call(g.children), cur=0, timer=null, dentro=false, parado=quieto;
+    var ctrl=g.nextElementSibling&&g.nextElementSibling.classList.contains('tira-ctrl')?g.nextElementSibling:null;
+    var pausa=ctrl&&ctrl.querySelector('.tira-pausa');
+    function centro(){ var mid=g.scrollLeft+g.clientWidth/2, best=0, bd=1e9; items.forEach(function(li,k){ var c=li.offsetLeft+li.offsetWidth/2, dd=Math.abs(c-mid); if(dd<bd){bd=dd;best=k;} }); cur=best; items.forEach(function(li,k){ li.classList.toggle('es-centro',k===cur); }); }
+    function cabe(){ return g.scrollWidth<=g.clientWidth+2; }
+    function ve(i){ cur=(i+items.length)%items.length; var li=items[cur]; g.scrollTo({left:li.offsetLeft-(g.clientWidth-li.offsetWidth)/2,behavior:quieto?'auto':'smooth'}); }
+    function para(){ clearInterval(timer); timer=null; }
+    function arranca(){ para(); if(!parado && !dentro && !document.hidden && !cabe()) timer=setInterval(function(){ ve(cur+1); },4000); }
+    var t=null; g.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(centro,80); },{passive:true});
+    g.addEventListener('mouseenter',function(){ dentro=true; para(); });
+    g.addEventListener('mouseleave',function(){ dentro=false; arranca(); });
+    g.addEventListener('focusin',function(){ dentro=true; para(); });
+    g.addEventListener('focusout',function(e){ if(!g.contains(e.relatedTarget)){ dentro=false; arranca(); } });
+    document.addEventListener('visibilitychange',arranca);
+    window.addEventListener('resize',function(){ centro(); if(ctrl) ctrl.hidden=cabe(); arranca(); });
+    if(ctrl){
+      ctrl.hidden=cabe();
+      [].forEach.call(ctrl.querySelectorAll('[data-t]'),function(b){ b.addEventListener('click',function(){ ve(cur+ +b.getAttribute('data-t')); }); });
+      if(pausa){ if(parado){pausa.setAttribute('aria-pressed','true');pausa.setAttribute('aria-label',AF_T(AF_T(AF_T('Reanudar el avance automático'))));}
+        pausa.addEventListener('click',function(){ parado=!parado; pausa.setAttribute('aria-pressed',String(parado)); pausa.setAttribute('aria-label',parado?AF_T(AF_T(AF_T('Reanudar el avance automático'))):AF_T(AF_T(AF_T('Pausar el avance automático')))); arranca(); }); }
+    }
+    centro(); arranca();
+  });
+  // Visor para ampliar capturas
+  var imgs=[].slice.call(document.querySelectorAll('.dev img'));
+  if(!imgs.length || !window.HTMLDialogElement) return;
+  var d=document.createElement('dialog'); d.className='visor'; d.setAttribute('aria-label',AF_T(AF_T(AF_T('Captura ampliada'))));
+  d.innerHTML='<div class="visor-in"><div class="visor-top"><button type="button" class="visor-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><figure class="visor-fig"><img alt=""></figure><div class="visor-pie"><button type="button" data-v="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><p class="visor-txt" aria-live="polite"></p><button type="button" data-v="1" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div></div>';
+  if(window.AF_tr) AF_tr(d);
+  document.body.appendChild(d);
+  var vi=d.querySelector('.visor-fig img'), vt=d.querySelector('.visor-txt'), idx=0, origen=null;
+  function muestra(i){
+    idx=(i+imgs.length)%imgs.length; var im=imgs[idx], fig=im.closest('figure'), cap=fig&&fig.querySelector('figcaption');
+    vi.src=im.getAttribute('src'); vi.alt=im.alt;
+    vt.textContent=(cap?cap.textContent+' · ':'')+(idx+1)+AF_T(' de ')+imgs.length;
+  }
+  imgs.forEach(function(im,i){
+    im.classList.add('ampliable'); im.tabIndex=0; im.setAttribute('role','button');
+    im.setAttribute('aria-label',AF_T(AF_T(AF_T('Ampliar captura: ')))+im.alt);
+    function abre(){ origen=im; muestra(i); d.showModal(); }
+    im.addEventListener('click',abre);
+    im.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abre(); } });
+  });
+  d.querySelector('.visor-cerrar').addEventListener('click',function(){ d.close(); });
+  [].forEach.call(d.querySelectorAll('[data-v]'),function(b){ b.addEventListener('click',function(){ muestra(idx+ +b.getAttribute('data-v')); }); });
+  d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') muestra(idx+1); if(e.key==='ArrowLeft') muestra(idx-1); });
+  d.addEventListener('click',function(e){ if(e.target===d||e.target.classList.contains('visor-fig')||e.target.classList.contains('visor-in')) d.close(); });
+  d.addEventListener('close',function(){ if(origen) origen.focus(); });
+})();
+</script>
+<a class="to-top" href="#" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+<script>
+(function(){
+  var b=document.querySelector('.to-top'); if(!b) return;
+  if(window.AF_EN) b.setAttribute('aria-label','Back to top');
+  var red=window.matchMedia('(prefers-reduced-motion: reduce)'), on=false, t=false;
+  function upd(){t=false; var v=window.scrollY>window.innerHeight*1.5; if(v!==on){on=v; b.classList.toggle('is-on',v);}}
+  window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});
+  b.addEventListener('click',function(e){
+    e.preventDefault();
+    window.scrollTo({top:0,behavior:red.matches?'auto':'smooth'});
+    var f=document.querySelector('nav a')||document.querySelector('main');
+    if(f) f.focus({preventScroll:true});
+  });
+  upd();
+})();
+</script>
+<script>
+/* Recorrido en vídeo: arranca al verse, se pausa fuera de pantalla y respeta el movimiento reducido */
+(function(){
+  var v=document.querySelector('.recorrido video'), b=document.querySelector('.recorrido-ctrl button'); if(!v||!b) return;
+  var EN=!!window.AF_EN, parado=window.matchMedia('(prefers-reduced-motion: reduce)').matches, visto=false;
+  function pinta(){ b.setAttribute('aria-pressed',parado?'true':'false'); b.setAttribute('aria-label',parado?(EN?'Play the video':'Reproducir el vídeo'):(EN?'Pause the video':'Pausar el vídeo')); }
+  function aplica(){ if(!parado&&visto){ v.preload='auto'; var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); }
+  b.addEventListener('click',function(){ parado=!parado; pinta(); aplica(); });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ visto=e[0].isIntersecting; aplica(); },{threshold:.3}).observe(v);
+  else { visto=true; aplica(); }
+  pinta();
 })();
 </script>
 </body>

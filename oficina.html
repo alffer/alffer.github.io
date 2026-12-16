@@ -20,7 +20,8 @@
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css">
 <style>
 /* ===== Tokens (mismos que el portfolio) ===== */
 :root{
@@ -64,20 +65,9 @@ a{color:inherit}
 .sig::before{content:"";flex:0 0 28px;height:1px;background:currentColor;opacity:.6}
 
 /* Nav */
-nav.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .4s ease,border-color .4s ease}
-nav.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.brand{display:inline-flex;align-items:center;gap:12px;font:600 .98rem var(--font-body);text-decoration:none;min-height:44px;margin-right:auto}
-.brand svg{width:44px;height:32px;flex:0 0 auto}
-.back{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(50% + 12px)/0 1px no-repeat;transition:background-size .3s var(--ease)}
-.back:hover{background-size:100% 1px}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;border-radius:var(--r-sm)}
 .skip:focus{top:12px}
 main:focus{outline:none}
-.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-control);border-radius:var(--r-sm);background:transparent;color:var(--text);cursor:pointer;transition:background-color .25s,border-color .25s}
-.theme-btn:hover{border-color:var(--text)}
-.theme-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
-.theme-btn svg path{fill:currentColor;stroke:none}
-.theme-btn[data-dark="true"] svg{transform:scaleX(-1)}
 
 /* Botones */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:var(--r-sm);font:500 .95rem var(--font-body);text-decoration:none;border:1px solid var(--text);transition:background-color .25s,color .25s,transform .25s var(--ease)}
@@ -109,6 +99,75 @@ main:focus{outline:none}
 .ficha dd{font:400 .84rem/1.5 var(--font-mono);letter-spacing:.01em}
 .ficha .wide{grid-column:1/-1}
 .hero-mock{justify-self:center;width:100%;max-width:290px}
+/* La oficina en vivo: vídeo en bucle, sin sonido */
+.en-vivo-marco{position:relative}
+.en-vivo-marco video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top center;border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0;background:#d7e4dc}
+.en-vivo-btn{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.6);border-radius:4px;background:rgba(23,23,23,.72);color:#fff;cursor:pointer}
+.en-vivo-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.en-vivo-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.en-vivo-btn .i-play{display:none}
+.en-vivo-btn[aria-pressed="true"] .i-play{display:inline}
+.en-vivo-btn[aria-pressed="true"] .i-pausa{display:none}
+/* La oficina de cerca: tres ampliaciones del mapa */
+.zooms{list-style:none;padding:0;margin:clamp(24px,3vw,40px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.zooms figure{margin:0}
+.zooms img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+.zooms figcaption{margin-top:10px;font:500 .72rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:760px){.zooms{grid-template-columns:1fr;max-width:520px}}
+/* Títulos que se teclean (teclea.js) */
+.tw-r{color:transparent}
+.tw-c{display:inline-block;width:0;position:relative;vertical-align:baseline}
+.tw-c::after{content:"";position:absolute;left:.02em;bottom:-.08em;height:.92em;width:.07em;background:#27D6CC;animation:tw-parpadeo 1s steps(1) infinite}
+.tw-espera .tw-c::after,.tw-hecho .tw-c::after,.tw-c.tw-fin::after{display:none}
+.tw-activo .tw-c::after{animation:none}
+@keyframes tw-parpadeo{50%{opacity:0}}
+@media print{.tw-r{color:inherit}.tw-c{display:none}}
+/* Guiño de una letra en cada título al acabar de teclearse (teclea.js) */
+.tw-g{display:inline-block;animation:var(--tw-a) 7s var(--tw-d,0s) infinite;transform-origin:50% 85%}
+.tw-g-neon{--tw-a:tw-neon}
+.tw-g-salto{--tw-a:tw-salto}
+.tw-g-giro{--tw-a:tw-giro}
+.tw-g-tiembla{--tw-a:tw-tiembla}
+.tw-g-cae{--tw-a:tw-cae}
+.tw-g-color{--tw-a:tw-color}
+@keyframes tw-neon{0%,6%,9%,12%,100%{opacity:1;text-shadow:none}7%,10%{opacity:.15}13%,18%{text-shadow:0 0 .12em #27D6CC,0 0 .3em rgba(39,214,204,.6)}}
+@keyframes tw-salto{0%,82%,100%{transform:none}86%{transform:translateY(-.22em) scaleY(1.06)}90%{transform:translateY(0) scale(1.08,.9)}94%{transform:translateY(-.06em)}}
+@keyframes tw-giro{0%,84%,100%{transform:none}94%{transform:rotate(360deg)}}
+@keyframes tw-tiembla{0%,86%,100%{transform:none}87%,91%,95%{transform:rotate(-9deg)}89%,93%{transform:rotate(9deg)}}
+@keyframes tw-cae{0%,80%,100%{transform:none}85%{transform:rotate(18deg) translateY(.04em)}88%{transform:rotate(14deg) translateY(.04em)}93%{transform:rotate(-4deg)}96%{transform:none}}
+@keyframes tw-color{87%,95%{color:#27D6CC}}
+/* Sprites pixel art con vida: pequeño gesto de vez en cuando, distinto en cada uno */
+.sec-top .px{animation:px-bote 5s steps(1) infinite}
+.sec-top .px[src$="carmen.png"]{animation-name:px-saluda;animation-delay:-.4s}
+.sec-top .px[src$="monitor.png"]{animation-name:px-pantalla;animation-delay:-1.6s}
+.sec-top .px[src$="planta.png"]{animation-name:px-brisa;transform-origin:50% 100%;animation-delay:-2.2s}
+.sec-top .px[src$="reloj.png"]{animation-name:px-tic;animation-duration:2s}
+.sec-top .px[src$="cafe.png"]{animation-delay:-3.1s}
+.sec-top .px[src$="campana.png"]{animation-name:px-suena;transform-origin:50% 10%;animation-delay:-1s}
+.sec-top .px[src$="candado.png"]{animation-name:px-tiembla;animation-delay:-2.7s}
+.sec-top .px[src$="papel.png"]{animation-delay:-4.2s}
+.sec-top .px[src$="trofeo.png"]{animation-name:px-brilla;animation-delay:-.9s}
+.px-bit{animation:px-bote 4s steps(1) infinite;animation-delay:-2s}
+@keyframes px-bote{0%,78%,100%{transform:none}82%,90%{transform:translateY(-8%)}86%{transform:translateY(-14%)}}
+@keyframes px-saluda{0%,70%,100%{transform:none}74%,82%,90%{transform:rotate(-6deg)}78%,86%{transform:rotate(6deg)}}
+@keyframes px-pantalla{0%,80%,100%{filter:none}82%,88%{filter:brightness(1.35) saturate(1.3)}85%{filter:brightness(.8)}}
+@keyframes px-brisa{0%,60%,100%{transform:none}68%,84%{transform:skewX(-6deg)}76%{transform:skewX(5deg)}}
+@keyframes px-tic{0%,49%{transform:rotate(-3deg)}50%,100%{transform:rotate(3deg)}}
+@keyframes px-suena{0%,76%,100%{transform:none}79%,85%,91%{transform:rotate(-14deg)}82%,88%{transform:rotate(14deg)}}
+@keyframes px-tiembla{0%,84%,100%{transform:none}86%,90%,94%{transform:translateX(-6%)}88%,92%{transform:translateX(6%)}}
+@keyframes px-brilla{0%,80%,100%{filter:none;transform:none}84%,90%{filter:brightness(1.4) drop-shadow(0 0 4px rgba(242,194,48,.8));transform:scale(1.08)}}
+@media (prefers-reduced-motion: reduce){.tw-g,.sec-top .px,.px-bit{animation:none!important}}
+/* Guiños pixel art de la oficina en cada bloque */
+.sec-top{position:relative}
+.sec-top .px{position:absolute;top:0;right:0;width:clamp(36px,4vw,64px);height:auto;image-rendering:pixelated;transition:translate .2s steps(2)}
+.sec:hover .sec-top .px{translate:0 -4px}
+.px-bit{display:inline-block;width:.9em;height:auto;vertical-align:-.05em;margin-left:.15em;image-rendering:pixelated;filter:drop-shadow(2px 0 0 #fbfaf4) drop-shadow(-2px 0 0 #fbfaf4) drop-shadow(0 2px 0 #fbfaf4) drop-shadow(0 -2px 0 #fbfaf4)}
+@media (prefers-reduced-motion: reduce){.sec-top .px{transition:none}.sec:hover .sec-top .px{translate:none}}
+/* Escena pixel art de la oficina (240x112 px ampliada sin suavizar) */
+.escena{margin:0;justify-self:end;width:100%;max-width:720px}
+.escena img{display:block;width:100%;height:auto;image-rendering:pixelated;border:4px solid #23222b;border-radius:6px;box-shadow:6px 6px 0 rgba(35,34,43,.18);background:#a8744a}
+@media (min-width:861px){.hero-grid:has(.escena){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.escena figcaption{margin-top:12px;font:500 .72rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
 /* Móvil (componente del portfolio) */
 .mock{--mw:250px;width:var(--mw);margin:0;position:relative}
@@ -305,11 +364,10 @@ main:focus{outline:none}
   .learn{grid-template-columns:1fr}
   .dec{grid-template-columns:1fr}
   .hero-mock{justify-self:start}
+  .escena{justify-self:start;max-width:480px}
   .pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:620px){
-  nav.top .wrap{gap:12px}
-  .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .ficha{grid-template-columns:1fr}
   .needs,.pains,.feats{grid-template-columns:1fr}
   .palette{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -364,6 +422,7 @@ main:focus{outline:none}
   .tagline{max-width:36ch}
   .ficha{grid-template-columns:repeat(4,minmax(0,1fr))}
   .hero-mock{width:340px;max-width:340px}
+  .escena{max-width:960px}
   #problema .wrap,#a-mi-medida .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,4vw,56px) clamp(48px,4.5vw,96px);align-items:start}
   #a-mi-medida .wrap{align-items:end}
   #problema .sec-top,#a-mi-medida .sec-top{grid-column:1;margin-bottom:0}
@@ -451,7 +510,172 @@ main:focus{outline:none}
       .cambio-pasos{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;list-style:none;padding:0}
       .cambio-pasos li{padding:10px 16px;border:1px solid var(--line-strong);border-radius:999px;font-size:.95rem}
       .cambio-pasos li+li::before{content:"→";margin-right:10px;color:var(--muted)}
-body{max-width:1600px;margin-inline:auto}
+/* ===== Ancho: el texto se contiene, lo visual llega a los bordes ===== */
+@media (min-width:1600px){.wrap{max-width:1600px;margin-inline:auto}}
+/* ===== Galería «Así se ve»: la misma en todos los casos ===== */
+.galeria{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0 clamp(16px,3vw,48px);width:min(100vw,1800px);position:relative;left:50%;transform:translateX(-50%);display:grid;gap:clamp(12px,1.6vw,24px);align-items:start}
+.galeria>li,.galeria figure{margin:0;min-width:0}
+.galeria img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.galeria figcaption{margin-top:10px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.galeria.movil{display:flex;justify-content:center}
+.galeria.movil>li{flex:0 0 calc((100% - (var(--n,5) - 1) * clamp(12px,1.6vw,24px)) / var(--n,5))}
+.galeria.movil img{border-radius:12px;background:#0B1014}
+.galeria.mixta{grid-template-columns:minmax(0,1.3fr) minmax(0,.55fr) minmax(0,.55fr);align-items:end}
+.galeria.web{grid-template-columns:repeat(2,minmax(0,1fr))}
+.galeria.web .ancha{grid-column:1/-1}
+.galeria.solo{width:min(100vw,1200px)}
+.galeria-sub{margin-top:clamp(36px,5vw,64px)}
+.galeria-sub+.galeria{margin-top:16px}
+@media (max-width:900px){
+  .galeria.movil{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:12px;-webkit-overflow-scrolling:touch}
+  .galeria.movil>li{flex:0 0 min(62vw,300px);scroll-snap-align:start}
+}
+@media (max-width:640px){.galeria.web,.galeria.mixta{grid-template-columns:1fr}.galeria.mixta>li+li{max-width:340px}}
+/* Mockups de las galerías: móvil y ordenador, sin recortar ni deformar */
+.dev{position:relative;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5)}
+.galeria .dev img{border:0;border-radius:0;background:#0B1014}
+.dev-movil{border-radius:clamp(22px,2.4vw,40px);padding:clamp(22px,2.2vw,34px) clamp(6px,.6vw,10px) clamp(14px,1.4vw,22px)}
+.dev-movil::before{content:"";position:absolute;top:clamp(7px,.75vw,11px);left:50%;translate:-50% 0;width:28%;height:clamp(8px,.85vw,13px);border-radius:99px;background:#000}
+.dev-movil::after{content:"";position:absolute;bottom:clamp(5px,.5vw,8px);left:50%;translate:-50% 0;width:32%;height:3px;border-radius:99px;background:#3a3a3a}
+.galeria .dev-movil img{border-radius:clamp(6px,.8vw,12px)}
+/* MacBook: tapa negra con borde de aluminio, muesca con cámara y base plateada */
+.dev-pc{background:#0a0a0b;border-radius:clamp(10px,1.3vw,20px) clamp(10px,1.3vw,20px) clamp(3px,.3vw,5px) clamp(3px,.3vw,5px);padding:2.3% 1.7% 1.9%;margin:0 7.5% 4.2%;box-shadow:0 0 0 1px #c4c5c8,0 0 0 2px #e6e7e9,inset 0 0 0 1px #262628,0 22px 40px -26px rgba(0,0,0,.55)}
+.dev-pc::before{content:"";position:absolute;z-index:2;top:2.3%;left:50%;translate:-50% 0;width:11%;height:0;padding-top:1.9%;border-radius:0 0 clamp(4px,.5vw,8px) clamp(4px,.5vw,8px);background:radial-gradient(circle at 50% 45%,#2b3a4a 0 9%,#151618 10% 17%,#0a0a0b 18%)}
+.dev-pc::after{content:"";position:absolute;top:100%;left:-9%;right:-9%;height:0;padding-top:3.4%;border-radius:0 0 46% 46% / 0 0 100% 100%;background:radial-gradient(ellipse 8% 52% at 50% 0,#a3a4a7 96%,transparent 100%),linear-gradient(#f1f2f3 0,#d9dadc 22%,#b9babd 70%,#9a9b9e 100%);box-shadow:inset 0 1px 0 #8c8d90,0 14px 24px -14px rgba(0,0,0,.5)}
+.galeria .dev-pc img,.hero-shot .dev-pc img{border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0}
+/* Pantalla de Mac siempre 16:9: la captura se recorta, nunca se estira */
+.dev-pc img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;object-position:top center}
+/* «Así se ve»: una sola tira con móvil y ordenador, siempre de la misma altura */
+.galeria.tira{--h:clamp(300px,28vw,580px);--hp:min(var(--h),calc((100vw - 96px) * .5));display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:flex-end;gap:clamp(20px,2.4vw,44px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:16px;scrollbar-width:thin;grid-template-columns:none}
+.galeria.tira>li{flex:0 0 auto;max-width:none;scroll-snap-align:center;transition:opacity .5s}
+.galeria.tira>li:not(.es-centro){opacity:.55}
+.galeria.tira>li:hover{opacity:1}
+.galeria.tira .dev-movil img{height:var(--h);width:auto;max-width:none}
+.galeria.tira .dev-pc{padding:calc(var(--hp) * .045) calc(var(--hp) * .035) calc(var(--hp) * .038);margin:0 calc(var(--hp) * .16) calc(var(--hp) * .07)}
+.galeria.tira .dev-pc img{height:var(--hp);width:auto;max-width:none;aspect-ratio:16/9}
+.galeria.tira figcaption{max-width:32ch}
+.tira-ctrl{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.tira-ctrl button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-control);border-radius:4px;background:transparent;color:var(--text);cursor:pointer}
+.tira-ctrl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tira-ctrl .i-play{display:none}
+.tira-ctrl [aria-pressed="true"] .i-play{display:block}
+.tira-ctrl [aria-pressed="true"] .i-pausa{display:none}
+@media (min-width:901px){.galeria.tira{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}}
+@media (max-width:900px){.galeria.tira{--h:clamp(300px,90vw,480px);justify-content:flex-start}.galeria.tira>li:not(.es-centro){opacity:1}}
+@media (prefers-reduced-motion:reduce){.galeria.tira>li{transition:none}}
+/* Visor: ampliar capturas */
+.ampliable{cursor:zoom-in}
+.ampliable:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+.visor{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}
+.visor::backdrop{background:rgba(10,10,11,.9)}
+.visor-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:clamp(12px,2vw,28px);gap:12px;color:#fff}
+.visor-top{display:flex;justify-content:flex-end}
+.visor-fig{margin:0;display:grid;place-items:center;min-height:0}
+.visor-fig img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.visor-pie{display:flex;align-items:center;justify-content:center;gap:16px;font:500 .78rem/1.5 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.visor button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);border-radius:4px;background:rgba(0,0,0,.3);color:#fff;cursor:pointer}
+.visor button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.visor button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.visor-txt{max-width:60ch;text-align:center}
+/* Avisos de ntfy como burbujas de chat */
+.chat-wrap{margin-top:clamp(48px,6vw,88px)}
+.chat-wrap .lab{display:block;margin-bottom:6px}
+.chat-wrap .chat-intro{color:var(--text-2);max-width:56ch}
+.chat{list-style:none;padding:0;margin:clamp(24px,3vw,40px) auto 0;max-width:760px;display:grid;gap:clamp(14px,1.8vw,22px)}
+.chat li{--c:#27D6CC;display:flex;gap:12px;align-items:flex-end;max-width:min(88%,560px);justify-self:start}
+.chat li:nth-child(even){flex-direction:row-reverse;justify-self:end}
+.chat .av{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;line-height:1;background:var(--bg);border:2px solid var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.chat .bur{position:relative;padding:14px 18px 15px;border-radius:20px 20px 20px 6px;background:var(--bg);border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(0,0,0,.45)}
+.sec.alt .chat .bur{background:var(--bg)}
+.chat li:nth-child(even) .bur{--inv-muted:color-mix(in srgb,var(--bg) 62%,var(--text));border-radius:20px 20px 6px 20px;background:var(--text);color:var(--bg);border-color:var(--text)}
+.chat .quien{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:4px}
+.chat .quien b{font-weight:600;font-size:.98rem}
+.chat .quien span{font:500 .68rem/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chat li:nth-child(even) .quien span{color:var(--inv-muted)}
+.chat .quien time{margin-left:auto;font:400 .7rem/1.4 var(--font-mono);color:var(--muted)}
+.chat li:nth-child(even) .quien time{color:var(--inv-muted)}
+.chat p{font-size:.98rem;line-height:1.55}
+.chat .dani{--c:#F2A541}.chat .rober{--c:#27D6CC}.chat .marta{--c:#E5484D}
+/* Aparecen una a una al llegar */
+.js .chat li:not(.visto){opacity:0;transform:translateY(18px) scale(.92)}
+.js .chat li{transition:opacity .45s ease,transform .55s cubic-bezier(.34,1.56,.64,1)}
+.js .chat li:nth-child(odd){transform-origin:left bottom}
+.js .chat li:nth-child(even){transform-origin:right bottom}
+@media (max-width:620px){.chat li{max-width:94%}.chat .av{width:36px;height:36px;font-size:1.05rem}}
+@media (prefers-reduced-motion:reduce){.js .chat li:not(.visto){opacity:1;transform:none}.js .chat li{transition:none}}
+
+/* Volver arriba: aparece tras bajar dos pantallas */
+.to-top{position:fixed;right:clamp(16px,2.4vw,40px);bottom:clamp(16px,2.4vw,40px);z-index:35;display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--text);border-radius:var(--r-sm,2px);background:var(--bg);color:var(--text);text-decoration:none;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s ease,translate .3s ease,visibility 0s .3s,background-color .25s,color .25s}
+.to-top.is-on{opacity:1;visibility:visible;translate:none;transition:opacity .3s ease,translate .3s ease,visibility 0s,background-color .25s,color .25s}
+.to-top:hover{background:var(--text);color:var(--bg)}
+.to-top:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
+@media (prefers-reduced-motion: reduce){.to-top,.to-top.is-on{transition:none;translate:none}}
+@media print{.to-top{display:none}}
+/* Evolución: gráficos del 7 al 16 de diciembre */
+.evo{--ev-ag:#257DE0;--ev-re:#8A8A8A;margin-top:clamp(56px,7vw,96px)}
+:root[data-theme="dark"] .evo{--ev-ag:#338CED;--ev-re:#6B6B6B}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) .evo{--ev-ag:#338CED;--ev-re:#6B6B6B}}
+.evo-h{font-size:clamp(1.7rem,3vw,2.4rem);margin-top:14px}
+.evo-intro{color:var(--text-2);max-width:62ch;margin-top:14px;line-height:1.6}
+.evo-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,2.5vw,40px);margin-top:clamp(28px,4vw,44px)}
+.evo-kpis div{padding-top:16px;border-top:1px solid var(--line-strong)}
+.evo-kpis small{display:block;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.evo-kpis b{display:block;font:400 clamp(2.8rem,5.5vw,4.6rem)/1 var(--font-display);letter-spacing:-.015em;margin-top:10px;font-variant-numeric:tabular-nums}
+.evo-kpis span{display:block;color:var(--muted);font-size:.92rem;margin-top:10px}
+.evo-grafs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,32px);margin-top:clamp(32px,4.5vw,56px)}
+.evo-graf{margin:0;padding:clamp(16px,2vw,24px);border:1px solid var(--line);border-radius:var(--r-md);position:relative;min-width:0}
+.evo-graf.ancho{grid-column:1/-1}
+.evo-graf figcaption b{display:block;font-weight:600;font-size:1rem}
+.evo-graf figcaption span{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
+.evo-ley{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;font-size:.84rem;color:var(--text-2)}
+.evo-ley li{display:flex;align-items:center;gap:8px}
+.evo-ley i{width:10px;height:10px;border-radius:2px;background:var(--ev-ag)}
+.evo-ley i.re{background:var(--ev-re)}
+.evo-svg{position:relative;margin-top:12px;height:clamp(220px,24vw,300px)}
+.evo-graf.ancho .evo-svg{height:clamp(240px,26vw,340px)}
+.evo-svg svg{display:block;width:100%;height:100%;overflow:visible;touch-action:pan-y}
+.evo-svg text{font:500 11px/1 var(--font-mono);fill:var(--muted)}
+.evo-svg .et{font:600 12px/1 var(--font-body);fill:var(--text)}
+.evo-svg .grid{stroke:var(--line);stroke-width:1}
+.evo-svg .base{stroke:var(--line-control);stroke-width:1}
+.evo-svg .marca{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}
+.evo-svg .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.evo-svg .ln.tot{stroke:var(--text)}
+.evo-svg .ln.ag{stroke:var(--ev-ag)}
+.evo-svg .ln.re{stroke:var(--ev-re)}
+.evo-svg .area{fill:var(--ev-re);opacity:.16}
+.evo-svg .b-ag{fill:var(--ev-ag)}
+.evo-svg .b-re{fill:var(--ev-re)}
+.evo-svg .cruz{stroke:var(--text);stroke-width:1;opacity:.5}
+.evo-svg .pt{stroke:var(--bg);stroke-width:2}
+.evo-svg .hov{opacity:0;transition:opacity .15s}
+.evo-svg.con-hover .hov{opacity:1}
+.evo-svg .bar.apagada{opacity:.45}
+.evo-tip{position:absolute;z-index:2;pointer-events:none;background:var(--text);color:var(--bg);border-radius:var(--r-md);padding:8px 10px;font-size:.8rem;line-height:1.45;white-space:nowrap;opacity:0;transform:translate(-50%,-100%);transition:opacity .15s}
+.evo-tip.on{opacity:1}
+.evo-tip b{display:block;font-weight:600}
+.evo-tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
+.evo-tabla{margin-top:24px}
+.evo-tabla summary{cursor:pointer;font-weight:600;font-size:.92rem;width:max-content;max-width:100%}
+.evo-tabla summary:hover{text-decoration:underline;text-underline-offset:3px}
+.evo-tabla-in{overflow-x:auto;margin-top:14px}
+.evo-tabla table{border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums;min-width:100%}
+.evo-tabla th,.evo-tabla td{padding:6px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.evo-tabla th:first-child,.evo-tabla td:first-child{text-align:left}
+.evo-tabla thead th{font-weight:600;color:var(--muted)}
+.evo .note{margin-top:20px}
+/* Animación al aparecer */
+.js .evo-svg .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease)}
+.js .evo-svg .area,.js .evo-svg .lbl{opacity:0;transition:opacity .6s 1.1s}
+.js .evo-svg .bar{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s var(--ease) calc(var(--i,0) * 70ms),opacity .2s}
+.js .evo-svg.visto .ln{stroke-dashoffset:0}
+.js .evo-svg.visto .area{opacity:.16}
+.js .evo-svg.visto .lbl{opacity:1}
+.js .evo-svg.visto .bar{transform:none}
+@media (max-width:900px){.evo-grafs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.evo-kpis{grid-template-columns:minmax(0,1fr);row-gap:24px}.evo-svg text{font-size:10px}}
+@media (prefers-reduced-motion: reduce){.js .evo-svg .ln,.js .evo-svg .area,.js .evo-svg .lbl,.js .evo-svg .bar{transition:none}}
 </style>
 </head>
 <body>
@@ -459,46 +683,99 @@ body{max-width:1600px;margin-inline:auto}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="af-mark" viewBox="0 0 72 52"><text x="36" y="38" text-anchor="middle" font-family="Gloock,Georgia,serif" font-size="40" fill="currentColor">AF</text><path d="M7 46.5H65" stroke="currentColor" stroke-width="1.2" fill="none"/></symbol></defs></svg>
 
 <nav class="top" aria-label="Principal"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Alba Fernández, inicio"><svg viewBox="0 0 72 52" aria-hidden="true" focusable="false"><use href="#af-mark"/></svg><span>Alba Fernández</span></a>
-  <a class="back" href="index.html">← Volver al portfolio</a>
+  <a class="brand" href="index.html" aria-label="Alba Fernández, inicio"><span class="af-sig" data-af><span class="sr-only">Creative AF.</span><span class="af-words" aria-hidden="true"><span class="af-w is-on"><span class="af-adj">Creative</span></span><span class="af-w"><span class="af-adj">Curious</span></span><span class="af-w"><span class="af-adj">Inventive</span></span><span class="af-w"><span class="af-adj">Nerdy</span></span><span class="af-w"><span class="af-adj">Hands-on</span></span><span class="af-w"><span class="af-adj">Thoughtful</span></span><span class="af-w"><span class="af-adj">Resourceful</span></span><span class="af-w"><span class="af-adj">Restless</span></span></span><span class="af-af" aria-hidden="true">AF.</span></span></a>
+  <div class="links">
+    <a href="index.html#contenido">Inicio</a>
+    <div class="nav-dd">
+      <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-proyectos" data-section="proyectos">Proyectos<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
+      <ul class="nav-dd-menu" id="nav-proyectos" hidden>
+        <li><a href="belladonna.html"><span class="nav-dd-name">Belladonna Society</span><span class="nav-dd-sub">Web pensada para el móvil</span></a></li>
+        <li><a href="sandow.html"><span class="nav-dd-name">Sandow</span><span class="nav-dd-sub">App Android</span></a></li>
+        <li><a href="zephyra.html"><span class="nav-dd-name">Zephyra</span><span class="nav-dd-sub">Plataforma web</span></a></li>
+        <li><a href="index.html#molorramo"><span class="nav-dd-name">Molorramo</span><span class="nav-dd-sub">Rediseño web</span></a></li>
+        <li><a href="oficina.html" aria-current="page"><span class="nav-dd-name">La oficina</span><span class="nav-dd-sub">Mi equipo de agentes</span></a></li>
+        <li class="nav-dd-all"><a href="index.html#proyectos">Ver todos en la portada</a></li>
+      </ul>
+    </div>
+    <a href="oficina.html" aria-current="page">La oficina</a>
+    <a href="index.html#trayectoria">Experiencia</a>
+    <a href="index.html#sobre-mi">Sobre mí</a>
+    <a href="index.html#contacto">Contacto</a>
+  </div>
   <button class="theme-btn" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" data-dark="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
 </div></nav>
 
 <main id="contenido" tabindex="-1">
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div>
     <p class="p-num">Rousen &amp; Co. · Mi equipo de agentes</p>
     <h1 class="display">La oficina</h1>
     <p class="tagline">Son mis agentes. Cada uno lleva una parte de mis proyectos, y entre todos cuidan lo que hago mientras yo sigo diseñando.</p>
     <p style="max-width:60ch;margin-top:24px;color:var(--muted)">Me empezaron a salir vídeos en TikTok de desarrolladores que habían montado su oficina virtual. Me pareció una idea genial para gestionar mis proyectos, así que hice la mía.</p>
+    </div>
+    <figure class="escena">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="img/oficina-escena.png">
+        <img src="img/oficina-escena.webp" alt="Escena en pixel art de la zona de descanso de la oficina: Carmen, Lucía y Leo saludan con la mano sobre la alfombra, delante de la máquina de snacks, la pecera y las recreativas; Lucía dice «¡Hola!» y Bit, el gato, lleva un corazón" width="240" height="112" decoding="async">
+      </picture>
+      <figcaption>Carmen, Lucía y Leo saludan</figcaption>
+    </figure>
   </div>
 </header>
 
 <section class="sec" aria-labelledby="h-estrellas">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">01</span> Departamentos</p>
-    <h2 class="display" id="h-estrellas">Cada uno con su parte</h2>
+    <div class="sec-top"><img class="px" src="img/pixel/carmen.png" alt="" width="16" height="16"><p class="eyebrow rule"><span class="sec-n">§ 1</span>Departamentos</p><h2 class="display" id="h-estrellas">Cada uno con su parte</h2></div>
     <ul class="stars">
-      <li><i class="dot" aria-hidden="true"></i><div><strong>Dirección</strong><span>Organiza el día y me cuenta cómo va todo.</span></div></li>
-      <li><i class="dot" aria-hidden="true"></i><div><strong>Vigilancia</strong><span>Mira que las webs estén arriba y que no aparezcan errores raros.</span></div></li>
-      <li><i class="dot" aria-hidden="true"></i><div><strong>Seguridad</strong><span>Cuida las claves y los datos de la gente, que es lo que más me preocupa.</span></div></li>
-      <li><i class="dot" aria-hidden="true"></i><div><strong>Accesibilidad</strong><span>Se asegura de que todo se pueda leer y usar, también con poca vista o con lector de pantalla.</span></div></li>
-      <li><i class="dot" aria-hidden="true"></i><div><strong>UX y diseño</strong><span>Mira que todo respire y que no haya clics de más.</span></div></li>
-      <li><i class="dot" aria-hidden="true"></i><div><strong>Calidad</strong><span>Pone pruebas para que nada se rompa sin que nos enteremos.</span></div></li>
-      <li><i class="dot" aria-hidden="true"></i><div><strong>Ingeniería</strong><span>Hace los arreglos y las mejoras que aprobamos.</span></div></li>
-      <li><i class="dot" aria-hidden="true"></i><div><strong>Panel de revisión</strong><span>Lee cada cambio antes de que llegue a la gente.</span></div></li>
-      <li><i class="dot" aria-hidden="true"></i><div><strong>Release</strong><span>Publica las webs y las actualizaciones de las apps.</span></div></li>
-      <li><i class="dot" aria-hidden="true"></i><div><strong>Innovación</strong><span>Me trae una idea nueva cada semana, y decido yo.</span></div></li>
-      <li><i class="dot" aria-hidden="true"></i><div><strong>Marca y comunicación</strong><span>Cuida cómo suenan los nombres y cómo contamos los proyectos.</span></div></li>
+      <li><i class="dot" aria-hidden="true"></i><div><strong>Dirección</strong><span>Organiza el día.</span></div></li>
+      <li><i class="dot" aria-hidden="true"></i><div><strong>Vigilancia</strong><span>Mira que todo esté arriba.</span></div></li>
+      <li><i class="dot" aria-hidden="true"></i><div><strong>Seguridad</strong><span>Cuida claves y datos.</span></div></li>
+      <li><i class="dot" aria-hidden="true"></i><div><strong>Accesibilidad</strong><span>Que todo se pueda leer y usar.</span></div></li>
+      <li><i class="dot" aria-hidden="true"></i><div><strong>UX y diseño</strong><span>Que respire y no sobren clics.</span></div></li>
+      <li><i class="dot" aria-hidden="true"></i><div><strong>Calidad</strong><span>Pruebas para que nada se rompa.</span></div></li>
+      <li><i class="dot" aria-hidden="true"></i><div><strong>Ingeniería</strong><span>Hace los arreglos.</span></div></li>
+      <li><i class="dot" aria-hidden="true"></i><div><strong>Panel de revisión</strong><span>Lee cada cambio antes de publicarlo.</span></div></li>
+      <li><i class="dot" aria-hidden="true"></i><div><strong>Release</strong><span>Publica webs y apps.</span></div></li>
+      <li><i class="dot" aria-hidden="true"></i><div><strong>Innovación</strong><span>Trae ideas cada lunes.</span></div></li>
+      <li><i class="dot" aria-hidden="true"></i><div><strong>Marca y comunicación</strong><span>Cuida cómo suena todo.</span></div></li>
     </ul>
+  </div>
+</section>
+
+<section class="sec" id="capturas" aria-labelledby="h-capturas">
+  <div class="wrap">
+    <div class="sec-top"><img class="px" src="img/pixel/monitor.png" alt="" width="16" height="16"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Pantallas</p><h2 class="display" id="h-capturas">Así se ve</h2></div>
+    <div class="prose">
+      <p>En el ordenador veo la oficina entera: dónde está cada agente, cuánta cuota queda y qué se ha fusionado hoy. Los informes me llegan al móvil como avisos de ntfy, firmados por cada agente con su departamento.</p>
+    </div>
+    <ul class="galeria solo" aria-label="La oficina en vivo">
+      <li style="--a:1.778"><figure><div class="dev dev-pc"><div class="en-vivo-marco"><video src="img/oficina-en-vivo.mp4" poster="img/oficina-en-vivo-poster.webp" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de la oficina en vivo: recorro las salas con los botones del mapa, sigo a Bit por los puestos y los agentes se mueven, comen en el comedor del castillo y descansan en el sofá"></video><button type="button" class="en-vivo-btn" aria-pressed="false" aria-label="Pausar el vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 5l12 7-12 7z"/></svg></button></div></div><figcaption>En el ordenador · Mi oficina</figcaption></figure></li>
+    </ul>
+    <ul class="zooms" aria-label="La oficina de cerca">
+      <li><figure><img src="img/oficina-zoom-descanso.webp" alt="Zona de descanso de la oficina en pixel art: Leo y Dani en el sofá, Lucía y Pablo jugando a las recreativas, Bit el gato con un corazón, la pecera y las máquinas de snacks" width="1016" height="917" loading="lazy" decoding="async"><figcaption>De cerca · Zona de descanso</figcaption></figure></li>
+      <li><figure><img src="img/oficina-zoom-banos.webp" alt="Pasillo de los baños y la pared del comedor del castillo; Sergio cuenta en un bocadillo que la web de Belladonna ya funciona con la versión nueva de Expo, comprobada en producción" width="1019" height="918" loading="lazy" decoding="async"><figcaption>De cerca · Baños y pasillo</figcaption></figure></li>
+      <li><figure><img src="img/oficina-zoom-servidores.webp" alt="Sala de servidores con hileras de racks y el comedor del castillo con chimenea y mesa larga; Bit duerme la siesta al sol junto a la cristalera" width="1022" height="925" loading="lazy" decoding="async"><figcaption>De cerca · Servidores y comedor</figcaption></figure></li>
+    </ul>
+    <div class="chat-wrap">
+      <p class="lab">Una tarde en el móvil</p>
+      <p class="chat-intro">Así me escribieron el 16 de diciembre, en sus palabras.</p>
+      <ol class="chat" aria-label="Avisos de ntfy del 16 de diciembre">
+        <li class="dani"><span class="av" aria-hidden="true">🛠️</span><div class="bur"><p class="quien"><b>Dani</b><span>Ingeniería</span><time datetime="2026-12-16T15:57">15:57</time></p><p>Dos apañados en Sandow (#83 y #84). El tercero, el de la pantalla de bloqueo (#85), ha tenido miga: le faltan dos remates.</p></div></li>
+        <li class="rober"><span class="av" aria-hidden="true">👀</span><div class="bur"><p class="quien"><b>Rober</b><span>Vigilancia</span><time datetime="2026-12-16T15:57">15:57</time></p><p>En mi ronda he visto las tres webs arriba y ni un error en producción. He puesto a Marta a auditar Sandow: 3 hallazgos, 2 ya fusionados. Sin novedad en el resto del frente.</p></div></li>
+        <li class="marta"><span class="av" aria-hidden="true">🔒</span><div class="bur"><p class="quien"><b>Marta</b><span>Seguridad</span><time datetime="2026-12-16T16:18">16:18</time></p><p>Hecho. En Sandow, el bloqueo con huella tapa también las ventanas emergentes, y la pantalla de bloqueo se puede desplazar con letra grande (#85). Ahora sí.</p></div></li>
+        <li class="rober"><span class="av" aria-hidden="true">👀</span><div class="bur"><p class="quien"><b>Rober</b><span>Vigilancia</span><time datetime="2026-12-16T16:18">16:18</time></p><p>Sin novedad en el frente: webs arriba y sin errores. He movilizado a Dani para terminar lo que le faltaba a Sandow #85 y ya está fusionado. La cola queda vacía salvo lo que espera al próximo APK.</p></div></li>
+        <li class="rober"><span class="av" aria-hidden="true">👀</span><div class="bur"><p class="quien"><b>Rober</b><span>Vigilancia</span><time datetime="2026-12-16T18:17">18:17</time></p><p>En mi ronda he visto las tres webs arriba y ningún error en producción. Con la cola vacía, Inés encontró una mejora para Zephyra, Dani la montó y ya está fusionada. Sin novedad en el frente.</p></div></li>
+        <li class="dani"><span class="av" aria-hidden="true">🛠️</span><div class="bur"><p class="quien"><b>Dani</b><span>Ingeniería</span><time datetime="2026-12-16T18:17">18:17</time></p><p>¡Listo! En Zephyra, si tu plan tiene comidas distintas para los días de descanso, ya puedes verlas en la app con un toque (#89). Idea de Inés, apañada y revisada.</p></div></li>
+      </ol>
+    </div>
   </div>
 </section>
 
 <section class="sec alt" aria-labelledby="h-orbitas">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">02</span> Órbitas</p>
-    <h2 class="display" id="h-orbitas">Lo que tengo entre manos</h2>
+    <div class="sec-top"><img class="px" src="img/pixel/planta.png" alt="" width="16" height="16"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Órbitas</p><h2 class="display" id="h-orbitas">Lo que tengo entre manos</h2></div>
     <div class="orbit">
       <a href="belladonna.html"><b>Belladonna Society</b><small>Mi web para sociedades de lectura. Cuento cómo la hice →</small></a>
       <a href="sandow.html"><b>Sandow</b><small>Una app para seguir el progreso sin juzgar. Cómo la pensé →</small></a>
@@ -510,8 +787,7 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec" aria-labelledby="h-hoy">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">03</span> Instantánea</p>
-    <h2 class="display" id="h-hoy">Así estaba la oficina el 7 de diciembre</h2>
+    <div class="sec-top"><img class="px" src="img/pixel/reloj.png" alt="" width="16" height="16"><p class="eyebrow rule"><span class="sec-n">§ 4</span>Instantánea</p><h2 class="display" id="h-hoy">Así estaba la oficina el 7 de diciembre</h2></div>
     <div class="orbit">
       <div><b>88</b><small>cambios fusionados en total</small></div>
       <div><b>43</b><small>fusiones en la última semana contada</small></div>
@@ -527,61 +803,73 @@ body{max-width:1600px;margin-inline:auto}
       <li>Zephyra: el aviso indica qué alimentos no tienen cantidad.</li>
     </ul>
     <p class="note" style="margin-top:24px">Instantánea del 7 de diciembre a las 11:20 UTC. No incluye cuota, incidentes ni avisos internos.</p>
+    <div class="evo" id="evolucion">
+      <p class="eyebrow rule">Del 7 al 16 de diciembre</p>
+      <h3 class="evo-h display">Nueve días después</h3>
+      <p class="evo-intro">Comparo aquella instantánea con lo que ha pasado desde entonces. Cuento lo que se ha fusionado en Belladonna, Sandow, Zephyra y esta web desde que abrió la oficina, el 30 de noviembre.</p>
+      <div class="evo-kpis">
+        <div><small>Cambios fusionados</small><b data-n="249">249</b><span>89 el 7 de diciembre</span></div>
+        <div><small>Cambios de los agentes</small><b data-n="87">87</b><span>53 el 7 de diciembre</span></div>
+        <div><small>Hallazgos de las auditorías</small><b data-n="99">99</b><span>58 el 7 de diciembre · 96 ya resueltos</span></div>
+      </div>
+      <div class="evo-grafs">
+        <figure class="evo-graf ancho">
+          <figcaption><b>Cambios fusionados, acumulados</b><span>Del 30 de noviembre al 16 de diciembre</span></figcaption>
+          <div class="evo-svg" data-graf="acum" role="img" aria-label="Gráfico de líneas: los cambios fusionados pasan de 89 el 7 de diciembre a 249 el 16; los de los agentes, de 53 a 87"></div>
+        </figure>
+        <figure class="evo-graf">
+          <figcaption><b>Cambios fusionados cada día</b><span>Del 7 al 16 de diciembre</span></figcaption>
+          <ul class="evo-ley"><li><i class="ag"></i>De los agentes</li><li><i class="re"></i>Míos y actualizaciones automáticas</li></ul>
+          <div class="evo-svg" data-graf="dia" role="img" aria-label="Gráfico de barras apiladas: cambios fusionados cada día del 7 al 16 de diciembre; el día con más fue el 16, con 47"></div>
+        </figure>
+        <figure class="evo-graf">
+          <figcaption><b>Hallazgos de las auditorías</b><span>Detectados y resueltos, acumulados</span></figcaption>
+          <div class="evo-svg" data-graf="hall" role="img" aria-label="Gráfico de líneas: los hallazgos detectados pasan de 58 el 7 de diciembre a 99 el 16, y los resueltos de 56 a 96"></div>
+        </figure>
+      </div>
+      <details class="evo-tabla">
+        <summary>Ver los datos día a día</summary>
+        <div class="evo-tabla-in"></div>
+      </details>
+      <p class="note">Datos de GitHub a 16 de diciembre a las 19:45, contados por día en hora de España. «De los agentes» son los cambios que la oficina apunta en su registro; el resto son míos o actualizaciones automáticas de dependencias. Hallazgos: tareas que abren Seguridad, Accesibilidad, UX, Calidad y Marca en sus auditorías.</p>
+    </div>
   </div>
 </section>
 
 <section class="sec alt" aria-labelledby="h-como">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">04</span> Cómo trabajan</p>
-    <h2 class="display" id="h-como">Cada cambio pasa por las mismas etapas</h2>
+    <div class="sec-top"><img class="px" src="img/pixel/cafe.png" alt="" width="16" height="16"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Cómo trabajan</p><h2 class="display" id="h-como">Cada cambio pasa por las mismas etapas</h2></div>
     <ol class="linea-tiempo">
-      <li><b>Vigilan</b><span>Revisan que las webs funcionen y que no aparezcan errores. Cada problema se apunta aparte.</span></li>
-      <li><b>Programan</b><span>Lo que se puede arreglar sin cambiar cómo funciona se prepara aparte y se propone como cambio.</span></li>
-      <li><b>Revisa el panel</b><span>Lo leen con cuatro fichas: seguridad, accesibilidad, diseño y calidad. Cada una responde OK o FALLO.</span></li>
-      <li><b>Publican</b><span>Si las pruebas automáticas pasan y el panel aprueba, el cambio entra en la web. Si no, se anota qué falta.</span></li>
-      <li><b>Informan</b><span>Cuentan qué cambió, qué queda y qué tiene que decidir Alba.</span></li>
+      <li><b>Vigilan</b><span>Webs arriba y sin errores.</span></li>
+      <li><b>Programan</b><span>Cada arreglo, en su propia copia.</span></li>
+      <li><b>Revisa el panel</b><span>Seguridad, accesibilidad, diseño y calidad. Nadie revisa lo suyo.</span></li>
+      <li><b>Publican</b><span>Solo si las pruebas pasan y el panel aprueba.</span></li>
+      <li><b>Informan</b><span>Qué cambió y qué me toca decidir.</span></li>
     </ol>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="h-niveles">
-  <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">05</span> Qué deciden solos</p>
-    <h2 class="display" id="h-niveles">Cada decisión tiene un dueño</h2>
-    <ul class="niveles-grid">
-      <li class="a"><span class="letra" aria-hidden="true">A</span><b>Automático</b><span>Arreglar lo que se rompe, actualizar piezas de software con fallos de seguridad, añadir pruebas y ajustar contraste, etiquetas o textos sin cambiar cómo funciona.</span></li>
-      <li class="b"><span class="letra" aria-hidden="true">B</span><b>Decide Carmen (Dirección)</b><span>Propuestas nuevas, cambios de versión grandes, cambios pequeños de comportamiento y cerrar cambios parados.</span></li>
-      <li class="c"><span class="letra" aria-hidden="true">C</span><b>Lo hace Alba a mano</b><span>Publicar en tiendas, migraciones que borran datos, crear cuentas o claves de acceso.</span></li>
-      <li class="d"><span class="letra" aria-hidden="true">D</span><b>Nunca</b><span>Credenciales, pagos o cambios en las políticas de privacidad.</span></li>
+    <p class="eyebrow" style="margin-top:clamp(40px,5vw,64px)">Quién decide</p>
+    <ul class="niveles-grid" style="margin-top:16px">
+      <li class="a"><span class="letra" aria-hidden="true">A</span><b>Ellos solos</b><span>Arreglos, pruebas y ajustes que no cambian cómo funciona nada.</span></li>
+      <li class="b"><span class="letra" aria-hidden="true">B</span><b>Carmen</b><span>Ideas nuevas y cambios de comportamiento.</span></li>
+      <li class="c"><span class="letra" aria-hidden="true">C</span><b>Yo</b><span>Tiendas, borrar datos, cuentas y claves.</span></li>
+      <li class="d"><span class="letra" aria-hidden="true">D</span><b>Nunca</b><span>Credenciales, pagos y privacidad.</span></li>
     </ul>
   </div>
 </section>
 
-<section class="sec alt" aria-labelledby="h-prs">
+<section class="sec" id="dia-a-dia" aria-labelledby="h-dia">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">06</span> Cómo dejan los cambios</p>
-    <h2 class="display" id="h-prs">Cada cambio se puede leer sin contexto</h2>
-    <ol class="cambio-pasos" aria-label="Recorrido de un cambio">
-      <li>Copia propia</li>
-      <li>Pruebas automáticas</li>
-      <li>Panel</li>
-      <li>En la web</li>
-    </ol>
-    <ul class="principios" style="margin-top:32px">
-      <li>Sale de una copia propia y solo toca lo que dice su tarea. Como mucho tres cambios abiertos a la vez, y nunca sobre los mismos archivos.</li>
-      <li>Nadie revisa su propio cambio: quien lo programa nunca lo revisa.</li>
-      <li>Explica qué cambia, qué comprobaron las pruebas automáticas y qué dijo el panel. Va firmado como «Revisión de Rousen &amp; Co.».</li>
-      <li>Si el panel no aprueba, se queda anotado con lo que falta.</li>
-      <li>Los cambios de Alba los revisa el panel y los comenta, pero no los publica.</li>
-      <li>Cuando se publica o se cierra, su copia se borra y su tarea se marca como hecha.</li>
+    <div class="sec-top"><img class="px" src="img/pixel/campana.png" alt="" width="16" height="16"><p class="eyebrow rule"><span class="sec-n">§ 6</span>El día a día</p><h2 class="display" id="h-dia">Cuándo trabajan y cómo me entero</h2></div>
+    <ul class="feats">
+      <li><b>Cuándo trabajan</b><p>Cada hora miran cuánta cuota de IA queda. De día van con freno para dejarme margen; de noche aprovechan casi todo.</p></li>
+      <li><b>De dónde salen las ideas</b><p>Cada día un departamento revisa un proyecto, y los lunes Inés propone mejoras. Lo que encuentran va a un tablero en GitHub.</p></li>
+      <li><b>Cómo me entero</b><p>Por avisos en el móvil, como los de arriba, y si contesto me responde quien toca.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="h-reglas">
+<section class="sec alt" aria-labelledby="h-reglas">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">07</span> Cómo brilla</p>
-    <h2 class="display" id="h-reglas">Tres cosas que no negocio</h2>
+    <div class="sec-top"><img class="px" src="img/pixel/trofeo.png" alt="" width="16" height="16"><p class="eyebrow rule"><span class="sec-n">§ 7</span>Cómo brilla</p><h2 class="display" id="h-reglas">Tres cosas que no negocio</h2></div>
     <ul class="principios">
       <li>Nada llega a la gente sin que alguien lo haya mirado antes.</li>
       <li>Si algo no está claro, se pregunta. No se decide solo.</li>
@@ -595,7 +883,7 @@ body{max-width:1600px;margin-inline:auto}
 <div class="contact-wrap">
   <section class="contact" id="contacto" aria-labelledby="h-contacto">
     <div class="wrap">
-      <h2 class="display" id="h-contacto">¿Hablamos?</h2>
+      <h2 class="display" id="h-contacto">¿Hablamos? <img class="px-bit" src="img/pixel/bit.png" alt="" width="16" height="16"></h2>
       <p class="lede">Si te pica la curiosidad por cómo se organiza un equipo así, escríbeme. Me encanta contarlo con calma.</p>
       <div class="contact-cta">
         <a class="btn" href="mailto:ffernandezalba@gmail.com">Escríbeme un email</a>
@@ -623,11 +911,143 @@ body{max-width:1600px;margin-inline:auto}
 </div>
 
 <script>
+window.AF_D={"title": ["La oficina · Alba Fernández", "The office · Alba Fernández"], "text": {"Rousen & Co. · Mi equipo de agentes": "Rousen & Co. · My team of agents", "La oficina": "The office", "Son mis agentes. Cada uno lleva una parte de mis proyectos, y entre todos cuidan lo que hago mientras yo sigo diseñando.": "These are my agents. Each one looks after part of my projects, and together they take care of what I build while I keep designing.", "Me empezaron a salir vídeos en TikTok de desarrolladores que habían montado su oficina virtual. Me pareció una idea genial para gestionar mis proyectos, así que hice la mía.": "TikTok started showing me videos of developers who had set up their own virtual office. I thought it was a great way to manage my projects, so I built mine.", "Carmen, Lucía y Leo saludan": "Carmen, Lucía and Leo say hi", "Departamentos": "Departments", "Cada uno con su parte": "Each with their own part", "Dirección": "Management", "Vigilancia": "Monitoring", "Seguridad": "Security", "Accesibilidad": "Accessibility", "UX y diseño": "UX & design", "Calidad": "Quality", "Ingeniería": "Engineering", "Panel de revisión": "Review panel", "Release": "Release", "Innovación": "Innovation", "Marca y comunicación": "Brand & communication", "En el ordenador veo la oficina entera: dónde está cada agente, cuánta cuota queda y qué se ha fusionado hoy. Los informes me llegan al móvil como avisos de ntfy, firmados por cada agente con su departamento.": "On my computer I see the whole office: where each agent is, how much quota is left and what has been merged today. Reports reach my phone as ntfy notifications, signed by each agent with their department.", "En el ordenador · Mi oficina": "On the computer · My office", "De cerca · Zona de descanso": "Up close · Break area", "De cerca · Baños y pasillo": "Up close · Restrooms and hallway", "De cerca · Servidores y comedor": "Up close · Servers and dining hall", "Una tarde en el móvil": "An afternoon on my phone", "Así me escribieron el 16 de diciembre, en sus palabras.": "This is what they wrote to me on December 16, in their own words.", "Dos apañados en Sandow (#83 y #84). El tercero, el de la pantalla de bloqueo (#85), ha tenido miga: le faltan dos remates.": "Two sorted in Sandow (#83 and #84). The third one, the lock screen (#85), was a tough one: it still needs two finishing touches.", "En mi ronda he visto las tres webs arriba y ni un error en producción. He puesto a Marta a auditar Sandow: 3 hallazgos, 2 ya fusionados. Sin novedad en el resto del frente.": "On my round I saw all three websites up and not a single error in production. I put Marta on auditing Sandow: 3 findings, 2 already merged. All quiet on the rest of the front.", "Hecho. En Sandow, el bloqueo con huella tapa también las ventanas emergentes, y la pantalla de bloqueo se puede desplazar con letra grande (#85). Ahora sí.": "Done. In Sandow, the fingerprint lock now also covers pop-ups, and the lock screen scrolls with large text (#85). Now it’s right.", "Sin novedad en el frente: webs arriba y sin errores. He movilizado a Dani para terminar lo que le faltaba a Sandow #85 y ya está fusionado. La cola queda vacía salvo lo que espera al próximo APK.": "All quiet on the front: websites up and no errors. I sent Dani to finish what was left on Sandow #85 and it’s already merged. The queue is empty except for what’s waiting for the next APK.", "En mi ronda he visto las tres webs arriba y ningún error en producción. Con la cola vacía, Inés encontró una mejora para Zephyra, Dani la montó y ya está fusionada. Sin novedad en el frente.": "On my round I saw all three websites up and no errors in production. With the queue empty, Inés found an improvement for Zephyra, Dani built it and it’s already merged. All quiet on the front.", "¡Listo! En Zephyra, si tu plan tiene comidas distintas para los días de descanso, ya puedes verlas en la app con un toque (#89). Idea de Inés, apañada y revisada.": "Done! In Zephyra, if your plan has different meals for rest days, you can now see them in the app with one tap (#89). Inés’s idea, built and reviewed.", "Órbitas": "Orbits", "Lo que tengo entre manos": "What I’m working on", "Mi web para sociedades de lectura. Cuento cómo la hice →": "My website for reading societies. How I made it →", "Una app para seguir el progreso sin juzgar. Cómo la pensé →": "An app to track progress without judgment. How I thought it through →", "Otro proyecto que cuidan en silencio.": "Another project they quietly look after.", "Esta web": "This website", "Mi portfolio. Esta también la vigilan ellos.": "My portfolio. They keep an eye on this one too.", "Instantánea": "Snapshot", "Así estaba la oficina el 7 de diciembre": "The office as it was on December 7", "cambios fusionados en total": "changes merged in total", "fusiones en la última semana contada": "merges in the last week counted", "trabajos en cola": "jobs in the queue", "personas en el equipo": "people on the team", "Últimos cambios publicados": "Latest published changes", "Sandow: las estadísticas del menú ya no fallan cuando hay datos dañados.": "Sandow: menu statistics no longer fail when there is corrupted data.", "Sandow: se corrigió el cálculo de cintura y cadera y el redondeo de los cambios.": "Sandow: fixed the waist and hip calculation and the rounding of changes.", "Sandow: pruebas automáticas para los formatos y las medidas calculadas.": "Sandow: automated tests for formats and calculated measurements.", "Belladonna Society: novedades de diciembre en su página.": "Belladonna Society: December updates on its page.", "Zephyra: el aviso indica qué alimentos no tienen cantidad.": "Zephyra: the warning shows which foods have no quantity.", "Instantánea del 7 de diciembre a las 11:20 UTC. No incluye cuota, incidentes ni avisos internos.": "Snapshot from December 7 at 11:20 UTC. It doesn’t include quota, incidents or internal alerts.", "Cómo trabajan": "How they work", "Cada cambio pasa por las mismas etapas": "Every change goes through the same stages", "Vigilan": "They monitor", "Programan": "They code", "Revisa el panel": "The panel reviews", "Publican": "They publish", "Informan": "They report", "El día a día": "Day to day", "Cuándo trabajan y cómo me entero": "When they work and how I find out", "Cuándo trabajan": "When they work", "Nunca": "Never", "Panel": "Panel", "Cómo brilla": "How it shines", "Tres cosas que no negocio": "Three things I don’t compromise on", "Nada llega a la gente sin que alguien lo haya mirado antes.": "Nothing reaches people without someone looking at it first.", "Si algo no está claro, se pregunta. No se decide solo.": "If something isn’t clear, they ask. They don’t decide alone.", "Las decisiones gordas siempre son mías.": "The big decisions are always mine.", "Si te pica la curiosidad por cómo se organiza un equipo así, escríbeme. Me encanta contarlo con calma.": "If you’re curious about how a team like this is organized, write to me. I love talking about it at length.", "Del 7 al 16 de diciembre": "From December 7 to 16", "Nueve días después": "Nine days later", "Comparo aquella instantánea con lo que ha pasado desde entonces. Cuento lo que se ha fusionado en Belladonna, Sandow, Zephyra y esta web desde que abrió la oficina, el 30 de noviembre.": "I compare that snapshot with what has happened since. I count what has been merged in Belladonna, Sandow, Zephyra and this website since the office opened on November 30.", "Cambios fusionados": "Changes merged", "Cambios de los agentes": "Changes by the agents", "Hallazgos de las auditorías": "Audit findings", "89 el 7 de diciembre": "89 on December 7", "53 el 7 de diciembre": "53 on December 7", "58 el 7 de diciembre · 96 ya resueltos": "58 on December 7 · 96 already resolved", "Cambios fusionados, acumulados": "Changes merged, cumulative", "Del 30 de noviembre al 16 de diciembre": "From November 30 to December 16", "Cambios fusionados cada día": "Changes merged per day", "De los agentes": "By the agents", "Míos y actualizaciones automáticas": "Mine and automatic updates", "Detectados y resueltos, acumulados": "Found and resolved, cumulative", "Ver los datos día a día": "See the day-by-day data", "Datos de GitHub a 16 de diciembre a las 19:45, contados por día en hora de España. «De los agentes» son los cambios que la oficina apunta en su registro; el resto son míos o actualizaciones automáticas de dependencias. Hallazgos: tareas que abren Seguridad, Accesibilidad, UX, Calidad y Marca en sus auditorías.": "GitHub data as of December 16 at 19:45, counted per day in Spanish time. “By the agents” are the changes the office records in its log; the rest are mine or automatic dependency updates. Findings: issues opened by Security, Accessibility, UX, Quality and Brand in their audits.", "Organiza el día.": "Plans the day.", "Mira que todo esté arriba.": "Makes sure everything is up.", "Cuida claves y datos.": "Looks after keys and data.", "Que todo se pueda leer y usar.": "Makes sure everything can be read and used.", "Que respire y no sobren clics.": "Room to breathe, no extra clicks.", "Pruebas para que nada se rompa.": "Tests so nothing breaks.", "Hace los arreglos.": "Makes the fixes.", "Lee cada cambio antes de publicarlo.": "Reads every change before it goes live.", "Publica webs y apps.": "Publishes websites and apps.", "Trae ideas cada lunes.": "Brings ideas every Monday.", "Cuida cómo suena todo.": "Looks after how everything sounds.", "Webs arriba y sin errores.": "Websites up and error-free.", "Cada arreglo, en su propia copia.": "Each fix in its own copy.", "Seguridad, accesibilidad, diseño y calidad. Nadie revisa lo suyo.": "Security, accessibility, design and quality. Nobody reviews their own work.", "Solo si las pruebas pasan y el panel aprueba.": "Only if the tests pass and the panel approves.", "Qué cambió y qué me toca decidir.": "What changed and what I need to decide.", "Quién decide": "Who decides", "Ellos solos": "On their own", "Arreglos, pruebas y ajustes que no cambian cómo funciona nada.": "Fixes, tests and tweaks that don’t change how anything works.", "Carmen": "Carmen", "Ideas nuevas y cambios de comportamiento.": "New ideas and behavior changes.", "Yo": "Me", "Tiendas, borrar datos, cuentas y claves.": "App stores, deleting data, accounts and keys.", "Credenciales, pagos y privacidad.": "Credentials, payments and privacy.", "Cada hora miran cuánta cuota de IA queda. De día van con freno para dejarme margen; de noche aprovechan casi todo.": "Every hour they check how much AI quota is left. By day they hold back to leave me room; at night they use almost all of it.", "De dónde salen las ideas": "Where the ideas come from", "Cada día un departamento revisa un proyecto, y los lunes Inés propone mejoras. Lo que encuentran va a un tablero en GitHub.": "Every day one department reviews a project, and on Mondays Inés suggests improvements. What they find goes on a board in GitHub.", "Cómo me entero": "How I find out", "Por avisos en el móvil, como los de arriba, y si contesto me responde quien toca.": "Through notifications on my phone, like the ones above, and if I reply, whoever it concerns answers."}, "attr": {"content|La oficina: la oficina virtual con la que gestiono mis proyectos. Cada agente tiene su mesa y su trabajo.": "The office: the virtual office I use to manage my projects. Each agent has their own desk and job.", "content|La oficina · Alba Fernández": "The office · Alba Fernández", "content|Mi oficina virtual: agentes que revisan, programan, vigilan y cuentan lo que pasa en mis proyectos.": "My virtual office: agents that review, code, monitor and report on what happens in my projects.", "alt|Escena en pixel art de la zona de descanso de la oficina: Carmen, Lucía y Leo saludan con la mano sobre la alfombra, delante de la máquina de snacks, la pecera y las recreativas; Lucía dice «¡Hola!» y Bit, el gato, lleva un corazón": "Pixel art scene of the office break area: Carmen, Lucía and Leo wave from the rug, in front of the snack machine, the fish tank and the arcade machines; Lucía says “Hi!” and Bit, the cat, carries a heart", "aria-label|La oficina de cerca": "The office up close", "alt|Zona de descanso de la oficina en pixel art: Leo y Dani en el sofá, Lucía y Pablo jugando a las recreativas, Bit el gato con un corazón, la pecera y las máquinas de snacks": "Office break area in pixel art: Leo and Dani on the sofa, Lucía and Pablo playing arcade games, Bit the cat with a heart, the fish tank and the snack machines", "alt|Pasillo de los baños y la pared del comedor del castillo; Sergio cuenta en un bocadillo que la web de Belladonna ya funciona con la versión nueva de Expo, comprobada en producción": "Restroom hallway and the wall of the castle dining hall; in a speech bubble, Sergio says the Belladonna website now runs on the new version of Expo, checked in production", "alt|Sala de servidores con hileras de racks y el comedor del castillo con chimenea y mesa larga; Bit duerme la siesta al sol junto a la cristalera": "Server room with rows of racks and the castle dining hall with a fireplace and long table; Bit naps in the sun by the glass wall", "aria-label|Avisos de ntfy del 16 de diciembre": "ntfy notifications from December 16", "aria-label|Vídeo de la oficina en vivo: recorro las salas con los botones del mapa, sigo a Bit por los puestos y los agentes se mueven, comen en el comedor del castillo y descansan en el sofá": "Video of the office live: I go through the rooms with the map buttons, follow Bit around the desks, and the agents move around, eat in the castle dining hall and rest on the sofa", "aria-label|Pausar el vídeo": "Pause the video", "aria-label|La oficina en vivo": "The office live", "aria-label|Gráfico de líneas: los cambios fusionados pasan de 89 el 7 de diciembre a 249 el 16; los de los agentes, de 53 a 87": "Line chart: changes merged go from 89 on December 7 to 249 on the 16th; those by the agents, from 53 to 87", "aria-label|Gráfico de barras apiladas: cambios fusionados cada día del 7 al 16 de diciembre; el día con más fue el 16, con 47": "Stacked bar chart: changes merged per day from December 7 to 16; the busiest day was the 16th, with 47", "aria-label|Gráfico de líneas: los hallazgos detectados pasan de 58 el 7 de diciembre a 99 el 16, y los resueltos de 56 a 96": "Line chart: findings detected go from 58 on December 7 to 99 on the 16th, and resolved ones from 56 to 96"}, "js": {"Pausar el vídeo": "Pause the video", "Reproducir el vídeo": "Play the video", "Instantánea": "Snapshot", "en total": "in total", "de los agentes": "by the agents", "detectados": "found", "resueltos": "resolved", "míos y automáticas": "mine and automatic", "Día": "Day", "Fusionados": "Merged", "De los agentes": "By the agents", "Míos y automáticas": "Mine and automatic", "Acumulado": "Cumulative", "Hallazgos detectados": "Findings found", "Hallazgos resueltos": "Findings resolved"}};
+</script>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  // Datos reales de GitHub (Belladonna, Sandow, Zephyra y esta web), por día en hora de España, del 30 nov al 16 dic de 2026.
+  var D={
+    agentes:[24,9,0,0,0,12,0,8,0,0,7,0,0,0,11,3,13],
+    resto:[22,0,0,0,0,10,0,4,18,17,2,0,3,4,21,27,34],
+    detectados:[28,43,43,43,43,51,51,58,58,58,63,63,63,63,75,79,99],
+    resueltos:[20,36,36,36,36,47,47,56,56,56,60,60,60,60,72,76,96]
+  };
+  var root=document.getElementById('evolucion'); if(!root) return;
+  var N=D.agentes.length, I7=7, lang=window.AF_EN?'en':'es', T=window.AF_T||function(s){return s;};
+  function acum(a){ var s=0; return a.map(function(v){ return s+=v; }); }
+  var accAg=acum(D.agentes), accTot=acum(D.agentes.map(function(v,i){ return v+D.resto[i]; }));
+  var fmtD=new Intl.DateTimeFormat(lang==='en'?'en-GB':'es-ES',{day:'numeric',month:'short'});
+  function fecha(i){ return fmtD.format(new Date(2026,10,30+i)).replace('.',''); }
+  function dia(i){ return new Date(2026,10,30+i).getDate(); }
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent,txt){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); if(txt!=null) e.textContent=txt; if(parent) parent.appendChild(e); return e; }
+  function ticks(max){ var paso=[5,10,20,25,50,100].filter(function(p){ return max/p<=5; })[0]||100; var t=[]; for(var v=0;v<=max;v+=paso) t.push(v); if(t[t.length-1]<max) t.push(v); return t; }
+  var quieto=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function tip(box){ var t=box.querySelector('.evo-tip'); if(!t){ t=document.createElement('div'); t.className='evo-tip'; t.setAttribute('aria-hidden','true'); box.appendChild(t); } return t; }
+  function fila(color,txt){ return '<span><i style="background:'+color+'"></i>'+txt+'</span><br>'; }
+
+  // Líneas acumuladas (gráfico 1 y 3)
+  function lineas(box,series,opt){ opt=opt||{};
+    var W=box.clientWidth, H=box.clientHeight, m={t:12,r:opt.r||96,b:26,l:34};
+    var max=Math.max.apply(null,series.map(function(s){ return Math.max.apply(null,s.v); })), yt=ticks(max), ym=yt[yt.length-1];
+    var x=function(i){ return m.l+(W-m.l-m.r)*i/(N-1); }, y=function(v){ return H-m.b-(H-m.t-m.b)*v/ym; };
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});
+    yt.forEach(function(v){ el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),'class':v?'grid':'base'},svg); el('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end'},svg,v); });
+    el('line',{x1:x(I7),x2:x(I7),y1:m.t-4,y2:H-m.b,'class':'marca'},svg);
+    el('text',{x:x(I7)+6,y:m.t+6},svg,T('Instantánea'));
+    [0,I7,14,N-1].forEach(function(i){ if(W<520&&i===14) return; el('text',{x:x(i),y:H-6,'text-anchor':i===0?'start':(i===N-1?'end':'middle')},svg,fecha(i)); });
+    series.forEach(function(s){
+      var d=s.v.map(function(v,i){ return (i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1); }).join('');
+      if(s.area) el('path',{d:d+'L'+x(N-1)+' '+y(0)+'L'+x(0)+' '+y(0)+'Z','class':'area'},svg);
+      el('path',{d:d,'class':'ln '+s.c,pathLength:1},svg);
+    });
+    // Etiquetas al final de cada línea, separadas si se pisan
+    var ys=series.map(function(s){ return y(s.v[N-1]); });
+    if(series.length===2&&Math.abs(ys[0]-ys[1])<30){ var mid=(ys[0]+ys[1])/2, up=ys[0]<=ys[1]?0:1; ys[up]=mid-15; ys[1-up]=mid+15; }
+    series.forEach(function(s,k){ var g=el('text',{x:W-m.r+10,y:ys[k]+4,'class':'et lbl'},svg); el('tspan',{},g,s.v[N-1]+' '); el('tspan',{'class':'lbl-n',style:'font-weight:400;fill:var(--muted)'},g,T(s.n)); });
+    // Hover: cruz y puntos
+    var hov=el('g',{'class':'hov'},svg), cruz=el('line',{y1:m.t,y2:H-m.b,'class':'cruz'},hov);
+    var pts=series.map(function(s){ return el('circle',{r:4.5,'class':'pt',fill:s.col()},hov); });
+    var t=tip(box.parentNode);
+    function mover(ev){
+      var r=svg.getBoundingClientRect(), px=(ev.clientX-r.left)*W/r.width, i=Math.round((px-m.l)/(W-m.l-m.r)*(N-1)); i=Math.max(0,Math.min(N-1,i));
+      cruz.setAttribute('x1',x(i)); cruz.setAttribute('x2',x(i));
+      series.forEach(function(s,k){ pts[k].setAttribute('cx',x(i)); pts[k].setAttribute('cy',y(s.v[i])); });
+      box.classList.add('con-hover');
+      t.innerHTML='<b>'+fecha(i)+'</b>'+series.map(function(s){ return fila(s.c==='tot'?'var(--bg)':s.col(),s.v[i]+' '+T(s.n)); }).join('');
+      var top=Math.min.apply(null,series.map(function(s){ return y(s.v[i]); }));
+      t.style.left=(box.offsetLeft+x(i)*r.width/W)+'px'; t.style.top=(box.offsetTop+top*r.height/H-12)+'px'; t.classList.add('on');
+    }
+    function salir(){ box.classList.remove('con-hover'); t.classList.remove('on'); }
+    el('rect',{x:m.l,y:0,width:W-m.l-m.r,height:H-m.b,fill:'transparent'},svg);
+    svg.addEventListener('pointermove',mover); svg.addEventListener('pointerdown',mover); svg.addEventListener('pointerleave',salir);
+    return svg;
+  }
+
+  // Barras apiladas por día (gráfico 2), del 7 al 16
+  function barras(box){
+    var W=box.clientWidth, H=box.clientHeight, m={t:22,r:4,b:26,l:28}, idx=[]; for(var i=I7;i<N;i++) idx.push(i);
+    var tot=idx.map(function(i){ return D.agentes[i]+D.resto[i]; }), max=Math.max.apply(null,tot), yt=ticks(max), ym=yt[yt.length-1];
+    var y=function(v){ return H-m.b-(H-m.t-m.b)*v/ym; }, paso=(W-m.l-m.r)/idx.length, bw=Math.min(28,paso*.56);
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});
+    yt.forEach(function(v){ if(v) el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),'class':'grid'},svg); el('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end'},svg,v); });
+    var t=tip(box.parentNode), grupos=[];
+    idx.forEach(function(i,k){
+      var cx=m.l+paso*(k+.5), x0=cx-bw/2, a=D.agentes[i], r=D.resto[i], g=el('g',{'class':'bar',style:'--i:'+k},svg);
+      var ya=y(a), yr=y(a+r), rr=Math.min(4,bw/2);
+      function tapa(yTop,yBot,cls){ var h=yBot-yTop; if(h<=0) return; var rad=Math.min(rr,h); el('path',{'class':cls,d:'M'+x0+' '+yBot+'V'+(yTop+rad)+'Q'+x0+' '+yTop+' '+(x0+rad)+' '+yTop+'H'+(x0+bw-rad)+'Q'+(x0+bw)+' '+yTop+' '+(x0+bw)+' '+(yTop+rad)+'V'+yBot+'Z'},g); }
+      if(r){ if(a) el('rect',{x:x0,y:ya,width:bw,height:Math.max(0,y(0)-ya),'class':'b-ag'},g); tapa(yr,ya-(a?2:0),'b-re'); }
+      else tapa(ya,y(0),'b-ag');
+      el('text',{x:cx,y:H-6,'text-anchor':'middle'},svg,k===0?fecha(i):dia(i));
+      if(tot[k]===max) el('text',{x:cx,y:yr-8,'text-anchor':'middle','class':'et lbl'},svg,tot[k]);
+      grupos.push(g);
+      var hit=el('rect',{x:cx-paso/2,y:m.t,width:paso,height:H-m.t-m.b,fill:'transparent'},svg);
+      function ver(){ grupos.forEach(function(o,j){ o.classList.toggle('apagada',j!==k); }); var rb=svg.getBoundingClientRect();
+        t.innerHTML='<b>'+fecha(i)+' · '+tot[k]+'</b>'+fila('var(--ev-ag)',a+' '+T('de los agentes'))+fila('var(--ev-re)',r+' '+T('míos y automáticas'));
+        t.style.left=(box.offsetLeft+cx*rb.width/W)+'px'; t.style.top=(box.offsetTop+yr*rb.height/H-10)+'px'; t.classList.add('on'); }
+      hit.addEventListener('pointerenter',ver); hit.addEventListener('pointerdown',ver);
+    });
+    svg.addEventListener('pointerleave',function(){ grupos.forEach(function(o){ o.classList.remove('apagada'); }); t.classList.remove('on'); });
+    el('line',{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),'class':'base'},svg);
+    return svg;
+  }
+
+  function col(v){ return function(){ return getComputedStyle(root).getPropertyValue(v).trim(); }; }
+  var cajas=[].slice.call(root.querySelectorAll('.evo-svg'));
+  function pinta(){
+    cajas.forEach(function(box){
+      var s, k=box.getAttribute('data-graf');
+      if(k==='acum') s=lineas(box,[{v:accTot,n:'en total',c:'tot',col:col('--text')},{v:accAg,n:'de los agentes',c:'ag',col:col('--ev-ag')}]);
+      else if(k==='hall') s=lineas(box,[{v:D.detectados,n:'detectados',c:'re',col:col('--ev-re'),area:true},{v:D.resueltos,n:'resueltos',c:'ag',col:col('--ev-ag')}],{r:106});
+      else s=barras(box);
+      var viejo=box.querySelector('svg'); if(viejo) box.replaceChild(s,viejo); else box.insertBefore(s,box.firstChild);
+    });
+  }
+  pinta();
+  var ancho=root.clientWidth, rt=null;
+  window.addEventListener('resize',function(){ if(root.clientWidth===ancho) return; ancho=root.clientWidth; clearTimeout(rt); rt=setTimeout(pinta,150); });
+
+  // Tabla con los datos
+  var th=['Día','Fusionados','De los agentes','Míos y automáticas','Acumulado','Hallazgos detectados','Hallazgos resueltos'].map(function(h){ return '<th scope="col">'+T(h)+'</th>'; }).join('');
+  var filas=''; for(var i=0;i<N;i++) filas+='<tr><th scope="row">'+fecha(i)+'</th><td>'+(D.agentes[i]+D.resto[i])+'</td><td>'+D.agentes[i]+'</td><td>'+D.resto[i]+'</td><td>'+accTot[i]+'</td><td>'+D.detectados[i]+'</td><td>'+D.resueltos[i]+'</td></tr>';
+  root.querySelector('.evo-tabla-in').innerHTML='<table><thead><tr>'+th+'</tr></thead><tbody>'+filas+'</tbody></table>';
+
+  // Animación al aparecer: líneas que se dibujan, barras que crecen y cifras que cuentan
+  var nums=[].slice.call(root.querySelectorAll('.evo-kpis b[data-n]'));
+  function cuenta(){
+    if(quieto.matches) return;
+    nums.forEach(function(b){ var fin=+b.getAttribute('data-n'), t0=null;
+      function paso(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/1400), e=1-Math.pow(1-p,3); b.textContent=Math.round(fin*e); if(p<1) requestAnimationFrame(paso); }
+      b.textContent='0'; requestAnimationFrame(paso); });
+  }
+  if(!quieto.matches&&('IntersectionObserver' in window)) nums.forEach(function(b){ b.textContent='0'; });
+  function muestra(box){ box.classList.add('visto'); }
+  if(quieto.matches||!('IntersectionObserver' in window)){ cajas.forEach(muestra); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; io.unobserve(e.target);
+    if(e.target.classList.contains('evo-kpis')) cuenta(); else muestra(e.target); }); },{threshold:.35});
+  cajas.forEach(function(b){ io.observe(b); }); io.observe(root.querySelector('.evo-kpis'));
+})();
+</script>
+<script src="nav.js" defer></script>
+<script src="teclea.js" defer></script>
+<script>
 (function(){
   var root=document.documentElement;
   var tbtn=document.getElementById('theme-toggle'), tmq=window.matchMedia('(prefers-color-scheme: dark)');
   function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':tmq.matches;}
-  function syncTheme(){if(!tbtn)return;var d=isDark();tbtn.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');tbtn.setAttribute('data-dark',String(d));}
+  function syncTheme(){if(!tbtn)return;var d=isDark();tbtn.setAttribute('aria-label',d?AF_T(AF_T(AF_T('Cambiar a modo claro'))):AF_T(AF_T(AF_T('Cambiar a modo oscuro'))));tbtn.setAttribute('data-dark',String(d));}
   if(tbtn){
     tbtn.addEventListener('click',function(){
       var n=isDark()?'light':'dark'; root.setAttribute('data-theme',n);
@@ -638,6 +1058,103 @@ body{max-width:1600px;margin-inline:auto}
     syncTheme();
   }
   var yr=document.getElementById('year'); if(yr) yr.textContent=new Date().getFullYear();
+})();
+</script>
+<script>
+(function(){
+  var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches, ancho=window.matchMedia('(min-width: 901px)');
+  // Tira de capturas: misma altura siempre; avanza sola y centra cada captura
+  [].forEach.call(document.querySelectorAll('.galeria.tira'),function(g){
+    var items=[].slice.call(g.children), cur=0, timer=null, dentro=false, parado=quieto;
+    var ctrl=g.nextElementSibling&&g.nextElementSibling.classList.contains('tira-ctrl')?g.nextElementSibling:null;
+    var pausa=ctrl&&ctrl.querySelector('.tira-pausa');
+    function centro(){ var mid=g.scrollLeft+g.clientWidth/2, best=0, bd=1e9; items.forEach(function(li,k){ var c=li.offsetLeft+li.offsetWidth/2, dd=Math.abs(c-mid); if(dd<bd){bd=dd;best=k;} }); cur=best; items.forEach(function(li,k){ li.classList.toggle('es-centro',k===cur); }); }
+    function cabe(){ return g.scrollWidth<=g.clientWidth+2; }
+    function ve(i){ cur=(i+items.length)%items.length; var li=items[cur]; g.scrollTo({left:li.offsetLeft-(g.clientWidth-li.offsetWidth)/2,behavior:quieto?'auto':'smooth'}); }
+    function para(){ clearInterval(timer); timer=null; }
+    function arranca(){ para(); if(!parado && !dentro && !document.hidden && !cabe()) timer=setInterval(function(){ ve(cur+1); },4000); }
+    var t=null; g.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(centro,80); },{passive:true});
+    g.addEventListener('mouseenter',function(){ dentro=true; para(); });
+    g.addEventListener('mouseleave',function(){ dentro=false; arranca(); });
+    g.addEventListener('focusin',function(){ dentro=true; para(); });
+    g.addEventListener('focusout',function(e){ if(!g.contains(e.relatedTarget)){ dentro=false; arranca(); } });
+    document.addEventListener('visibilitychange',arranca);
+    window.addEventListener('resize',function(){ centro(); if(ctrl) ctrl.hidden=cabe(); arranca(); });
+    if(ctrl){
+      ctrl.hidden=cabe();
+      [].forEach.call(ctrl.querySelectorAll('[data-t]'),function(b){ b.addEventListener('click',function(){ ve(cur+ +b.getAttribute('data-t')); }); });
+      if(pausa){ if(parado){pausa.setAttribute('aria-pressed','true');pausa.setAttribute('aria-label',AF_T(AF_T(AF_T('Reanudar el avance automático'))));}
+        pausa.addEventListener('click',function(){ parado=!parado; pausa.setAttribute('aria-pressed',String(parado)); pausa.setAttribute('aria-label',parado?AF_T(AF_T(AF_T('Reanudar el avance automático'))):AF_T(AF_T(AF_T('Pausar el avance automático')))); arranca(); }); }
+    }
+    centro(); arranca();
+  });
+  // Visor para ampliar capturas
+  var imgs=[].slice.call(document.querySelectorAll('.dev img, .zooms img'));
+  if(!imgs.length || !window.HTMLDialogElement) return;
+  var d=document.createElement('dialog'); d.className='visor'; d.setAttribute('aria-label',AF_T(AF_T(AF_T('Captura ampliada'))));
+  d.innerHTML='<div class="visor-in"><div class="visor-top"><button type="button" class="visor-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><figure class="visor-fig"><img alt=""></figure><div class="visor-pie"><button type="button" data-v="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><p class="visor-txt" aria-live="polite"></p><button type="button" data-v="1" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div></div>';
+  if(window.AF_tr) AF_tr(d);
+  document.body.appendChild(d);
+  var vi=d.querySelector('.visor-fig img'), vt=d.querySelector('.visor-txt'), idx=0, origen=null;
+  function muestra(i){
+    idx=(i+imgs.length)%imgs.length; var im=imgs[idx], fig=im.closest('figure'), cap=fig&&fig.querySelector('figcaption');
+    vi.src=im.getAttribute('src'); vi.alt=im.alt;
+    vt.textContent=(cap?cap.textContent+' · ':'')+(idx+1)+AF_T(' de ')+imgs.length;
+  }
+  imgs.forEach(function(im,i){
+    im.classList.add('ampliable'); im.tabIndex=0; im.setAttribute('role','button');
+    im.setAttribute('aria-label',AF_T(AF_T(AF_T('Ampliar captura: ')))+im.alt);
+    function abre(){ origen=im; muestra(i); d.showModal(); }
+    im.addEventListener('click',abre);
+    im.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abre(); } });
+  });
+  d.querySelector('.visor-cerrar').addEventListener('click',function(){ d.close(); });
+  [].forEach.call(d.querySelectorAll('[data-v]'),function(b){ b.addEventListener('click',function(){ muestra(idx+ +b.getAttribute('data-v')); }); });
+  d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') muestra(idx+1); if(e.key==='ArrowLeft') muestra(idx-1); });
+  d.addEventListener('click',function(e){ if(e.target===d||e.target.classList.contains('visor-fig')||e.target.classList.contains('visor-in')) d.close(); });
+  d.addEventListener('close',function(){ if(origen) origen.focus(); });
+})();
+</script>
+<script>
+(function(){
+  // Avisos en burbujas: aparecen uno a uno al llegar con el scroll
+  var items=[].slice.call(document.querySelectorAll('.chat li'));
+  if(!('IntersectionObserver' in window)){ items.forEach(function(li){li.classList.add('visto');}); return; }
+  var siguiente=0;
+  var io=new IntersectionObserver(function(es){
+    es.filter(function(e){return e.isIntersecting;}).sort(function(a,b){return items.indexOf(a.target)-items.indexOf(b.target);}).forEach(function(e){
+      var li=e.target, ahora=Date.now(); io.unobserve(li);
+      siguiente=Math.max(ahora,siguiente)+380;
+      setTimeout(function(){ li.classList.add('visto'); },siguiente-380-ahora);
+    });
+  },{threshold:.4,rootMargin:'0px 0px -8% 0px'});
+  items.forEach(function(li){ io.observe(li); });
+})();
+</script>
+<a class="to-top" href="#" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+<script>
+(function(){
+  var b=document.querySelector('.to-top'); if(!b) return;
+  if(window.AF_EN) b.setAttribute('aria-label','Back to top');
+  var red=window.matchMedia('(prefers-reduced-motion: reduce)'), on=false, t=false;
+  function upd(){t=false; var v=window.scrollY>window.innerHeight*1.5; if(v!==on){on=v; b.classList.toggle('is-on',v);}}
+  window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});
+  b.addEventListener('click',function(e){
+    e.preventDefault();
+    window.scrollTo({top:0,behavior:red.matches?'auto':'smooth'});
+    var f=document.querySelector('nav a')||document.querySelector('main');
+    if(f) f.focus({preventScroll:true});
+  });
+  upd();
+})();
+</script>
+<script>
+(function(){
+  var v=document.querySelector('.en-vivo-marco video'), b=document.querySelector('.en-vivo-btn'); if(!v||!b) return;
+  function pinta(){ var p=v.paused; b.setAttribute('aria-pressed',String(p)); var T=window.AF_T||function(x){return x;}; b.setAttribute('aria-label',T(p?'Reproducir el vídeo':'Pausar el vídeo')); }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); }
+  b.addEventListener('click',function(){ if(v.paused){ var r=v.play(); if(r&&r.catch) r.catch(function(){}); } else v.pause(); });
+  v.addEventListener('play',pinta); v.addEventListener('pause',pinta); pinta();
 })();
 </script>
 </body>
