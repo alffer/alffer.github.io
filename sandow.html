@@ -166,8 +166,8 @@ main:focus{outline:none}
 .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);justify-items:center;max-width:640px;margin:0 auto}
 .ba .mock{--mw:100%;max-width:250px}
 .feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(18px,2.4vw,32px);margin-top:clamp(40px,5vw,64px);list-style:none;padding:0;counter-reset:fn}
-.feats li{counter-increment:fn;border-top:1px solid var(--line-strong);padding-top:18px}
-.feats li::before{content:"0" counter(fn);display:block;font:400 clamp(2.2rem,3.4vw,3rem)/1 var(--font-display);margin-bottom:14px;color:var(--text)}
+.feats li{border-top:1px solid var(--line-strong);padding-top:20px}
+.feats .ic{display:block;width:clamp(30px,2.6vw,38px);height:auto;margin-bottom:16px;fill:none;stroke:var(--text);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .feats b{display:block;font:400 clamp(1.35rem,1.9vw,1.65rem)/1.15 var(--font-display);margin-bottom:8px;letter-spacing:-.01em}
 .feats p{font-size:.94rem;color:var(--text-2);max-width:42ch}
 /* Identidad */
@@ -432,6 +432,16 @@ main:focus{outline:none}
   .galeria.movil>li{flex:0 0 min(62vw,300px);scroll-snap-align:start}
 }
 @media (max-width:640px){.galeria.web{grid-template-columns:1fr}}
+/* Mockups de las galerías: móvil y ordenador, sin recortar ni deformar */
+.dev{position:relative;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5)}
+.galeria .dev img{border:0;border-radius:0;background:#0B1014}
+.dev-movil{border-radius:clamp(22px,2.4vw,40px);padding:clamp(22px,2.2vw,34px) clamp(6px,.6vw,10px) clamp(14px,1.4vw,22px)}
+.dev-movil::before{content:"";position:absolute;top:clamp(7px,.75vw,11px);left:50%;translate:-50% 0;width:28%;height:clamp(8px,.85vw,13px);border-radius:99px;background:#000}
+.dev-movil::after{content:"";position:absolute;bottom:clamp(5px,.5vw,8px);left:50%;translate:-50% 0;width:32%;height:3px;border-radius:99px;background:#3a3a3a}
+.galeria .dev-movil img{border-radius:clamp(6px,.8vw,12px)}
+.dev-pc{border-radius:clamp(8px,.9vw,14px) clamp(8px,.9vw,14px) 0 0;padding:clamp(8px,.9vw,14px);margin:0 5% clamp(12px,1.2vw,18px)}
+.dev-pc::before{content:"";position:absolute;top:clamp(3px,.35vw,5px);left:50%;translate:-50% 0;width:6px;height:6px;border-radius:50%;background:#2a2a2a}
+.dev-pc::after{content:"";position:absolute;left:-6%;right:-6%;bottom:calc(-1 * clamp(12px,1.2vw,18px));height:clamp(12px,1.2vw,18px);background:linear-gradient(#d4d4d4,#a8a8a8);border-radius:0 0 12px 12px;box-shadow:0 10px 18px -12px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -491,11 +501,11 @@ main:focus{outline:none}
       <p>Cinco pantallas de la app tal como la usamos hoy, con datos reales: el menú de la semana, la compra que sale de él, el progreso, los entrenos y los ajustes.</p>
     </div>
     <ul class="galeria movil" style="--n:5" aria-label="Capturas de Sandow">
-      <li><figure><img src="img/sandow-1-menu.jpg" alt="Sandow, Menú del día: semana del 14 al 20 de diciembre, resumen de hoy y aviso de que la semana está lista para hacer la compra" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Menú</figcaption></figure></li>
-      <li><figure><img src="img/sandow-2-lista-compra.jpg" alt="Sandow, Lista de la compra de los próximos 7 días, agrupada por carne y lácteos, con cantidades aproximadas por ingrediente" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Lista de la compra</figcaption></figure></li>
-      <li><figure><img src="img/sandow-3-progreso.jpg" alt="Sandow, Progreso del cuerpo desde el inicio: peso y cambio en cada medida" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Progreso</figcaption></figure></li>
-      <li><figure><img src="img/sandow-4-entrenos.jpg" alt="Sandow, Entrenos: racha de semanas, objetivo de entrenos por semana y calendario de diciembre con los días entrenados" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Entrenos</figcaption></figure></li>
-      <li><figure><img src="img/sandow-5-ajustes.jpg" alt="Sandow, Ajustes: perfil, conexiones e importación, avisos, privacidad y copia, y acerca de" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Ajustes</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/sandow-1-menu.jpg" alt="Sandow, Menú del día: semana del 14 al 20 de diciembre, resumen de hoy y aviso de que la semana está lista para hacer la compra" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Menú</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/sandow-2-lista-compra.jpg" alt="Sandow, Lista de la compra de los próximos 7 días, agrupada por carne y lácteos, con cantidades aproximadas por ingrediente" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Lista de la compra</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/sandow-3-progreso.jpg" alt="Sandow, Progreso del cuerpo desde el inicio: peso y cambio en cada medida" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Progreso</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/sandow-4-entrenos.jpg" alt="Sandow, Entrenos: racha de semanas, objetivo de entrenos por semana y calendario de diciembre con los días entrenados" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Entrenos</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/sandow-5-ajustes.jpg" alt="Sandow, Ajustes: perfil, conexiones e importación, avisos, privacidad y copia, y acerca de" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Ajustes</figcaption></figure></li>
     </ul>
   </div>
 </section>
@@ -507,14 +517,14 @@ main:focus{outline:none}
       <p>Fui construyendo justo lo que necesitábamos en casa, sin depender de varias apps sueltas. Cada mejora salió de usarla a diario.</p>
     </div>
     <ul class="feats">
-<li><b>Cada perfil ve lo suyo</b><p>Quien solo quiere el plan de comidas no tiene que pasar por medidas ni fotos. La app oculta lo demás sin borrar nada.</p></li>
-<li><b>Lo de antes, sin perderlo</b><p>Importar la báscula, los entrenos o las notas no pisa nada de lo que ya estaba guardado.</p></li>
-<li><b>Un informe para el entrenador</b><p>Peso, medidas y las fotos recientes, en un solo resumen para hablar del progreso.</p></li>
-<li><b>Recordatorios que ayudan</b><p>Avisa si pasan semanas sin medirse, para no perder el hilo.</p></li>
-<li><b>Menús que se pueden editar</b><p>Lee la plantilla nueva del menú y deja editar los menús guardados.</p></li>
-<li><b>Conectada con Hevy</b><p>Envía el plan de entreno del PDF a la app de entrenamiento Hevy y trae los entrenos hechos en ella.</p></li>
-<li><b>Comparar desde la última revisión</b><p>Permite ver el cambio en el progreso desde la última revisión de un vistazo.</p></li>
-<li><b>Calendario por tipo de actividad</b><p>Muestra también días de andar y de cardio, con una forma por cada tipo de marca.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.3 6-5.3s5.4 2 6 5.3"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.4c2.4.2 4.2 1.9 4.8 4.6"/></svg><b>Cada perfil ve lo suyo</b><p>Quien solo quiere el plan de comidas no tiene que pasar por medidas ni fotos. La app oculta lo demás sin borrar nada.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v10"/><path d="m8 9.8 4 4 4-4"/><path d="M4 14.5v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><b>Lo de antes, sin perderlo</b><p>Importar la báscula, los entrenos o las notas no pisa nada de lo que ya estaba guardado.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h7.5l4.5 4.5v12.5h-12z"/><path d="M14 3.5V8h4.5"/><path d="M9 12.5h6M9 15.5h6M9 18h3.5"/></svg><b>Un informe para el entrenador</b><p>Peso, medidas y las fotos recientes, en un solo resumen para hablar del progreso.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><b>Recordatorios que ayudan</b><p>Avisa si pasan semanas sin medirse, para no perder el hilo.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15.5 4.5 4 4L9 19l-4.5 1 1-4.5z"/><path d="m13.5 6.5 4 4"/></svg><b>Menús que se pueden editar</b><p>Lee la plantilla nueva del menú y deja editar los menús guardados.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7L11.6 6.7"/><path d="M14 10a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg><b>Conectada con Hevy</b><p>Envía el plan de entreno del PDF a la app de entrenamiento Hevy y trae los entrenos hechos en ella.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 19.5h17"/><path d="M5 15.5l4.5-4.5 3.5 3 6-6.5"/><path d="M15 7.5h4v4"/></svg><b>Comparar desde la última revisión</b><p>Permite ver el cambio en el progreso desde la última revisión de un vistazo.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r="1.2"/><path d="m15.5 12.8 1.6 2.6h-3.2z"/></svg><b>Calendario por tipo de actividad</b><p>Muestra también días de andar y de cardio, con una forma por cada tipo de marca.</p></li>
     </ul>
   </div>
 </section>

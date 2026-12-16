@@ -248,6 +248,16 @@ main:focus{outline:none}
   .galeria.movil>li{flex:0 0 min(62vw,300px);scroll-snap-align:start}
 }
 @media (max-width:640px){.galeria.web{grid-template-columns:1fr}}
+/* Mockups de las galerías: móvil y ordenador, sin recortar ni deformar */
+.dev{position:relative;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5)}
+.galeria .dev img{border:0;border-radius:0;background:#0B1014}
+.dev-movil{border-radius:clamp(22px,2.4vw,40px);padding:clamp(22px,2.2vw,34px) clamp(6px,.6vw,10px) clamp(14px,1.4vw,22px)}
+.dev-movil::before{content:"";position:absolute;top:clamp(7px,.75vw,11px);left:50%;translate:-50% 0;width:28%;height:clamp(8px,.85vw,13px);border-radius:99px;background:#000}
+.dev-movil::after{content:"";position:absolute;bottom:clamp(5px,.5vw,8px);left:50%;translate:-50% 0;width:32%;height:3px;border-radius:99px;background:#3a3a3a}
+.galeria .dev-movil img{border-radius:clamp(6px,.8vw,12px)}
+.dev-pc{border-radius:clamp(8px,.9vw,14px) clamp(8px,.9vw,14px) 0 0;padding:clamp(8px,.9vw,14px);margin:0 5% clamp(12px,1.2vw,18px)}
+.dev-pc::before{content:"";position:absolute;top:clamp(3px,.35vw,5px);left:50%;translate:-50% 0;width:6px;height:6px;border-radius:50%;background:#2a2a2a}
+.dev-pc::after{content:"";position:absolute;left:-6%;right:-6%;bottom:calc(-1 * clamp(12px,1.2vw,18px));height:clamp(12px,1.2vw,18px);background:linear-gradient(#d4d4d4,#a8a8a8);border-radius:0 0 12px 12px;box-shadow:0 10px 18px -12px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -301,12 +311,12 @@ main:focus{outline:none}
       <p>Tres pantallas de la web en el móvil, en modo oscuro y en modo claro: el inicio, una sociedad y la ficha de un libro. Datos ficticios.</p>
     </div>
     <ul class="galeria movil" style="--n:6" aria-label="Capturas de Belladonna Society">
-      <li><figure><img src="img/belladonna-app-1.jpg" alt="Belladonna Society, inicio en modo oscuro, con la sociedad destacada y los libros en curso" width="600" height="1208" loading="lazy" decoding="async"><figcaption>Inicio · oscuro</figcaption></figure></li>
-      <li><figure><img src="img/belladonna-app-2.jpg" alt="Belladonna Society, sociedad Midnight Thorns Book Club en modo oscuro, con las próximas lecturas ordenadas por votos" width="600" height="1208" loading="lazy" decoding="async"><figcaption>Sociedad · oscuro</figcaption></figure></li>
-      <li><figure><img src="img/belladonna-app-3.jpg" alt="Belladonna Society, ficha de libro en modo oscuro, con el botón para seguir leyendo y los datos de la lectura" width="600" height="1208" loading="lazy" decoding="async"><figcaption>Ficha de libro · oscuro</figcaption></figure></li>
-      <li><figure><img src="img/belladonna-app-4.jpg" alt="Belladonna Society, inicio en modo claro, con la sociedad destacada y los libros en curso" width="600" height="1208" loading="lazy" decoding="async"><figcaption>Inicio · claro</figcaption></figure></li>
-      <li><figure><img src="img/belladonna-app-5.jpg" alt="Belladonna Society, sociedad en modo claro, con la lectura actual y las próximas lecturas" width="600" height="1208" loading="lazy" decoding="async"><figcaption>Sociedad · claro</figcaption></figure></li>
-      <li><figure><img src="img/belladonna-app-6.jpg" alt="Belladonna Society, ficha de libro en modo claro, con las páginas, notas, fecha de inicio y sesiones" width="600" height="1208" loading="lazy" decoding="async"><figcaption>Ficha de libro · claro</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-app-1.jpg" alt="Belladonna Society, inicio en modo oscuro, con la sociedad destacada y los libros en curso" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Inicio · oscuro</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-app-2.jpg" alt="Belladonna Society, sociedad Midnight Thorns Book Club en modo oscuro, con las próximas lecturas ordenadas por votos" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Sociedad · oscuro</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-app-3.jpg" alt="Belladonna Society, ficha de libro en modo oscuro, con el botón para seguir leyendo y los datos de la lectura" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Ficha de libro · oscuro</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-app-4.jpg" alt="Belladonna Society, inicio en modo claro, con la sociedad destacada y los libros en curso" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Inicio · claro</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-app-5.jpg" alt="Belladonna Society, sociedad en modo claro, con la lectura actual y las próximas lecturas" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Sociedad · claro</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-app-6.jpg" alt="Belladonna Society, ficha de libro en modo claro, con las páginas, notas, fecha de inicio y sesiones" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Ficha de libro · claro</figcaption></figure></li>
     </ul>
   </div>
 </section>
