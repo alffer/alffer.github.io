@@ -571,6 +571,67 @@ nav.top{border-bottom-color:var(--line-strong)}
       }
 @media (min-width:801px){#zephyra .proj-row{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}}
 
+/* Carrusel de apps: las tres fichas ocupan la misma celda (altura fija, sin saltos) y se funden */
+.carrusel{background:var(--alt);border-top:1px solid var(--line);color:var(--text)}
+.c-top{display:flex;justify-content:space-between;align-items:end;gap:16px 24px;flex-wrap:wrap;padding-top:clamp(28px,4vw,48px)}
+.c-tabs{display:flex;gap:clamp(4px,1.4vw,20px);overflow-x:auto;scrollbar-width:none;min-width:0}
+.c-tab{position:relative;display:flex;align-items:baseline;gap:10px;min-height:48px;padding:10px 4px 14px;border:0;background:none;color:var(--muted);font:500 clamp(.95rem,1.3vw,1.1rem)/1.2 var(--font-body);cursor:pointer;white-space:nowrap;transition:color .25s}
+.c-tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line-strong);opacity:.25}
+.c-tab:hover,.c-tab[aria-selected="true"]{color:var(--text)}
+.c-tab[aria-selected="true"]::after{opacity:.6}
+.c-tab:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.c-n{font:500 .74rem var(--font-mono);letter-spacing:.1em}
+.c-prog{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:1;background:var(--text);transform-origin:0 50%;transform:scaleX(0)}
+.c-tab[aria-selected="true"] .c-prog{transform:scaleX(1)}
+.carrusel.run .c-tab[aria-selected="true"] .c-prog{animation:c-prog var(--c-dur,10s) linear forwards}
+.carrusel.run.hold .c-tab[aria-selected="true"] .c-prog{animation-play-state:paused}
+@keyframes c-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.c-ctrl{display:flex;gap:8px;padding-bottom:6px}
+.c-btn{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line-strong);border-radius:var(--r-sm,2px);background:var(--bg);color:var(--text);cursor:pointer;transition:background-color .25s,color .25s}
+.c-btn:hover{background:var(--text);color:var(--on-text)}
+.c-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.c-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-play .i-play{display:none}
+.c-play[aria-pressed="true"] .i-play{display:block}.c-play[aria-pressed="true"] .i-pause{display:none}
+.c-play .i-play path{fill:currentColor}
+.c-stage{display:grid}
+.c-slide{scroll-margin-top:clamp(96px,14vw,150px)}
+.c-slide{grid-area:1/1;border-top:0;background:transparent!important;padding-top:clamp(36px,5vw,64px);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+.c-slide.is-on{opacity:1;visibility:visible;transition:opacity .5s ease}
+@media (prefers-reduced-motion:reduce){.c-slide,.c-slide.is-on{transition:none}}
+/* En las fichas, las capturas no se mueven al pasar el ratón */
+.proj-shots .mock,.proj-shots .mock:hover,.proj-shots .mock:focus-within{opacity:1;filter:none;scale:1;translate:none;transform:none}
+.p-meta{margin-top:14px;font:500 .76rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mine .meses{position:relative}
+.mine .meses::before{content:"";position:absolute;left:5.5px;top:.7em;bottom:.7em;width:1px;background:var(--line-strong);opacity:.4}
+.mine .meses li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px}
+.mine .meses li b{font:500 .78rem/1.9 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#zephyra{--p-accent:#C8102E}
+.z-shots{position:relative;align-items:center}
+.z-shots .laptop{margin-inline:4% 12%}
+.z-phone{position:absolute;right:0;bottom:-2%;width:clamp(72px,21%,170px);margin:0}
+.z-phone .mock-frame{padding:5px;border-radius:18px}
+.z-phone .mock-frame .mock-screen{aspect-ratio:800/1696;border-radius:14px;background:#111}
+.z-phone .mock-screen>img.shot{top:0;height:100%;object-fit:cover}
+@media (max-width:560px){.c-name{font-size:.92rem}.c-tab{gap:6px}.c-ctrl{margin-left:auto}}
+
+/* La oficina en la portada */
+.ofi-sec{padding:clamp(72px,10vw,130px) 0;background:var(--bg);color:var(--text);border-top:1px solid var(--line)}
+.ofi-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.ofi-copy h2{font-size:clamp(2.4rem,5.4vw,4.4rem);margin-top:14px;line-height:1.02;max-width:14ch}
+.ofi-lede{margin-top:20px;max-width:46ch;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.5;color:var(--text-2)}
+.ofi-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin:clamp(28px,3.4vw,40px) 0 0;max-width:560px}
+.ofi-stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px;border-top:1px solid var(--line-strong);padding-top:12px}
+.ofi-stats dt{font:500 .72rem/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ofi-stats dd{margin:0;font:600 clamp(2rem,4vw,3.2rem)/1 var(--font-display);letter-spacing:-.03em}
+.ofi-stats dd small{font-size:.4em;letter-spacing:0;color:var(--muted)}
+.ofi-note{margin-top:14px;font:400 .74rem/1.5 var(--font-mono);letter-spacing:.04em;color:var(--muted)}
+.ofi-sec .case-link{margin:clamp(24px,3vw,36px) 0 0}
+.ofi-escena{margin:0;justify-self:end;width:100%;max-width:720px}
+.ofi-escena img{display:block;width:100%;height:auto;image-rendering:pixelated;border:4px solid #23222b;border-radius:6px;box-shadow:6px 6px 0 rgba(35,34,43,.18);background:#a8744a}
+.ofi-escena figcaption{margin-top:12px;font:500 .72rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:860px){.ofi-grid{grid-template-columns:1fr}.ofi-escena{justify-self:start;max-width:520px}}
+
 /* Volver arriba: aparece tras bajar dos pantallas */
 .to-top{position:fixed;right:clamp(16px,2.4vw,40px);bottom:clamp(16px,2.4vw,40px);z-index:35;display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--text);border-radius:var(--r-sm,2px);background:var(--bg);color:var(--text);text-decoration:none;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s ease,translate .3s ease,visibility 0s .3s,background-color .25s,color .25s}
 .to-top.is-on{opacity:1;visibility:visible;translate:none;transition:opacity .3s ease,translate .3s ease,visibility 0s,background-color .25s,color .25s}
@@ -635,9 +696,9 @@ nav.top{border-bottom-color:var(--line-strong)}
         <a class="dv dv-p3" href="#sandow" data-reveal="float" style="--d:.5s"><div class="ph" data-par="0.07"><div><img class="scr is-on" src="img/cs-sandow-menu.jpg" alt="Sandow: menú semanal con el día de hoy" width="412" height="890"><img class="scr" data-src="img/sandow-1.webp" alt="" aria-hidden="true" width="412" height="915" decoding="async"><img class="scr" data-src="img/sandow-2.webp" alt="" aria-hidden="true" width="412" height="890" decoding="async"></div></div><span class="sr-only">Sandow: ver el proyecto</span></a>
         <svg class="wire" viewBox="0 0 125 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 21.5H10L15 33"/><circle cx="15" cy="33" r=".45"/><path pathLength="1" d="M92 10.5H84L78.8 16"/><circle cx="78.8" cy="16" r=".45"/><path pathLength="1" d="M125 37H113L108.8 43"/><circle cx="108.8" cy="43" r=".45"/></svg>
         <span class="lbl l1" aria-hidden="true"><b>01</b><span>Belladonna<br>Society</span></span>
-        <span class="lbl l2" aria-hidden="true"><b>02</b><span>Zephyra</span></span>
-        <span class="lbl l3" aria-hidden="true"><b>03</b><span>Sandow</span></span>
-        <ol class="idx" aria-label="Proyectos destacados"><li><span>01</span><a href="#belladonna">Belladonna Society</a></li><li><span>02</span><a href="#zephyra">Zephyra</a></li><li><span>03</span><a href="#sandow">Sandow</a></li></ol>
+        <span class="lbl l2" aria-hidden="true"><b>03</b><span>Zephyra</span></span>
+        <span class="lbl l3" aria-hidden="true"><b>02</b><span>Sandow</span></span>
+        <ol class="idx" aria-label="Proyectos destacados"><li><span>01</span><a href="#belladonna">Belladonna Society</a></li><li><span>02</span><a href="#sandow">Sandow</a></li><li><span>03</span><a href="#zephyra">Zephyra</a></li></ol>
       </div>
     </div>
     <div class="hero-end"></div>
@@ -654,24 +715,42 @@ nav.top{border-bottom-color:var(--line-strong)}
     </div>
   </div>
 
+  <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label="Mis apps">
+    <div class="wrap c-top">
+      <div class="c-tabs" role="tablist" aria-label="Elige una app">
+        <button type="button" role="tab" class="c-tab" id="ct-belladonna" aria-controls="belladonna" aria-selected="true"><span class="c-n">01</span><span class="c-name">Belladonna Society</span><i class="c-prog" aria-hidden="true"></i></button>
+        <button type="button" role="tab" class="c-tab" id="ct-sandow" aria-controls="sandow" aria-selected="false" tabindex="-1"><span class="c-n">02</span><span class="c-name">Sandow</span><i class="c-prog" aria-hidden="true"></i></button>
+        <button type="button" role="tab" class="c-tab" id="ct-zephyra" aria-controls="zephyra" aria-selected="false" tabindex="-1"><span class="c-n">03</span><span class="c-name">Zephyra</span><i class="c-prog" aria-hidden="true"></i></button>
+      </div>
+      <div class="c-ctrl">
+        <button type="button" class="c-btn c-prev" aria-label="App anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="c-btn c-play" aria-label="Pausar el avance automático" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button>
+        <button type="button" class="c-btn c-next" aria-label="App siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="c-stage">
+
   <!-- BELLADONNA -->
-  <article class="project" id="belladonna">
+  <article class="project c-slide is-on" id="belladonna" role="tabpanel" aria-labelledby="ct-belladonna">
     <div class="wrap">
       <div class="proj-row">
         <div>
-          <p class="p-num" data-reveal>01 / READING &amp; COMMUNITY</p>
-          <div class="p-head" data-reveal><img src="img/belladonna-icon.webp" alt="" width="160" height="160" loading="lazy"><span class="tag">Web pensada para el móvil</span></div>
-          <h3 data-split>Belladonna Society</h3>
-          <p class="tagline" data-reveal>Tengo una sociedad de lectura y queríamos un sitio mejor donde dejar comentarios y votar el próximo libro. Con el tiempo se volvió también mi biblioteca virtual, en ePub y en físico.</p>
-          <div class="mine" data-reveal>
-            <ul data-stagger>
-              <li><b>Comentarios sin spoilers.</b> Las reseñas de la lectura en curso se ocultan hasta llegar al final del libro.</li>
-              <li><b>Votar el próximo libro</b> sin perder las propuestas, y ver el progreso de cada persona.</li>
+          <p class="p-num">01 / READING &amp; COMMUNITY</p>
+          <div class="p-head"><img src="img/belladonna-icon.webp" alt="" width="160" height="160" loading="lazy"><span class="tag">Web pensada para el móvil</span></div>
+          <h3>Belladonna Society</h3>
+          <p class="p-meta">Desde septiembre de 2026 · En desarrollo</p>
+          <p class="tagline">Empezó como una app para comentar libros sin spoilers con mi sociedad de lectura. Fue creciendo mes a mes, y hoy es una web pensada para el móvil y mi biblioteca virtual.</p>
+          <div class="mine">
+            <ul class="meses" aria-label="Cómo ha ido creciendo">
+              <li><b>Sept.</b><span>Una app con lector de ePub y notas sin spoilers.</span></li>
+              <li><b>Oct.</b><span>La web de la sociedad: comentar y votar el próximo libro.</span></li>
+              <li><b>Nov.</b><span>Cómics, libros en papel y enviar al Kindle.</span></li>
+              <li><b>Dic.</b><span>Descubrir novedades, logros y retos del mes.</span></li>
             </ul>
           </div>
-          <p class="case-link" data-reveal><a class="btn ghost" href="belladonna.html">Ver caso de estudio de Belladonna Society →</a></p>
+          <p class="case-link"><a class="btn ghost" href="belladonna.html">Ver caso de estudio de Belladonna Society →</a></p>
         </div>
-        <div class="proj-shots" data-reveal>
+        <div class="proj-shots">
           <figure class="mock"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/belladonna-biblioteca.webp" srcset="img/belladonna-biblioteca-400.webp 400w, img/belladonna-biblioteca.webp 800w" sizes="(max-width:800px) 31vw, 15vw" alt="Biblioteca de Belladonna: los libros para leer" width="800" height="1611" loading="lazy"></div></div></figure>
           <figure class="mock"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/belladonna-sociedad-trinket.webp" srcset="img/belladonna-sociedad-trinket-400.webp 400w, img/belladonna-sociedad-trinket.webp 800w" sizes="(max-width:800px) 31vw, 15vw" alt="Sociedad: la lectura actual y el progreso de cada miembro" width="800" height="1611" loading="lazy"></div></div></figure>
           <figure class="mock"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/belladonna-recien-salidos.webp" srcset="img/belladonna-recien-salidos-400.webp 400w, img/belladonna-recien-salidos.webp 800w" sizes="(max-width:800px) 31vw, 15vw" alt="Recién salidos: desliza la portada para decidir" width="800" height="1611" loading="lazy"></div></div></figure>
@@ -681,64 +760,70 @@ nav.top{border-bottom-color:var(--line-strong)}
   </article>
 
   <!-- SANDOW -->
-  <article class="project" id="sandow">
+  <article class="project c-slide" id="sandow" role="tabpanel" aria-labelledby="ct-sandow">
     <div class="wrap">
       <div class="proj-row">
         <div>
-          <p class="p-num" data-reveal>03 / HEALTH &amp; ROUTINES</p>
-          <div class="p-head" data-reveal><img src="img/sandow-logo.webp" alt="" width="160" height="160" loading="lazy"><span class="tag">App Android</span></div>
-          <h3 data-split>Sandow</h3>
-          <p class="tagline" data-reveal>Nació para seguir el entrenamiento de mi pareja y conectar el PDF del entrenador con la báscula, para ver cómo afectan los cambios de comida al peso.</p>
-          <div class="mine" data-reveal>
-            <ul data-stagger>
+          <p class="p-num">02 / HEALTH &amp; ROUTINES</p>
+          <div class="p-head"><img src="img/sandow-logo.webp" alt="" width="160" height="160" loading="lazy"><span class="tag">App Android</span></div>
+          <h3>Sandow</h3>
+          <p class="p-meta">Desde octubre de 2026 · En uso en casa</p>
+          <p class="tagline">Nació para seguir el entrenamiento de mi pareja y conectar el PDF del entrenador con la báscula, para ver cómo afectan los cambios de comida al peso.</p>
+          <div class="mine">
+            <ul>
               <li><b>Del PDF del entrenador</b> al menú del día y a la lista de la compra.</li>
-              <li><b>Peso, medidas y fotos</b> para un seguimiento más preciso y motivador, sin juzgar.</li>
-              <li><b>Cada perfil ve lo suyo</b>, con los datos guardados en el móvil (salvo el plan de entreno si se envía a Hevy).</li>
+              <li><b>Peso, medidas y fotos</b> para ver el progreso sin juzgar.</li>
+              <li><b>Un gato, no una S.</b> La mascota cambia de pose según lo que pasa en la app.</li>
             </ul>
           </div>
-          <p class="case-link" data-reveal><a class="btn ghost" href="sandow.html">Ver caso de estudio de Sandow →</a></p>
+          <p class="case-link"><a class="btn ghost" href="sandow.html">Ver caso de estudio de Sandow →</a></p>
         </div>
-        <div class="proj-shots" data-reveal>
+        <div class="proj-shots">
           <figure class="mock"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/sandow-2.webp" alt="Sandow: menú del día" width="412" height="890" loading="lazy"></div></div></figure>
           <figure class="mock"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/sandow-3.webp" alt="Sandow: progreso por fase y tendencia" width="412" height="890" loading="lazy"></div></div></figure>
           <figure class="mock"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/sandow-4.webp" alt="Sandow: vitrina de logros" width="412" height="890" loading="lazy"></div></div></figure>
         </div>
       </div>
-      <p class="note" data-reveal>Capturas con datos ficticios.</p>
+      <p class="note">Capturas con datos ficticios.</p>
     </div>
   </article>
 
   <!-- ZEPHYRA -->
-  <article class="project" id="zephyra">
+  <article class="project c-slide" id="zephyra" role="tabpanel" aria-labelledby="ct-zephyra">
     <div class="wrap">
       <div class="proj-row">
         <div>
-          <p class="p-num" data-reveal>04 / COACHING</p>
-          <div class="p-head" data-reveal><span class="tag">Plataforma web · Fase 2</span></div>
-          <h3 data-split>Zephyra</h3>
-          <p class="tagline" data-reveal>Plataforma para entrenadores personales: clientes, planes y seguimiento mensual con un portal móvil para el cliente.</p>
-          <div class="mine" data-reveal>
-            <ul data-stagger>
-              <li><b>Revisiones mensuales</b> con peso, medidas y fotos, con avisos de revisión atrasada.</li>
-              <li><b>Seguridad por fila</b> en la base de datos: cada cliente solo ve lo suyo.</li>
-              <li><b>Portal instalable</b> como app, con la marca de cada entrenador.</li>
+          <p class="p-num">03 / COACHING</p>
+          <div class="p-head"><span class="tag">Web y portal móvil</span></div>
+          <h3>Zephyra</h3>
+          <p class="p-meta">Fase 2 · Sin clientes reales todavía</p>
+          <p class="tagline">Una plataforma con dos caras: la web del entrenador, para llevar clientes, planes y revisiones, y un portal móvil para el cliente.</p>
+          <div class="mine">
+            <ul>
+              <li><b>Dos caras.</b> El entrenador trabaja en el ordenador y el cliente sigue su plan en el móvil, instalable como app.</li>
+              <li><b>Contraste AAA</b> con el color de cada entrenador, que se ajusta solo.</li>
+              <li><b>Datos sensibles a salvo.</b> Cada cliente solo ve lo suyo, y las notas internas nunca le llegan.</li>
             </ul>
           </div>
-          <p class="case-link" data-reveal><a class="btn ghost" href="zephyra.html">Ver caso de estudio de Zephyra →</a></p>
+          <p class="case-link"><a class="btn ghost" href="zephyra.html">Ver caso de estudio de Zephyra →</a></p>
         </div>
-        <div class="proj-shots" data-reveal>
+        <div class="proj-shots z-shots">
           <figure class="laptop"><div class="lid"><div class="scr"><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="(max-width:800px) 92vw, 45vw" alt="Zephyra en ordenador: ficha de cliente con el seguimiento mensual" width="2000" height="1046" loading="lazy"></div></div><div class="deck" aria-hidden="true"></div></figure>
+          <figure class="z-phone"><div class="mock-frame"><div class="mock-screen"><img class="shot" src="img/zephyra-movil-plan.webp" srcset="img/zephyra-movil-plan-400.webp 400w, img/zephyra-movil-plan.webp 800w" sizes="(max-width:800px) 26vw, 10vw" alt="Zephyra en el móvil: «Mi plan» del cliente con la estructura nutricional" width="800" height="1696" loading="lazy"></div></div></figure>
         </div>
       </div>
-      <p class="note" data-reveal>Capturas con datos ficticios.</p>
+      <p class="note">Capturas con datos ficticios.</p>
     </div>
   </article>
+
+    </div>
+  </div>
 
   <div class="project mol-project">
     <div class="wrap">
         <article class="free-role" id="molorramo" data-reveal>
           <div class="fr-text">
-            <p class="p-num">05 / FREELANCE</p>
+            <p class="p-num">04 / FREELANCE</p>
             <div class="p-head"><span class="tag">Freelance · 2025</span></div>
             <h3 data-split>Molorramo</h3>
             <p class="tagline">Rediseño web para una empresa de mesas y encimeras de piedra que cumplía 40 años.</p>
@@ -789,10 +874,34 @@ nav.top{border-bottom-color:var(--line-strong)}
 
 </section>
 
+<section id="oficina" class="ofi-sec" aria-labelledby="h-oficina">
+  <div class="wrap ofi-grid">
+    <div class="ofi-copy">
+      <p class="eyebrow rule" aria-hidden="true"><span class="sec-n">§ 2</span>La oficina</p>
+      <h2 class="display" id="h-oficina" data-split>Mi equipo de agentes</h2>
+      <p class="ofi-lede" data-reveal>Cada uno lleva una parte de mis proyectos: vigilan, revisan y arreglan, y entre todos los cuidan mientras yo sigo diseñando.</p>
+      <dl class="ofi-stats" data-reveal>
+        <div><dt>Cambios fusionados</dt><dd>253</dd></div>
+        <div><dt>Hechos por los agentes</dt><dd>87</dd></div>
+        <div><dt>Hallazgos resueltos</dt><dd>96<small> de 99</small></dd></div>
+      </dl>
+      <p class="ofi-note">Desde que abrió, el 30 de noviembre · datos a 16 de diciembre</p>
+      <p class="case-link" data-reveal><a class="btn ghost" href="oficina.html">Ver la oficina →</a></p>
+    </div>
+    <figure class="ofi-escena" data-reveal>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="img/oficina-escena.png">
+        <img src="img/oficina-escena.webp" alt="Escena en pixel art de la zona de descanso de la oficina: Carmen, Lucía y Leo saludan con la mano; Bit, el gato, lleva un corazón" width="240" height="112" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Carmen, Lucía y Leo saludan</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section id="trayectoria" class="path-sec">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow rule" aria-hidden="true"><span class="sec-n">§ 2</span>Experiencia</p><h2 class="display" data-split>Experiencia</h2></div>
+      <div><p class="eyebrow rule" aria-hidden="true"><span class="sec-n">§ 3</span>Experiencia</p><h2 class="display" data-split>Experiencia</h2></div>
     </div>
     <div class="path">
       <div class="path-main">
@@ -808,6 +917,7 @@ nav.top{border-bottom-color:var(--line-strong)}
             <li>Proponer soluciones y diseñar cambios visuales y funcionales</li>
             <li>Maquetar y desarrollar interfaces</li>
             <li>Colaborar con el equipo de desarrollo y revisar que lo implementado responde a lo definido</li>
+            <li>Automatizar el flujo del equipo con IA: skills propias para crear tareas y MRs, y un agente que revisa las MRs que se suben a GitLab</li>
           </ul>
         </article>
         <ul class="prev" data-stagger aria-label="Experiencia anterior">
@@ -825,8 +935,8 @@ nav.top{border-bottom-color:var(--line-strong)}
         </div>
         <dl class="mini-dl" data-reveal>
           <div><dt>Producto y UX</dt><dd><div class="chips"><span class="role">Requisitos y refinamiento</span><span class="role">Prototipado en Figma</span><span>Accesibilidad (WCAG)</span><span>UX writing</span><span>Sistemas de diseño</span></div></dd></div>
-          <div><dt>Frontend</dt><dd><div class="chips"><span class="role">HTML</span><span class="role">CSS</span><span class="role">JavaScript (vanilla)</span><span>WordPress</span><span>Git y GitHub</span><span class="minor">Angular (maquetación)</span></div></dd></div>
-          <div><dt>IA</dt><dd><div class="chips"><span class="role">Claude Code</span><span>Agentes y subagentes</span><span>Tareas programadas</span><span>Gemini</span><span>Codex</span><span>ChatGPT (imagen)</span></div></dd></div>
+          <div><dt>Frontend</dt><dd><div class="chips"><span class="role">HTML</span><span class="role">CSS</span><span class="role">JavaScript (vanilla)</span><span>WordPress</span><span>Git, GitHub y GitLab</span><span class="minor">Angular (maquetación)</span></div></dd></div>
+          <div><dt>IA</dt><dd><div class="chips"><span class="role">Claude Code</span><span>Skills propias</span><span>Agentes y subagentes</span><span>Revisión de código con agentes</span><span>Tareas programadas</span><span>Gemini</span><span>Codex</span><span>ChatGPT (imagen)</span></div></dd></div>
           <div><dt>Formación</dt><dd><ul><li>Ingeniería Informática, Universidad de Oviedo (a falta del último semestre)</li><li>Google UX Design Professional Certificate (2021)</li><li>UX Writing: diseño de contenido (2023)</li></ul></dd></div>
           <div><dt>Idiomas</dt><dd>Español nativo · Inglés medio</dd></div>
           <div><dt>Archivo</dt><dd><a href="https://www.behance.net/albaff" target="_blank" rel="noopener">Trabajos anteriores en Behance →<span class="sr-only">, se abre en otra pestaña</span></a></dd></div>
@@ -839,7 +949,7 @@ nav.top{border-bottom-color:var(--line-strong)}
 <section id="sobre-mi" class="about-sec">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow rule" aria-hidden="true"><span class="sec-n">§ 3</span>Sobre mí</p><h2 class="display" data-split>Sobre mí</h2></div>
+      <div><p class="eyebrow rule" aria-hidden="true"><span class="sec-n">§ 4</span>Sobre mí</p><h2 class="display" data-split>Sobre mí</h2></div>
     </div>
     <div class="about">
       <div class="about-intro" data-stagger>
@@ -889,7 +999,7 @@ nav.top{border-bottom-color:var(--line-strong)}
 
 
 <script>
-window.AF_D={"text": {"Ver caso de estudio de Belladonna Society →": "View case study of Belladonna Society →", "Saltar al contenido": "Skip to content", "Inicio": "Home", "Proyectos": "Projects", "La oficina": "The office", "Experiencia": "Experience", "Sobre mí": "About me", "Contacto": "Contact", "Algunas ideas merecen": "Some ideas deserve to", "salir de la cabeza.": "leave my head.", "Soy Alba. Me gusta detectar qué podría hacerse mejor y darle forma. Tengo más de ocho años de experiencia en UX/UI y frontend.": "I’m Alba. I like spotting what could be better and giving it shape. I have over eight years of experience in UX/UI and frontend.", "Ver proyectos": "View projects", "Descargar CV": "Download CV", "Problemas de mi vida, apps a medida": "Problems from my own life, turned into custom apps.", "«Las apps genéricas están hechas para todo el mundo. Las mías, para alguien concreto.»": "“Generic apps are made for everyone. Mine are made for someone specific.”", "Web pensada para el móvil": "Web designed for mobile", "Tengo una sociedad de lectura y queríamos un sitio mejor donde dejar comentarios y votar el próximo libro. Con el tiempo se volvió también mi biblioteca virtual, en ePub y en físico.": "I have a reading society and we wanted a better place to leave comments and vote on the next book. Over time it also became my virtual library, for both ePub and physical books.", "Comentarios sin spoilers.": "Spoiler-free comments.", "Las reseñas de la lectura en curso se ocultan hasta llegar al final del libro.": "Reviews of the current read stay hidden until you reach the end of the book.", "Votar el próximo libro": "Vote on the next book", "sin perder las propuestas, y ver el progreso de cada persona.": "without losing proposals, and see each person’s progress.", "Capturas con datos ficticios.": "Screenshots with fictional data.", "App Android": "Android app", "Nació para seguir el entrenamiento de mi pareja y conectar el PDF del entrenador con la báscula, para ver cómo afectan los cambios de comida al peso.": "Created to track my partner’s training and connect the trainer’s PDF with the scale, to see how food changes affect weight.", "Del PDF del entrenador": "From the trainer’s PDF", "al menú del día y a la lista de la compra.": "to the day’s menu and the shopping list.", "Peso, medidas y fotos": "Weight, measurements and photos", "para un seguimiento más preciso y motivador, sin juzgar.": "for more accurate, motivating tracking, without judgment.", "Cada perfil ve lo suyo": "Each profile sees what’s theirs", ", con los datos guardados en el móvil (salvo el plan de entreno si se envía a Hevy).": ", with data saved on the phone (except the workout plan when sent to Hevy).", "Ver caso de estudio de Sandow →": "View case study of Sandow →", "Descartado · fase de definición": "Discontinued · definition phase", "Mapa de lugares y planes en Gijón. Lo descarté antes de diseñar porque Google Maps era de pago e Instagram y TikTok bloqueaban sus datos. Aprendí a comprobar la viabilidad antes de diseñar.": "A map of places and plans in Gijón. I dropped it before designing because Google Maps was paid and Instagram and TikTok blocked access to their data. I learned to check viability before designing.", "jul 2021 – actualidad · más de cinco años": "Jul 2021 – present · more than five years", "Llevo más de cinco años en el mismo equipo. Empecé maquetando aplicaciones Angular y la web en WordPress, cuidando la marca y la usabilidad.": "I’ve been on the same team for more than five years. I started out coding layouts for Angular applications and the WordPress website, taking care of the brand and usability.", "Hoy ayudo a concretar necesidades y requisitos, diseño cómo debe funcionar cada solución y reviso con desarrollo que el resultado sea cómodo de usar.": "Today I help clarify needs and requirements, design how each solution should work and check with development that the result is easy to use.", "Es la parte que más me gusta y en la que quiero seguir creciendo: entender qué necesita quien usa el producto, ayudar a decidir cómo resolverlo y asegurarme de que lo que se construye tiene sentido.": "It’s the part I enjoy most and where I want to keep growing: understanding what the people who use the product need, helping decide how to solve it and making sure that what gets built makes sense.", "Refinar necesidades y requisitos poco definidos": "Refining loosely defined needs and requirements", "Analizar propuestas e interfaces y detectar oportunidades de mejora": "Analyzing proposals and interfaces and spotting opportunities for improvement", "Proponer soluciones y diseñar cambios visuales y funcionales": "Proposing solutions and designing visual and functional changes", "Maquetar y desarrollar interfaces": "Coding layouts and developing interfaces", "Colaborar con el equipo de desarrollo y revisar que lo implementado responde a lo definido": "Working with the development team and checking that what was implemented matches what was defined", "jun 2018 – jul 2021": "Jun 2018 – Jul 2021", "Maquetación HTML, CSS y JS, y propuestas de diseño para nuevas funcionalidades y productos.": "HTML, CSS and JS layout, and design proposals for new features and products.", "abr 2017 – may 2018": "Apr 2017 – May 2018", "Del diseño al código: responsive y compatibilidad entre navegadores.": "From design to code: responsive layouts and cross-browser compatibility.", "Puedo contar dónde trabajo y en qué etapa; el contenido de mi trabajo en la empresa es confidencial, y encantada de hablarlo en una conversación.": "I can say where I work and at which stage; the content of my work there is confidential, and I'm happy to talk about it in a conversation.", "Cómo trabajo con IA": "How I work with AI", "Le pido que investigue y proponga un plan, contrasto la propuesta con otros modelos, como Gemini o Codex, busco huecos y contradicciones, y refino hasta que encaja. No doy por buena la primera respuesta: la IA es una herramienta muy potente, pero hay que saber conducirla.": "I ask it to research and propose a plan, cross-check the proposal with other models, such as Gemini or Codex, look for gaps and contradictions, and refine until it fits. I don’t settle for the first answer: AI is a very powerful tool, but you have to know how to steer it.", "Tengo base de frontend: HTML, CSS y JavaScript. En mis proyectos personales la IA escribe la mayor parte del código; yo dirijo, pruebo y valido el resultado.": "I have a frontend background: HTML, CSS and JavaScript. In my personal projects AI writes most of the code; I direct, test and validate the result.", "Herramientas": "Tools", "Producto y UX": "Product & UX", "Requisitos y refinamiento": "Requirements & refinement", "Prototipado en Figma": "Prototyping in Figma", "Accesibilidad (WCAG)": "Accessibility (WCAG)", "Sistemas de diseño": "Design systems", "Git y GitHub": "Git & GitHub", "Angular (maquetación)": "Angular (UI build)", "IA": "AI", "Agentes y subagentes": "Agents & subagents", "Tareas programadas": "Scheduled tasks", "ChatGPT (imagen)": "ChatGPT (images)", "Además dirijo": "I also run", "un equipo de agentes": "a team of agents", "que cada día revisa a fondo uno de mis proyectos: seguridad, accesibilidad, UX y calidad.": "that reviews one of my projects in depth every day: security, accessibility, UX and quality.", "Angular": "Angular", "Formación": "Education", "Ingeniería Informática, Universidad de Oviedo (a falta del último semestre)": "Computer Engineering, University of Oviedo (final semester pending)", "UX Writing: diseño de contenido (2023)": "UX Writing: content design (2023)", "Idiomas": "Languages", "Español nativo · Inglés medio": "Spanish (native) · English (intermediate)", "Archivo": "Archive", "Trabajos anteriores en Behance →": "Previous work on Behance →", ", se abre en otra pestaña": ", opens in a new tab", "Rediseño web para una empresa de mesas y encimeras de piedra que cumplía 40 años.": "Website redesign for a stone tables and countertops company that was celebrating its 40th anniversary.", "Con sede en Madrid, partía de una web antigua y rota en WordPress y de sus propias fotos de producto.": "Based in Madrid, they started from an old, broken WordPress site and their own product photos.", "Creé una identidad visual, retoqué las fotos y reescribí los textos, con ayuda de mi formación en UX writing. Ordené el catálogo para aclarar precios, medidas y entregas. Diseñé la propuesta y expliqué al cliente qué hacía cada bloque y por qué. Después la pulí en la web.": "I created a visual identity, retouched the photos and rewrote the copy, with the help of my UX writing training. I organized the catalog to make prices, sizes and delivery clear. I designed the proposal and explained to the client what each block did and why. Then I polished it directly on the website.", "Ver molorramo.com →": "View molorramo.com →", "Catálogo": "Catalog", "Para el cliente": "For the client", "Explorar el Figma en vivo": "Explore the Figma file live", "La web publicada en escritorio": "The published website on desktop", "Abrir en Figma ↗": "Open in Figma ↗", "Soy curiosa, metódica, bastante detallista y me cuesta dejar una idea sin explorar. Me gusta entender cómo funcionan las cosas y encontrar formas de hacerlas mejor.": "I’m curious, methodical, quite detail-oriented, and I find it hard to leave an idea unexplored. I like understanding how things work and finding ways to make them better.", "Fuera del trabajo, suelo estar leyendo, haciendo fotos, organizando algún viaje o empezando otro proyecto creativo. Y casi siempre tengo algún gato cerca.": "Outside work, I’m usually reading, taking photos, planning a trip or starting another creative project. And there’s almost always a cat nearby.", "Floki y yo": "Floki and me", "¿Te encaja cómo trabajo?": "Is my way of working a good fit for you?", "Si tienes una oportunidad o una colaboración en mente, cuéntamela.": "If you have an opportunity or a collaboration in mind, I’d love to hear about it.", "Abierta a nuevos retos · Solo en remoto 100%": "Open to new challenges · 100% remote only", "Descargar CV (PDF)": "Download CV (PDF)", "GIJÓN (ASTURIAS) · REMOTO 100%": "GIJÓN (ASTURIAS) · 100% REMOTE", "Alba Fernández · Diseñada por mí y construida con IA.": "Alba Fernández · Designed by me and built with AI.", "Plataforma web · Fase 2": "Web platform · Phase 2", "Plataforma para entrenadores personales: clientes, planes y seguimiento mensual con un portal móvil para el cliente.": "A platform for personal trainers: clients, plans and monthly check-ins, with a mobile portal for the client.", "Revisiones mensuales": "Monthly check-ins", "con peso, medidas y fotos, con avisos de revisión atrasada.": "with weight, measurements and photos, plus reminders for overdue check-ins.", "Seguridad por fila": "Row-level security", "en la base de datos: cada cliente solo ve lo suyo.": "in the database: each client only sees their own data.", "Portal instalable": "Installable portal", "como app, con la marca de cada entrenador.": "as an app, with each trainer’s branding.", "Ver caso de estudio de Zephyra →": "View case study of Zephyra →", "Zephyra: ver el proyecto": "Zephyra: view the project", "Belladonna Society: ver el proyecto": "Belladonna Society: view the project", "Sandow: ver el proyecto": "Sandow: view the project"}, "attr": {"aria-label|Volver arriba": "Back to top", "content|Alba Fernández, Product Designer UX/UI. Algunas ideas merecen salir de la cabeza: las diseño y las construyo.": "Alba Fernández, Product Designer UX/UI. Some ideas deserve to leave my head: I design them and I build them.", "content|Diseñadora de producto con ocho años en UX/UI y frontend. Algunas ideas merecen salir de la cabeza: las diseño y las construyo.": "Product designer with eight years in UX/UI and frontend. Some ideas deserve to leave my head: I design them and I build them.", "content|Alba Fernández. Algunas ideas merecen salir de la cabeza. Product Designer / UX/UI / AI-assisted workflows & Design QA": "Alba Fernández. Some ideas deserve to leave my head. Product Designer / UX/UI / AI-assisted workflows & Design QA", "content|es_ES": "en_US", "aria-label|Principal": "Main", "aria-label|Alba Fernández, inicio": "Alba Fernández, home", "aria-label|Cambiar a modo oscuro": "Switch to dark mode", "aria-label|Capturas reales de mis dos apps": "Real screenshots of my two apps", "aria-label|Belladonna Society: ver el proyecto": "Belladonna Society: view the project", "alt|Belladonna Society: inicio con los libros en curso": "Belladonna Society: home screen with the books in progress", "aria-label|Sandow: ver el proyecto": "Sandow: view the project", "alt|Sandow: pantalla de bienvenida": "Sandow: welcome screen", "alt|Inicio de Belladonna: libros en curso": "Belladonna home screen: books in progress", "alt|Sociedad: próximas lecturas y votación": "Society: upcoming reads and voting", "alt|Ficha de libro: seguir leyendo": "Book page: continue reading", "alt|Sandow: menú del día": "Sandow: meal plan for the day", "alt|Sandow: progreso por fase y tendencia": "Sandow: progress by phase and trend", "alt|Sandow: vitrina de logros": "Sandow: achievements showcase", "aria-label|Responsabilidades actuales": "Current responsibilities", "aria-label|Experiencia anterior": "Previous experience", "aria-label|Vistas del rediseño de Molorramo": "Views of the Molorramo redesign", "data-cap|El diseño en Figma: colores, piezas reutilizables y las cuatro páginas": "The Figma design: colors, reusable pieces and the four pages", "data-cap|La web publicada en escritorio": "The published website on desktop", "data-cap|Catálogo: fotos retocadas, medidas y precios claros": "Catalog: retouched photos, sizes and clear prices", "data-cap|El diseño en Figma, anotado para el cliente · desplázate para ver más": "The Figma design, annotated for the client · scroll for more", "alt|Vista general del diseño en Figma: paleta de color, componente de tarjeta y las cuatro páginas de Molorramo (inicio, mesas, contacto y empresa)": "Overview of the Figma design: color palette, card component and the four Molorramo pages (home, tables, contact and company)", "alt|Portada publicada de molorramo.com en un monitor de 32 pulgadas: «40 años transformando la piedra en espacios con alma»": "Published molorramo.com homepage on a 32-inch monitor: “40 years transforming stone into spaces with soul”", "alt|Catálogo de mesas de molorramo.com con fotos de producto retocadas, medidas y precios": "Table catalog on molorramo.com with retouched product photos, dimensions and prices", "alt|Diseño en Figma de la página de mesas de Molorramo, con anotaciones que explican al cliente para qué sirve cada bloque": "Figma design of the Molorramo tables page, with annotations explaining to the client what each block is for", "alt|Portada de molorramo.com en móvil": "molorramo.com homepage on mobile", "alt|Dibujo a lápiz de Alba abrazando a Floki, su gato negro, con un pequeño corazón": "Pencil drawing of Alba hugging Floki, her black cat, with a small heart", "aria-label|Alba Fernández, volver arriba": "Alba Fernández, back to top", "aria-label|Contacto": "Contact", "aria-label|Tres de mis apps en el móvil": "Three of my apps on mobile", "alt|Zephyra en el móvil: «Mi plan» del cliente con la estructura nutricional": "Zephyra on mobile: the client’s “My plan” with the nutrition structure", "alt|Sandow: menú semanal con el día de hoy": "Sandow: weekly menu with today’s meals", "aria-label|Proyectos destacados": "Featured projects", "alt|Zephyra en ordenador: ficha de cliente con el seguimiento mensual": "Zephyra on desktop: client profile with monthly tracking", "alt|Belladonna Society: la biblioteca con los libros para leer": "Belladonna Society: the library with the books to read", "alt|Biblioteca de Belladonna: los libros para leer": "Belladonna library: the books to read", "alt|Sociedad: la lectura actual y el progreso de cada miembro": "Society: the current read and each member’s progress", "alt|Recién salidos: desliza la portada para decidir": "New releases: swipe the cover to decide"}, "title": ["Alba Fernández · Diseño de producto", "Alba Fernández · Product Design"]};
+window.AF_D={"text": {"Ver caso de estudio de Belladonna Society →": "View case study of Belladonna Society →", "Saltar al contenido": "Skip to content", "Inicio": "Home", "Proyectos": "Projects", "La oficina": "The office", "Experiencia": "Experience", "Sobre mí": "About me", "Contacto": "Contact", "Algunas ideas merecen": "Some ideas deserve to", "salir de la cabeza.": "leave my head.", "Soy Alba. Me gusta detectar qué podría hacerse mejor y darle forma. Tengo más de ocho años de experiencia en UX/UI y frontend.": "I’m Alba. I like spotting what could be better and giving it shape. I have over eight years of experience in UX/UI and frontend.", "Ver proyectos": "View projects", "Descargar CV": "Download CV", "Problemas de mi vida, apps a medida": "Problems from my own life, turned into custom apps.", "«Las apps genéricas están hechas para todo el mundo. Las mías, para alguien concreto.»": "“Generic apps are made for everyone. Mine are made for someone specific.”", "Web pensada para el móvil": "Web designed for mobile", "Capturas con datos ficticios.": "Screenshots with fictional data.", "App Android": "Android app", "Nació para seguir el entrenamiento de mi pareja y conectar el PDF del entrenador con la báscula, para ver cómo afectan los cambios de comida al peso.": "Created to track my partner’s training and connect the trainer’s PDF with the scale, to see how food changes affect weight.", "Del PDF del entrenador": "From the trainer’s PDF", "al menú del día y a la lista de la compra.": "to the day’s menu and the shopping list.", "Peso, medidas y fotos": "Weight, measurements and photos", "Ver caso de estudio de Sandow →": "View case study of Sandow →", "Descartado · fase de definición": "Discontinued · definition phase", "Mapa de lugares y planes en Gijón. Lo descarté antes de diseñar porque Google Maps era de pago e Instagram y TikTok bloqueaban sus datos. Aprendí a comprobar la viabilidad antes de diseñar.": "A map of places and plans in Gijón. I dropped it before designing because Google Maps was paid and Instagram and TikTok blocked access to their data. I learned to check viability before designing.", "jul 2021 – actualidad · más de cinco años": "Jul 2021 – present · more than five years", "Llevo más de cinco años en el mismo equipo. Empecé maquetando aplicaciones Angular y la web en WordPress, cuidando la marca y la usabilidad.": "I’ve been on the same team for more than five years. I started out coding layouts for Angular applications and the WordPress website, taking care of the brand and usability.", "Hoy ayudo a concretar necesidades y requisitos, diseño cómo debe funcionar cada solución y reviso con desarrollo que el resultado sea cómodo de usar.": "Today I help clarify needs and requirements, design how each solution should work and check with development that the result is easy to use.", "Es la parte que más me gusta y en la que quiero seguir creciendo: entender qué necesita quien usa el producto, ayudar a decidir cómo resolverlo y asegurarme de que lo que se construye tiene sentido.": "It’s the part I enjoy most and where I want to keep growing: understanding what the people who use the product need, helping decide how to solve it and making sure that what gets built makes sense.", "Refinar necesidades y requisitos poco definidos": "Refining loosely defined needs and requirements", "Analizar propuestas e interfaces y detectar oportunidades de mejora": "Analyzing proposals and interfaces and spotting opportunities for improvement", "Proponer soluciones y diseñar cambios visuales y funcionales": "Proposing solutions and designing visual and functional changes", "Maquetar y desarrollar interfaces": "Coding layouts and developing interfaces", "Colaborar con el equipo de desarrollo y revisar que lo implementado responde a lo definido": "Working with the development team and checking that what was implemented matches what was defined", "jun 2018 – jul 2021": "Jun 2018 – Jul 2021", "Maquetación HTML, CSS y JS, y propuestas de diseño para nuevas funcionalidades y productos.": "HTML, CSS and JS layout, and design proposals for new features and products.", "abr 2017 – may 2018": "Apr 2017 – May 2018", "Del diseño al código: responsive y compatibilidad entre navegadores.": "From design to code: responsive layouts and cross-browser compatibility.", "Puedo contar dónde trabajo y en qué etapa; el contenido de mi trabajo en la empresa es confidencial, y encantada de hablarlo en una conversación.": "I can say where I work and at which stage; the content of my work there is confidential, and I'm happy to talk about it in a conversation.", "Cómo trabajo con IA": "How I work with AI", "Le pido que investigue y proponga un plan, contrasto la propuesta con otros modelos, como Gemini o Codex, busco huecos y contradicciones, y refino hasta que encaja. No doy por buena la primera respuesta: la IA es una herramienta muy potente, pero hay que saber conducirla.": "I ask it to research and propose a plan, cross-check the proposal with other models, such as Gemini or Codex, look for gaps and contradictions, and refine until it fits. I don’t settle for the first answer: AI is a very powerful tool, but you have to know how to steer it.", "Tengo base de frontend: HTML, CSS y JavaScript. En mis proyectos personales la IA escribe la mayor parte del código; yo dirijo, pruebo y valido el resultado.": "I have a frontend background: HTML, CSS and JavaScript. In my personal projects AI writes most of the code; I direct, test and validate the result.", "Herramientas": "Tools", "Producto y UX": "Product & UX", "Requisitos y refinamiento": "Requirements & refinement", "Prototipado en Figma": "Prototyping in Figma", "Accesibilidad (WCAG)": "Accessibility (WCAG)", "Sistemas de diseño": "Design systems", "Angular (maquetación)": "Angular (UI build)", "IA": "AI", "Agentes y subagentes": "Agents & subagents", "Tareas programadas": "Scheduled tasks", "ChatGPT (imagen)": "ChatGPT (images)", "Además dirijo": "I also run", "un equipo de agentes": "a team of agents", "que cada día revisa a fondo uno de mis proyectos: seguridad, accesibilidad, UX y calidad.": "that reviews one of my projects in depth every day: security, accessibility, UX and quality.", "Angular": "Angular", "Formación": "Education", "Ingeniería Informática, Universidad de Oviedo (a falta del último semestre)": "Computer Engineering, University of Oviedo (final semester pending)", "UX Writing: diseño de contenido (2023)": "UX Writing: content design (2023)", "Idiomas": "Languages", "Español nativo · Inglés medio": "Spanish (native) · English (intermediate)", "Archivo": "Archive", "Trabajos anteriores en Behance →": "Previous work on Behance →", ", se abre en otra pestaña": ", opens in a new tab", "Rediseño web para una empresa de mesas y encimeras de piedra que cumplía 40 años.": "Website redesign for a stone tables and countertops company that was celebrating its 40th anniversary.", "Con sede en Madrid, partía de una web antigua y rota en WordPress y de sus propias fotos de producto.": "Based in Madrid, they started from an old, broken WordPress site and their own product photos.", "Creé una identidad visual, retoqué las fotos y reescribí los textos, con ayuda de mi formación en UX writing. Ordené el catálogo para aclarar precios, medidas y entregas. Diseñé la propuesta y expliqué al cliente qué hacía cada bloque y por qué. Después la pulí en la web.": "I created a visual identity, retouched the photos and rewrote the copy, with the help of my UX writing training. I organized the catalog to make prices, sizes and delivery clear. I designed the proposal and explained to the client what each block did and why. Then I polished it directly on the website.", "Ver molorramo.com →": "View molorramo.com →", "Catálogo": "Catalog", "Para el cliente": "For the client", "Explorar el Figma en vivo": "Explore the Figma file live", "La web publicada en escritorio": "The published website on desktop", "Abrir en Figma ↗": "Open in Figma ↗", "Soy curiosa, metódica, bastante detallista y me cuesta dejar una idea sin explorar. Me gusta entender cómo funcionan las cosas y encontrar formas de hacerlas mejor.": "I’m curious, methodical, quite detail-oriented, and I find it hard to leave an idea unexplored. I like understanding how things work and finding ways to make them better.", "Fuera del trabajo, suelo estar leyendo, haciendo fotos, organizando algún viaje o empezando otro proyecto creativo. Y casi siempre tengo algún gato cerca.": "Outside work, I’m usually reading, taking photos, planning a trip or starting another creative project. And there’s almost always a cat nearby.", "Floki y yo": "Floki and me", "¿Te encaja cómo trabajo?": "Is my way of working a good fit for you?", "Si tienes una oportunidad o una colaboración en mente, cuéntamela.": "If you have an opportunity or a collaboration in mind, I’d love to hear about it.", "Abierta a nuevos retos · Solo en remoto 100%": "Open to new challenges · 100% remote only", "Descargar CV (PDF)": "Download CV (PDF)", "GIJÓN (ASTURIAS) · REMOTO 100%": "GIJÓN (ASTURIAS) · 100% REMOTE", "Alba Fernández · Diseñada por mí y construida con IA.": "Alba Fernández · Designed by me and built with AI.", "Ver caso de estudio de Zephyra →": "View case study of Zephyra →", "Zephyra: ver el proyecto": "Zephyra: view the project", "Belladonna Society: ver el proyecto": "Belladonna Society: view the project", "Sandow: ver el proyecto": "Sandow: view the project", "Desde septiembre de 2026 · En desarrollo": "Since September 2026 · In development", "Empezó como una app para comentar libros sin spoilers con mi sociedad de lectura. Fue creciendo mes a mes, y hoy es una web pensada para el móvil y mi biblioteca virtual.": "It started as an app to talk about books without spoilers with my reading society. It grew month by month, and today it’s a mobile-first website and my virtual library.", "Sept.": "Sep.", "Oct.": "Oct.", "Nov.": "Nov.", "Dic.": "Dec.", "Una app con lector de ePub y notas sin spoilers.": "An app with an ePub reader and spoiler-free notes.", "La web de la sociedad: comentar y votar el próximo libro.": "The society’s website: comment and vote on the next book.", "Cómics, libros en papel y enviar al Kindle.": "Comics, paper books and sending to Kindle.", "Descubrir novedades, logros y retos del mes.": "Discovering new releases, achievements and monthly challenges.", "Desde octubre de 2026 · En uso en casa": "Since October 2026 · In use at home", "para ver el progreso sin juzgar.": "to see progress without judgment.", "Un gato, no una S.": "A cat, not an S.", "La mascota cambia de pose según lo que pasa en la app.": "The mascot changes pose depending on what’s happening in the app.", "Web y portal móvil": "Web app and mobile portal", "Fase 2 · Sin clientes reales todavía": "Phase 2 · No real clients yet", "Una plataforma con dos caras: la web del entrenador, para llevar clientes, planes y revisiones, y un portal móvil para el cliente.": "A platform with two sides: the trainer’s web app, to manage clients, plans and check-ins, and a mobile portal for the client.", "Dos caras.": "Two sides.", "El entrenador trabaja en el ordenador y el cliente sigue su plan en el móvil, instalable como app.": "The trainer works on the computer and the client follows their plan on the phone, installable as an app.", "Contraste AAA": "AAA contrast", "con el color de cada entrenador, que se ajusta solo.": "with each trainer’s color, adjusted automatically.", "Datos sensibles a salvo.": "Sensitive data kept safe.", "Cada cliente solo ve lo suyo, y las notas internas nunca le llegan.": "Each client only sees their own data, and internal notes never reach them.", "Mi equipo de agentes": "My team of agents", "Cada uno lleva una parte de mis proyectos: vigilan, revisan y arreglan, y entre todos los cuidan mientras yo sigo diseñando.": "Each one looks after a part of my projects: they monitor, review and fix, and together they take care of them while I keep designing.", "Cambios fusionados": "Merged changes", "Hechos por los agentes": "Made by the agents", "Hallazgos resueltos": "Findings resolved", "de 99": "of 99", "Desde que abrió, el 30 de noviembre · datos a 16 de diciembre": "Since it opened on November 30 · data as of December 16", "Ver la oficina →": "See the office →", "Carmen, Lucía y Leo saludan": "Carmen, Lucía and Leo say hi", "Automatizar el flujo del equipo con IA: skills propias para crear tareas y MRs, y un agente que revisa las MRs que se suben a GitLab": "Automating the team’s workflow with AI: custom skills to create tasks and MRs, and an agent that reviews the MRs pushed to GitLab", "Git, GitHub y GitLab": "Git, GitHub & GitLab", "Skills propias": "Custom skills", "Revisión de código con agentes": "Code review with agents"}, "attr": {"aria-label|Volver arriba": "Back to top", "content|Alba Fernández, Product Designer UX/UI. Algunas ideas merecen salir de la cabeza: las diseño y las construyo.": "Alba Fernández, Product Designer UX/UI. Some ideas deserve to leave my head: I design them and I build them.", "content|Diseñadora de producto con ocho años en UX/UI y frontend. Algunas ideas merecen salir de la cabeza: las diseño y las construyo.": "Product designer with eight years in UX/UI and frontend. Some ideas deserve to leave my head: I design them and I build them.", "content|Alba Fernández. Algunas ideas merecen salir de la cabeza. Product Designer / UX/UI / AI-assisted workflows & Design QA": "Alba Fernández. Some ideas deserve to leave my head. Product Designer / UX/UI / AI-assisted workflows & Design QA", "content|es_ES": "en_US", "aria-label|Principal": "Main", "aria-label|Alba Fernández, inicio": "Alba Fernández, home", "aria-label|Cambiar a modo oscuro": "Switch to dark mode", "aria-label|Capturas reales de mis dos apps": "Real screenshots of my two apps", "aria-label|Belladonna Society: ver el proyecto": "Belladonna Society: view the project", "alt|Belladonna Society: inicio con los libros en curso": "Belladonna Society: home screen with the books in progress", "aria-label|Sandow: ver el proyecto": "Sandow: view the project", "alt|Sandow: pantalla de bienvenida": "Sandow: welcome screen", "alt|Inicio de Belladonna: libros en curso": "Belladonna home screen: books in progress", "alt|Sociedad: próximas lecturas y votación": "Society: upcoming reads and voting", "alt|Ficha de libro: seguir leyendo": "Book page: continue reading", "alt|Sandow: menú del día": "Sandow: meal plan for the day", "alt|Sandow: progreso por fase y tendencia": "Sandow: progress by phase and trend", "alt|Sandow: vitrina de logros": "Sandow: achievements showcase", "aria-label|Responsabilidades actuales": "Current responsibilities", "aria-label|Experiencia anterior": "Previous experience", "aria-label|Vistas del rediseño de Molorramo": "Views of the Molorramo redesign", "data-cap|El diseño en Figma: colores, piezas reutilizables y las cuatro páginas": "The Figma design: colors, reusable pieces and the four pages", "data-cap|La web publicada en escritorio": "The published website on desktop", "data-cap|Catálogo: fotos retocadas, medidas y precios claros": "Catalog: retouched photos, sizes and clear prices", "data-cap|El diseño en Figma, anotado para el cliente · desplázate para ver más": "The Figma design, annotated for the client · scroll for more", "alt|Vista general del diseño en Figma: paleta de color, componente de tarjeta y las cuatro páginas de Molorramo (inicio, mesas, contacto y empresa)": "Overview of the Figma design: color palette, card component and the four Molorramo pages (home, tables, contact and company)", "alt|Portada publicada de molorramo.com en un monitor de 32 pulgadas: «40 años transformando la piedra en espacios con alma»": "Published molorramo.com homepage on a 32-inch monitor: “40 years transforming stone into spaces with soul”", "alt|Catálogo de mesas de molorramo.com con fotos de producto retocadas, medidas y precios": "Table catalog on molorramo.com with retouched product photos, dimensions and prices", "alt|Diseño en Figma de la página de mesas de Molorramo, con anotaciones que explican al cliente para qué sirve cada bloque": "Figma design of the Molorramo tables page, with annotations explaining to the client what each block is for", "alt|Portada de molorramo.com en móvil": "molorramo.com homepage on mobile", "alt|Dibujo a lápiz de Alba abrazando a Floki, su gato negro, con un pequeño corazón": "Pencil drawing of Alba hugging Floki, her black cat, with a small heart", "aria-label|Alba Fernández, volver arriba": "Alba Fernández, back to top", "aria-label|Contacto": "Contact", "aria-label|Tres de mis apps en el móvil": "Three of my apps on mobile", "alt|Zephyra en el móvil: «Mi plan» del cliente con la estructura nutricional": "Zephyra on mobile: the client’s “My plan” with the nutrition structure", "alt|Sandow: menú semanal con el día de hoy": "Sandow: weekly menu with today’s meals", "aria-label|Proyectos destacados": "Featured projects", "alt|Zephyra en ordenador: ficha de cliente con el seguimiento mensual": "Zephyra on desktop: client profile with monthly tracking", "alt|Belladonna Society: la biblioteca con los libros para leer": "Belladonna Society: the library with the books to read", "alt|Biblioteca de Belladonna: los libros para leer": "Belladonna library: the books to read", "alt|Sociedad: la lectura actual y el progreso de cada miembro": "Society: the current read and each member’s progress", "alt|Recién salidos: desliza la portada para decidir": "New releases: swipe the cover to decide", "aria-label|Mis apps": "My apps", "aria-label|Elige una app": "Choose an app", "aria-label|App anterior": "Previous app", "aria-label|App siguiente": "Next app", "aria-label|Cómo ha ido creciendo": "How it has grown", "alt|Escena en pixel art de la zona de descanso de la oficina: Carmen, Lucía y Leo saludan con la mano; Bit, el gato, lleva un corazón": "Pixel art scene of the office break area: Carmen, Lucía and Leo wave; Bit, the cat, carries a heart"}, "title": ["Alba Fernández · Diseño de producto", "Alba Fernández · Product Design"], "js": {"carrusel": "carousel"}};
 </script>
 <script src="i18n.js"></script>
 <script src="nav.js" defer></script>
@@ -1236,6 +1346,65 @@ window.AF_D={"text": {"Ver caso de estudio de Belladonna Society →": "View cas
     if(l[n].complete&&l[n].naturalWidth){ l[i].classList.remove('is-on'); l[n].classList.add('is-on'); idx[k%phones.length]=n; }
     k++;
   },2600);
+})();
+</script>
+<script>
+/* Carrusel de apps: avanza solo cada 10 s; se para al pasar el ratón, al enfocar, fuera de pantalla
+   o con el botón de pausa. Con movimiento reducido no avanza solo. */
+(function(){
+  var c=document.querySelector('[data-carrusel]'); if(!c) return;
+  var T=window.AF_T||function(s){return s;};
+  var tabs=[].slice.call(c.querySelectorAll('.c-tab')), slides=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'));});
+  c.setAttribute('aria-roledescription',T('carrusel'));
+  var play=c.querySelector('.c-play'), cur=0;
+  /* En el móvil la ficha es larga y se lee bajando: ahí tampoco avanza solo */
+  var stopped=window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 800px)').matches;
+  var hover=false, focus=false, visible=true;
+  function sync(){
+    c.classList.toggle('run',!stopped);
+    c.classList.toggle('hold',hover||focus||!visible||document.hidden);
+    play.setAttribute('aria-pressed',String(stopped));
+    play.setAttribute('aria-label',T(stopped?'Reanudar el avance automático':'Pausar el avance automático'));
+  }
+  function go(i,moveFocus){
+    cur=(i+tabs.length)%tabs.length;
+    tabs.forEach(function(t,k){
+      var on=k===cur;
+      t.setAttribute('aria-selected',String(on)); t.tabIndex=on?0:-1;
+      slides[k].classList.toggle('is-on',on);
+      if(on) slides[k].removeAttribute('inert'); else slides[k].setAttribute('inert','');
+    });
+    if(moveFocus) tabs[cur].focus();
+  }
+  tabs.forEach(function(t,k){
+    t.addEventListener('click',function(){go(k);});
+    t.addEventListener('keydown',function(e){
+      var n={ArrowRight:cur+1,ArrowLeft:cur-1,Home:0,End:tabs.length-1}[e.key];
+      if(n!==undefined){e.preventDefault();go(n,true);}
+    });
+    t.querySelector('.c-prog').addEventListener('animationend',function(){ if(!stopped&&k===cur) go(cur+1); });
+  });
+  c.querySelector('.c-prev').addEventListener('click',function(){go(cur-1);});
+  c.querySelector('.c-next').addEventListener('click',function(){go(cur+1);});
+  play.addEventListener('click',function(){stopped=!stopped;sync();});
+  c.addEventListener('mouseenter',function(){hover=true;sync();});
+  c.addEventListener('mouseleave',function(){hover=false;sync();});
+  /* Solo el foco con teclado lo para: un clic en una pestaña no debe dejarlo parado */
+  c.addEventListener('focusin',function(e){var fv=true;try{fv=e.target.matches(':focus-visible');}catch(_){}focus=fv;sync();});
+  c.addEventListener('focusout',function(e){ if(!c.contains(e.relatedTarget)){focus=false;sync();} });
+  document.addEventListener('visibilitychange',sync);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){visible=es[0].isIntersecting;sync();},{threshold:.35}).observe(c);
+  /* Los enlaces #belladonna, #sandow y #zephyra (cabecera y otras páginas) abren su ficha y paran el avance */
+  function fromHash(){
+    var k=slides.findIndex(function(s){return '#'+s.id===location.hash;});
+    if(k>-1){go(k);stopped=true;sync();}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a&&slides.some(function(s){return '#'+s.id===a.getAttribute('href');})) setTimeout(fromHash,0);
+  });
+  window.addEventListener('hashchange',fromHash);
+  go(0); fromHash(); sync();
 })();
 </script>
 </body>
