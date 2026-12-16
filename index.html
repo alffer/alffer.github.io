@@ -132,7 +132,7 @@ main:focus{outline:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hormigon:#3A3936;--marfil:#262523;--hero-bg:var(--bg);--burdeos-t:#D0707F;--dev-edge:#3A3A3A}}
 .hero,nav.top{background:var(--hero-bg)}
 nav.top{border-bottom-color:var(--line-strong)}
-.hero .wrap{max-width:1680px}
+.hero .wrap,nav.top .wrap{max-width:none}
 .hero-grid{grid-template-columns:minmax(0,.5fr) minmax(0,1fr);gap:clamp(28px,3.5vw,72px)}
 .hero-copy{border-left:1px solid var(--line-strong);padding:clamp(28px,4vw,48px) 0 clamp(28px,4vw,48px) clamp(20px,2.4vw,34px)}
 .hero-name{font:700 .84rem/1.4 var(--font-mono);letter-spacing:.22em;margin-bottom:6px}
@@ -144,25 +144,25 @@ nav.top{border-bottom-color:var(--line-strong)}
 .hero .cta{margin-top:34px}
 .hero .btn{padding:14px 30px;font-weight:600}
 .hero .btn.primary::after{content:"\2197";font-size:1.1em;line-height:1}
-.stage{position:relative;width:100%;aspect-ratio:1.49/1;container-type:inline-size;margin-block:clamp(20px,3vw,40px)}
+.stage{position:relative;width:100%;aspect-ratio:1.25/1;container-type:inline-size;margin-block:clamp(20px,3vw,40px)}
 .stage>*{position:absolute}
 /* Bloques arquitectónicos */
 .blk.con{background-color:var(--hormigon);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23m)'/%3E%3C/svg%3E");background-blend-mode:multiply,screen}
 .blk.bur{background:var(--burdeos)}
-.b1{left:20.8%;top:6.8%;width:15.6%;height:43%}
-.b2{left:60.6%;top:18.8%;width:17.2%;height:34%}
-.b3{left:11.1%;top:47%;width:5.9%;height:27%}
-.b4{left:6%;top:73.7%;width:10.9%;height:20.6%}
-.b5{left:46.3%;top:79.4%;width:16.8%;height:9.3%}
+.b1{left:19%;top:6%;width:18%;height:42%}
+.b2{left:61%;top:17%;width:18%;height:32%}
+.b3{left:6.5%;top:46%;width:6.5%;height:28%}
+.b4{left:1%;top:72%;width:12%;height:22%}
+.b5{left:45%;top:85%;width:17%;height:8%}
 /* Retícula técnica */
 .xh{width:24px;height:24px;translate:-50% -50%;background:linear-gradient(var(--text),var(--text)) center/100% 1px no-repeat,linear-gradient(var(--text),var(--text)) center/1px 100% no-repeat;opacity:.6}
-.x1{left:14.2%;top:9.4%}.x2{left:88%;top:54%}
+.x1{left:10%;top:6%}.x2{left:93%;top:52%}
 .lbl{display:grid;gap:4px;font:800 clamp(.6rem,1.5cqi,1rem)/1.1 "Bricolage Grotesque",var(--font-body);letter-spacing:.04em;text-transform:uppercase;color:var(--text)}
 .lbl b{font:800 clamp(1rem,2.6cqi,1.8rem)/1 "Bricolage Grotesque",var(--font-body);letter-spacing:.02em}
-.l1{left:0;top:12%}
-.l2{left:66%;top:0}
-.l3{left:87%;top:24%}
-.idx{left:86%;top:66%;width:14%;margin:0;padding:1.6cqi 0;list-style:none;display:grid;gap:1.8cqi;border-block:1px solid var(--line);font:500 clamp(.6rem,1.15cqi,.88rem)/1.2 var(--font-body)}
+.l1{left:0;top:10%}
+.l2{left:67%;top:0}
+.l3{left:89.5%;top:27%}
+.idx{left:89.5%;top:66%;width:10.5%;margin:0;padding:1.6cqi 0;list-style:none;display:grid;gap:1.8cqi;border-block:1px solid var(--line);font:500 clamp(.6rem,1.15cqi,.88rem)/1.2 var(--font-body)}
 .idx li{display:grid;grid-template-columns:2.6em 1fr}
 .idx a{text-decoration:none;font-weight:600}
 .idx a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -174,9 +174,9 @@ nav.top{border-bottom-color:var(--line-strong)}
 .dv:hover,.dv:focus-visible{translate:0 -8px}
 .dv:focus-visible{outline-offset:8px}
 .dv img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.dv-p1{left:15%;top:23.7%;width:24.2%;z-index:3}
-.dv-p2{left:36.9%;top:2%;width:24.7%;z-index:2}
-.dv-p3{left:60.3%;top:25%;width:23.7%;z-index:4}
+.dv-p1{left:12%;top:25%;width:27%;z-index:3}
+.dv-p2{left:35%;top:1%;width:28%;z-index:2}
+.dv-p3{left:60.5%;top:27%;width:26.5%;z-index:4}
 .ph{position:relative;padding:4.2%;border-radius:15.5% / 7.4%;background:linear-gradient(135deg,#4a4b4e,#151516 18%,#0b0b0c 60%,#3c3d40);box-shadow:inset 0 0 0 1.5px #6d6e72,inset 0 0 0 4px #0a0a0a,0 40px 60px -26px rgba(0,0,0,.55),0 10px 18px -8px rgba(0,0,0,.4)}
 .ph::before{content:"";position:absolute;left:50%;top:5.6%;width:30%;height:3.6%;translate:-50% 0;border-radius:99px;background:#050505;z-index:1}
 .ph::after{content:"";position:absolute;left:-1.6%;top:20%;width:1.8%;height:9%;border-radius:2px 0 0 2px;background:#2b2b2d;box-shadow:0 160% 0 #2b2b2d}
@@ -558,6 +558,11 @@ nav.top{border-bottom-color:var(--line-strong)}
   .foot-small{grid-column:2;justify-self:end}
 }
 @media (min-width:2200px){
+  .hero h1{font-size:clamp(6rem,3.9vw,7.6rem)}
+  .hero .lede{font-size:clamp(1.1rem,.75vw,1.35rem)}
+  .hero-name{font-size:1rem}
+  .hero-copy .eyebrow{font-size:.9rem}
+  .hero .btn{font-size:1.1rem;padding:18px 36px}
   .proj-row{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
   .proj-shots{gap:clamp(22px,1.8vw,36px)}
   .proj-shots .mock{--mw:clamp(240px,14.5vw,360px)}
@@ -620,7 +625,7 @@ nav.top{border-bottom-color:var(--line-strong)}
         <a class="dv dv-p2" href="#zephyra" data-reveal="float" style="--d:.2s"><div class="ph" data-par="0.03"><div><img src="img/zephyra-movil-plan.webp" srcset="img/zephyra-movil-plan-400.webp 400w, img/zephyra-movil-plan.webp 800w" sizes="(max-width:900px) 26vw, 17vw" alt="Zephyra en el móvil: «Mi plan» del cliente con la estructura nutricional" width="800" height="1696"></div></div><span class="sr-only">Zephyra: ver el proyecto</span></a>
         <a class="dv dv-p1" href="#belladonna" data-reveal="float" style="--d:.35s"><div class="ph" data-par="0.1"><div><img src="img/belladonna-app-1.webp" alt="Belladonna Society: inicio con los libros en curso" width="600" height="1208"></div></div><span class="sr-only">Belladonna Society: ver el proyecto</span></a>
         <a class="dv dv-p3" href="#sandow" data-reveal="float" style="--d:.5s"><div class="ph" data-par="0.07"><div><img src="img/cs-sandow-menu.jpg" alt="Sandow: menú semanal con el día de hoy" width="412" height="890"></div></div><span class="sr-only">Sandow: ver el proyecto</span></a>
-        <svg class="wire" viewBox="0 0 149 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22H12L22.4 32"/><circle cx="22.4" cy="32" r=".45"/><path d="M110 9.5H98.5L92 15"/><circle cx="92" cy="15" r=".45"/><path d="M137 34.5H128.5L125.3 42"/><circle cx="125.3" cy="42" r=".45"/></svg>
+        <svg class="wire" viewBox="0 0 125 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 21.5H10L15 33"/><circle cx="15" cy="33" r=".45"/><path d="M92 10.5H84L78.8 16"/><circle cx="78.8" cy="16" r=".45"/><path d="M125 37H113L108.8 43"/><circle cx="108.8" cy="43" r=".45"/></svg>
         <span class="lbl l1" aria-hidden="true"><b>01</b><span>Belladonna<br>Society</span></span>
         <span class="lbl l2" aria-hidden="true"><b>02</b><span>Zephyra</span></span>
         <span class="lbl l3" aria-hidden="true"><b>03</b><span>Sandow</span></span>
