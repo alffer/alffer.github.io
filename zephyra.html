@@ -249,8 +249,18 @@ main:focus{outline:none}
 }
 @media (max-width:640px){.galeria.web{grid-template-columns:1fr}}
 .hero-shot{margin:0}
-.hero-shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
-.hero-shot figcaption{margin-top:10px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero-shot img{display:block;width:100%;height:auto}
+.hero-shot figcaption{margin-top:28px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* Mockups de las galerías: móvil y ordenador, sin recortar ni deformar */
+.dev{position:relative;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5)}
+.galeria .dev img{border:0;border-radius:0;background:#0B1014}
+.dev-movil{border-radius:clamp(22px,2.4vw,40px);padding:clamp(22px,2.2vw,34px) clamp(6px,.6vw,10px) clamp(14px,1.4vw,22px)}
+.dev-movil::before{content:"";position:absolute;top:clamp(7px,.75vw,11px);left:50%;translate:-50% 0;width:28%;height:clamp(8px,.85vw,13px);border-radius:99px;background:#000}
+.dev-movil::after{content:"";position:absolute;bottom:clamp(5px,.5vw,8px);left:50%;translate:-50% 0;width:32%;height:3px;border-radius:99px;background:#3a3a3a}
+.galeria .dev-movil img{border-radius:clamp(6px,.8vw,12px)}
+.dev-pc{border-radius:clamp(8px,.9vw,14px) clamp(8px,.9vw,14px) 0 0;padding:clamp(8px,.9vw,14px);margin:0 5% clamp(12px,1.2vw,18px)}
+.dev-pc::before{content:"";position:absolute;top:clamp(3px,.35vw,5px);left:50%;translate:-50% 0;width:6px;height:6px;border-radius:50%;background:#2a2a2a}
+.dev-pc::after{content:"";position:absolute;left:-6%;right:-6%;bottom:calc(-1 * clamp(12px,1.2vw,18px));height:clamp(12px,1.2vw,18px);background:linear-gradient(#d4d4d4,#a8a8a8);border-radius:0 0 12px 12px;box-shadow:0 10px 18px -12px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -280,7 +290,7 @@ main:focus{outline:none}
       </dl>
     </div>
     <figure class="hero-shot">
-      <img src="img/zephyra-desktop-1600.webp" srcset="img/zephyra-desktop.webp 800w, img/zephyra-desktop-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 50vw" alt="Zephyra en el ordenador: ficha de cliente con el seguimiento mensual" width="1600" height="960" fetchpriority="high">
+      <div class="dev dev-pc"><img src="img/zephyra-desktop-1600.webp" srcset="img/zephyra-desktop.webp 800w, img/zephyra-desktop-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 50vw" alt="Zephyra en el ordenador: ficha de cliente con el seguimiento mensual" width="1600" height="960" fetchpriority="high"></div>
       <figcaption>Ficha de cliente · datos ficticios</figcaption>
     </figure>
   </div>
@@ -313,14 +323,14 @@ main:focus{outline:none}
     </div>
     <p class="eyebrow galeria-sub">En el ordenador · entrenador</p>
     <ul class="galeria web" aria-label="Capturas de la web del entrenador">
-      <li class="ancha"><figure><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="min(100vw, 1800px)" alt="Ficha del cliente Carlos Ruiz en la pestaña Seguimiento: peso actual, variación mensual, historial de revisiones y la revisión de noviembre pendiente, con las cuatro fotos de progreso sin enviar" width="2000" height="1046" loading="lazy" decoding="async"><figcaption>Ficha del cliente · seguimiento</figcaption></figure></li>
-      <li><figure><img src="img/zephyra-plan.webp" srcset="img/zephyra-plan-1000.webp 1000w, img/zephyra-plan.webp 2000w" sizes="(max-width: 640px) 100vw, min(50vw, 900px)" alt="Pestaña Plan actual: tabla de alimentación con desayuno, comida y cena, sus opciones y los objetivos diarios de calorías y macronutrientes" width="2000" height="1046" loading="lazy" decoding="async"><figcaption>Plan actual · alimentación por comidas</figcaption></figure></li>
-      <li><figure><img src="img/zephyra-cuestionarios.webp" srcset="img/zephyra-cuestionarios-1000.webp 1000w, img/zephyra-cuestionarios.webp 2000w" sizes="(max-width: 640px) 100vw, min(50vw, 900px)" alt="Editor del cuestionario de revisión mensual: preguntas con su tipo de respuesta y, a la derecha, la vista previa de cómo lo verá el cliente" width="2000" height="1046" loading="lazy" decoding="async"><figcaption>Cuestionarios · preguntas de la revisión</figcaption></figure></li>
+      <li class="ancha"><figure><div class="dev dev-pc"><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="min(100vw, 1800px)" alt="Ficha del cliente Carlos Ruiz en la pestaña Seguimiento: peso actual, variación mensual, historial de revisiones y la revisión de noviembre pendiente, con las cuatro fotos de progreso sin enviar" width="2000" height="1046" loading="lazy" decoding="async"></div><figcaption>Ficha del cliente · seguimiento</figcaption></figure></li>
+      <li><figure><div class="dev dev-pc"><img src="img/zephyra-plan.webp" srcset="img/zephyra-plan-1000.webp 1000w, img/zephyra-plan.webp 2000w" sizes="(max-width: 640px) 100vw, min(50vw, 900px)" alt="Pestaña Plan actual: tabla de alimentación con desayuno, comida y cena, sus opciones y los objetivos diarios de calorías y macronutrientes" width="2000" height="1046" loading="lazy" decoding="async"></div><figcaption>Plan actual · alimentación por comidas</figcaption></figure></li>
+      <li><figure><div class="dev dev-pc"><img src="img/zephyra-cuestionarios.webp" srcset="img/zephyra-cuestionarios-1000.webp 1000w, img/zephyra-cuestionarios.webp 2000w" sizes="(max-width: 640px) 100vw, min(50vw, 900px)" alt="Editor del cuestionario de revisión mensual: preguntas con su tipo de respuesta y, a la derecha, la vista previa de cómo lo verá el cliente" width="2000" height="1046" loading="lazy" decoding="async"></div><figcaption>Cuestionarios · preguntas de la revisión</figcaption></figure></li>
     </ul>
     <p class="eyebrow galeria-sub">En el móvil · cliente</p>
     <ul class="galeria movil" style="--n:5" aria-label="Capturas del portal del cliente" tabindex="0">
-      <li><figure><img src="img/zephyra-movil-plan.webp" srcset="img/zephyra-movil-plan-400.webp 400w, img/zephyra-movil-plan.webp 800w" sizes="(max-width: 900px) min(62vw, 300px), min(17vw, 340px)" alt="Portal del cliente en el móvil, pestaña Mi plan, con la estructura nutricional para días de entrenamiento y de descanso" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Mi plan</figcaption></figure></li>
-      <li><figure><img src="img/zephyra-movil-seguimiento.webp" srcset="img/zephyra-movil-seguimiento-400.webp 400w, img/zephyra-movil-seguimiento.webp 800w" sizes="(max-width: 900px) min(62vw, 300px), min(17vw, 340px)" alt="Portal del cliente en el móvil, pestaña Seguimiento, con el formulario de la revisión mensual: peso y medidas con instrucciones" width="800" height="1696" loading="lazy" decoding="async"><figcaption>Revisión mensual</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/zephyra-movil-plan.webp" srcset="img/zephyra-movil-plan-400.webp 400w, img/zephyra-movil-plan.webp 800w" sizes="(max-width: 900px) min(62vw, 300px), min(17vw, 340px)" alt="Portal del cliente en el móvil, pestaña Mi plan, con la estructura nutricional para días de entrenamiento y de descanso" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Mi plan</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/zephyra-movil-seguimiento.webp" srcset="img/zephyra-movil-seguimiento-400.webp 400w, img/zephyra-movil-seguimiento.webp 800w" sizes="(max-width: 900px) min(62vw, 300px), min(17vw, 340px)" alt="Portal del cliente en el móvil, pestaña Seguimiento, con el formulario de la revisión mensual: peso y medidas con instrucciones" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Revisión mensual</figcaption></figure></li>
     </ul>
   </div>
 </section>
