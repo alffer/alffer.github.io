@@ -452,6 +452,10 @@ main:focus{outline:none}
       .cambio-pasos li{padding:10px 16px;border:1px solid var(--line-strong);border-radius:999px;font-size:.95rem}
       .cambio-pasos li+li::before{content:"→";margin-right:10px;color:var(--muted)}
 body{max-width:1600px;margin-inline:auto}
+.oficina-shot{margin:clamp(36px,5vw,64px) 0 0;width:min(1400px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%)}
+.oficina-shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.oficina-shot figcaption{margin-top:10px;color:var(--muted);font-size:.9rem}
+@media(max-width:640px){.oficina-shot{width:calc(100vw - 32px)}}
 </style>
 </head>
 <body>
@@ -472,6 +476,10 @@ body{max-width:1600px;margin-inline:auto}
     <h1 class="display">La oficina</h1>
     <p class="tagline">Son mis agentes. Cada uno lleva una parte de mis proyectos, y entre todos cuidan lo que hago mientras yo sigo diseñando.</p>
     <p style="max-width:60ch;margin-top:24px;color:var(--muted)">Me empezaron a salir vídeos en TikTok de desarrolladores que habían montado su oficina virtual. Me pareció una idea genial para gestionar mis proyectos, así que hice la mía.</p>
+    <figure class="oficina-shot">
+      <img src="img/oficina-mapa.webp" alt="Ejemplo de Mi oficina: mapa en pixel art con los puestos de cada agente, servidores, comedor, descanso, recepción y baños; a la derecha, la lista del equipo, la cuota del plan y lo fusionado hoy" width="1440" height="1196" decoding="async">
+      <figcaption>Ejemplo de «Mi oficina»: el mapa del equipo, la cuota del plan y el resumen del día.</figcaption>
+    </figure>
   </div>
 </header>
 
