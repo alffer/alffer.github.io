@@ -64,40 +64,15 @@
       svg('d-bl','0 0 300 300','<g class="a-deriva"'+d(1.5)+'><path class="f1" d="M30 300a120 120 0 0 1 240 0Z"/></g>')
   };
 
-  /* ---------- BELLADONNA: botánica dorada y estrellas ---------- */
+  /* ---------- BELLADONNA: dorado, elegancia y estrellas ---------- */
   function estrella(x,y,s,del,cls){
     return '<path class="'+(cls||'f1')+' a-titila" d="M'+x+' '+(y-s)+'C'+(x+s*.12)+' '+(y-s*.2)+' '+(x+s*.2)+' '+(y-s*.12)+' '+(x+s)+' '+y+'C'+(x+s*.2)+' '+(y+s*.12)+' '+(x+s*.12)+' '+(y+s*.2)+' '+x+' '+(y+s)+'C'+(x-s*.12)+' '+(y+s*.2)+' '+(x-s*.2)+' '+(y+s*.12)+' '+(x-s)+' '+y+'C'+(x-s*.2)+' '+(y-s*.12)+' '+(x-s*.12)+' '+(y-s*.2)+' '+x+' '+(y-s)+'Z"'+d(del)+'/>';
-  }
-  function hoja(x,y,a,s,del){
-    return '<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')">'+
-      '<path class="k1 s2 a-dibuja" pathLength="1" d="M0 0C14-15 44-17 64 0C44 17 14 15 0 0Z"'+d(del)+'/>'+
-      '<path class="k1 s1 a-dibuja" pathLength="1" d="M4 0C24-2 42-1 58 0"'+d(del+.3)+'/></g>';
-  }
-  function campana(x,y,a,del){
-    return '<g transform="translate('+x+' '+y+') rotate('+a+')">'+
-      '<path class="k1 s1 a-dibuja" pathLength="1" d="M0 0C2 8 1 14 0 20"'+d(del)+'/>'+
-      '<path class="k1 s2 a-dibuja" pathLength="1" d="M-11 46C-12 32-8 22 0 20C8 22 12 32 11 46C6 42-6 42-11 46Z"'+d(del+.2)+'/>'+
-      '<path class="k1 s1 a-dibuja" pathLength="1" d="M-8 46-11 52M0 44V51M8 46 11 52"'+d(del+.5)+'/></g>';
-  }
-  function baya(x,y,del){
-    return '<circle class="f1 a-aparece" cx="'+x+'" cy="'+y+'" r="8"'+d(del)+'/><circle class="fb a-aparece" cx="'+(x-2.5)+'" cy="'+(y-2.5)+'" r="2"'+d(del+.1)+'/>';
-  }
-  function rama(cls,espejo){
-    var t=espejo?' transform="translate(300 0) scale(-1 1)"':'';
-    return svg(cls,'0 0 300 420','<g'+t+'><g class="a-mece" style="transform-origin:50% 100%">'+
-      '<path class="k1 s2 a-dibuja" pathLength="1" d="M150 420C152 340 138 280 158 200C172 140 166 90 146 30"/>'+
-      hoja(154,330,-150,1.1,.4)+hoja(152,300,-30,1,.6)+hoja(160,230,-160,.95,.8)+hoja(164,200,-20,.9,1)+
-      hoja(166,140,-150,.8,1.2)+hoja(160,110,-35,.75,1.35)+hoja(146,30,-100,.6,1.5)+
-      campana(150,262,15,1.1)+campana(166,170,-12,1.4)+
-      '<path class="k1 s1 a-dibuja" pathLength="1" d="M158 250C180 256 196 270 204 290"'+d(1.2)+'/>'+baya(206,300,1.9)+
-      '</g></g>'+estrella(60,80,12,.2)+estrella(250,60,8,1.4)+estrella(40,220,6,2.2)+estrella(260,340,10,.8));
   }
   function esquina(cls){
     return svg(cls,'0 0 200 200',
       '<path class="k1 s1 a-dibuja" pathLength="1" d="M20 180V20H180"/>'+
       '<path class="k1 s1 a-dibuja" pathLength="1" d="M34 180V34H180"'+d(.3)+'/>'+
       '<path class="f1 a-aparece" d="M20 8 28 20 20 32 12 20Z"'+d(1)+'/>'+
-      '<path class="k1 s1 a-dibuja" pathLength="1" d="M34 34C60 40 70 60 64 84C88 72 108 80 116 104"'+d(.6)+'/>'+
       estrella(120,60,9,.4)+estrella(70,130,6,1.6));
   }
   function cielo(cls,n,semilla){
@@ -110,13 +85,12 @@
     hero: svg('d-hero','0 0 800 700',
         '<circle class="k1 s1 a-dibuja" pathLength="1" cx="460" cy="340" r="290"/>'+
         '<circle class="k1 s1 o-medio" cx="460" cy="340" r="268" stroke-dasharray="1 9"/>'+
-        estrella(140,90,16,.2)+estrella(720,120,10,1.1)+estrella(760,560,14,.6)+estrella(200,620,8,1.8)+estrella(640,40,6,2.4)+estrella(90,400,7,1.4))+
-      rama('d-br'),
+        estrella(140,90,16,.2)+estrella(720,120,10,1.1)+estrella(760,560,14,.6)+estrella(200,620,8,1.8)+estrella(640,40,6,2.4)+estrella(90,400,7,1.4)),
     secs:[
-      rama('d-tr'),
+      cielo('d-tr',8,41),
       esquina('d-tl')+cielo('d-br',9,7),
-      rama('d-bl',true)+cielo('d-tr',7,23),
-      esquina('d-tl')+rama('d-br')
+      cielo('d-tr',7,23),
+      esquina('d-tl')+cielo('d-br',8,59)
     ],
     contact: (function(){
       var p=[[60,300],[130,210],[220,240],[290,140],[360,180],[330,60]], l='', s='';
