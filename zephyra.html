@@ -258,9 +258,38 @@ main:focus{outline:none}
 .dev-movil::before{content:"";position:absolute;top:clamp(7px,.75vw,11px);left:50%;translate:-50% 0;width:28%;height:clamp(8px,.85vw,13px);border-radius:99px;background:#000}
 .dev-movil::after{content:"";position:absolute;bottom:clamp(5px,.5vw,8px);left:50%;translate:-50% 0;width:32%;height:3px;border-radius:99px;background:#3a3a3a}
 .galeria .dev-movil img{border-radius:clamp(6px,.8vw,12px)}
-.dev-pc{border-radius:clamp(8px,.9vw,14px) clamp(8px,.9vw,14px) 0 0;padding:clamp(8px,.9vw,14px);margin:0 5% clamp(12px,1.2vw,18px)}
-.dev-pc::before{content:"";position:absolute;top:clamp(3px,.35vw,5px);left:50%;translate:-50% 0;width:6px;height:6px;border-radius:50%;background:#2a2a2a}
-.dev-pc::after{content:"";position:absolute;left:-6%;right:-6%;bottom:calc(-1 * clamp(12px,1.2vw,18px));height:clamp(12px,1.2vw,18px);background:linear-gradient(#d4d4d4,#a8a8a8);border-radius:0 0 12px 12px;box-shadow:0 10px 18px -12px rgba(0,0,0,.5)}
+/* MacBook: tapa negra con borde de aluminio, muesca con cámara y base plateada */
+.dev-pc{background:#0a0a0b;border-radius:clamp(10px,1.3vw,20px) clamp(10px,1.3vw,20px) clamp(3px,.3vw,5px) clamp(3px,.3vw,5px);padding:2.3% 1.7% 1.9%;margin:0 7.5% 4.2%;box-shadow:0 0 0 1px #c4c5c8,0 0 0 2px #e6e7e9,inset 0 0 0 1px #262628,0 22px 40px -26px rgba(0,0,0,.55)}
+.dev-pc::before{content:"";position:absolute;z-index:2;top:2.3%;left:50%;translate:-50% 0;width:11%;height:0;padding-top:1.9%;border-radius:0 0 clamp(4px,.5vw,8px) clamp(4px,.5vw,8px);background:radial-gradient(circle at 50% 45%,#2b3a4a 0 9%,#151618 10% 17%,#0a0a0b 18%)}
+.dev-pc::after{content:"";position:absolute;top:100%;left:-9%;right:-9%;height:0;padding-top:3.4%;border-radius:0 0 46% 46% / 0 0 100% 100%;background:radial-gradient(ellipse 8% 52% at 50% 0,#a3a4a7 96%,transparent 100%),linear-gradient(#f1f2f3 0,#d9dadc 22%,#b9babd 70%,#9a9b9e 100%);box-shadow:inset 0 1px 0 #8c8d90,0 14px 24px -14px rgba(0,0,0,.5)}
+.galeria .dev-pc img,.hero-shot .dev-pc img{border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0}
+/* Carrusel de capturas de escritorio: la del centro grande, las de los lados pequeñas */
+.carrusel{width:min(100vw,1800px);position:relative;left:50%;transform:translateX(-50%);margin-top:16px;padding:0 clamp(16px,3vw,48px)}
+.carrusel-pista{list-style:none;margin:0;padding:0;display:grid;justify-items:center;overflow:hidden;padding-bottom:4%}
+.carrusel-slide{grid-area:1/1;width:58%;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .7s,filter .7s;cursor:pointer;z-index:1;opacity:0;transform:scale(.4)}
+.carrusel-slide figure{margin:0}
+.carrusel-slide figcaption{margin-top:10px;text-align:center;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transition:opacity .4s}
+.carrusel-slide.es-activa{transform:none;opacity:1;z-index:3;cursor:default}
+.carrusel-slide.es-prev{transform:translateX(-60%) scale(.62);opacity:.55;z-index:2;filter:saturate(.7)}
+.carrusel-slide.es-next{transform:translateX(60%) scale(.62);opacity:.55;z-index:2;filter:saturate(.7)}
+.carrusel-slide:not(.es-activa) figcaption{opacity:0}
+.carrusel-slide:not(.es-activa):hover{opacity:.8}
+.carrusel-ctrl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.carrusel-btn{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-control);border-radius:var(--r-sm,4px);background:transparent;color:var(--text);cursor:pointer}
+.carrusel-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.carrusel-pausa .i-play{display:none}
+.carrusel-pausa[aria-pressed="true"] .i-play{display:block}
+.carrusel-pausa[aria-pressed="true"] .i-pausa{display:none}
+.carrusel-puntos{display:flex;gap:4px}
+.carrusel-puntos button{width:44px;height:44px;border:0;background:transparent;cursor:pointer;position:relative}
+.carrusel-puntos button::after{content:"";position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:10px;height:10px;border-radius:50%;border:1px solid var(--text);background:transparent}
+.carrusel-puntos button[aria-current="true"]::after{background:var(--text)}
+@media (max-width:640px){
+  .carrusel-slide{width:100%}
+  .carrusel-slide.es-prev,.carrusel-slide.es-next{opacity:0;transform:scale(.9);pointer-events:none}
+  .carrusel-puntos button{width:32px}
+}
+@media (prefers-reduced-motion:reduce){.carrusel-slide{transition:none}}
 </style>
 </head>
 <body>
@@ -322,11 +351,24 @@ main:focus{outline:none}
       <p>Zephyra tiene dos caras: la web del entrenador, pensada para el ordenador, y el portal del cliente, pensado para el móvil. Capturas con datos ficticios.</p>
     </div>
     <p class="eyebrow galeria-sub">En el ordenador · entrenador</p>
-    <ul class="galeria web" aria-label="Capturas de la web del entrenador">
-      <li class="ancha"><figure><div class="dev dev-pc"><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="min(100vw, 1800px)" alt="Ficha del cliente Carlos Ruiz en la pestaña Seguimiento: peso actual, variación mensual, historial de revisiones y la revisión de noviembre pendiente, con las cuatro fotos de progreso sin enviar" width="2000" height="1046" loading="lazy" decoding="async"></div><figcaption>Ficha del cliente · seguimiento</figcaption></figure></li>
-      <li><figure><div class="dev dev-pc"><img src="img/zephyra-plan.webp" srcset="img/zephyra-plan-1000.webp 1000w, img/zephyra-plan.webp 2000w" sizes="(max-width: 640px) 100vw, min(50vw, 900px)" alt="Pestaña Plan actual: tabla de alimentación con desayuno, comida y cena, sus opciones y los objetivos diarios de calorías y macronutrientes" width="2000" height="1046" loading="lazy" decoding="async"></div><figcaption>Plan actual · alimentación por comidas</figcaption></figure></li>
-      <li><figure><div class="dev dev-pc"><img src="img/zephyra-cuestionarios.webp" srcset="img/zephyra-cuestionarios-1000.webp 1000w, img/zephyra-cuestionarios.webp 2000w" sizes="(max-width: 640px) 100vw, min(50vw, 900px)" alt="Editor del cuestionario de revisión mensual: preguntas con su tipo de respuesta y, a la derecha, la vista previa de cómo lo verá el cliente" width="2000" height="1046" loading="lazy" decoding="async"></div><figcaption>Cuestionarios · preguntas de la revisión</figcaption></figure></li>
-    </ul>
+    <div class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Capturas de la web del entrenador">
+      <ul class="carrusel-pista">
+      <li class="carrusel-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 3: Ficha del cliente · seguimiento" data-i="0"><figure><div class="dev dev-pc"><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="(max-width: 640px) 100vw, min(56vw, 1000px)" alt="Ficha del cliente Carlos Ruiz en la pestaña Seguimiento: peso actual, variación mensual, historial de revisiones y la revisión de noviembre pendiente, con las cuatro fotos de progreso sin enviar" width="2000" height="1046" loading="lazy" decoding="async"></div><figcaption>Ficha del cliente · seguimiento</figcaption></figure></li>
+      <li class="carrusel-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 3: Plan actual · alimentación por comidas" data-i="1"><figure><div class="dev dev-pc"><img src="img/zephyra-plan.webp" srcset="img/zephyra-plan-1000.webp 1000w, img/zephyra-plan.webp 2000w" sizes="(max-width: 640px) 100vw, min(56vw, 1000px)" alt="Pestaña Plan actual: tabla de alimentación con desayuno, comida y cena, sus opciones y los objetivos diarios de calorías y macronutrientes" width="2000" height="1046" decoding="async"></div><figcaption>Plan actual · alimentación por comidas</figcaption></figure></li>
+      <li class="carrusel-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 3: Cuestionarios · preguntas de la revisión" data-i="2"><figure><div class="dev dev-pc"><img src="img/zephyra-cuestionarios.webp" srcset="img/zephyra-cuestionarios-1000.webp 1000w, img/zephyra-cuestionarios.webp 2000w" sizes="(max-width: 640px) 100vw, min(56vw, 1000px)" alt="Editor del cuestionario de revisión mensual: preguntas con su tipo de respuesta y, a la derecha, la vista previa de cómo lo verá el cliente" width="2000" height="1046" decoding="async"></div><figcaption>Cuestionarios · preguntas de la revisión</figcaption></figure></li>
+      </ul>
+      <div class="carrusel-ctrl">
+        <button type="button" class="carrusel-btn" data-dir="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6"/></svg></button>
+        <div class="carrusel-puntos">
+          <button type="button" aria-label="Ir a la captura 1" data-go="0"></button>
+          <button type="button" aria-label="Ir a la captura 2" data-go="1"></button>
+          <button type="button" aria-label="Ir a la captura 3" data-go="2"></button>
+        </div>
+        <button type="button" class="carrusel-btn" data-dir="1" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6"/></svg></button>
+        <button type="button" class="carrusel-btn carrusel-pausa" aria-label="Pausar el carrusel" aria-pressed="false"><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+      </div>
+      <p class="sr-only" aria-live="polite" aria-atomic="true" id="carrusel-estado"></p>
+    </div>
     <p class="eyebrow galeria-sub">En el móvil · cliente</p>
     <ul class="galeria movil" style="--n:5" aria-label="Capturas del portal del cliente" tabindex="0">
       <li><figure><div class="dev dev-movil"><img src="img/zephyra-movil-plan.webp" srcset="img/zephyra-movil-plan-400.webp 400w, img/zephyra-movil-plan.webp 800w" sizes="(max-width: 900px) min(62vw, 300px), min(17vw, 340px)" alt="Portal del cliente en el móvil, pestaña Mi plan, con la estructura nutricional para días de entrenamiento y de descanso" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Mi plan</figcaption></figure></li>
@@ -423,6 +465,40 @@ main:focus{outline:none}
     syncTheme();
   }
   var yr=document.getElementById('year'); if(yr) yr.textContent=new Date().getFullYear();
+})();
+</script>
+<script>
+(function(){
+  var c=document.querySelector('.carrusel'); if(!c) return;
+  var slides=[].slice.call(c.querySelectorAll('.carrusel-slide')), dots=[].slice.call(c.querySelectorAll('[data-go]'));
+  var pausa=c.querySelector('.carrusel-pausa'), estado=document.getElementById('carrusel-estado');
+  var n=slides.length, cur=0, timer=null, quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches, parado=quieto, dentro=false;
+  function pinta(anunciar){
+    slides.forEach(function(s,i){
+      var d=(i-cur+n)%n;
+      s.classList.toggle('es-activa',d===0); s.classList.toggle('es-next',d===1); s.classList.toggle('es-prev',d===n-1);
+      s.setAttribute('aria-hidden',d===0?'false':'true');
+      s.querySelectorAll('img').forEach(function(im){im.loading='eager';});
+    });
+    dots.forEach(function(b,i){ if(i===cur) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+    if(anunciar) estado.textContent='Captura '+(cur+1)+' de '+n+': '+slides[cur].querySelector('figcaption').textContent;
+  }
+  function ir(i,anunciar){ cur=(i+n)%n; pinta(anunciar); }
+  function para(){ clearInterval(timer); timer=null; }
+  function arranca(){ para(); if(!parado && !dentro && !document.hidden) timer=setInterval(function(){ ir(cur+1,false); },4500); }
+  c.querySelectorAll('[data-dir]').forEach(function(b){ b.addEventListener('click',function(){ ir(cur+ +b.getAttribute('data-dir'),true); }); });
+  dots.forEach(function(b){ b.addEventListener('click',function(){ ir(+b.getAttribute('data-go'),true); }); });
+  slides.forEach(function(s,i){ s.addEventListener('click',function(){ if(i!==cur) ir(i,true); }); });
+  pausa.addEventListener('click',function(){ parado=!parado; pausa.setAttribute('aria-pressed',String(parado)); pausa.setAttribute('aria-label',parado?'Reanudar el carrusel':'Pausar el carrusel'); arranca(); });
+  c.addEventListener('mouseenter',function(){ dentro=true; para(); });
+  c.addEventListener('mouseleave',function(){ dentro=false; arranca(); });
+  c.addEventListener('focusin',function(){ dentro=true; para(); });
+  c.addEventListener('focusout',function(e){ if(!c.contains(e.relatedTarget)){ dentro=false; arranca(); } });
+  document.addEventListener('visibilitychange',arranca);
+  var x0=null; c.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+  c.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) ir(cur+(dx<0?1:-1),true); x0=null; });
+  if(parado){ pausa.setAttribute('aria-pressed','true'); pausa.setAttribute('aria-label','Reanudar el carrusel'); }
+  pinta(false); arranca();
 })();
 </script>
 </body>
