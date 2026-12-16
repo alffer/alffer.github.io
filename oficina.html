@@ -456,6 +456,11 @@ body{max-width:1600px;margin-inline:auto}
 .oficina-shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
 .oficina-shot figcaption{margin-top:10px;color:var(--muted);font-size:.9rem}
 @media(max-width:640px){.oficina-shot{width:calc(100vw - 32px)}}
+.avisos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(28px,5vw,72px);align-items:start;margin-top:clamp(36px,5vw,64px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.avisos figure{margin:0}
+.avisos img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.avisos figcaption{margin-top:10px;color:var(--muted);font-size:.9rem}
+@media(max-width:860px){.avisos{grid-template-columns:1fr}.avisos figure{max-width:340px}}
 </style>
 </head>
 <body>
@@ -549,6 +554,15 @@ body{max-width:1600px;margin-inline:auto}
       <li><b>Publican</b><span>Si las pruebas automáticas pasan y el panel aprueba, el cambio entra en la web. Si no, se anota qué falta.</span></li>
       <li><b>Informan</b><span>Cuentan qué cambió, qué queda y qué tiene que decidir Alba.</span></li>
     </ol>
+    <div class="avisos">
+      <div class="prose">
+        <p>Los informes me llegan al móvil como avisos de ntfy. Cada agente firma con su nombre y su departamento, y me cuenta en dos o tres frases qué ha hecho y qué queda pendiente.</p>
+      </div>
+      <figure>
+        <img src="img/oficina-ntfy.jpg" alt="Avisos de ntfy en el móvil: Rober, de Vigilancia, cuenta que las webs están arriba y la cola vacía; Marta, de Seguridad, confirma un arreglo en Sandow; Dani, de Ingeniería, resume dos arreglos hechos y uno a medias" width="800" height="1356" loading="lazy" decoding="async">
+        <figcaption>Así me escriben los agentes.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
