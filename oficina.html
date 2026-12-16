@@ -451,7 +451,26 @@ main:focus{outline:none}
       .cambio-pasos{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;list-style:none;padding:0}
       .cambio-pasos li{padding:10px 16px;border:1px solid var(--line-strong);border-radius:999px;font-size:.95rem}
       .cambio-pasos li+li::before{content:"→";margin-right:10px;color:var(--muted)}
-body{max-width:1600px;margin-inline:auto}
+/* ===== Ancho: el texto se contiene, lo visual llega a los bordes ===== */
+@media (min-width:1600px){.wrap{max-width:1600px;margin-inline:auto}}
+/* ===== Galería «Así se ve»: la misma en todos los casos ===== */
+.galeria{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0 clamp(16px,3vw,48px);width:100vw;position:relative;left:50%;transform:translateX(-50%);display:grid;gap:clamp(12px,1.6vw,24px);align-items:start}
+.galeria>li,.galeria figure{margin:0;min-width:0}
+.galeria img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.galeria figcaption{margin-top:10px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.galeria.movil{display:flex;justify-content:center}
+.galeria.movil>li{flex:0 0 calc((100% - (var(--n,5) - 1) * clamp(12px,1.6vw,24px)) / var(--n,5))}
+.galeria.movil img{border-radius:12px;background:#0B1014}
+.galeria.mixta{grid-template-columns:minmax(0,1.204fr) minmax(0,.59fr)}
+.galeria.web{grid-template-columns:repeat(2,minmax(0,1fr))}
+.galeria.web .ancha{grid-column:1/-1}
+.galeria-sub{margin-top:clamp(36px,5vw,64px)}
+.galeria-sub+.galeria{margin-top:16px}
+@media (max-width:900px){
+  .galeria.movil{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:12px;-webkit-overflow-scrolling:touch}
+  .galeria.movil>li{flex:0 0 min(62vw,300px);scroll-snap-align:start}
+}
+@media (max-width:640px){.galeria.web,.galeria.mixta{grid-template-columns:1fr}.galeria.mixta>li:last-child{max-width:340px}}
 </style>
 </head>
 <body>
@@ -477,7 +496,7 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec" aria-labelledby="h-estrellas">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">01</span> Departamentos</p>
+    <p class="eyebrow rule"><span class="sec-n">§ 1</span>Departamentos</p>
     <h2 class="display" id="h-estrellas">Cada uno con su parte</h2>
     <ul class="stars">
       <li><i class="dot" aria-hidden="true"></i><div><strong>Dirección</strong><span>Organiza el día y me cuenta cómo va todo.</span></div></li>
@@ -495,9 +514,22 @@ body{max-width:1600px;margin-inline:auto}
   </div>
 </section>
 
+<section class="sec" id="capturas" aria-labelledby="h-capturas">
+  <div class="wrap">
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Pantallas</p><h2 class="display" id="h-capturas">Así se ve</h2></div>
+    <div class="prose">
+      <p>En el ordenador veo la oficina entera: dónde está cada agente, cuánta cuota queda y qué se ha fusionado hoy. Los informes me llegan al móvil como avisos de ntfy, firmados por cada agente con su departamento.</p>
+    </div>
+    <ul class="galeria mixta" aria-label="Capturas de la oficina">
+      <li><figure><img src="img/oficina-mapa.webp" alt="Ejemplo de Mi oficina: mapa en pixel art con los puestos de cada agente, servidores, comedor, descanso, recepción y baños; a la derecha, la lista del equipo, la cuota del plan y lo fusionado hoy" width="1440" height="1196" loading="lazy" decoding="async"><figcaption>En el ordenador · Mi oficina</figcaption></figure></li>
+      <li><figure><img src="img/oficina-ntfy.jpg" alt="Avisos de ntfy en el móvil: Rober, de Vigilancia, cuenta que las webs están arriba y la cola vacía; Marta, de Seguridad, confirma un arreglo en Sandow; Dani, de Ingeniería, resume dos arreglos hechos y uno a medias" width="800" height="1356" loading="lazy" decoding="async"><figcaption>En el móvil · avisos de ntfy</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
 <section class="sec alt" aria-labelledby="h-orbitas">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">02</span> Órbitas</p>
+    <p class="eyebrow rule"><span class="sec-n">§ 3</span>Órbitas</p>
     <h2 class="display" id="h-orbitas">Lo que tengo entre manos</h2>
     <div class="orbit">
       <a href="belladonna.html"><b>Belladonna Society</b><small>Mi web para sociedades de lectura. Cuento cómo la hice →</small></a>
@@ -510,7 +542,7 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec" aria-labelledby="h-hoy">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">03</span> Instantánea</p>
+    <p class="eyebrow rule"><span class="sec-n">§ 4</span>Instantánea</p>
     <h2 class="display" id="h-hoy">Así estaba la oficina el 7 de diciembre</h2>
     <div class="orbit">
       <div><b>88</b><small>cambios fusionados en total</small></div>
@@ -532,7 +564,7 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec alt" aria-labelledby="h-como">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">04</span> Cómo trabajan</p>
+    <p class="eyebrow rule"><span class="sec-n">§ 5</span>Cómo trabajan</p>
     <h2 class="display" id="h-como">Cada cambio pasa por las mismas etapas</h2>
     <ol class="linea-tiempo">
       <li><b>Vigilan</b><span>Revisan que las webs funcionen y que no aparezcan errores. Cada problema se apunta aparte.</span></li>
@@ -546,7 +578,7 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec" aria-labelledby="h-niveles">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">05</span> Qué deciden solos</p>
+    <p class="eyebrow rule"><span class="sec-n">§ 6</span>Qué deciden solos</p>
     <h2 class="display" id="h-niveles">Cada decisión tiene un dueño</h2>
     <ul class="niveles-grid">
       <li class="a"><span class="letra" aria-hidden="true">A</span><b>Automático</b><span>Arreglar lo que se rompe, actualizar piezas de software con fallos de seguridad, añadir pruebas y ajustar contraste, etiquetas o textos sin cambiar cómo funciona.</span></li>
@@ -559,7 +591,7 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec alt" aria-labelledby="h-prs">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">06</span> Cómo dejan los cambios</p>
+    <p class="eyebrow rule"><span class="sec-n">§ 7</span>Cómo dejan los cambios</p>
     <h2 class="display" id="h-prs">Cada cambio se puede leer sin contexto</h2>
     <ol class="cambio-pasos" aria-label="Recorrido de un cambio">
       <li>Copia propia</li>
@@ -580,7 +612,7 @@ body{max-width:1600px;margin-inline:auto}
 
 <section class="sec" aria-labelledby="h-reglas">
   <div class="wrap">
-    <p class="eyebrow rule"><span class="sec-n">07</span> Cómo brilla</p>
+    <p class="eyebrow rule"><span class="sec-n">§ 8</span>Cómo brilla</p>
     <h2 class="display" id="h-reglas">Tres cosas que no negocio</h2>
     <ul class="principios">
       <li>Nada llega a la gente sin que alguien lo haya mirado antes.</li>
