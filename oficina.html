@@ -134,6 +134,41 @@ main:focus{outline:none}
 .tw-activo .tw-c::after{animation:none}
 @keyframes tw-parpadeo{50%{opacity:0}}
 @media print{.tw-r{color:inherit}.tw-c{display:none}}
+/* Guiño de una letra en cada título al acabar de teclearse (teclea.js) */
+.tw-g{display:inline-block;animation:var(--tw-a) 7s var(--tw-d,0s) infinite;transform-origin:50% 85%}
+.tw-g-neon{--tw-a:tw-neon}
+.tw-g-salto{--tw-a:tw-salto}
+.tw-g-giro{--tw-a:tw-giro}
+.tw-g-tiembla{--tw-a:tw-tiembla}
+.tw-g-cae{--tw-a:tw-cae}
+.tw-g-color{--tw-a:tw-color}
+@keyframes tw-neon{0%,6%,9%,12%,100%{opacity:1;text-shadow:none}7%,10%{opacity:.15}13%,18%{text-shadow:0 0 .12em #27D6CC,0 0 .3em rgba(39,214,204,.6)}}
+@keyframes tw-salto{0%,82%,100%{transform:none}86%{transform:translateY(-.22em) scaleY(1.06)}90%{transform:translateY(0) scale(1.08,.9)}94%{transform:translateY(-.06em)}}
+@keyframes tw-giro{0%,84%,100%{transform:none}94%{transform:rotate(360deg)}}
+@keyframes tw-tiembla{0%,86%,100%{transform:none}87%,91%,95%{transform:rotate(-9deg)}89%,93%{transform:rotate(9deg)}}
+@keyframes tw-cae{0%,80%,100%{transform:none}85%{transform:rotate(18deg) translateY(.04em)}88%{transform:rotate(14deg) translateY(.04em)}93%{transform:rotate(-4deg)}96%{transform:none}}
+@keyframes tw-color{87%,95%{color:#27D6CC}}
+/* Sprites pixel art con vida: pequeño gesto de vez en cuando, distinto en cada uno */
+.sec-top .px{animation:px-bote 5s steps(1) infinite}
+.sec-top .px[src$="carmen.png"]{animation-name:px-saluda;animation-delay:-.4s}
+.sec-top .px[src$="monitor.png"]{animation-name:px-pantalla;animation-delay:-1.6s}
+.sec-top .px[src$="planta.png"]{animation-name:px-brisa;transform-origin:50% 100%;animation-delay:-2.2s}
+.sec-top .px[src$="reloj.png"]{animation-name:px-tic;animation-duration:2s}
+.sec-top .px[src$="cafe.png"]{animation-delay:-3.1s}
+.sec-top .px[src$="campana.png"]{animation-name:px-suena;transform-origin:50% 10%;animation-delay:-1s}
+.sec-top .px[src$="candado.png"]{animation-name:px-tiembla;animation-delay:-2.7s}
+.sec-top .px[src$="papel.png"]{animation-delay:-4.2s}
+.sec-top .px[src$="trofeo.png"]{animation-name:px-brilla;animation-delay:-.9s}
+.px-bit{animation:px-bote 4s steps(1) infinite;animation-delay:-2s}
+@keyframes px-bote{0%,78%,100%{transform:none}82%,90%{transform:translateY(-8%)}86%{transform:translateY(-14%)}}
+@keyframes px-saluda{0%,70%,100%{transform:none}74%,82%,90%{transform:rotate(-6deg)}78%,86%{transform:rotate(6deg)}}
+@keyframes px-pantalla{0%,80%,100%{filter:none}82%,88%{filter:brightness(1.35) saturate(1.3)}85%{filter:brightness(.8)}}
+@keyframes px-brisa{0%,60%,100%{transform:none}68%,84%{transform:skewX(-6deg)}76%{transform:skewX(5deg)}}
+@keyframes px-tic{0%,49%{transform:rotate(-3deg)}50%,100%{transform:rotate(3deg)}}
+@keyframes px-suena{0%,76%,100%{transform:none}79%,85%,91%{transform:rotate(-14deg)}82%,88%{transform:rotate(14deg)}}
+@keyframes px-tiembla{0%,84%,100%{transform:none}86%,90%,94%{transform:translateX(-6%)}88%,92%{transform:translateX(6%)}}
+@keyframes px-brilla{0%,80%,100%{filter:none;transform:none}84%,90%{filter:brightness(1.4) drop-shadow(0 0 4px rgba(242,194,48,.8));transform:scale(1.08)}}
+@media (prefers-reduced-motion: reduce){.tw-g,.sec-top .px,.px-bit{animation:none!important}}
 /* Guiños pixel art de la oficina en cada bloque */
 .sec-top{position:relative}
 .sec-top .px{position:absolute;top:0;right:0;width:clamp(36px,4vw,64px);height:auto;image-rendering:pixelated;transition:translate .2s steps(2)}
