@@ -260,6 +260,32 @@ main:focus{outline:none}
 .dev-pc::before{content:"";position:absolute;z-index:2;top:2.3%;left:50%;translate:-50% 0;width:11%;height:0;padding-top:1.9%;border-radius:0 0 clamp(4px,.5vw,8px) clamp(4px,.5vw,8px);background:radial-gradient(circle at 50% 45%,#2b3a4a 0 9%,#151618 10% 17%,#0a0a0b 18%)}
 .dev-pc::after{content:"";position:absolute;top:100%;left:-9%;right:-9%;height:0;padding-top:3.4%;border-radius:0 0 46% 46% / 0 0 100% 100%;background:radial-gradient(ellipse 8% 52% at 50% 0,#a3a4a7 96%,transparent 100%),linear-gradient(#f1f2f3 0,#d9dadc 22%,#b9babd 70%,#9a9b9e 100%);box-shadow:inset 0 1px 0 #8c8d90,0 14px 24px -14px rgba(0,0,0,.5)}
 .galeria .dev-pc img,.hero-shot .dev-pc img{border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0}
+/* Galería en una fila: la captura protagonista crece y va rotando */
+@media (min-width:901px){
+  .galeria.prota{display:flex;justify-content:center;align-items:flex-end;grid-template-columns:none}
+  .galeria.prota>li{flex:var(--a,1) 1 0;max-width:none;transition:flex-grow .8s cubic-bezier(.4,0,.2,1),max-width .8s cubic-bezier(.4,0,.2,1),opacity .6s}
+  .galeria.prota>li.es-prota{flex-grow:calc(var(--a,1) * 1.9)}
+  .galeria.prota>li:not(.es-prota){opacity:.72}
+  .galeria.prota.movil>li{max-width:270px}
+  .galeria.prota.movil>li.es-prota{max-width:410px}
+  .galeria.prota figcaption{transition:opacity .4s}
+  .galeria.prota>li:not(.es-prota) figcaption{opacity:.6}
+}
+@media (prefers-reduced-motion:reduce){.galeria.prota>li{transition:none}}
+/* Visor: ampliar capturas */
+.ampliable{cursor:zoom-in}
+.ampliable:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+.visor{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}
+.visor::backdrop{background:rgba(10,10,11,.9)}
+.visor-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:clamp(12px,2vw,28px);gap:12px;color:#fff}
+.visor-top{display:flex;justify-content:flex-end}
+.visor-fig{margin:0;display:grid;place-items:center;min-height:0}
+.visor-fig img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.visor-pie{display:flex;align-items:center;justify-content:center;gap:16px;font:500 .78rem/1.5 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.visor button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);border-radius:4px;background:rgba(0,0,0,.3);color:#fff;cursor:pointer}
+.visor button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.visor button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.visor-txt{max-width:60ch;text-align:center}
 
 /* Volver arriba: aparece tras bajar dos pantallas */
 .to-top{position:fixed;right:clamp(16px,2.4vw,40px);bottom:clamp(16px,2.4vw,40px);z-index:35;display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--text);border-radius:var(--r-sm,2px);background:var(--bg);color:var(--text);text-decoration:none;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s ease,translate .3s ease,visibility 0s .3s,background-color .25s,color .25s}
@@ -321,13 +347,13 @@ main:focus{outline:none}
     <div class="prose">
       <p>Tres pantallas de la web en el móvil, en modo oscuro y en modo claro: el inicio, una sociedad y la ficha de un libro. Datos ficticios.</p>
     </div>
-    <ul class="galeria movil" style="--n:6" aria-label="Capturas de Belladonna Society" tabindex="0">
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-app-1.webp" alt="Belladonna Society, inicio en modo oscuro, con la sociedad destacada y los libros en curso" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Inicio · oscuro</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-app-2.webp" alt="Belladonna Society, sociedad Midnight Thorns Book Club en modo oscuro, con las próximas lecturas ordenadas por votos" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Sociedad · oscuro</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-app-3.webp" alt="Belladonna Society, ficha de libro en modo oscuro, con el botón para seguir leyendo y los datos de la lectura" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Ficha de libro · oscuro</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-app-4.webp" alt="Belladonna Society, inicio en modo claro, con la sociedad destacada y los libros en curso" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Inicio · claro</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-app-5.webp" alt="Belladonna Society, sociedad en modo claro, con la lectura actual y las próximas lecturas" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Sociedad · claro</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-app-6.webp" alt="Belladonna Society, ficha de libro en modo claro, con las páginas, notas, fecha de inicio y sesiones" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Ficha de libro · claro</figcaption></figure></li>
+    <ul class="galeria prota movil" style="--n:6" aria-label="Capturas de Belladonna Society" tabindex="0">
+      <li style="--a:0.497"><figure><div class="dev dev-movil"><img src="img/belladonna-app-1.webp" alt="Belladonna Society, inicio en modo oscuro, con la sociedad destacada y los libros en curso" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Inicio · oscuro</figcaption></figure></li>
+      <li style="--a:0.497"><figure><div class="dev dev-movil"><img src="img/belladonna-app-2.webp" alt="Belladonna Society, sociedad Midnight Thorns Book Club en modo oscuro, con las próximas lecturas ordenadas por votos" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Sociedad · oscuro</figcaption></figure></li>
+      <li style="--a:0.497"><figure><div class="dev dev-movil"><img src="img/belladonna-app-3.webp" alt="Belladonna Society, ficha de libro en modo oscuro, con el botón para seguir leyendo y los datos de la lectura" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Ficha de libro · oscuro</figcaption></figure></li>
+      <li style="--a:0.497"><figure><div class="dev dev-movil"><img src="img/belladonna-app-4.webp" alt="Belladonna Society, inicio en modo claro, con la sociedad destacada y los libros en curso" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Inicio · claro</figcaption></figure></li>
+      <li style="--a:0.497"><figure><div class="dev dev-movil"><img src="img/belladonna-app-5.webp" alt="Belladonna Society, sociedad en modo claro, con la lectura actual y las próximas lecturas" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Sociedad · claro</figcaption></figure></li>
+      <li style="--a:0.497"><figure><div class="dev dev-movil"><img src="img/belladonna-app-6.webp" alt="Belladonna Society, ficha de libro en modo claro, con las páginas, notas, fecha de inicio y sesiones" width="600" height="1208" loading="lazy" decoding="async"></div><figcaption>Ficha de libro · claro</figcaption></figure></li>
     </ul>
   </div>
 </section>
@@ -461,6 +487,54 @@ main:focus{outline:none}
     syncTheme();
   }
   var yr=document.getElementById('year'); if(yr) yr.textContent=new Date().getFullYear();
+})();
+</script>
+<script>
+(function(){
+  var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches, ancho=window.matchMedia('(min-width: 901px)');
+  // Galerías con protagonista
+  [].forEach.call(document.querySelectorAll('.galeria.prota'),function(g){
+    var items=[].slice.call(g.children), cur=0, timer=null, dentro=false;
+    if(items.length<2) return;
+    function pon(i){ cur=(i+items.length)%items.length; items.forEach(function(li,k){ li.classList.toggle('es-prota',k===cur); }); }
+    function para(){ clearInterval(timer); timer=null; }
+    function arranca(){ para(); if(!quieto && !dentro && ancho.matches && !document.hidden) timer=setInterval(function(){ pon(cur+1); },3800); }
+    items.forEach(function(li,k){
+      li.addEventListener('mouseenter',function(){ pon(k); });
+      li.addEventListener('focusin',function(){ pon(k); });
+    });
+    g.addEventListener('mouseenter',function(){ dentro=true; para(); });
+    g.addEventListener('mouseleave',function(){ dentro=false; arranca(); });
+    g.addEventListener('focusin',function(){ dentro=true; para(); });
+    g.addEventListener('focusout',function(e){ if(!g.contains(e.relatedTarget)){ dentro=false; arranca(); } });
+    document.addEventListener('visibilitychange',arranca);
+    (ancho.addEventListener?ancho.addEventListener('change',arranca):ancho.addListener(arranca));
+    pon(0); arranca();
+  });
+  // Visor para ampliar capturas
+  var imgs=[].slice.call(document.querySelectorAll('.dev img'));
+  if(!imgs.length || !window.HTMLDialogElement) return;
+  var d=document.createElement('dialog'); d.className='visor'; d.setAttribute('aria-label','Captura ampliada');
+  d.innerHTML='<div class="visor-in"><div class="visor-top"><button type="button" class="visor-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><figure class="visor-fig"><img alt=""></figure><div class="visor-pie"><button type="button" data-v="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><p class="visor-txt" aria-live="polite"></p><button type="button" data-v="1" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div></div>';
+  document.body.appendChild(d);
+  var vi=d.querySelector('.visor-fig img'), vt=d.querySelector('.visor-txt'), idx=0, origen=null;
+  function muestra(i){
+    idx=(i+imgs.length)%imgs.length; var im=imgs[idx], fig=im.closest('figure'), cap=fig&&fig.querySelector('figcaption');
+    vi.src=im.getAttribute('src'); vi.alt=im.alt;
+    vt.textContent=(cap?cap.textContent+' · ':'')+(idx+1)+' de '+imgs.length;
+  }
+  imgs.forEach(function(im,i){
+    im.classList.add('ampliable'); im.tabIndex=0; im.setAttribute('role','button');
+    im.setAttribute('aria-label','Ampliar captura: '+im.alt);
+    function abre(){ origen=im; muestra(i); d.showModal(); }
+    im.addEventListener('click',abre);
+    im.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abre(); } });
+  });
+  d.querySelector('.visor-cerrar').addEventListener('click',function(){ d.close(); });
+  [].forEach.call(d.querySelectorAll('[data-v]'),function(b){ b.addEventListener('click',function(){ muestra(idx+ +b.getAttribute('data-v')); }); });
+  d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') muestra(idx+1); if(e.key==='ArrowLeft') muestra(idx-1); });
+  d.addEventListener('click',function(e){ if(e.target===d||e.target.classList.contains('visor-fig')||e.target.classList.contains('visor-in')) d.close(); });
+  d.addEventListener('close',function(){ if(origen) origen.focus(); });
 })();
 </script>
 <a class="to-top" href="#" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
