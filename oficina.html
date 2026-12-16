@@ -461,7 +461,7 @@ main:focus{outline:none}
 .galeria.movil{display:flex;justify-content:center}
 .galeria.movil>li{flex:0 0 calc((100% - (var(--n,5) - 1) * clamp(12px,1.6vw,24px)) / var(--n,5))}
 .galeria.movil img{border-radius:12px;background:#0B1014}
-.galeria.mixta{grid-template-columns:minmax(0,1.3fr) minmax(0,.55fr);align-items:end}
+.galeria.mixta{grid-template-columns:minmax(0,1.3fr) minmax(0,.55fr) minmax(0,.55fr);align-items:end}
 .galeria.web{grid-template-columns:repeat(2,minmax(0,1fr))}
 .galeria.web .ancha{grid-column:1/-1}
 .galeria-sub{margin-top:clamp(36px,5vw,64px)}
@@ -470,7 +470,7 @@ main:focus{outline:none}
   .galeria.movil{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:12px;-webkit-overflow-scrolling:touch}
   .galeria.movil>li{flex:0 0 min(62vw,300px);scroll-snap-align:start}
 }
-@media (max-width:640px){.galeria.web,.galeria.mixta{grid-template-columns:1fr}.galeria.mixta>li:last-child{max-width:340px}}
+@media (max-width:640px){.galeria.web,.galeria.mixta{grid-template-columns:1fr}.galeria.mixta>li+li{max-width:340px}}
 /* Mockups de las galerías: móvil y ordenador, sin recortar ni deformar */
 .dev{position:relative;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5)}
 .galeria .dev img{border:0;border-radius:0;background:#0B1014}
@@ -517,7 +517,7 @@ main:focus{outline:none}
       <li><i class="dot" aria-hidden="true"></i><div><strong>Ingeniería</strong><span>Hace los arreglos y las mejoras que aprobamos.</span></div></li>
       <li><i class="dot" aria-hidden="true"></i><div><strong>Panel de revisión</strong><span>Lee cada cambio antes de que llegue a la gente.</span></div></li>
       <li><i class="dot" aria-hidden="true"></i><div><strong>Release</strong><span>Publica las webs y las actualizaciones de las apps.</span></div></li>
-      <li><i class="dot" aria-hidden="true"></i><div><strong>Innovación</strong><span>Me trae una idea nueva cada semana, y decido yo.</span></div></li>
+      <li><i class="dot" aria-hidden="true"></i><div><strong>Innovación</strong><span>Trae propuestas de mejora cada lunes.</span></div></li>
       <li><i class="dot" aria-hidden="true"></i><div><strong>Marca y comunicación</strong><span>Cuida cómo suenan los nombres y cómo contamos los proyectos.</span></div></li>
     </ul>
   </div>
@@ -532,6 +532,7 @@ main:focus{outline:none}
     <ul class="galeria mixta" aria-label="Capturas de la oficina">
       <li><figure><div class="dev dev-pc"><img src="img/oficina-mapa.webp" alt="Ejemplo de Mi oficina: mapa en pixel art con los puestos de cada agente, servidores, comedor, descanso, recepción y baños; a la derecha, la lista del equipo, la cuota del plan y lo fusionado hoy" width="1440" height="1196" loading="lazy" decoding="async"></div><figcaption>En el ordenador · Mi oficina</figcaption></figure></li>
       <li><figure><div class="dev dev-movil"><img src="img/oficina-ntfy.webp" alt="Avisos de ntfy en el móvil: Rober, de Vigilancia, cuenta que las webs están arriba y la cola vacía; Marta, de Seguridad, confirma un arreglo en Sandow; Dani, de Ingeniería, resume dos arreglos hechos y uno a medias" width="800" height="1356" loading="lazy" decoding="async"></div><figcaption>En el móvil · avisos de ntfy</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/oficina-ntfy-2.webp" alt="Más avisos de ntfy: Dani, de Ingeniería, cuenta que en Zephyra ya se ven las comidas de los días de descanso, una idea de Inés; Rober, de Vigilancia, ve las tres webs arriba; Marta, de Seguridad, confirma que en Sandow el bloqueo con huella tapa también las ventanas emergentes" width="800" height="1333" loading="lazy" decoding="async"></div><figcaption>En el móvil · una tarde cualquiera</figcaption></figure></li>
     </ul>
   </div>
 </section>
@@ -582,9 +583,23 @@ main:focus{outline:none}
   </div>
 </section>
 
-<section class="sec" aria-labelledby="h-niveles">
+<section class="sec" id="dia-a-dia" aria-labelledby="h-dia">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 6</span>Qué deciden solos</p><h2 class="display" id="h-niveles">Cada decisión tiene un dueño</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 6</span>El día a día</p><h2 class="display" id="h-dia">Cuándo trabajan y cómo me entero</h2></div>
+    <ul class="feats">
+      <li><b>Cuándo trabajan</b><p>Cada hora, Rober mira cuánto queda de la cuota de mi plan de IA. De 9:00 a 21:00 trabajan con freno: empiezan si va por debajo del 50&nbsp;% y paran al 70&nbsp;%, para que me quede margen a mí. De noche aprovechan hasta el 90&nbsp;%. El último 10&nbsp;% de la semana siempre es mío. Si no hay nada nuevo, terminan sin gastar.</p></li>
+      <li><b>De dónde sale el trabajo</b><p>Cada día un departamento revisa un proyecto a fondo: lunes y viernes Seguridad, martes Accesibilidad, miércoles UX y jueves Calidad. El proyecto cambia cada semana. Cada problema que encuentran, como mucho tres al día, se apunta como una tarea en GitHub.</p></li>
+      <li><b>Qué hacen en cada vuelta</b><p>Primero la ronda de Rober: que las webs estén arriba y que no haya errores nuevos. Después cogen tareas de la cola, por este orden: seguridad, accesibilidad, calidad y diseño, y al final las propuestas aprobadas. Hasta tres cambios a la vez, cada uno en su copia.</p></li>
+      <li><b>Quién da las ideas</b><p>Inés, de Innovación, abre cada lunes hasta cinco propuestas de mejora. Carmen decide cada una, con la opción más simple y sin gasto, y yo puedo aprobar o descartar la que quiera. Además, quien lleva más tiempo sin aportar nada tiene el siguiente turno para buscar mejoras.</p></li>
+      <li><b>El tablero</b><p>Es una tarea fijada en GitHub que Carmen reescribe cada día: lo que tengo que hacer yo, lo que harán ellos, los avisos abiertos, lo que aún no cubre nadie y los seguimientos. Si marco una casilla, Rober la recoge en su siguiente vuelta. Con una etiqueta los pongo en pausa o les pido que se centren en un proyecto.</p></li>
+      <li><b>Los avisos en el móvil</b><p>Me escriben por ntfy cuando publican un cambio, cuando el panel rechaza algo, cuando pasa algo grave o cuando hay algo que solo puedo decidir yo. Cada uno firma con su voz, y Carmen cierra cada vuelta con un resumen de una línea. Como mucho seis avisos por vuelta, sin datos personales. Y puedo contestar: Rober lee mis mensajes cada hora y responde a quien le toca.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="h-niveles">
+  <div class="wrap">
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 7</span>Qué deciden solos</p><h2 class="display" id="h-niveles">Cada decisión tiene un dueño</h2></div>
     <ul class="niveles-grid">
       <li class="a"><span class="letra" aria-hidden="true">A</span><b>Automático</b><span>Arreglar lo que se rompe, actualizar piezas de software con fallos de seguridad, añadir pruebas y ajustar contraste, etiquetas o textos sin cambiar cómo funciona.</span></li>
       <li class="b"><span class="letra" aria-hidden="true">B</span><b>Decide Carmen (Dirección)</b><span>Propuestas nuevas, cambios de versión grandes, cambios pequeños de comportamiento y cerrar cambios parados.</span></li>
@@ -594,9 +609,9 @@ main:focus{outline:none}
   </div>
 </section>
 
-<section class="sec alt" aria-labelledby="h-prs">
+<section class="sec" aria-labelledby="h-prs">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 7</span>Cómo dejan los cambios</p><h2 class="display" id="h-prs">Cada cambio se puede leer sin contexto</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 8</span>Cómo dejan los cambios</p><h2 class="display" id="h-prs">Cada cambio se puede leer sin contexto</h2></div>
     <ol class="cambio-pasos" aria-label="Recorrido de un cambio">
       <li>Copia propia</li>
       <li>Pruebas automáticas</li>
@@ -614,9 +629,9 @@ main:focus{outline:none}
   </div>
 </section>
 
-<section class="sec" aria-labelledby="h-reglas">
+<section class="sec alt" aria-labelledby="h-reglas">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 8</span>Cómo brilla</p><h2 class="display" id="h-reglas">Tres cosas que no negocio</h2></div>
+    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 9</span>Cómo brilla</p><h2 class="display" id="h-reglas">Tres cosas que no negocio</h2></div>
     <ul class="principios">
       <li>Nada llega a la gente sin que alguien lo haya mirado antes.</li>
       <li>Si algo no está claro, se pregunta. No se decide solo.</li>
