@@ -1,0 +1,24 @@
+# Principios de toda la web
+
+## Maquetación
+- Los textos van contenidos en columna; lo visual o decorativo (cabeceras, «Así se ve», «¿Hablamos?») va al 100 % del ancho.
+- Portada sin contenedor de ancho. En casos y oficina, `.wrap` llega como mucho a 1600 px; galerías hasta 1800 px.
+- Títulos de sección siempre dentro de `.sec-top`.
+- Se revisa en un monitor de 32": probar a 2560 px o más, además de móvil.
+- Nada de «baile»: ningún elemento cambia de tamaño al pasar el ratón.
+
+## Capturas y mockups
+- Todas las capturas van en mockups: `.dev-movil` (teléfono) o `.dev-pc` (MacBook realista) en los casos, `.laptop` en la portada. Todas abren el visor (`dialog.visor`).
+- Nunca deformar: `width`/`height` reales y `height:auto`. Las pantallas de MacBook son 16:9: se recorta la captura, nunca se estira.
+- Capturas de móvil sin barra de estado. En las de ntfy se recorta siempre la barra superior: el nombre del tema funciona como contraseña.
+- Imágenes en WebP cuando se pueda.
+
+## Textos
+- Siempre en primera persona (Alba), con su traducción al inglés (ver [idiomas.md](idiomas.md)).
+- Breves. Evitar listas numeradas seguidas (mejor iconos de línea).
+- Nada de datos de salud, personales ni de terceros, ni nombres internos de empresas.
+
+## Movimiento y accesibilidad
+- Animaciones solo con `transform`/`opacity`, pausadas fuera de pantalla y quietas con `prefers-reduced-motion`.
+- Decoración siempre `aria-hidden`. El dorado no se usa en texto pequeño (contraste).
+- Foco de teclado visible en todo lo interactivo.
