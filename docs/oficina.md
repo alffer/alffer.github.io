@@ -9,3 +9,4 @@ Cuenta el equipo de agentes de IA (Alffer and Co).
 - **Vídeo en vivo**: `img/oficina-en-vivo.mp4` (H.264 1280×720, sin audio) dentro del MacBook de «Así se ve», en bucle con botón de pausa; con reduced-motion arranca en pausa.
 - **§ 4 En cifras**: todo cuenta desde el 30-nov con contadores que crecen, estilo pixel art (columnas de bloques, VT323, `steps()`). Datos fijos en el script (`D`). Colores: agentes `#3A8FC4`, resto `#E8D9B8`, resueltos `#3E8E4A`, sin resolver `#B85C5C`.
 - **Actualización**: una tarea semanal (domingos, 20:59 hora de España) recalcula `D`, cifras, `aria-label` y traducciones de `oficina.html` y las cifras `.ofi-stats` de la ficha 05 del carrusel de la portada, y fusiona el PR.
+- **Mi cerebro**: al final de § 5, una línea con «Verlo en mi cerebro →» lleva a `cerebro.html` (ver [cerebro.md](cerebro.md)).

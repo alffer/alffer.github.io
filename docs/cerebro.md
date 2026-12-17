@@ -2,6 +2,7 @@
 
 Mapa interactivo, al estilo del grafo de Obsidian, de cómo trabaja Alba: lo común a todos los proyectos, cada proyecto, las decisiones de un solo proyecto y los departamentos de la oficina, unidos por lo que tienen que ver.
 
+- **Dónde se enlaza**: no está en la barra superior (para que siga corta). Se llega desde la ficha de Alffer and Co del carrusel de la portada («Ver mi cerebro →», junto a «Ver la oficina →») y desde el final de § 5 de `oficina.html` («Verlo en mi cerebro →»).
 - **Datos**: en `cerebro.js` (`N` nodos con nombre y frase en ES/EN, `E` enlaces `origen-destino`). Salen del repo privado de contexto de Alba y de lo que ya cuentan los casos y la oficina, pero aquí solo van nombres, una frase y relaciones. Nada de salud, terceros, nombres internos, temas de ntfy ni registros privados.
 - **Grupos y forma**: Alba (círculo grande), Cómo trabajo (círculo verde), Proyectos (círculo morado con anillo), Decisiones de un proyecto (rombo), Departamentos (cuadrado). La forma repite el color para no depender de él; los colores tienen 3:1 o más sobre el fondo en claro y en oscuro.
 - **Interacción**: pasar o enfocar un punto resalta sus conexiones; tocarlo o Intro abre su ficha en el panel lateral (debajo en móvil), con enlace a su página y botones a sus vecinos. Los puntos se arrastran. Los filtros de la barra ocultan grupos.

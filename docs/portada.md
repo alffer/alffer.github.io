@@ -9,3 +9,4 @@
 - **Competencias**: tres grupos, Producto y UX / Frontend / IA (Claude Code, agentes, tareas programadas, Gemini, Codex, ChatGPT imagen). Sin Photoshop; Angular en pequeño. React y Supabase solo en la ficha de Zephyra.
 - **Experiencia**: en el trabajo creó skills propias (crear tareas, MRs) y un agente que revisa MRs en GitLab, sin nombres internos.
 - **Entrevista con la IA** (antetítulo «Cómo trabajo con IA»): 6 preguntas con respuestas de 1–2 frases en burbujas `.ia-chat` que aparecen una a una, ficha de broma de la entrevistada y enlace a la oficina. A partir de 1700 px, en dos columnas. Respuestas breves, con gracia y honestas, no solo halagos. No alargarla sin que se pida.
+- La ficha de Alffer and Co lleva dos botones: «Ver la oficina →» y «Ver mi cerebro →» (ver [cerebro.md](cerebro.md)).
