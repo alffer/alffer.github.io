@@ -38,7 +38,7 @@ nav.top .wrap{position:relative;display:flex;align-items:center;gap:20px;height:
 .nav-dd-all a{min-height:44px;flex-direction:row;justify-content:flex-start;font-size:.9rem;font-weight:500}
 
 /* Botón de modo oscuro */
-.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-control);border-radius:var(--r-sm);background:transparent;color:var(--text);cursor:pointer;transition:background-color .25s,border-color .25s}
+.theme-btn{display:inline-grid;place-items:center;flex:0 0 auto;width:44px;height:44px;border:1px solid var(--line-control);border-radius:var(--r-sm);background:transparent;color:var(--text);cursor:pointer;transition:background-color .25s,border-color .25s}
 .theme-btn:hover{border-color:var(--text)}
 .theme-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
 .theme-btn svg path{fill:currentColor;stroke:none}
@@ -48,9 +48,13 @@ nav.top .wrap{position:relative;display:flex;align-items:center;gap:20px;height:
   nav.top .wrap{padding-inline:clamp(48px,5vw,144px)}
   .links{gap:32px}
 }
+@media (max-width:1060px) and (min-width:901px){
+  nav.top .wrap{gap:12px}
+  .links{gap:16px}
+}
 @media (max-width:900px){
   :root{scroll-padding-top:110px}
-  nav.top .wrap{flex-wrap:wrap;height:auto;gap:0 12px;padding-top:6px}
+  nav.top .wrap{flex-wrap:wrap;height:auto;gap:4px 10px;padding-top:6px}
   .brand{font-size:.95rem}
   .brand .af-sig{font-size:1.2rem}
   .theme-btn{order:2}
@@ -63,12 +67,16 @@ nav.top .wrap{position:relative;display:flex;align-items:center;gap:20px;height:
   .nav-dd-menu{top:100%;left:clamp(8px,3vw,24px);right:clamp(8px,3vw,24px);min-width:0}
 }
 @media (max-width:520px){
-  .brand{gap:10px}
-  .brand .af-sig{font-size:1.02rem}
+  nav.top .wrap{gap:4px 8px}
+  .brand{gap:10px;min-width:0}
+  .brand .af-sig{font-size:clamp(.86rem,4vw,1.02rem)}
   /* Seis entradas en dos filas de tres */
   .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
   .links>a,.nav-dd-btn{justify-content:center;min-width:0;width:100%;padding:0 2px;font-size:.78rem;text-align:center}
   .nav-dd-menu{left:8px;right:8px}
+}
+@media (max-width:380px){
+  nav.top .wrap{padding-inline:12px;gap:4px 6px}
 }
 @media (prefers-reduced-motion: reduce){
   .af-w{opacity:0!important;translate:none!important;transition:none!important}

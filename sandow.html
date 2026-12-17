@@ -427,7 +427,7 @@ main:focus{outline:none}
 .galeria.tira{--h:clamp(300px,28vw,580px);--hp:min(var(--h),calc((100vw - 96px) * .5));display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:flex-end;gap:clamp(20px,2.4vw,44px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:16px;scrollbar-width:thin;grid-template-columns:none}
 .galeria.tira>li{flex:0 0 auto;max-width:none;scroll-snap-align:center;transition:opacity .5s}
 .galeria.tira>li:not(.es-centro){opacity:.55}
-.galeria.tira>li:hover{opacity:1}
+.galeria.tira>li:hover,.galeria.tira>li:focus-within{opacity:1}
 .galeria.tira .dev-movil img{height:var(--h);width:auto;max-width:none}
 .galeria.tira .dev-pc{padding:calc(var(--hp) * .045) calc(var(--hp) * .035) calc(var(--hp) * .038);margin:0 calc(var(--hp) * .16) calc(var(--hp) * .07)}
 .galeria.tira .dev-pc img{height:var(--hp);width:auto;max-width:none;aspect-ratio:16/9}
@@ -443,7 +443,7 @@ main:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.galeria.tira>li{transition:none}}
 /* Visor: ampliar capturas */
 .ampliable{cursor:zoom-in}
-.ampliable:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+.ampliable:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #171717}
 .visor{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}
 .visor::backdrop{background:rgba(10,10,11,.9)}
 .visor-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:clamp(12px,2vw,28px);gap:12px;color:#fff}
