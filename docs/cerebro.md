@@ -16,5 +16,13 @@ Mapa interactivo, al estilo del grafo de Obsidian, de cómo trabaja Alba: su for
 ## Estética
 
 - Futurista y mínima, inspirada en la atmósfera de la ciencia ficción ciberpunk (Alba citó Altered Carbon): neón frío sobre fondo casi negro, retícula tenue, esquinas de visor, lecturas tipo HUD y tipografía técnica en mayúsculas (IBM Plex Mono). Solo la atmósfera: nada de logos, nombres, personajes ni imágenes de la serie.
-- Colores por rama: cian (cómo trabajo), magenta (proyectos), violeta (la oficina). En claro, las mismas tintas más oscuras sobre blanco frío y sin brillo.
+- Colores por rama: cian (cómo trabajo), magenta (proyectos), violeta (la oficina).
+- El bloque del cerebro (cabecera, filtros, grafo y panel) es **siempre oscuro**, aunque la web esté en claro; la barra superior y el contacto sí siguen el tema. Las variables `--cx-*` y `--cb-*` solo tienen valores oscuros.
+
+## Nombres de los puntos
+
+- Nunca se pisan entre sí. Se colocan por importancia: Alba y las tres ramas, luego categorías y proyectos, luego las hojas.
+- Cada nombre prueba ocho sitios alrededor de su punto (debajo, encima, a los lados y en diagonal), sin salirse del recuadro. Si no cabe, se oculta y aparece al pasar por encima o tocar el punto o un vecino.
+- Las hojas no tapan ningún punto; ramas, categorías y proyectos pueden pasar sobre una hoja.
+- En el móvil los puntos y nombres son algo más pequeños, el espaciado de letras es menor y las hojas solo muestran nombre al tocarlas.
 - Movimiento solo con `transform`/`opacity`: línea de escaneo lenta, pulso en Alba y en el punto elegido. Con reduced-motion no hay ninguno.
