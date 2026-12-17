@@ -1,0 +1,31 @@
+# Registro de decisiones
+
+Lo más nuevo arriba. Fechas de 2026.
+
+| Fecha | Decisión | Motivo | PR |
+|---|---|---|---|
+| 17-dic | Las decisiones de la web se documentan en `docs/`, un fichero por tema más este registro | Tener el contexto escrito y no repetirlo | — |
+| 17-dic | Entrevista con la IA en dos columnas a partir de 1700 px | Aprovechar pantallas anchas | #112 |
+| 17-dic | Zephyra: decoraciones más sutiles, con las dos barras de su logo | Las anteriores pesaban demasiado | #110 |
+| 17-dic | Tarea semanal que actualiza los gráficos de la oficina; tarea mensual que añade el mes a Sandow y Belladonna | Que las cifras y el «Mes a mes» no se queden viejos | — |
+| 16-dic | Entrevista con la IA: 6 preguntas cortas; sustituye al bloque «Cómo trabajo con IA» | Se hacía larga | #104, #105, #106 |
+| 16-dic | CV también en inglés | La web es bilingüe | #103 |
+| 16-dic | Carrusel en el móvil con pestañas, sin flechas ni pausa | Las fichas apiladas no gustaban | #100 |
+| 16-dic | Fuera de la oficina «Lo que tengo entre manos» | Sobra: quien llega ya está en el portfolio | #100 |
+| 16-dic | Fuera el bloque de introducción de la portada | Acortar la portada | #99 |
+| 16-dic | Herramientas de IA en la ficha de cada caso | Ser concreta sobre cómo se hizo | #97 |
+| 16-dic | Sandow, como Belladonna, cuenta su historia «Mes a mes» | Centrar el caso en por qué y cómo creció | #96 |
+| 16-dic | Carrusel de apps en la portada | Acortar la portada | #91 |
+| 16-dic | Oficina con menos texto: «pinceladas», no detalle | Pesaba en el móvil | #85 |
+| 16-dic | Belladonna: fuera decisiones, descartes y «qué queda»; entra «Mes a mes» | Contar por qué la hizo y cómo creció | #84 |
+| 16-dic | Barra superior igual en todas las páginas | Coherencia | #80 |
+| 16-dic | Vídeo en vivo de la oficina dentro del MacBook | Se entiende mejor que una captura | #71 |
+| 16-dic | Identidad animada por caso (Zephyra geometría roja, Belladonna dorado, Sandow turquesa y su gato) | Que cada caso tenga carácter propio | #70, #72 |
+| 16-dic | Web en español e inglés, por defecto el idioma del navegador | Llegar a quien no lee español | #69 |
+| 16-dic | Avisos de ntfy como burbujas HTML, no capturas | No exponer el tema y leerse mejor | #65, #67 |
+| 16-dic | «Así se ve»: una sola tira con móvil y ordenador, altura fija | Nada de «baile» al pasar el ratón | #66 |
+| 16-dic | Competencias en tres grupos: Producto y UX, Frontend, IA | Ordenar lo que sé hacer | #64 |
+| 16-dic | MacBook realistas en todo el sitio | Mockups creíbles | #59 |
+| 16-dic | Todas las capturas dentro de mockups | Presentación cuidada | #55 |
+| 16-dic | Hero de portada con tres móviles escalonados sobre fondo marfil | Calcar la referencia elegida | #53 |
+| 16-dic | Lo visual a todo el ancho; los textos en columna | Respirar en pantallas grandes | #49, #51 |
