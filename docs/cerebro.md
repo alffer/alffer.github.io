@@ -1,11 +1,12 @@
 # Mi cerebro (`cerebro.html`)
 
-Mapa interactivo, al estilo del grafo de Obsidian, de cómo trabaja Alba: lo común a todos los proyectos, cada proyecto, las decisiones de un solo proyecto y los departamentos de la oficina, unidos por lo que tienen que ver.
+Mapa interactivo, al estilo del grafo de Obsidian, de cómo trabaja Alba: su forma de trabajar, sus proyectos con sus áreas y la oficina con sus departamentos, unidos por lo que tienen que ver.
 
 - **Dónde se enlaza**: no está en la barra superior (para que siga corta). Se llega desde la ficha de Alffer and Co del carrusel de la portada («Ver mi cerebro →», junto a «Ver la oficina →») y desde el final de § 5 de `oficina.html` («Verlo en mi cerebro →»).
-- **Organización**: un árbol de categorías dentro de categorías, como los mapas de contenido (MOC) de Obsidian. Alba en el centro; tres ramas (Cómo trabajo, Proyectos, La oficina); dentro, subcategorías (Cómo lo cuento / Cómo diseño / Cómo decido; Apps / Webs; Organizan / Construyen / Revisan) y en el último nivel las notas, los proyectos con sus decisiones y los departamentos. Las líneas continuas son el árbol; las punteadas, conexiones entre ramas (`X`).
+- **Organización**: un árbol de categorías dentro de categorías, como los mapas de contenido (MOC) de Obsidian. Alba en el centro; tres ramas: Cómo trabajo (Comunicación, Diseño, Proceso → Tono, Idiomas, Documentación, Maquetación, Mockups, Identidad de marca, Accesibilidad, Permisos, Revisión, IA), Proyectos (Apps, Webs → cada proyecto → sus áreas) y Alffer and Co (Organizan, Construyen, Revisan → departamentos). Las líneas continuas son el árbol; las punteadas, conexiones entre ramas (`X`, «origen|destino»).
+- **Qué es un nodo**: solo temas o conceptos claros (una forma de trabajar, un proyecto, un área de un proyecto, un departamento). Nada de eslóganes, anécdotas ni detalles estéticos sueltos (Alba quitó «Un gato, no una S», «Pinceladas», «Menos es más», «Sin spoilers», «Dorado y estrellas»…).
 - **Datos**: en `cerebro.js` (`N`: id, tipo, padre, nombre y frase ES/EN, enlace; `X`: enlaces cruzados). Solo nombres, una frase y relaciones. Nada de salud, terceros, nombres internos, temas de ntfy ni registros privados.
-- **Tamaño y forma**: el tamaño crece con el nivel en el árbol, lo que contiene y sus conexiones, con un mínimo legible. Las categorías son huecas con núcleo (hexágonos en el segundo nivel), las notas llenas, las decisiones rombos y los departamentos cuadrados. Color por rama: cian, magenta y violeta; ámbar para decisiones.
+- **Tamaño y forma**: el tamaño crece con el nivel en el árbol, lo que contiene y sus conexiones, con un mínimo legible. Las categorías son huecas con núcleo (hexágonos en el segundo nivel), las notas llenas y los departamentos cuadrados. Color por rama: cian, magenta y violeta.
 - **Vista 3D**: árbol radial (cada rama ocupa un sector según lo que contiene) con profundidad por nivel; proyección en perspectiva sobre SVG, sin librerías. Arrastrar gira, pellizcar o Ctrl/⌘ + rueda acerca (la rueda sola sigue bajando la página), y hay botones de girar, acercar, alejar y volver. En móvil, el gesto vertical sigue haciendo scroll.
 - **Interacción**: pasar o enfocar resalta las conexiones; tocar abre la ficha con su ruta (Alba › Proyectos › Apps…), lo que tiene dentro, con qué conecta y a qué sube. Los filtros ocultan ramas.
 - **Movimiento**: gira muy despacio solo, se para al tocarlo, fuera de pantalla y con `prefers-reduced-motion` (ahí está quieto del todo).
@@ -15,5 +16,5 @@ Mapa interactivo, al estilo del grafo de Obsidian, de cómo trabaja Alba: lo com
 ## Estética
 
 - Futurista y mínima, inspirada en la atmósfera de la ciencia ficción ciberpunk (Alba citó Altered Carbon): neón frío sobre fondo casi negro, retícula tenue, esquinas de visor, lecturas tipo HUD y tipografía técnica en mayúsculas (IBM Plex Mono). Solo la atmósfera: nada de logos, nombres, personajes ni imágenes de la serie.
-- Colores por grupo: cian (cómo trabajo), magenta (proyectos), ámbar (decisiones), violeta (departamentos). En claro, las mismas tintas más oscuras sobre blanco frío y sin brillo.
+- Colores por rama: cian (cómo trabajo), magenta (proyectos), violeta (la oficina). En claro, las mismas tintas más oscuras sobre blanco frío y sin brillo.
 - Movimiento solo con `transform`/`opacity`: línea de escaneo lenta, pulso en Alba y en el punto elegido. Con reduced-motion no hay ninguno.

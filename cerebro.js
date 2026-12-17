@@ -9,26 +9,25 @@
     yo:{es:'Yo',en:'Me'},
     comun:{es:'Cómo trabajo',en:'How I work'},
     proy:{es:'Proyectos',en:'Projects'},
-    dec:{es:'Decisiones',en:'Decisions'},
     dep:{es:'La oficina',en:'The office'}
   };
   // [id, tipo, padre, nombre ES, nombre EN, frase ES, frase EN, enlace]. El padre forma el árbol: categorías dentro de categorías.
   var N=[
     ['alba','yo',null,'Alba','Alba','Diseño productos y los construyo con IA. Esto es lo que tengo en la cabeza cuando trabajo.','I design products and build them with AI. This is what’s on my mind when I work.','index.html#sobre-mi'],
     ['metodo','cat','alba','Cómo trabajo','How I work','Mis reglas de siempre: valen para todos los proyectos y para la oficina.','My standing rules: they apply to every project and to the office.'],
-    ['cuento','cat','metodo','Cómo lo cuento','How I tell it','Cómo suena todo lo que firmo.','How everything I sign sounds.'],
-    ['disenyo','cat','metodo','Cómo diseño','How I design','Lo que miro en cada pantalla.','What I look for on every screen.'],
-    ['decido-c','cat','metodo','Cómo decido','How I decide','Quién decide qué, y con qué ayuda.','Who decides what, and with what help.'],
-    ['tono','nota','cuento','Tono','Tone','En primera persona, breve, con gracia y honesto. Siempre en español y en inglés.','First person, brief, with a bit of wit and honest. Always in Spanish and English.'],
-    ['escrito','nota','cuento','Todo queda escrito','Everything in writing','Cada decisión se apunta con su motivo, para no tener que repetirla.','Every decision is written down with its reason, so I never have to repeat it.'],
-    ['sinbaile','nota','disenyo','Diseño sin baile','No-wobble design','Nada cambia de tamaño al pasar el ratón. Textos en columna; lo visual, a todo el ancho.','Nothing changes size on hover. Text in a column; visuals full width.'],
-    ['capturas','nota','disenyo','Capturas reales','Real screenshots','Siempre en mockups realistas y sin deformar: se recorta, nunca se estira.','Always in realistic mockups and never distorted: crop, never stretch.'],
-    ['identidad','nota','disenyo','Identidad propia','Own identity','Cada proyecto con sus piezas reales: su logo, su mascota, sus colores.','Each project with its real pieces: its logo, its mascot, its colors.'],
-    ['accesible','nota','disenyo','Accesible para todos','Accessible to all','Contraste alto, foco visible y movimiento quieto si así lo prefieres.','High contrast, visible focus and no motion if you prefer it that way.'],
-    ['menos','nota','disenyo','Menos es más','Less is more','Quito lo que sobra hasta que cada pantalla se entiende de un vistazo.','I remove what’s not needed until each screen makes sense at a glance.'],
-    ['decido','nota','decido-c','Quién decide','Who decides','Las decisiones gordas son mías. Si algo no está claro, se pregunta.','The big decisions are mine. If something isn’t clear, ask.'],
-    ['revisado','nota','decido-c','Nada sin revisar','Nothing unreviewed','Nada llega a la gente sin que alguien lo haya mirado antes.','Nothing reaches people without someone looking at it first.'],
-    ['conia','nota','decido-c','Construir con IA','Building with AI','Claude Code, Gemini, Codex y ChatGPT, cada una para lo suyo. Yo doy la dirección.','Claude Code, Gemini, Codex and ChatGPT, each for its own job. I set the direction.'],
+    ['cuento','cat','metodo','Comunicación','Communication','Cómo suena y se explica todo lo que firmo.','How everything I sign sounds and is explained.'],
+    ['disenyo','cat','metodo','Diseño','Design','Lo que miro en cada pantalla.','What I look for on every screen.'],
+    ['decido-c','cat','metodo','Proceso','Process','Quién decide qué, cómo se revisa y con qué herramientas.','Who decides what, how it’s reviewed and with which tools.'],
+    ['tono','nota','cuento','Tono','Tone','En primera persona, breve, con gracia y honesto.','First person, brief, with a bit of wit and honest.'],
+    ['idiomas','nota','cuento','Idiomas','Languages','Todo en español y en inglés.','Everything in Spanish and English.'],
+    ['escrito','nota','cuento','Documentación','Documentation','Cada decisión se apunta con su motivo, para no tener que repetirla.','Every decision is written down with its reason, so I never have to repeat it.'],
+    ['sinbaile','nota','disenyo','Maquetación','Layout','Textos en columna, lo visual a todo el ancho y nada que se mueva al pasar el ratón.','Text in a column, visuals full width and nothing that jumps on hover.'],
+    ['capturas','nota','disenyo','Mockups','Mockups','Capturas reales en dispositivos realistas, sin deformar.','Real screenshots in realistic devices, never distorted.'],
+    ['identidad','nota','disenyo','Identidad de marca','Brand identity','Cada proyecto con sus piezas reales: su logo, su mascota, sus colores.','Each project with its real pieces: its logo, its mascot, its colors.'],
+    ['accesible','nota','disenyo','Accesibilidad','Accessibility','Contraste alto, foco visible y movimiento quieto si así lo prefieres.','High contrast, visible focus and no motion if you prefer it that way.'],
+    ['decido','nota','decido-c','Permisos','Permissions','Qué se hace sin preguntar y qué decido siempre yo.','What gets done without asking and what I always decide.'],
+    ['revisado','nota','decido-c','Revisión','Review','Nada llega a la gente sin que alguien lo haya mirado antes.','Nothing reaches people without someone looking at it first.'],
+    ['conia','nota','decido-c','IA','AI','Claude Code, Gemini, Codex y ChatGPT, cada una para lo suyo. Yo doy la dirección.','Claude Code, Gemini, Codex and ChatGPT, each for its own job. I set the direction.'],
     ['proyectos','cat','alba','Proyectos','Projects','Lo que he diseñado y construido con IA.','What I’ve designed and built with AI.','index.html#proyectos'],
     ['apps','cat','proyectos','Apps','Apps','Aplicaciones que se usan a diario.','Apps that get used every day.'],
     ['webs','cat','proyectos','Webs','Websites','Webs para mí y para una marca.','Websites for me and for a brand.'],
@@ -37,17 +36,14 @@
     ['zephyra','proy','apps','Zephyra','Zephyra','Plataforma para entrenadores personales.','Platform for personal trainers.','zephyra.html'],
     ['web','proy','webs','Esta web','This website','Mi portfolio, diseñado por mí y construido con IA.','My portfolio, designed by me and built with AI.','index.html'],
     ['molorramo','proy','webs','Molorramo','Molorramo','Web de una marca de mesas de piedra.','Website for a stone table brand.','index.html#molorramo'],
-    ['spoilers','dec','belladonna','Sin spoilers','No spoilers','Un club de lectura donde nadie te destripa el final.','A book club where nobody spoils the ending.'],
-    ['dorado','dec','belladonna','Dorado y estrellas','Gold and stars','La elegancia de Belladonna, con sus flores, mariposas y medallas.','Belladonna’s elegance, with its flowers, butterflies and medals.'],
-    ['gato','dec','sandow','Un gato, no una S','A cat, not an S','Una letra no bastaba: hacía falta un personaje, tecnológico pero cercano.','A letter wasn’t enough: it needed a character, techy but friendly.'],
-    ['quitar','dec','sandow','Quitar para entender','Remove to understand','Mostrarlo todo no aportaba nada. La gráfica va primero; el resto, aparte.','Showing everything added nothing. The chart comes first; the rest, elsewhere.'],
-    ['perfiles','dec','sandow','Cada perfil ve lo suyo','Each profile sees its own','Quien solo quiere el menú no pasa por medidas ni fotos.','Someone who only wants the meal plan skips measurements and photos.'],
-    ['aaa','dec','zephyra','Accesibilidad AAA','AAA accessibility','El nivel más alto, porque la usan entrenadores y clientes de todo tipo.','The highest level, because all kinds of trainers and clients use it.'],
-    ['barras','dec','zephyra','Dos barras rojas','Two red bars','Su logo: dos barras inclinadas. La decoración, sutil.','Its logo: two slanted bars. Decoration, subtle.'],
-    ['bilingue','dec','web','Bilingüe ES/EN','Bilingual ES/EN','En el idioma de tu navegador, y cambias con un toque.','In your browser’s language, and you can switch with one tap.'],
-    ['grande','dec','web','Pensada a 32 pulgadas','Designed for 32 inches','La reviso en un monitor grande además de en el móvil.','I review it on a big monitor as well as on my phone.'],
+    ['bel-bib','nota','belladonna','Biblioteca','Library','Los libros que tengo para leer y los que ya he leído.','The books I have to read and the ones I’ve read.'],
+    ['bel-club','nota','belladonna','Club de lectura','Book club','Leer en grupo sin que nadie te cuente el final.','Reading together without anyone spoiling the ending.'],
+    ['san-menu','nota','sandow','Menú y compra','Menu & shopping','El plan del entrenador convertido en menú diario y lista de la compra.','The trainer’s plan turned into a daily menu and shopping list.'],
+    ['san-prog','nota','sandow','Progreso','Progress','Peso, medidas y fotos a lo largo del tiempo.','Weight, measurements and photos over time.'],
+    ['san-ent','nota','sandow','Entrenos','Workouts','El plan de entreno y lo que se hace cada semana.','The training plan and what gets done each week.'],
+    ['zep-web','nota','zephyra','Web del entrenador','Trainer web app','Donde el entrenador prepara planes y sigue a sus clientes.','Where the trainer builds plans and follows clients.'],
+    ['zep-app','nota','zephyra','App del cliente','Client app','Donde el cliente ve su plan y apunta su seguimiento.','Where the client sees their plan and logs progress.'],
     ['oficina','cat','alba','Alffer and Co','Alffer and Co','Mi oficina: un equipo de agentes de IA que cuida mis proyectos.','My office: a team of AI agents that looks after my projects.','oficina.html'],
-    ['pinceladas','dec','oficina','Pinceladas','Brushstrokes','La oficina se cuenta con cuatro ideas, no con un manual.','The office is told in a few ideas, not a manual.'],
     ['organizan','cat','oficina','Organizan','They organize','Planean el día, vigilan que todo esté arriba y traen ideas.','They plan the day, keep everything up and bring ideas.'],
     ['construyen','cat','oficina','Construyen','They build','Arreglan y publican.','They fix and publish.'],
     ['revisan','cat','oficina','Revisan','They review','Nadie revisa lo suyo: cada cambio pasa por varios ojos.','Nobody reviews their own work: every change goes past several eyes.'],
@@ -63,8 +59,8 @@
     ['calidad','dep','revisan','Calidad','Quality','Pruebas para que nada se rompa.','Tests so nothing breaks.'],
     ['marca','dep','revisan','Marca y comunicación','Brand & communication','Cuida cómo suena todo.','Looks after how everything sounds.']
   ];
-  // Enlaces cruzados: lo que conecta ramas distintas del árbol
-  var X=['identidad-belladonna', 'identidad-sandow', 'identidad-zephyra', 'identidad-molorramo', 'accesible-zephyra', 'accesible-web', 'aaa-accesible', 'gato-identidad', 'dorado-identidad', 'barras-identidad', 'quitar-menos', 'perfiles-menos', 'bilingue-tono', 'grande-capturas', 'pinceladas-menos', 'd-acc-accesible', 'ux-sinbaile', 'marca-tono', 'panel-revisado', 'calidad-revisado', 'direccion-decido', 'ingenieria-conia', 'conia-web', 'conia-sandow', 'escrito-web', 'vigilancia-web', 'vigilancia-sandow', 'tono-web'];
+  // Enlaces cruzados («origen|destino»): lo que conecta ramas distintas del árbol
+  var X=['identidad|belladonna', 'identidad|sandow', 'identidad|zephyra', 'identidad|molorramo', 'accesible|zephyra', 'accesible|web', 'd-acc|accesible', 'ux|sinbaile', 'marca|tono', 'panel|revisado', 'calidad|revisado', 'direccion|decido', 'ingenieria|conia', 'conia|web', 'conia|sandow', 'escrito|web', 'vigilancia|web', 'vigilancia|sandow', 'tono|web', 'accesible|sandow', 'identidad|web', 'revisado|belladonna', 'idiomas|web', 'accesible|zep-app', 'identidad|bel-club'];
 
   var wrap=document.getElementById('cb-grafo'); if(!wrap) return;
   var svg=wrap.querySelector(':scope > svg'), panel=document.getElementById('cb-panel');
@@ -74,7 +70,7 @@
   var by={}; nodes.forEach(function(n){by[n.id]=n;});
   var links=[];
   nodes.forEach(function(n){ if(!n.pid) return; var p=by[n.pid]; n.p=p; p.kids.push(n); links.push({a:p,b:n,tree:true}); p.nb.push(n); n.nb.push(p); });
-  X.forEach(function(s){var k=s.lastIndexOf('-'),a=by[s.slice(0,k)],b=by[s.slice(k+1)]; links.push({a:a,b:b,tree:false}); a.nb.push(b); b.nb.push(a);});
+  X.forEach(function(s){var k=s.indexOf('|'),a=by[s.slice(0,k)],b=by[s.slice(k+1)]; links.push({a:a,b:b,tree:false}); a.nb.push(b); b.nb.push(a);});
   // Nivel, rama y color
   var RAMA={metodo:'comun',proyectos:'proy',oficina:'dep'};
   nodes.forEach(function(n){var lv=0,a=n; while(a.p){lv++; if(!a.p.p) n.rama=RAMA[a.id]; a=a.p;} n.lv=lv;
