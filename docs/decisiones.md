@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 17-dic | «Mi cerebro» en 3D, organizado como categorías dentro de categorías y sin lista visible | Lo pidió Alba: que se vea como un grafo 3D y que ningún nodo parezca insignificante | #125 |
 | 17-dic | «Mi cerebro» con estética futurista y mínima (neón frío, HUD, tipografía técnica), inspirada en Altered Carbon sin copiar nada de la serie | Lo pidió Alba | #124 |
 | 17-dic | Página «Mi cerebro» (`cerebro.html`) con un grafo interactivo de cómo trabajo, en vez de usar Obsidian; se enlaza desde la ficha de la oficina en la portada y desde oficina.html, no desde la barra | Enseñar cómo se conectan proyectos, decisiones, forma de trabajar y oficina sin alargar la barra | #124 |
 | 17-dic | Fuera la línea «01 / READING & COMMUNITY…» de las fichas del carrusel | Sobraba: el número ya está en la pestaña | #123 |
