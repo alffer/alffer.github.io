@@ -10,8 +10,8 @@
 - Nada de «baile»: ningún elemento cambia de tamaño al pasar el ratón.
 
 ## Capturas y mockups
-- Todas las capturas van en mockups: `.dev-movil` (teléfono) o `.dev-pc` (MacBook realista) en los casos, `.laptop` en la portada. Todas abren el visor (`dialog.visor`).
-- Nunca deformar: `width`/`height` reales y `height:auto`. Las pantallas de MacBook son 16:9: se recorta la captura, nunca se estira.
+- Todas las capturas van en mockups: `.dev-movil` (teléfono) o `.dev-pc` (MacBook realista) en los casos, `.laptop` en la portada. Zephyra es la excepción: su web del entrenador va en un monitor de escritorio (`.dev-pc` de `zephyra.html` y `.laptop.monitor` en la portada) que se ajusta a la captura y la enseña entera. Todas abren el visor (`dialog.visor`), que encaja la captura en la pantalla (las de móvil se ven enteras, sin cortarse).
+- Nunca deformar: `width`/`height` reales y `height:auto`. Las pantallas de MacBook son 16:9: se recorta la captura, nunca se estira. El monitor de Zephyra no recorta nada: toma la proporción de la captura.
 - Capturas de móvil sin barra de estado. En las de ntfy se recorta siempre la barra superior: el nombre del tema funciona como contraseña.
 - Imágenes en WebP cuando se pueda.
 

@@ -628,6 +628,15 @@ nav.top{border-bottom-color:var(--line-strong)}
 #oficina .ofi-stats{margin-top:clamp(24px,3vw,36px)}
 .z-shots{position:relative;align-items:center}
 .z-shots .laptop{margin-inline:4% 12%}
+/* Zephyra en monitor de escritorio: la captura entera, sin recortar los lados */
+.laptop.monitor .lid{padding:1.4%;border-radius:clamp(8px,1vw,16px);box-shadow:0 0 0 1px #5a5b60,0 0 0 clamp(2px,.25vw,4px) #26272a,inset 0 0 0 1px #202124,0 26px 44px -28px rgba(0,0,0,.6)}
+.laptop.monitor .lid::before{display:none}
+.laptop.monitor .lid>.scr{aspect-ratio:auto;border-radius:clamp(2px,.3vw,5px)}
+.laptop.monitor .lid>.scr>img{display:block;height:auto}
+.laptop.monitor{padding-bottom:2.4%}
+.z-shots .laptop.monitor{margin-inline:0 18%}
+.laptop.monitor .deck{width:11%;margin:0 auto;padding-top:7.6%;border-radius:0;background:linear-gradient(90deg,#26272b,#4a4b50 45%,#2e2f33);box-shadow:inset 0 10px 12px -8px rgba(0,0,0,.7)}
+.laptop.monitor .deck::after{content:"";position:absolute;top:100%;left:50%;translate:-50% 0;width:309%;height:0;padding-top:15.5%;border-radius:999px;background:linear-gradient(#55565b,#2a2b2f);box-shadow:inset 0 1px 0 #6a6b70,0 10px 18px -10px rgba(0,0,0,.55)}
 .z-phone{position:absolute;right:0;bottom:-2%;width:clamp(72px,21%,170px);margin:0}
 .z-phone .mock-frame{padding:5px;border-radius:18px}
 .z-phone .mock-frame .mock-screen{aspect-ratio:800/1696;border-radius:14px;background:#111}
@@ -832,7 +841,7 @@ nav.top{border-bottom-color:var(--line-strong)}
           <p class="case-link"><a class="btn ghost" href="zephyra.html">Ver caso de estudio de Zephyra →</a></p>
         </div>
         <div class="proj-shots z-shots">
-          <figure class="laptop"><div class="lid"><div class="scr"><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="(max-width:800px) 92vw, 45vw" alt="Zephyra en ordenador: ficha de cliente con el seguimiento mensual" width="2000" height="1046" loading="lazy"></div></div><div class="deck" aria-hidden="true"></div></figure>
+          <figure class="laptop monitor"><div class="lid"><div class="scr"><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="(max-width:800px) 92vw, 45vw" alt="Zephyra en ordenador: ficha de cliente con el seguimiento mensual" width="2000" height="1046" loading="lazy"></div></div><div class="deck" aria-hidden="true"></div></figure>
           <figure class="z-phone"><div class="mock-frame"><div class="mock-screen"><img class="shot" src="img/zephyra-movil-plan.webp" srcset="img/zephyra-movil-plan-400.webp 400w, img/zephyra-movil-plan.webp 800w" sizes="(max-width:800px) 26vw, 10vw" alt="Zephyra en el móvil: «Mi plan» del cliente con la estructura nutricional" width="800" height="1696" loading="lazy"></div></div></figure>
         </div>
       </div>
