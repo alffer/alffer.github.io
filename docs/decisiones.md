@@ -5,6 +5,7 @@ Lo más nuevo arriba. Fechas de 2026.
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
 | 17-dic | Fuera la línea «01 / READING & COMMUNITY…» de las fichas del carrusel | Sobraba: el número ya está en la pestaña | #123 |
+| 17-dic | La oficina se llama «Alffer and Co» (antes «Rousen & Co.»); su repo privado pasa a alffer/alffer-and-co | Lo decidió Alba | — |
 | 17-dic | Cada ficha del carrusel lleva el título con la letra de su marca (Zephyra Oswald, Molorramo Poppins, oficina VT323), y la de la oficina se titula «La oficina» | Julio lo prefirió a unificar la letra: cada proyecto conserva su identidad | #119 |
 | 17-dic | Los tres casos siguen la misma estructura (Qué es · Pantallas · Mes a mes · lo propio de cada uno); Zephyra estrena «Mes a mes» y se quita «Qué falta» | Que los casos se lean igual y no muestren pendientes | #120 |
 | 17-dic | Molorramo y la oficina entran en el carrusel de la portada (04 y 05), con pestañas agrupadas por tipo: Personal, Freelance y Experimento | Portada más comprimida y que se vea qué proyectos son personales y cuál fue un encargo | #117 |
