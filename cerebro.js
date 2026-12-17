@@ -83,7 +83,7 @@
   var nodes=N.map(function(n){return {id:n[0],g:n[1],name:L(n[2],n[3]),desc:L(n[4],n[5]),href:n[6]||null,nb:[]};});
   var by={}; nodes.forEach(function(n){by[n.id]=n;});
   var links=E.map(function(s){var k=s.lastIndexOf('-'),a=by[s.slice(0,k)],b=by[s.slice(k+1)];a.nb.push(b);b.nb.push(a);return {a:a,b:b};});
-  nodes.forEach(function(n){n.r=n.g==='yo'?15:n.g==='proy'?10:n.g==='comun'?7.5:6; n.r+=Math.min(4,n.nb.length*.25);});
+  nodes.forEach(function(n){n.r=n.g==='yo'?13:n.g==='proy'?8.5:n.g==='comun'?4.5:4; n.r+=Math.min(3,n.nb.length*.2);});
   var off={}; var sel=null, hov=null, W=0, H=0, small=false;
 
   // Posición inicial determinista (misma forma en cada visita), por grupos alrededor del centro
@@ -95,9 +95,9 @@
     var i,j,p,q,dx,dy,d2,d,f;
     for(i=0;i<nodes.length;i++){p=nodes[i]; if(off[p.g]) continue;
       for(j=i+1;j<nodes.length;j++){q=nodes[j]; if(off[q.g]) continue;
-        dx=q.x-p.x; dy=q.y-p.y; d2=dx*dx+dy*dy+.01; if(d2>640000) continue; d=Math.sqrt(d2); f=5200/d2;
-        var md=(p.g==='proy'||q.g==='proy'||p.g==='yo'||q.g==='yo')?78:56; if(d<md) f+=(md-d)*.25;
-        var lw=(p.name.length+q.name.length)*3.4, ady=Math.abs(q.y-p.y), adx=Math.abs(q.x-p.x); if(ady<26&&adx<lw){var push=(lw-adx)*.06*(q.x>=p.x?1:-1), pv=(26-ady)*.1*(q.y>=p.y?1:-1); p.vx-=push; q.vx+=push; p.vy-=pv; q.vy+=pv;}
+        dx=q.x-p.x; dy=q.y-p.y; d2=dx*dx+dy*dy+.01; if(d2>640000) continue; d=Math.sqrt(d2); f=6500/d2;
+        var md=(p.g==='proy'||q.g==='proy'||p.g==='yo'||q.g==='yo')?105:60; if(d<md) f+=(md-d)*.25;
+        var lw=(p.name.length+q.name.length)*4.3+(p.g==='yo'||q.g==='yo'?30:0), ady=Math.abs(q.y-p.y), adx=Math.abs(q.x-p.x); if(ady<30&&adx<lw){var push=(lw-adx)*.06*(q.x>=p.x?1:-1), pv=(30-ady)*.1*(q.y>=p.y?1:-1); p.vx-=push; q.vx+=push; p.vy-=pv; q.vy+=pv;}
         dx/=d; dy/=d; p.vx-=dx*f; p.vy-=dy*f; q.vx+=dx*f; q.vy+=dy*f;}}
     links.forEach(function(l){ if(off[l.a.g]||off[l.b.g]) return;
       var len=(l.a.g==='yo'||l.b.g==='yo')?150:l.a.g==='dep'||l.b.g==='dep'?90:120;
@@ -119,11 +119,14 @@
   nodes.forEach(function(n){
     var g=el('g',{class:'cb-n cb-'+n.g,tabindex:'0',role:'button','aria-pressed':'false','aria-label':n.name+'. '+G[n.g][EN?'en':'es']+'. '+n.nb.length+L(' conexiones',' connections')},gN);
     var s;
+    el('circle',{r:n.r*2.4,class:'cb-halo'},g);
     if(n.g==='dec') s=el('rect',{x:-n.r,y:-n.r,width:n.r*2,height:n.r*2,transform:'rotate(45)',rx:1.5},g);
     else if(n.g==='dep') s=el('rect',{x:-n.r,y:-n.r,width:n.r*2,height:n.r*2,rx:1},g);
     else s=el('circle',{r:n.r},g);
     s.setAttribute('class','cb-s');
-    if(n.g==='proy') el('circle',{r:n.r+4,class:'cb-ring'},g);
+    if(n.g==='yo') el('circle',{r:n.r*.4,class:'cb-core'},g);
+    el('circle',{r:n.r+5,class:'cb-ring'},g);
+    el('circle',{r:n.r+2,class:'cb-pulse'},g);
     var t=el('text',{y:n.r+(n.g==='proy'?18:15),'text-anchor':'middle'},g); t.textContent=n.name;
     n.el=g; n.t=t;
     g.addEventListener('pointerenter',function(){hov=n;paint();});
@@ -154,11 +157,12 @@
     nodes.forEach(function(n){n.el.classList.toggle('is-dim',!!f&&!set[n.id]);n.el.classList.toggle('is-on',!!f&&!!set[n.id]);n.el.classList.toggle('is-sel',sel===n);n.el.setAttribute('aria-pressed',String(sel===n));});
     links.forEach(function(l){var on=f&&(l.a===f||l.b===f);l.el.classList.toggle('is-on',!!on);l.el.classList.toggle('is-dim',!!f&&!on);});
   }
+  var foco=document.querySelector('[data-cb-foco]');
   function pick(n){
-    sel=(sel===n)?null:n; paint();
+    sel=(sel===n)?null:n; paint(); if(foco) foco.textContent=sel?sel.name:'—';
     if(!panel) return;
     if(!sel){panel.innerHTML=panel.getAttribute('data-vacio');return;}
-    var h='<p class="cb-p-g"><span class="cb-key cb-'+n.g+'" aria-hidden="true"></span>'+G[n.g][EN?'en':'es']+'</p><h3>'+n.name+'</h3><p class="cb-p-d">'+n.desc+'</p>';
+    var h='<p class="cb-p-g">'+'<span>'+L('Nodo','Node')+' '+String(nodes.indexOf(n)+1).padStart(2,'0')+' ·</span>'+''+'<span class="cb-key cb-'+n.g+'" aria-hidden="true"></span>'+G[n.g][EN?'en':'es']+'</p><h3>'+n.name+'</h3><p class="cb-p-d">'+n.desc+'</p>';
     if(n.href) h+='<p><a class="cb-p-link" href="'+n.href+'">'+(n.g==='proy'?L('Ver el proyecto →','See the project →'):L('Ver más →','See more →'))+'</a></p>';
     h+='<p class="cb-p-lab">'+L('Conecta con','Connects to')+'</p><ul class="cb-p-nb">';
     n.nb.forEach(function(m){h+='<li><button type="button" data-id="'+m.id+'"><span class="cb-key cb-'+m.g+'" aria-hidden="true"></span>'+m.name+'</button></li>';});
@@ -213,5 +217,7 @@
       h+='</ul>';});
     lista.innerHTML=h;
   }
+  [].forEach.call(document.querySelectorAll('[data-cb-n]'),function(e){e.textContent=nodes.length;});
+  [].forEach.call(document.querySelectorAll('[data-cb-e]'),function(e){e.textContent=links.length;});
   window.CB_DEBUG={nodes:nodes,pick:pick};
 })();

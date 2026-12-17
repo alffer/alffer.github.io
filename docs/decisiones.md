@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 17-dic | «Mi cerebro» con estética futurista y mínima (neón frío, HUD, tipografía técnica), inspirada en Altered Carbon sin copiar nada de la serie | Lo pidió Alba | pendiente |
 | 17-dic | Propuesta: página «Mi cerebro» (`cerebro.html`) con un grafo interactivo de cómo trabajo, en vez de usar Obsidian | Enseñar en la web cómo se conectan proyectos, decisiones, forma de trabajar y oficina | pendiente |
 | 17-dic | Fuera la línea «01 / READING & COMMUNITY…» de las fichas del carrusel | Sobraba: el número ya está en la pestaña | #123 |
 | 17-dic | La oficina se llama «Alffer and Co» (antes «Rousen & Co.»); su repo privado pasa a alffer/alffer-and-co | Lo decidió Alba | — |

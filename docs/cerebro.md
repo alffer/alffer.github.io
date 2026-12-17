@@ -8,3 +8,9 @@ Mapa interactivo, al estilo del grafo de Obsidian, de cómo trabaja Alba: lo com
 - **Movimiento**: el grafo se despliega desde el centro al verse y se asienta. Con `prefers-reduced-motion` aparece ya colocado y sin animación. La posición inicial es fija (semilla), así que se ve igual en cada visita.
 - **Accesibilidad**: cada punto es un botón con tabulador; hay una versión en lista («Ver el mapa como lista») con la misma información.
 - **Añadir algo**: una fila en `N` y sus enlaces en `E`. Lo común se une a Alba y a los proyectos donde más se nota, no a todos, para que el grafo no se vuelva una maraña.
+
+## Estética
+
+- Futurista y mínima, inspirada en la atmósfera de la ciencia ficción ciberpunk (Alba citó Altered Carbon): neón frío sobre fondo casi negro, retícula tenue, esquinas de visor, lecturas tipo HUD y tipografía técnica en mayúsculas (IBM Plex Mono). Solo la atmósfera: nada de logos, nombres, personajes ni imágenes de la serie.
+- Colores por grupo: cian (cómo trabajo), magenta (proyectos), ámbar (decisiones), violeta (departamentos). En claro, las mismas tintas más oscuras sobre blanco frío y sin brillo.
+- Movimiento solo con `transform`/`opacity`: línea de escaneo lenta, pulso en Alba y en el punto elegido. Con reduced-motion no hay ninguno.
