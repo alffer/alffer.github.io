@@ -346,7 +346,7 @@ nav.top{border-bottom-color:var(--line-strong)}
 .free-role{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center}
 .free-role>*{min-width:0}
 .free-role h3{font-size:clamp(2.6rem,5vw,4.4rem)}
-.free-role .p-num{color:var(--muted);margin-bottom:clamp(24px,3.4vw,40px)}
+.free-role .p-num{--p-accent:var(--text);color:var(--muted);margin-bottom:clamp(24px,3.4vw,40px)}
 .free-role .tagline{margin-bottom:clamp(20px,2.6vw,32px)}
 .free-role p{color:var(--text-2);margin-bottom:12px;max-width:68ch}
 .free-role .fr-cta{margin:24px 0 0}
@@ -670,6 +670,7 @@ nav.top{border-bottom-color:var(--line-strong)}
 @media (prefers-reduced-motion: reduce){.to-top,.to-top.is-on{transition:none;translate:none}}
 @media print{.to-top{display:none}}
 </style>
+<link rel="stylesheet" href="grande.css">
 </head>
 <body>
 <div class="scroll-prog" aria-hidden="true"></div>
