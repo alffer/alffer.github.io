@@ -407,6 +407,8 @@ nav.top{border-bottom-color:var(--line-strong)}
 .js .ia-chat li{transition:opacity .45s ease,transform .55s cubic-bezier(.34,1.56,.64,1);transform-origin:left bottom}
 .js .ia-chat li.ia{transform-origin:right bottom}
 @media (max-width:620px){.ia-chat li{max-width:94%}}
+/* Pantallas anchas: la entrevista en dos columnas, tres preguntas a cada lado */
+@media (min-width:1700px){.ia-chat{max-width:1700px;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:clamp(56px,4vw,96px)}.ia-chat li{max-width:88%}.ia-dice-fin{max-width:1700px}}
 @media (prefers-reduced-motion:reduce){.js .ia-chat li:not(.visto){opacity:1;transform:none}.js .ia-chat li{transition:none}}
 .ai-mini{border-top:1px solid var(--line-strong);padding-top:16px}
 .ai-mini h3{font:500 .74rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
