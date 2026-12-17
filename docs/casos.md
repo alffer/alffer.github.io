@@ -3,6 +3,14 @@
 Belladonna (`belladonna.html`), Sandow (`sandow.html`) y Zephyra (`zephyra.html`) comparten plantilla. Molorramo no tiene página: vive en el carrusel de la portada como ficha 04 (`index.html#molorramo`).
 
 ## Estructura común
+Las tres páginas siguen el mismo orden de secciones:
+1. **§ 1 Qué es**: por qué existe la app (el titular es propio de cada caso).
+2. **§ 2 Pantallas**: «Así se ve».
+3. **§ 3 Mes a mes**: «Cómo ha ido creciendo», una tarjeta por mes con 3–4 puntos.
+4. **§ 4 y § 5 (opcionales)**: lo propio de cada proyecto. Sandow: «Hecha a mi medida» e «Identidad». Zephyra: «Decisiones» y «Arquitectura». Belladonna no tiene.
+
+Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las secciones § 3 y § 5 van con fondo alterno (`.sec.alt`).
+
 - § 2 «Así se ve»: una sola tira `.galeria.tira` con móvil y ordenador juntos, altura fija (`--h`), avance automático con pausa si no caben.
 - Ficha «Herramientas» con las IA usadas (ver [ia.md](ia.md)).
 - «¿Hablamos?» al final, a todo el ancho.
@@ -13,16 +21,17 @@ Belladonna (`belladonna.html`), Sandow (`sandow.html`) y Zephyra (`zephyra.html`
 - Solo capturas nuevas (biblioteca, sociedad, recién salidos, xteink, menú) y vídeo recorrido. Titular del hero en minúsculas con Fraunces.
 
 ## Sandow
-- § 4 «Mes a mes» (primera versión 16-oct). § 5 Identidad: el gato y sus poses; las imágenes se hacen con ChatGPT dándole ella la dirección y una guía de estilo.
+- § 3 «Mes a mes» (primera versión 16-oct). § 5 Identidad: el gato y sus poses; las imágenes se hacen con ChatGPT dándole ella la dirección y una guía de estilo.
 - Fuente: repo de Sandow, `CHANGELOG.md` y `docs/decisiones.md`; las cifras de la página salen de ahí.
 - Las capturas reales van solo en la galería de `sandow.html`; portada, cabecera y antes/después usan las de datos ficticios.
 - «Hecha a mi medida» usa iconos de línea, no 01–08.
 
 ## Zephyra
 - Especial: versión web del entrenador y versión móvil.
+- § 3 «Mes a mes» desde noviembre (primer commit: 16-nov-2026). Fuente: historial de commits del repo de Zephyra.
 
 ## «Mes a mes»
-- Una tarea mensual (día 1, 11:23 hora de Madrid) cierra el mes recién terminado en Sandow y Belladonna: 3–4 puntos, ES + EN, y fusiona el PR.
+- Una tarea mensual (día 1, 11:23 hora de Madrid) cierra el mes recién terminado en Sandow, Belladonna y Zephyra: 3–4 puntos, ES + EN, y fusiona el PR.
 
 ## Decoraciones (`deco.js` + `deco.css`, `html[data-caso]`)
 - **Zephyra**: sutil. Motivo = las dos barras romboides inclinadas de su logo (rojas, la segunda algo más apagada), círculos punteados finos y rejillas de puntos tenues, una pieza por sección. Nada de cuadrados, triángulos ni semicírculos.
