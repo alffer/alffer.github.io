@@ -4,7 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
-| 17-dic | Molorramo y la oficina entran en el carrusel de la portada (04 y 05), con pestañas agrupadas por tipo: Personal, Freelance y Experimento | Portada más comprimida y que se vea qué proyectos son personales y cuál fue un encargo | #PR |
+| 17-dic | Molorramo y la oficina entran en el carrusel de la portada (04 y 05), con pestañas agrupadas por tipo: Personal, Freelance y Experimento | Portada más comprimida y que se vea qué proyectos son personales y cuál fue un encargo | #117 |
 | 17-dic | Pantallas grandes: el mismo ancho máximo (1920 px) en todas las páginas, texto mayor desde 1920 px y capturas que crecen | En 32" quedaban franjas vacías de 480 px, texto pequeño y Molorramo se salía | #113 |
 | 17-dic | Las decisiones de la web se documentan en `docs/`, un fichero por tema más este registro | Tener el contexto escrito y no repetirlo | — |
 | 17-dic | Entrevista con la IA en dos columnas a partir de 1700 px | Aprovechar pantallas anchas | #112 |
