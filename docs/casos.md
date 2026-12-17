@@ -1,6 +1,6 @@
 # Casos de estudio
 
-Belladonna (`belladonna.html`), Sandow (`sandow.html`) y Zephyra (`zephyra.html`) comparten plantilla. Molorramo no tiene página: vive en la portada (`index.html#molorramo`).
+Belladonna (`belladonna.html`), Sandow (`sandow.html`) y Zephyra (`zephyra.html`) comparten plantilla. Molorramo no tiene página: vive en el carrusel de la portada como ficha 04 (`index.html#molorramo`).
 
 ## Estructura común
 - § 2 «Así se ve»: una sola tira `.galeria.tira` con móvil y ordenador juntos, altura fija (`--h`), avance automático con pausa si no caben.
