@@ -81,22 +81,15 @@ main:focus{outline:none}
 .prose{max-width:68ch}
 .prose p{font-size:clamp(1.02rem,1.3vw,1.15rem);color:var(--text-2)}
 .prose p+p{margin-top:1em}
-/* ===== Mi cerebro: estética futurista y mínima (neón frío, interfaz holográfica, tipografía técnica) ===== */
+/* ===== Mi cerebro: estética futurista y mínima (neón frío, interfaz holográfica, tipografía técnica) =====
+   El bloque del cerebro es siempre oscuro, aunque la web esté en claro (decisión de Alba, 17-dic). */
 :root{
-  --cx-bg:#F2F5F7; --cx-bg2:#E8EEF2; --cx-grid:rgba(0,94,110,.08); --cx-line:rgba(0,94,110,.22); --cx-ink:#0B1A22; --cx-dim:#4A5B66;
-  --cb-yo:#0B1A22; --cb-comun:#007C8A; --cb-proy:#B5166F; --cb-dec:#8F5600; --cb-dep:#4B3FCF;
-  --cb-edge:rgba(0,94,110,.20); --cb-edge-t:rgba(0,94,110,.42); --cb-edge-on:rgba(0,94,110,.85); --cx-glow:0; --cx-panel:rgba(255,255,255,.72);
+  --cx-bg:#03060A; --cx-bg2:#071019; --cx-grid:rgba(90,240,255,.05); --cx-line:rgba(90,240,255,.18); --cx-ink:#E6FBFF; --cx-dim:#8FA9B3;
+  --cb-yo:#F2FDFF; --cb-comun:#3FF0FF; --cb-proy:#FF4FB0; --cb-dec:#FFB547; --cb-dep:#9C8CFF;
+  --cb-edge:rgba(90,240,255,.13); --cb-edge-t:rgba(120,245,255,.34); --cb-edge-on:rgba(120,245,255,.85); --cx-glow:1; --cx-panel:rgba(5,12,18,.72);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --cx-bg:#03060A; --cx-bg2:#071019; --cx-grid:rgba(90,240,255,.05); --cx-line:rgba(90,240,255,.18); --cx-ink:#E6FBFF; --cx-dim:#8FA9B3;
-  --cb-yo:#F2FDFF; --cb-comun:#3FF0FF; --cb-proy:#FF4FB0; --cb-dec:#FFB547; --cb-dep:#9C8CFF;
-  --cb-edge:rgba(90,240,255,.13); --cb-edge-t:rgba(120,245,255,.34); --cb-edge-on:rgba(120,245,255,.85); --cx-glow:1; --cx-panel:rgba(5,12,18,.72);}}
-:root[data-theme="dark"]{
-  --cx-bg:#03060A; --cx-bg2:#071019; --cx-grid:rgba(90,240,255,.05); --cx-line:rgba(90,240,255,.18); --cx-ink:#E6FBFF; --cx-dim:#8FA9B3;
-  --cb-yo:#F2FDFF; --cb-comun:#3FF0FF; --cb-proy:#FF4FB0; --cb-dec:#FFB547; --cb-dep:#9C8CFF;
-  --cb-edge:rgba(90,240,255,.13); --cb-edge-t:rgba(120,245,255,.34); --cb-edge-on:rgba(120,245,255,.85); --cx-glow:1; --cx-panel:rgba(5,12,18,.72);}
 
-.cx{position:relative;background:radial-gradient(120% 90% at 50% 0%,var(--cx-bg2),var(--cx-bg) 70%);color:var(--cx-ink);overflow:hidden;isolation:isolate}
+.cx{color-scheme:dark;position:relative;background:radial-gradient(120% 90% at 50% 0%,var(--cx-bg2),var(--cx-bg) 70%);color:var(--cx-ink);overflow:hidden;isolation:isolate}
 .cx::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--cx-grid) 1px,transparent 1px),linear-gradient(90deg,var(--cx-grid) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(90% 80% at 50% 40%,#000,transparent)}
 .mono{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.18em}
 
@@ -157,7 +150,7 @@ main:focus{outline:none}
 .cb-n.cb-lv2 text{font-weight:500;font-size:11.5px;letter-spacing:.16em;fill:var(--cx-ink)}
 .cb-n.cb-t-proy text{font-weight:500;font-size:11.5px;fill:var(--cx-ink)}
 .cb-n.is-on text{fill:var(--cx-ink)}
-.cb-n.is-lejos:not(.is-on) text{opacity:0}
+.cb-n.is-lejos:not(.is-on) text,.cb-n.is-tapado text{opacity:0}
 .cb-n.is-dim{opacity:.1}
 .cb-n.is-sel .cb-ring,.cb-n:focus-visible .cb-ring{opacity:1;stroke-dasharray:none;stroke-width:1.2}
 .cb-n:focus-visible .cb-s{stroke:var(--cx-ink);stroke-width:2.4}
@@ -176,6 +169,7 @@ main:focus{outline:none}
 .cb-key.cb-kt-dec{border-radius:0;transform:rotate(45deg) scale(.85)}
 .cb-key.cb-kt-dep{border-radius:0}
 .cb-small .cb-n.cb-lv3:not(.cb-t-proy):not(.is-on) text,.cb-small .cb-n.cb-lv4:not(.is-on) text{display:none}
+.cb-small .cb-n text{letter-spacing:.06em}.cb-small .cb-n.cb-lv0 text{letter-spacing:.2em}.cb-small .cb-n.cb-lv1 text{font-size:13px;letter-spacing:.1em}.cb-small .cb-n.cb-lv2 text,.cb-small .cb-n.cb-t-proy text{letter-spacing:.08em}
 
 .cb-panel{position:relative;z-index:2;border-left:1px solid var(--cx-line);background:var(--cx-panel);backdrop-filter:blur(6px);padding:clamp(22px,2.4vw,34px)}
 .cb-panel::before{content:"";position:absolute;left:-1px;top:0;width:1px;height:64px;background:var(--cb-comun);box-shadow:0 0 calc(var(--cx-glow)*10px) var(--cb-comun)}
