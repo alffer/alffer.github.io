@@ -2,7 +2,9 @@
 
 ## Maquetación
 - Los textos van contenidos en columna; lo visual o decorativo (cabeceras, «Así se ve», «¿Hablamos?») va al 100 % del ancho.
-- Portada sin contenedor de ancho. En casos y oficina, `.wrap` llega como mucho a 1600 px; galerías hasta 1800 px.
+- Desde 1600 px, todas las páginas (también la barra superior y el pie) comparten un ancho máximo de 1920 px (`grande.css`, que se carga al final del `<head>` de cada página). Galerías hasta 1800 px, y hasta 2240 px desde 1920 px.
+- Desde 1920 px el texto sube a 18 px (y lo que va en rem, un 12,5 %).
+- No mostrar una imagen por encima de su tamaño natural: se ve borrosa.
 - Títulos de sección siempre dentro de `.sec-top`.
 - Se revisa en un monitor de 32": probar a 2560 px o más, además de móvil.
 - Nada de «baile»: ningún elemento cambia de tamaño al pasar el ratón.
