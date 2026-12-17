@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 17-dic | Cada ficha del carrusel lleva el título con la letra de su marca (Zephyra Oswald, Molorramo Poppins, oficina VT323), y la de la oficina se titula «La oficina» | Julio lo prefirió a unificar la letra: cada proyecto conserva su identidad | #PR |
 | 17-dic | Molorramo y la oficina entran en el carrusel de la portada (04 y 05), con pestañas agrupadas por tipo: Personal, Freelance y Experimento | Portada más comprimida y que se vea qué proyectos son personales y cuál fue un encargo | #117 |
 | 17-dic | Zephyra: capturas del entrenador en monitor de escritorio, enteras, en el caso y en la portada; el visor encaja las capturas de móvil en la pantalla (todas las páginas) | El MacBook 16:9 cortaba la barra lateral y los lados; las de móvil ampliadas no cabían | — |
 | 17-dic | Pantallas grandes: el mismo ancho máximo (1920 px) en todas las páginas, texto mayor desde 1920 px y capturas que crecen | En 32" quedaban franjas vacías de 480 px, texto pequeño y Molorramo se salía | #113 |

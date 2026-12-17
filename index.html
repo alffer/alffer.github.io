@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}setTimeout(function(){if(!window.__ok)document.documentElement.classList.remove('js');},2500);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Oswald:wght@600&family=Poppins:wght@500&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="nav.css">
 <style>
 /* ===== Tokens ===== */
@@ -623,8 +623,12 @@ nav.top{border-bottom-color:var(--line-strong)}
 .mine .meses li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px}
 .mine .meses li b{font:500 .78rem/1.9 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 #zephyra{--p-accent:#C8102E}
+/* Cada ficha lleva el título con la letra de su marca: Zephyra (Oswald, como su app), Molorramo (Poppins, como su web) y la oficina (VT323, su pixel art) */
+#zephyra h3{font-family:Oswald,var(--font-body);font-weight:600;text-transform:uppercase;letter-spacing:-.01em;line-height:1}
 #molorramo{--p-accent:var(--text)}
+#molorramo h3{font-family:Poppins,var(--font-body);font-weight:500;letter-spacing:-.035em}
 #oficina{--p-accent:#3A8FC4}
+#oficina h3{font-family:VT323,var(--font-mono);font-weight:400;font-size:clamp(3rem,7.4vw,6.6rem);line-height:.86;letter-spacing:-.01em}
 #oficina .ofi-stats{margin-top:clamp(24px,3vw,36px)}
 .z-shots{position:relative;align-items:center}
 .z-shots .laptop{margin-inline:4% 12%}
@@ -916,7 +920,7 @@ nav.top{border-bottom-color:var(--line-strong)}
         <div>
           <p class="p-num">05 / AI AGENTS</p>
           <div class="p-head"><span class="kind">Experimento</span><span class="tag">Rousen &amp; Co.</span></div>
-          <h3>Mi equipo de agentes</h3>
+          <h3>La oficina</h3>
           <p class="p-meta">Desde noviembre de 2026 · En marcha</p>
           <p class="tagline">Cada uno lleva una parte de mis proyectos: vigilan, revisan y arreglan, y entre todos los cuidan mientras yo sigo diseñando.</p>
           <dl class="ofi-stats">
