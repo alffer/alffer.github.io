@@ -1,7 +1,7 @@
 /* =====================================================================
    Decoración animada de los casos de estudio.
    Cada caso hace un guiño a su identidad (html[data-caso]):
-   · zephyra    → geometría y acentos rojos
+   · zephyra    → su marca (dos barras inclinadas) y acentos rojos, con mesura
    · belladonna → dorado, elegancia y estrellas
    · sandow     → futurismo, circuitos, su mascota y turquesa
    Las capas .deco las añade deco.js (aria-hidden, sin eventos de ratón).
@@ -102,16 +102,17 @@
 /* =====================================================================
    ZEPHYRA · geometrismo en rojo
    ===================================================================== */
-[data-caso="zephyra"] .checks li::before{background:var(--c1);transition:transform .6s cubic-bezier(.2,.9,.3,1.3) .2s}
-[data-caso="zephyra"] .checks li.rv-on::before,[data-caso="zephyra"] .checks li:hover::before{transform:rotate(45deg)}
-[data-caso="zephyra"] .next li::before{border-color:var(--c1);border-width:2px;transition:transform .6s cubic-bezier(.2,.9,.3,1.3) .2s}
-[data-caso="zephyra"] .next li.rv-on::before{transform:rotate(45deg)}
+[data-caso="zephyra"] .checks li::before{background:var(--c1);transition:transform .6s cubic-bezier(.2,.7,.2,1) .2s}
+[data-caso="zephyra"] .checks li.rv-on::before{transform:skewX(-20deg)}
+[data-caso="zephyra"] .next li::before{border-color:var(--c1);transition:transform .6s cubic-bezier(.2,.7,.2,1) .2s}
+[data-caso="zephyra"] .next li.rv-on::before{transform:skewX(-20deg)}
 [data-caso="zephyra"] .feat li{position:relative}
 [data-caso="zephyra"] .feat li::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--c1);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1) .15s}
 [data-caso="zephyra"] .feat li.rv-on::after{transform:scaleX(.18)}
 [data-caso="zephyra"] .feat li:hover::after{transform:scaleX(1)}
-[data-caso="zephyra"] .hero h1::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.06em;background:var(--c1);vertical-align:baseline;animation:d-late 2.6s ease-in-out infinite}
-[data-caso="zephyra"] .contact h2::after{content:"";position:absolute;left:0;bottom:-10px;width:72px;height:6px;background:var(--c1)}
+/* El punto del título y el subrayado de «¿Hablamos?» son las dos barras del logo */
+[data-caso="zephyra"] .hero h1::after{content:"";display:inline-block;width:.15em;height:.17em;margin-left:.08em;background:linear-gradient(90deg,var(--c1) 0 42%,transparent 42% 58%,color-mix(in srgb,var(--c1) 60%,transparent) 58%);transform:skewX(-20deg);vertical-align:baseline}
+[data-caso="zephyra"] .contact h2::after{content:"";position:absolute;left:0;bottom:-10px;width:30px;height:4px;background:linear-gradient(90deg,var(--c1) 0 42%,transparent 42% 58%,color-mix(in srgb,var(--c1) 60%,transparent) 58%);transform:skewX(-20deg)}
 
 /* =====================================================================
    BELLADONNA · dorado, elegancia y estrellas
