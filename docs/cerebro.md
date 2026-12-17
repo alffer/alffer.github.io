@@ -3,12 +3,14 @@
 Mapa interactivo, al estilo del grafo de Obsidian, de cómo trabaja Alba: lo común a todos los proyectos, cada proyecto, las decisiones de un solo proyecto y los departamentos de la oficina, unidos por lo que tienen que ver.
 
 - **Dónde se enlaza**: no está en la barra superior (para que siga corta). Se llega desde la ficha de Alffer and Co del carrusel de la portada («Ver mi cerebro →», junto a «Ver la oficina →») y desde el final de § 5 de `oficina.html` («Verlo en mi cerebro →»).
-- **Datos**: en `cerebro.js` (`N` nodos con nombre y frase en ES/EN, `E` enlaces `origen-destino`). Salen del repo privado de contexto de Alba y de lo que ya cuentan los casos y la oficina, pero aquí solo van nombres, una frase y relaciones. Nada de salud, terceros, nombres internos, temas de ntfy ni registros privados.
-- **Grupos y forma**: Alba (círculo grande), Cómo trabajo (círculo verde), Proyectos (círculo morado con anillo), Decisiones de un proyecto (rombo), Departamentos (cuadrado). La forma repite el color para no depender de él; los colores tienen 3:1 o más sobre el fondo en claro y en oscuro.
-- **Interacción**: pasar o enfocar un punto resalta sus conexiones; tocarlo o Intro abre su ficha en el panel lateral (debajo en móvil), con enlace a su página y botones a sus vecinos. Los puntos se arrastran. Los filtros de la barra ocultan grupos.
-- **Movimiento**: el grafo se despliega desde el centro al verse y se asienta. Con `prefers-reduced-motion` aparece ya colocado y sin animación. La posición inicial es fija (semilla), así que se ve igual en cada visita.
-- **Accesibilidad**: cada punto es un botón con tabulador; hay una versión en lista («Ver el mapa como lista») con la misma información.
-- **Añadir algo**: una fila en `N` y sus enlaces en `E`. Lo común se une a Alba y a los proyectos donde más se nota, no a todos, para que el grafo no se vuelva una maraña.
+- **Organización**: un árbol de categorías dentro de categorías, como los mapas de contenido (MOC) de Obsidian. Alba en el centro; tres ramas (Cómo trabajo, Proyectos, La oficina); dentro, subcategorías (Cómo lo cuento / Cómo diseño / Cómo decido; Apps / Webs; Organizan / Construyen / Revisan) y en el último nivel las notas, los proyectos con sus decisiones y los departamentos. Las líneas continuas son el árbol; las punteadas, conexiones entre ramas (`X`).
+- **Datos**: en `cerebro.js` (`N`: id, tipo, padre, nombre y frase ES/EN, enlace; `X`: enlaces cruzados). Solo nombres, una frase y relaciones. Nada de salud, terceros, nombres internos, temas de ntfy ni registros privados.
+- **Tamaño y forma**: el tamaño crece con el nivel en el árbol, lo que contiene y sus conexiones, con un mínimo legible. Las categorías son huecas con núcleo (hexágonos en el segundo nivel), las notas llenas, las decisiones rombos y los departamentos cuadrados. Color por rama: cian, magenta y violeta; ámbar para decisiones.
+- **Vista 3D**: árbol radial (cada rama ocupa un sector según lo que contiene) con profundidad por nivel; proyección en perspectiva sobre SVG, sin librerías. Arrastrar gira, pellizcar o Ctrl/⌘ + rueda acerca (la rueda sola sigue bajando la página), y hay botones de girar, acercar, alejar y volver. En móvil, el gesto vertical sigue haciendo scroll.
+- **Interacción**: pasar o enfocar resalta las conexiones; tocar abre la ficha con su ruta (Alba › Proyectos › Apps…), lo que tiene dentro, con qué conecta y a qué sube. Los filtros ocultan ramas.
+- **Movimiento**: gira muy despacio solo, se para al tocarlo, fuera de pantalla y con `prefers-reduced-motion` (ahí está quieto del todo).
+- **Accesibilidad**: no hay lista visible. El mapa es un solo punto de tabulador; las flechas lo recorren en el orden del árbol e Intro abre la ficha. Para lectores de pantalla hay una copia del árbol en texto oculta a la vista (`#cb-lista`, `.sr-only`).
+- **Añadir algo**: una fila en `N` con su padre (el árbol lo coloca solo) y, si conecta con otra rama, su par en `X`. Las conexiones cruzadas, pocas: si no, el árbol se vuelve maraña.
 
 ## Estética
 
