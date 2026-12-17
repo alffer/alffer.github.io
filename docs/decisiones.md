@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 17-dic | Zephyra: capturas del entrenador en monitor de escritorio, enteras, en el caso y en la portada; el visor encaja las capturas de móvil en la pantalla (todas las páginas) | El MacBook 16:9 cortaba la barra lateral y los lados; las de móvil ampliadas no cabían | — |
 | 17-dic | Pantallas grandes: el mismo ancho máximo (1920 px) en todas las páginas, texto mayor desde 1920 px y capturas que crecen | En 32" quedaban franjas vacías de 480 px, texto pequeño y Molorramo se salía | #113 |
 | 17-dic | Las decisiones de la web se documentan en `docs/`, un fichero por tema más este registro | Tener el contexto escrito y no repetirlo | — |
 | 17-dic | Entrevista con la IA en dos columnas a partir de 1700 px | Aprovechar pantallas anchas | #112 |
