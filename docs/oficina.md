@@ -1,6 +1,6 @@
 # La oficina (`oficina.html`)
 
-Cuenta el equipo de agentes de IA (Rousen & Co.).
+Cuenta el equipo de agentes de IA (Alffer and Co).
 
 - **Fuente de verdad**: el repo de la oficina (`REGLAS.md`, `EQUIPO.md`, `RONDA.md`). No inventar datos. No decir qué IA hizo cada PR concreto.
 - **Tono**: pinceladas, no detalle exhaustivo (pesa en móvil). § 5 Cómo trabajan = 5 pasos de una línea + «Quién decide» en una frase; § 6 El día a día = 3 ideas cortas. No volver a alargar. Sin «Lo que tengo entre manos».
