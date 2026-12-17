@@ -9,59 +9,40 @@
   function svg(cls,vb,body){ return '<svg class="'+cls+'" viewBox="'+vb+'" focusable="false">'+body+'</svg>'; }
   function d(s){ return ' style="--d:'+s+'s"'; }
 
-  /* ---------- ZEPHYRA: geometría roja ---------- */
+  /* ---------- ZEPHYRA: su marca (dos barras inclinadas), en poca cantidad ---------- */
   function zPuntos(x,y,n,m,gap,rojo){
     var o='';
     for(var i=0;i<n;i++)for(var j=0;j<m;j++){
       var r=(i*m+j)===rojo;
-      o+='<circle class="'+(r?'f1 a-late':'ft o-medio')+'" cx="'+(x+j*gap)+'" cy="'+(y+i*gap)+'" r="'+(r?5:2.6)+'"/>';
+      o+='<circle class="'+(r?'f1':'ft o-bajo')+'" cx="'+(x+j*gap)+'" cy="'+(y+i*gap)+'" r="'+(r?3.5:2.2)+'"/>';
     }
     return o;
   }
+  // Las dos barras romboides del logo, inclinadas como en la app.
+  // hueco=true: solo el contorno.
+  function zBarras(x,y,h,hueco,extra){
+    var w=h*.4, s=h*.36, g=h*.14, o='';
+    for(var i=0;i<2;i++){
+      var x0=x+i*(w+g);
+      o+='<path class="'+(hueco?'k1 s2':'f1')+(i?' o-medio':'')+'" d="M'+x0+' '+(y+h)+'L'+(x0+s)+' '+y+'H'+(x0+s+w)+'L'+(x0+w)+' '+(y+h)+'Z"/>';
+    }
+    return '<g class="'+(extra||'')+'">'+o+'</g>';
+  }
   var Z={
     hero: svg('d-hero','0 0 800 700',
-      '<circle class="k1 s2 a-gira" cx="430" cy="350" r="300" stroke-dasharray="3 16"/>'+
-      '<circle class="kt s1 o-bajo a-dibuja" pathLength="1" cx="430" cy="350" r="215"'+d(.2)+'/>'+
-      '<g class="a-flota"><rect class="f1" x="610" y="40" width="120" height="120" transform="rotate(15 670 100)"/></g>'+
-      '<g class="a-deriva"'+d(1)+'><rect class="kt s2" x="560" y="100" width="70" height="70" transform="rotate(-8 595 135)"/></g>'+
-      '<g class="a-gira-rapido"><path class="k1 s3" d="M110 590 170 694H50Z"/></g>'+
-      '<g class="a-deriva"'+d(2)+'><path class="f1" d="M420 700a95 95 0 0 1 190 0Z"/></g>'+
-      '<path class="k1 s3 a-dibuja" pathLength="1" d="M20 160 150 30"'+d(.6)+'/>'+
-      '<path class="k1 s3 a-dibuja" pathLength="1" d="M44 184 174 54"'+d(.75)+'/>'+
-      '<path class="k1 s3 a-dibuja" pathLength="1" d="M68 208 198 78"'+d(.9)+'/>'+
-      zPuntos(650,500,5,5,26,12)+
-      '<rect class="ft a-aparece" x="700" y="320" width="22" height="22"'+d(1.2)+'/>'),
+      '<g class="a-gira"><circle class="kt s1 o-bajo" cx="430" cy="350" r="300" stroke-dasharray="2 14"/></g>'+
+      zBarras(560,70,84,false,'a-flota')+
+      zPuntos(660,520,4,4,24,10)),
     secs:[
-      svg('d-tr','0 0 400 400',
-        '<g class="a-gira"><rect class="k1 s2" x="60" y="60" width="280" height="280"/></g>'+
-        '<g class="a-gira-r"><rect class="kt s1 o-medio" x="110" y="110" width="180" height="180" transform="rotate(45 200 200)"/></g>'+
-        '<rect class="f1 a-late" x="176" y="176" width="48" height="48"/>'+
-        '<circle class="k1 s2 a-aparece" cx="340" cy="60" r="18"'+d(.4)+'/>'),
-      svg('d-br','0 0 400 400',
-        '<circle class="k1 s2 a-dibuja" pathLength="1" cx="200" cy="200" r="150"/>'+
-        '<g class="a-flota"><path class="f1" d="M200 50a150 150 0 0 1 0 300Z"/></g>'+
-        '<path class="kt s2 a-dibuja" pathLength="1" d="M30 120H170"'+d(.3)+'/>'+
-        '<path class="kt s2 a-dibuja" pathLength="1" d="M30 150H130"'+d(.45)+'/>'+
-        '<path class="kt s2 a-dibuja" pathLength="1" d="M30 180H90"'+d(.6)+'/>')+
-      svg('d-tl','0 0 200 200', zPuntos(20,20,4,4,28,5)),
-      svg('d-tr','0 0 400 400', (function(){
-        var o='',k=0;
-        for(var i=0;i<3;i++)for(var j=0;j<3;j++,k++){
-          var x=60+j*100,y=60+i*100, lleno=(k===2||k===4||k===7);
-          o+='<path class="'+(lleno?'f1':'k1 s2')+' a-aparece" d="M'+x+' '+(y+80)+'l40-80 40 80Z"'+d(k*.12)+'/>';
-        }
-        return '<g class="a-deriva">'+o+'</g>';
-      })()),
-      svg('d-bl','0 0 300 300',
-        '<g class="a-gira-r"><circle class="kt s1 o-medio" cx="150" cy="150" r="120" stroke-dasharray="2 10"/></g>'+
-        '<g class="a-flota"><rect class="f1" x="110" y="110" width="80" height="80" transform="rotate(30 150 150)"/></g>')+
-      svg('d-tr','0 0 300 300','<g class="a-gira-rapido"><path class="k1 s3" d="M150 40 250 210H50Z"/></g>')
+      svg('d-tr','0 0 400 400', zBarras(230,70,70,true,'a-flota')),
+      svg('d-br','0 0 400 400', zPuntos(250,250,4,4,24,-1)),
+      svg('d-tr','0 0 400 400', zBarras(240,80,56,false,'a-deriva o-medio')),
+      svg('d-bl','0 0 300 300','<g class="a-gira-r"><circle class="kt s1 o-bajo" cx="150" cy="150" r="120" stroke-dasharray="2 10"/></g>'),
+      svg('d-tr','0 0 400 400', zBarras(240,80,56,true,'a-flota'))
     ],
     contact: svg('d-tr','0 0 400 400',
-        '<g class="a-gira"><circle class="k1 s2" cx="220" cy="200" r="170" stroke-dasharray="4 14"/></g>'+
-        '<g class="a-flota"><rect class="f1" x="170" y="150" width="110" height="110" transform="rotate(20 225 205)"/></g>'+
-        '<g class="a-deriva"><path class="k2 s2" d="M70 330 120 250 170 330Z"/></g>')+
-      svg('d-bl','0 0 300 300','<g class="a-deriva"'+d(1.5)+'><path class="f1" d="M30 300a120 120 0 0 1 240 0Z"/></g>')
+        '<g class="a-gira"><circle class="k1 s1 o-bajo" cx="220" cy="200" r="170" stroke-dasharray="2 12"/></g>'+
+        zBarras(170,150,90,false,'a-flota'))
   };
 
   /* ---------- BELLADONNA: dorado, elegancia y estrellas ---------- */
