@@ -2,6 +2,8 @@
 
 Aquí quedan las decisiones que dan forma a la web y cómo se mantiene. Es la referencia para cualquiera (persona o IA) que vaya a tocarla: antes de cambiar algo, lee su tema; si el cambio sale de una decisión nueva, documéntala en el mismo PR.
 
+El contexto general de Alba (forma de trabajar, lenguaje, otros proyectos) vive en un repo privado aparte, `alffer/core`.
+
 | Tema | Qué recoge |
 |---|---|
 | [decisiones.md](decisiones.md) | Registro con fecha, decisión, motivo y PR. Lo más nuevo arriba. |
