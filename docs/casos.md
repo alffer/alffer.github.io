@@ -28,12 +28,13 @@ Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las 
 
 ## Zephyra
 - Especial: versión web del entrenador y versión móvil.
-- § 3 «Mes a mes» desde noviembre (primer commit: 16-nov-2026). Fuente: historial de commits del repo de Zephyra.
+- § 3 «Mes a mes» desde noviembre (primer commit: 16-nov-2026). Fuente: commits y PR fusionados del repo de Zephyra (sin cambios de versión), porque no tiene changelog. Su rejilla `.meses` llega como mucho a 2 columnas.
 
 ## «Mes a mes»
 - Una tarea mensual (día 1, 11:23 hora de Madrid) cierra el mes recién terminado en Sandow, Belladonna y Zephyra: 3–4 puntos, ES + EN, y fusiona el PR.
 
 ## Decoraciones (`deco.js` + `deco.css`, `html[data-caso]`)
-- **Zephyra**: sutil. Motivo = las dos barras romboides inclinadas de su logo (rojas, la segunda algo más apagada), círculos punteados finos y rejillas de puntos tenues, una pieza por sección. Nada de cuadrados, triángulos ni semicírculos.
+- Viven en `deco.js` (un SVG por caso) y `deco.css`.
+- **Zephyra**: sutil. Motivo = las dos barras romboides inclinadas unos 20° de su logo (rojas, la segunda algo más apagada; función `zBarras`), también en el punto del título y el subrayado de «¿Hablamos?», círculos punteados finos y rejillas de puntos tenues, una pieza por sección. Nada de cuadrados, triángulos ni semicírculos.
 - **Belladonna**: dorado y estrellas con piezas reales de sus assets (flor, mariposa, medallas, esquina, hojas en `img/belladonna-deco`). Nada de ramas dibujadas a mano.
 - **Sandow**: turquesa `#27D6CC` (no azul) y su gato mascota real, no un robot.
