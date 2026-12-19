@@ -4,7 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
-| 19-dic | `docs/` es la única fuente de las decisiones de la web; la memoria de las sesiones solo apunta aquí. Se pasan a `docs/` los detalles que solo estaban en esas notas | Ahorrar tokens: no leer lo mismo dos veces | — |
+| 19-dic | `docs/` es la única fuente de las decisiones de la web; la memoria de las sesiones solo apunta aquí. Se pasan a `docs/` los detalles que solo estaban en esas notas | Ahorrar tokens: no leer lo mismo dos veces | #128 |
 | 17-dic | «Mi cerebro»: el bloque del grafo es siempre oscuro, y los nombres de los puntos se colocan para no pisarse (en el móvil, las hojas solo al tocarlas) | Alba: en el móvil los nombres se pisaban y prefiere el cerebro en oscuro siempre | #127 |
 | 17-dic | «Mi cerebro»: fuera las decisiones sueltas y los eslóganes; solo temas claros, con las áreas de cada proyecto | Alba: esos nodos parecían chorradas y no aportaban | #126 |
 | 17-dic | «Mi cerebro» en 3D, organizado como categorías dentro de categorías y sin lista visible | Lo pidió Alba: que se vea como un grafo 3D y que ningún nodo parezca insignificante | #125 |
