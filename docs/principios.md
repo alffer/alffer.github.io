@@ -2,15 +2,15 @@
 
 ## Maquetación
 - Los textos van contenidos en columna; lo visual o decorativo (cabeceras, «Así se ve», «¿Hablamos?») va al 100 % del ancho.
-- Desde 1600 px, todas las páginas (también la barra superior y el pie) comparten un ancho máximo de 1920 px (`grande.css`, que se carga al final del `<head>` de cada página). Galerías hasta 1800 px, y hasta 2240 px desde 1920 px.
+- Desde 1600 px, todas las páginas (también la barra superior y el pie) comparten un ancho máximo de 1920 px (`grande.css`, que se carga al final del `<head>` de cada página). Galerías hasta 1800 px, y hasta 2240 px desde 1920 px. `grande.css` va después del `<style>` de la página y de `deco.css`; una página nueva lo enlaza al final del `<head>`. Desde 1920 px crecen las galerías, el monitor de Zephyra, el vídeo de la oficina y los móviles del carrusel. Por debajo de 1600 px no cambia nada.
 - Desde 1920 px el texto sube a 18 px (y lo que va en rem, un 12,5 %).
-- No mostrar una imagen por encima de su tamaño natural: se ve borrosa.
+- No mostrar una imagen por encima de su tamaño natural: se ve borrosa (por ejemplo, la cabecera de Belladonna mide 380 px).
 - Títulos de sección siempre dentro de `.sec-top`.
 - Se revisa en un monitor de 32": probar a 2560 px o más, además de móvil.
 - Nada de «baile»: ningún elemento cambia de tamaño al pasar el ratón.
 
 ## Capturas y mockups
-- Todas las capturas van en mockups: `.dev-movil` (teléfono) o `.dev-pc` (MacBook realista) en los casos, `.laptop` en la portada. Zephyra es la excepción: su web del entrenador va en un monitor de escritorio (`.dev-pc` de `zephyra.html` y `.laptop.monitor` en la portada) que se ajusta a la captura y la enseña entera. Todas abren el visor (`dialog.visor`), que encaja la captura en la pantalla (las de móvil se ven enteras, sin cortarse).
+- Todas las capturas van en mockups: `.dev-movil` (teléfono) o `.dev-pc` (MacBook realista: tapa negra, borde de aluminio, muesca y base plateada) en los casos, `.laptop` en la portada. Zephyra es la excepción: su web del entrenador va en un monitor de escritorio (`.dev-pc` de `zephyra.html` y `.laptop.monitor` en la portada) de marco negro fino con pie y base, que toma la proporción de la captura (2000×1046) y la enseña entera; en `zephyra.html` redefine `.dev-pc`. Todas abren el visor (`dialog.visor`), que encaja la captura en la pantalla (las de móvil se ven enteras, sin cortarse: `.visor-fig` usa `grid-template: minmax(0,1fr) / minmax(0,1fr)` para que funcione `max-height: 100%`).
 - Nunca deformar: `width`/`height` reales y `height:auto`. Las pantallas de MacBook son 16:9: se recorta la captura, nunca se estira. El monitor de Zephyra no recorta nada: toma la proporción de la captura.
 - Capturas de móvil sin barra de estado. En las de ntfy se recorta siempre la barra superior: el nombre del tema funciona como contraseña.
 - Imágenes en WebP cuando se pueda.

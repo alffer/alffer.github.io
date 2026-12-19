@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 19-dic | `docs/` es la única fuente de las decisiones de la web; la memoria de las sesiones solo apunta aquí. Se pasan a `docs/` los detalles que solo estaban en esas notas | Ahorrar tokens: no leer lo mismo dos veces | — |
 | 17-dic | «Mi cerebro»: el bloque del grafo es siempre oscuro, y los nombres de los puntos se colocan para no pisarse (en el móvil, las hojas solo al tocarlas) | Alba: en el móvil los nombres se pisaban y prefiere el cerebro en oscuro siempre | #127 |
 | 17-dic | «Mi cerebro»: fuera las decisiones sueltas y los eslóganes; solo temas claros, con las áreas de cada proyecto | Alba: esos nodos parecían chorradas y no aportaban | #126 |
 | 17-dic | «Mi cerebro» en 3D, organizado como categorías dentro de categorías y sin lista visible | Lo pidió Alba: que se vea como un grafo 3D y que ningún nodo parezca insignificante | #125 |
@@ -11,7 +12,7 @@ Lo más nuevo arriba. Fechas de 2026.
 | 17-dic | Página «Mi cerebro» (`cerebro.html`) con un grafo interactivo de cómo trabajo, en vez de usar Obsidian; se enlaza desde la ficha de la oficina en la portada y desde oficina.html, no desde la barra | Enseñar cómo se conectan proyectos, decisiones, forma de trabajar y oficina sin alargar la barra | #124 |
 | 17-dic | Fuera la línea «01 / READING & COMMUNITY…» de las fichas del carrusel | Sobraba: el número ya está en la pestaña | #123 |
 | 17-dic | La oficina se llama «Alffer and Co» (antes «Rousen & Co.»); su repo privado pasa a alffer/alffer-and-co | Lo decidió Alba | — |
-| 17-dic | Cada ficha del carrusel lleva el título con la letra de su marca (Zephyra Oswald, Molorramo Poppins, oficina VT323), y la de la oficina se titula «La oficina» | Julio lo prefirió a unificar la letra: cada proyecto conserva su identidad | #119 |
+| 17-dic | Cada ficha del carrusel lleva el título con la letra de su marca (Zephyra Oswald, Molorramo Poppins, oficina VT323), y la de la oficina se titula «La oficina» | Alba lo prefirió a unificar la letra: cada proyecto conserva su identidad | #119 |
 | 17-dic | Los tres casos siguen la misma estructura (Qué es · Pantallas · Mes a mes · lo propio de cada uno); Zephyra estrena «Mes a mes» y se quita «Qué falta» | Que los casos se lean igual y no muestren pendientes | #120 |
 | 17-dic | Molorramo y la oficina entran en el carrusel de la portada (04 y 05), con pestañas agrupadas por tipo: Personal, Freelance y Experimento | Portada más comprimida y que se vea qué proyectos son personales y cuál fue un encargo | #117 |
 | 17-dic | Zephyra: capturas del entrenador en monitor de escritorio, enteras, en el caso y en la portada; el visor encaja las capturas de móvil en la pantalla (todas las páginas) | El MacBook 16:9 cortaba la barra lateral y los lados; las de móvil ampliadas no cabían | — |

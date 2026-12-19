@@ -5,4 +5,4 @@
 - Si el cambio sale de una decisión nueva, el mismo PR actualiza `docs/` (ver [README.md](README.md)).
 - Tareas programadas:
   - Semanal, domingos 20:59 (España): actualizar los gráficos de la oficina.
-  - Mensual, día 1 a las 11:23 (Madrid): añadir el mes nuevo a Sandow y Belladonna.
+  - Mensual, día 1 a las 11:23 (Madrid): añadir el mes nuevo a Sandow, Belladonna y Zephyra.
