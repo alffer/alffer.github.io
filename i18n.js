@@ -14,7 +14,7 @@
       "Contacto":"Contact",
       "Web pensada para el móvil":"Web designed for mobile",
       "App Android":"Android app",
-      "Biblioteca y club de lectura sin spoilers":"Spoiler-free library and book club",
+      "Biblioteca y sociedad de lectura sin spoilers":"Spoiler-free library and reading society",
       "Dieta, peso y entreno en una app":"Diet, weight and training in one app",
       "Plataforma para entrenadores personales":"Platform for personal trainers",
       "Web de una marca de mesas de piedra":"Website for a stone table brand",
