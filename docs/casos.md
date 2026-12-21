@@ -31,7 +31,7 @@ Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las 
 - § 3 «Mes a mes» desde noviembre (primer commit: 16-nov-2026). Fuente: commits y PR fusionados del repo de Zephyra (sin cambios de versión), porque no tiene changelog. Su rejilla `.meses` llega como mucho a 2 columnas.
 
 ## «Mes a mes»
-- Una tarea mensual (día 1, 11:23 hora de Madrid) cierra el mes recién terminado en Sandow, Belladonna y Zephyra: 3–4 puntos, ES + EN, y fusiona el PR. En Sandow renueva también los puntos «Nuevo · <mes> 26:» de su ficha en la portada con lo más relevante de ese mes (ver [portada.md](portada.md)).
+- Una tarea mensual (día 1, 11:23 hora de Madrid) cierra el mes recién terminado en Sandow, Belladonna y Zephyra: 3–4 puntos, ES + EN, y fusiona el PR. Renueva también los puntos «Nuevo · <mes> <año>:» de las fichas de las tres apps en la portada con lo más relevante de ese mes (ver [portada.md](portada.md)).
 
 ## Decoraciones (`deco.js` + `deco.css`, `html[data-caso]`)
 - Viven en `deco.js` (un SVG por caso) y `deco.css`.
