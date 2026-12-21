@@ -2,7 +2,7 @@
 
 Mapa interactivo, al estilo del grafo de Obsidian, de cómo trabaja Alba: su forma de trabajar, sus proyectos con sus áreas y la oficina con sus departamentos, unidos por lo que tienen que ver.
 
-- **Dónde se enlaza**: no está en la barra superior (para que siga corta). Se llega desde la ficha de Alffer and Co del carrusel de la portada («Ver mi cerebro →», junto a «Ver la oficina →») y desde el final de § 5 de `oficina.html` («Verlo en mi cerebro →»).
+- **Dónde se enlaza**: no está en la barra superior (para que siga corta). Se llega desde la ficha de Alffer and Co del carrusel de la portada («Ver mi cerebro →», junto a «Ver la oficina →») y desde el final de § 4 de `oficina.html`, bajo «Quién decide» («Verlo en mi cerebro →»).
 - **Organización**: un árbol de categorías dentro de categorías, como los mapas de contenido (MOC) de Obsidian. Alba en el centro; tres ramas: Cómo trabajo (Comunicación, Diseño, Proceso → Tono, Idiomas, Documentación, Maquetación, Mockups, Identidad de marca, Accesibilidad, Permisos, Revisión, IA), Proyectos (Apps, Webs → cada proyecto → sus áreas) y Alffer and Co (Organizan, Construyen, Revisan → departamentos). Las líneas continuas son el árbol; las punteadas, conexiones entre ramas (`X`, «origen|destino»).
 - **Qué es un nodo**: solo temas o conceptos claros (una forma de trabajar, un proyecto, un área de un proyecto, un departamento). Nada de eslóganes, anécdotas ni detalles estéticos sueltos (Alba quitó «Un gato, no una S», «Pinceladas», «Menos es más», «Sin spoilers», «Dorado y estrellas»…).
 - **Datos**: en `cerebro.js` (`N`: id, tipo, padre, nombre y frase ES/EN, enlace; `X`: enlaces cruzados). Solo nombres, una frase y relaciones. Nada de salud, terceros, nombres internos, temas de ntfy ni registros privados.
