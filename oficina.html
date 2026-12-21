@@ -173,12 +173,12 @@ main:focus{outline:none}
 
 /* Móvil (componente del portfolio) */
 .mock{--mw:250px;width:var(--mw);margin:0;position:relative}
-.mock-frame{position:relative;padding:10px;border-radius:44px;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 8px 20px -14px rgba(0,0,0,.45)}
-.island{position:absolute;top:20px;left:50%;translate:-50% 0;width:29%;height:24px;border-radius:14px;background:#000;z-index:3}
+.mock-frame{position:relative;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 8px 20px -14px rgba(0,0,0,.45)}
+.island{position:absolute;left:50%;translate:-50% 0;width:29%;background:#000;z-index:3}
 .mock-screen{position:relative;overflow:hidden;background:#0B1014}
-.mock-frame .mock-screen{aspect-ratio:412/890;border-radius:34px;background:var(--sb,#0B1014)}
-.mock-screen>img.shot{position:absolute;left:0;top:40px;width:100%;height:calc(100% - 40px);object-fit:contain;object-position:top}
-.mock.sm{--mw:210px}.mock.sm .mock-frame{padding:8px;border-radius:36px}.mock.sm .mock-frame .mock-screen{border-radius:28px}.mock.sm .island{top:16px;height:18px}
+.mock-frame .mock-screen{aspect-ratio:412/890;background:var(--sb,#0B1014)}
+.mock-screen>img.shot{position:absolute;left:0;width:100%;object-fit:contain;object-position:top}
+.mock.sm{--mw:210px}
 .mock figcaption{text-align:center;font:400 .72rem/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;margin-top:16px;color:var(--muted)}
 
 /* El problema */
@@ -377,9 +377,6 @@ main:focus{outline:none}
   .pairs{grid-template-columns:1fr}
   .mock{--mw:230px}
   .sys-shots .mock{--mw:220px}
-  .mock-frame{border-radius:38px;padding:8px}
-  .mock-frame .mock-screen{border-radius:30px}
-  .island{top:16px}
   .dec-card{width:100%;max-width:300px}
   .foot .sig{font-size:.66rem;letter-spacing:.04em}
   .foot .sig::before{display:none}
@@ -534,10 +531,8 @@ main:focus{outline:none}
 /* Mockups de las galerías: móvil y ordenador, sin recortar ni deformar */
 .dev{position:relative;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5)}
 .galeria .dev img{border:0;border-radius:0;background:#0B1014}
-.dev-movil{border-radius:clamp(22px,2.4vw,40px);padding:clamp(22px,2.2vw,34px) clamp(6px,.6vw,10px) clamp(14px,1.4vw,22px)}
-.dev-movil::before{content:"";position:absolute;top:clamp(7px,.75vw,11px);left:50%;translate:-50% 0;width:28%;height:clamp(8px,.85vw,13px);border-radius:99px;background:#000}
-.dev-movil::after{content:"";position:absolute;bottom:clamp(5px,.5vw,8px);left:50%;translate:-50% 0;width:32%;height:3px;border-radius:99px;background:#3a3a3a}
-.galeria .dev-movil img{border-radius:clamp(6px,.8vw,12px)}
+.dev-movil::before{content:"";position:absolute;left:50%;translate:-50% 0;width:28%;border-radius:99px;background:#000}
+.dev-movil::after{content:"";position:absolute;left:50%;translate:-50% 0;width:32%;border-radius:99px;background:#3a3a3a}
 /* MacBook: tapa negra con borde de aluminio, muesca con cámara y base plateada */
 .dev-pc{background:#0a0a0b;border-radius:clamp(10px,1.3vw,20px) clamp(10px,1.3vw,20px) clamp(3px,.3vw,5px) clamp(3px,.3vw,5px);padding:2.3% 1.7% 1.9%;margin:0 7.5% 4.2%;box-shadow:0 0 0 1px #c4c5c8,0 0 0 2px #e6e7e9,inset 0 0 0 1px #262628,0 22px 40px -26px rgba(0,0,0,.55)}
 .dev-pc::before{content:"";position:absolute;z-index:2;top:2.3%;left:50%;translate:-50% 0;width:11%;height:0;padding-top:1.9%;border-radius:0 0 clamp(4px,.5vw,8px) clamp(4px,.5vw,8px);background:radial-gradient(circle at 50% 45%,#2b3a4a 0 9%,#151618 10% 17%,#0a0a0b 18%)}
@@ -659,6 +654,7 @@ main:focus{outline:none}
 @media (max-width:600px){.evo-kpis{grid-template-columns:minmax(0,1fr);row-gap:24px}.evo-svg text{font-size:14px}}
 @media (prefers-reduced-motion: reduce){.js .evo-svg .col{transform:none}.js .evo-svg .lbl{opacity:1}.js .evo-svg.visto .col,.js .evo-svg.visto .lbl{transition:none}}
 </style>
+<link rel="stylesheet" href="movil.css">
 <link rel="stylesheet" href="grande.css">
 </head>
 <body>
