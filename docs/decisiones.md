@@ -4,7 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
-| 21-dic | Las fichas de Belladonna y Zephyra en la portada siguen el formato de Sandow («Nuevo · Diciembre 26: …»), y la tarea mensual renueva las tres | Alba: lo mismo para las tres apps, y que no se queden viejas | #132 |
+| 21-dic | Las fichas de Belladonna y Zephyra en la portada siguen el formato de Sandow («Nuevo · Diciembre 26: …»), y la tarea mensual renueva las tres | Alba: lo mismo para las tres apps, y que no se queden viejas | #133 |
 | 21-dic | Ficha de Sandow en la portada: fuera «Un gato, no una S» y los puntos generales; solo novedades recientes y relevantes con el formato «Nuevo · Diciembre 26: …» | Alba: que los puntos digan lo realmente relevante y añadido últimamente | #131 |
 | 21-dic | Oficina: fuera § 5 «Tres cosas que no negocio»; § 4 termina con el enlace «Verlo en mi cerebro →» bajo «Quién decide» | Alba: no la convencía; las tres frases repetían «Quién decide» y el enlace al cerebro quedaba suelto | #130 |
 | 20-dic | Cifras de la oficina: «resueltos» son solo los hallazgos cerrados como completados (antes contaban también 7 descartados) y se cuenta hasta el último día completo | Es la definición de la tarea semanal; el 16-dic se había contado a medias | #129 |
