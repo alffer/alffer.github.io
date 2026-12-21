@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 21-dic | Los mockups de móvil se escalan enteros: marco, esquinas, isla y barra de inicio proporcionales al ancho del móvil, en un único `movil.css` para toda la web | Con medidas fijas en px y `vw`, los móviles pequeños (carrusel de la portada) salían con la isla y las esquinas enormes y la forma cambiaba con cada ancho de pantalla | #132 |
 | 21-dic | Las fichas de Belladonna y Zephyra en la portada siguen el formato de Sandow («Nuevo · Diciembre 26: …»), y la tarea mensual renueva las tres | Alba: lo mismo para las tres apps, y que no se queden viejas | #133 |
 | 21-dic | Ficha de Sandow en la portada: fuera «Un gato, no una S» y los puntos generales; solo novedades recientes y relevantes con el formato «Nuevo · Diciembre 26: …» | Alba: que los puntos digan lo realmente relevante y añadido últimamente | #131 |
 | 21-dic | Oficina: fuera § 5 «Tres cosas que no negocio»; § 4 termina con el enlace «Verlo en mi cerebro →» bajo «Quién decide» | Alba: no la convencía; las tres frases repetían «Quién decide» y el enlace al cerebro quedaba suelto | #130 |
