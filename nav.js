@@ -1,4 +1,4 @@
-/* Barra superior común: desplegable «Proyectos» y firma "___ AF." que rota.
+/* Barra superior común: menú de móvil, desplegable «Proyectos» y firma "___ AF." que rota.
    Se carga con defer, después de i18n.js (que ya ha traducido los textos y añadido ?lang=). */
 (function(){
   var dd=document.querySelector('.nav-dd');
@@ -36,6 +36,26 @@
     dd.addEventListener('focusout',function(e){ if(e.relatedTarget&&!dd.contains(e.relatedTarget)) close(); });
     menu.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
     window.addEventListener('pageshow',function(){ close(); });
+  }
+
+  /* Menú de móvil y tableta: el botón abre un panel con los enlaces, el idioma y el tema */
+  var mb=document.querySelector('.menu-btn'), panel=document.getElementById('nav-panel');
+  if(mb&&panel){
+    var nav=mb.closest('nav');
+    function abrir(on,back){
+      if((mb.getAttribute('aria-expanded')==='true')===on) return;
+      mb.setAttribute('aria-expanded',String(on)); panel.classList.toggle('is-open',on);
+      document.documentElement.classList.toggle('menu-open',on);
+      if(back) mb.focus();
+    }
+    mb.addEventListener('click',function(){ abrir(mb.getAttribute('aria-expanded')!=='true'); });
+    panel.addEventListener('click',function(e){ if(e.target.closest('.links a')) abrir(false); });
+    nav.querySelector('.brand').addEventListener('click',function(){ abrir(false); });
+    /* Escape cierra primero la lista de proyectos (arriba, que cancela el evento) y después el panel */
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!e.defaultPrevented) abrir(false,panel.contains(document.activeElement)); });
+    nav.addEventListener('focusout',function(e){ if(e.relatedTarget&&!nav.contains(e.relatedTarget)) abrir(false); });
+    window.matchMedia('(min-width:901px)').addEventListener('change',function(e){ if(e.matches) abrir(false); });
+    window.addEventListener('pageshow',function(){ abrir(false); });
   }
 
   /* Firma "___ AF.": rota el adjetivo cada 2,2 s (todas las firmas a la vez); nada con reduced-motion */
