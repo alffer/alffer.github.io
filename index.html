@@ -103,7 +103,8 @@ main:focus{outline:none}
 :root{--hero-bg:var(--bg)}
 :root[data-theme="dark"]{--hero-bg:#0B0A0C}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hero-bg:#0B0A0C}}
-nav.top{background:var(--hero-bg);border-bottom-color:var(--line-strong)}
+nav.top,.nav-panel{background:var(--hero-bg)}
+nav.top{border-bottom-color:var(--line-strong)}
 nav.top .wrap,.hero .wrap{max-width:none}
 .hero{--bg:#0B0A0C;--text:#ECE8E1;--muted:#A6A19B;--sangre:#D0394B;--penumbra:#66625F;position:relative;isolation:isolate;overflow:clip;background:var(--bg);color:var(--text);color-scheme:dark}
 .hero .wrap{display:flex;flex-direction:column;min-height:max(540px,calc(100svh - 65px));padding-block:clamp(24px,4.5svh,60px)}
@@ -117,19 +118,19 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .luz,.luz-t{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
 .luz{width:calc(var(--r)*2);height:calc(var(--r)*2);overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 40%,rgba(0,0,0,.5) 68%,transparent);mask-image:radial-gradient(closest-side,#000 40%,rgba(0,0,0,.5) 68%,transparent)}
 /* Polilla: busca la luz. Cada ala bate sobre el eje del cuerpo. Quieta y con las alas abiertas si no hay movimiento */
-.polilla{--m:clamp(104px,10vw,210px);position:absolute;left:77%;top:44%;z-index:2;width:0;height:0;pointer-events:none;perspective:900px;rotate:12deg}
-.polilla i{position:absolute;top:calc(var(--m)*-.29);height:calc(var(--m)*.55);background:center/100% 100% no-repeat}
-.polilla .ala{left:0;width:calc(var(--m)*.49);background-image:url(img/polilla-ala.svg);transform-origin:0 50%}
+.polilla{--m:clamp(150px,13vw,290px);position:absolute;left:77%;top:44%;z-index:2;width:0;height:0;pointer-events:none;perspective:900px;rotate:12deg}
+.polilla i{position:absolute;top:calc(var(--m)*-.274);height:calc(var(--m)*.547);background:center/100% 100% no-repeat}
+.polilla .ala{left:calc(var(--m)*-.0094);width:calc(var(--m)*.547);background-image:url(img/polilla-ala.webp);transform-origin:1.72% 50%}
 .polilla .izq{transform:scaleX(-1)}
-.polilla .cuerpo{left:calc(var(--m)*-.17);width:calc(var(--m)*.34);background-image:url(img/polilla-cuerpo.svg)}
+.polilla .cuerpo{left:calc(var(--m)*-.17);width:calc(var(--m)*.34);background-image:url(img/polilla-cuerpo.webp)}
 .polilla.vuela{left:0;top:0;rotate:none;will-change:transform}
-@media (max-width:900px){.polilla{left:66%;top:62%}.hero .wrap{min-height:max(500px,calc(100svh - 112px))}}
+@media (max-width:900px){.polilla{left:66%;top:62%}.hero .wrap{min-height:max(500px,calc(100svh - 57px))}}
 .hero-pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-top:clamp(32px,5svh,64px)}
 .hero .lede{font:400 clamp(1rem,1.1vw,1.15rem)/1.6 var(--font-body);color:var(--muted);max-width:52ch}
 .hero .cta{gap:4px 30px;margin:0}
 .hero-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;transition:text-decoration-color .25s}
 .hero-link:hover{text-decoration-thickness:2px}
-@media (max-width:600px){.hero .wrap{min-height:max(460px,calc(100svh - 154px))}.hero-pie{margin-top:128px}}
+@media (max-width:600px){.hero .wrap{min-height:max(460px,calc(100svh - 57px))}.hero-pie{margin-top:150px}}
 
 /* Portátil frontal reutilizable (Zephyra y Molorramo en sus fichas) */
 .laptop{position:relative;margin:0 0 clamp(14px,2vw,22px);width:100%}
@@ -437,7 +438,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
   .grid.solo>div{display:block}
   .about{grid-template-columns:1fr;row-gap:36px}
   .about-intro,.about-notes{grid-column:1/-1}
-  html{scroll-padding-top:110px}
+  html{scroll-padding-top:64px}
   .story .device-col{display:none}
   .mock{--mw:290px}
 }
@@ -616,6 +617,8 @@ nav.top .wrap,.hero .wrap{max-width:none}
 
 <nav class="top" aria-label="Principal"><div class="wrap">
   <a class="brand" href="#" aria-label="Alba Fernández, inicio"><span class="af-sig" data-af><span class="sr-only">Creative AF.</span><span class="af-words" aria-hidden="true"><span class="af-w is-on"><span class="af-adj">Creative</span></span><span class="af-w"><span class="af-adj">Curious</span></span><span class="af-w"><span class="af-adj">Inventive</span></span><span class="af-w"><span class="af-adj">Nerdy</span></span><span class="af-w"><span class="af-adj">Hands-on</span></span><span class="af-w"><span class="af-adj">Thoughtful</span></span><span class="af-w"><span class="af-adj">Resourceful</span></span><span class="af-w"><span class="af-adj">Restless</span></span></span><span class="af-af" aria-hidden="true">AF.</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel"><span class="menu-btn-t">Menú</span><i aria-hidden="true"></i></button>
+  <div class="nav-panel" id="nav-panel">
   <div class="links">
     <a href="#contenido">Inicio</a>
     <div class="nav-dd">
@@ -635,6 +638,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
     <a href="#contacto">Contacto</a>
   </div>
   <button class="theme-btn" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" data-dark="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
+  </div>
 </div></nav>
 
 <main id="contenido" tabindex="-1">
@@ -1333,11 +1337,12 @@ window.AF_D={"text": {"«Descubrir»: novedades según lo que lees, una a una.":
     if(live){ gx=ox+x+R*(.62*a+.22*c); gy=oy+y+R*(.5*b+.2*d); }
     else if(HW<900){ gx=HW*(.55+.27*a+.06*c); gy=oy+H+hueco*(.48+.16*b+.05*d); }
     else{ gx=HW*(.77+.12*a+.03*c); gy=HH*(.45+.2*b+.05*d); }
-    gx=Math.max(60,Math.min(HW-60,gx)); gy=Math.max(60,Math.min(HH-60,gy));
+    gx=Math.max(80,Math.min(HW-80,gx)); gy=Math.max(60,Math.min(HH-60,gy));
     vx=(vx+(gx-mx)*.0022)*.95; vy=(vy+(gy-my)*.0022)*.95; mx+=vx; my+=vy;
-    var vel=Math.min(1,Math.hypot(vx,vy)/7); ala+=.16+.34*vel;
-    var g=18+(26+26*vel)*(.5+.5*Math.sin(ala));
-    pol.style.transform='translate3d('+mx.toFixed(1)+'px,'+my.toFixed(1)+'px,0) rotate('+Math.max(-48,Math.min(48,vx*7)).toFixed(1)+'deg)';
+    /* Ráfagas de aleteo y planeos: con la luz lejos bate más; parada, abre las alas y tiembla */
+    var vel=Math.min(1,Math.hypot(vx,vy)/7), brio=Math.max(vel,.5+.5*Math.sin(t/1700+Math.sin(t/2900)*2)); ala+=.1+.42*brio;
+    var g=8+(14+46*brio)*(.5+.5*Math.sin(ala));
+    pol.style.transform='translate3d('+mx.toFixed(1)+'px,'+my.toFixed(1)+'px,0) rotate('+Math.max(-34,Math.min(34,vx*6)).toFixed(1)+'deg)';
     der.style.transform='rotateY('+(-g).toFixed(1)+'deg)'; izq.style.transform='scaleX(-1) rotateY('+(-g).toFixed(1)+'deg)';
     raf=requestAnimationFrame(frame);
   }

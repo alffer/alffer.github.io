@@ -7,6 +7,7 @@
     text:{
       "Saltar al contenido":"Skip to content",
       "Inicio":"Home",
+      "Menú":"Menu",
       "Proyectos":"Projects",
       "La oficina":"The office",
       "Experiencia":"Experience",
