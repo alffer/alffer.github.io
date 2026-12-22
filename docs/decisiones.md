@@ -4,8 +4,8 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
-| 22-dic | En móvil y tableta, la barra pasa a una fila con botón «Menú» y panel a pantalla completa | Alba: el menú ocupaba mucho (tres filas) | #PRNUM |
-| 22-dic | Polilla del hero redibujada: alas largas con bandas, tórax peludo y calavera; más grande y con aleteo a ráfagas | Alba: mejorar la polilla; la primera parecía un icono de mariposa | #PRNUM |
+| 22-dic | En móvil y tableta, la barra pasa a una fila con botón «Menú» y panel a pantalla completa | Alba: el menú ocupaba mucho (tres filas) | #139 |
+| 22-dic | Polilla del hero redibujada: alas largas con bandas, tórax peludo y calavera; más grande y con aleteo a ráfagas | Alba: mejorar la polilla; la primera parecía un icono de mariposa | #139 |
 | 22-dic | Hero nuevo «Penumbra»: titular a oscuras que se enciende con una luz y una polilla que la busca; siempre negro y sin mockups. Sustituye a los tres móviles escalonados | Alba se define como «minimalista goth»; las opciones con mockups le recordaban a páginas de hace años | #138 |
 | 21-dic | Los mockups de móvil se escalan enteros: marco, esquinas, isla y barra de inicio proporcionales al ancho del móvil, en un único `movil.css` para toda la web | Con medidas fijas en px y `vw`, los móviles pequeños (carrusel de la portada) salían con la isla y las esquinas enormes y la forma cambiaba con cada ancho de pantalla | #132 |
 | 21-dic | Las fichas de Belladonna y Zephyra en la portada siguen el formato de Sandow («Nuevo · Diciembre 26: …»), y la tarea mensual renueva las tres | Alba: lo mismo para las tres apps, y que no se queden viejas | #133 |
