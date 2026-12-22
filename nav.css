@@ -52,35 +52,43 @@ nav.top .wrap{position:relative;display:flex;align-items:center;gap:20px;height:
   nav.top .wrap{gap:12px}
   .links{gap:16px}
 }
+/* Hasta 900 px: una sola fila (firma y botón «Menú»). El panel ocupa el resto de la pantalla */
+.menu-btn{display:none}
+.nav-panel{display:contents}
 @media (max-width:900px){
-  :root{scroll-padding-top:110px}
-  nav.top .wrap{flex-wrap:wrap;height:auto;gap:4px 10px;padding-top:6px}
-  .brand{font-size:.95rem}
+  :root{scroll-padding-top:64px}
+  nav.top .wrap{height:56px;gap:12px}
   .brand .af-sig{font-size:1.2rem}
-  .theme-btn{order:2}
-  .links{order:3;width:100%;gap:0;font-size:.9rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .links::-webkit-scrollbar{display:none}
-  .links>a,.nav-dd-btn{flex:0 0 auto;min-height:44px;padding:0 10px 0 0;font-size:.84rem;white-space:nowrap;background-image:none}
-  .nav-dd-btn[aria-expanded="true"],.nav-dd-btn[aria-current]{font-weight:600}
-  /* En móvil la lista ocupa todo el ancho bajo la barra (si no, la cortaría el scroll horizontal) */
-  .nav-dd{position:static}
-  .nav-dd-menu{top:100%;left:clamp(8px,3vw,24px);right:clamp(8px,3vw,24px);min-width:0}
+  .menu-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-right:-8px;padding:0 8px;border:0;background:transparent;color:var(--text);font:600 .93rem/1 var(--font-body);cursor:pointer}
+  .menu-btn i{position:relative;width:22px;height:9px}
+  .menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;top:0;width:100%;height:1.5px;background:currentColor;transition:transform .3s var(--ease,ease)}
+  .menu-btn i::after{transform:translateY(7.5px)}
+  .menu-btn[aria-expanded="true"] i::before{transform:translateY(3.75px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] i::after{transform:translateY(3.75px) rotate(-45deg)}
+  .nav-panel{position:absolute;top:100%;left:0;right:0;display:none;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:12px;height:calc(100vh - 56px);height:calc(100dvh - 56px);padding:12px clamp(16px,4vw,48px) 28px;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text)}
+  .nav-panel.is-open{display:flex;animation:nav-panel .25s ease}
+  .links{flex:1 0 100%;flex-direction:column;align-items:stretch;gap:0;margin-bottom:12px}
+  .links>a,.nav-dd-btn{width:100%;min-height:58px;border-bottom:1px solid var(--line);background-image:none;font:400 1.6rem/1.15 var(--font-display)}
+  .links>a[aria-current],.nav-dd-btn[aria-current]{font-weight:400;font-style:italic}
+  .nav-dd-btn{justify-content:space-between}
+  .nav-dd-btn svg{width:14px;height:14px;stroke-width:1.2}
+  /* Los casos se despliegan dentro del panel, no flotando */
+  .nav-dd-menu{position:static;min-width:0;padding:6px 0 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+  html.menu-open,html.menu-open body{overflow:hidden}
+  html.menu-open .to-top{visibility:hidden}
 }
-@media (max-width:520px){
-  nav.top .wrap{gap:4px 8px}
-  .brand{gap:10px;min-width:0}
-  .brand .af-sig{font-size:clamp(.86rem,4vw,1.02rem)}
-  /* Seis entradas en dos filas de tres */
-  .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
-  .links>a,.nav-dd-btn{justify-content:center;min-width:0;width:100%;padding:0 2px;font-size:.78rem;text-align:center}
-  .nav-dd-menu{left:8px;right:8px}
-}
-@media (max-width:380px){
-  nav.top .wrap{padding-inline:12px;gap:4px 6px}
+@keyframes nav-panel{from{opacity:0;transform:translateY(-8px)}}
+/* Sin JS no hay botón: los enlaces quedan a la vista bajo la firma */
+@media (max-width:900px) and (scripting:none){
+  .menu-btn{display:none}
+  nav.top{position:static}
+  nav.top .wrap{height:auto;flex-wrap:wrap}
+  .nav-panel{position:static;display:flex;flex:1 0 100%;height:auto;padding:0 0 12px}
 }
 @media (prefers-reduced-motion: reduce){
   .af-w{opacity:0!important;translate:none!important;transition:none!important}
   .af-w:first-child{opacity:1!important}
-  .nav-dd-btn svg{transition:none}
+  .nav-dd-btn svg,.menu-btn i::before,.menu-btn i::after{transition:none}
+  .nav-panel.is-open{animation:none}
 }
 @media print{nav.top{position:static}.nav-dd-menu{display:none}}
