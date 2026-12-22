@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 22-dic | Hero nuevo «Penumbra»: titular a oscuras que se enciende con una luz y una polilla que la busca; siempre negro y sin mockups. Sustituye a los tres móviles escalonados | Alba se define como «minimalista goth»; las opciones con mockups le recordaban a páginas de hace años | #138 |
 | 21-dic | Los mockups de móvil se escalan enteros: marco, esquinas, isla y barra de inicio proporcionales al ancho del móvil, en un único `movil.css` para toda la web | Con medidas fijas en px y `vw`, los móviles pequeños (carrusel de la portada) salían con la isla y las esquinas enormes y la forma cambiaba con cada ancho de pantalla | #132 |
 | 21-dic | Las fichas de Belladonna y Zephyra en la portada siguen el formato de Sandow («Nuevo · Diciembre 26: …»), y la tarea mensual renueva las tres | Alba: lo mismo para las tres apps, y que no se queden viejas | #133 |
 | 21-dic | Ficha de Sandow en la portada: fuera «Un gato, no una S» y los puntos generales; solo novedades recientes y relevantes con el formato «Nuevo · Diciembre 26: …» | Alba: que los puntos digan lo realmente relevante y añadido últimamente | #131 |
