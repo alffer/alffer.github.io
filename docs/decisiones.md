@@ -4,7 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
-| 23-dic | La polilla del hero no lleva calavera: el tórax es solo pelo, con collar claro | Alba no la quiere | #PRNUM |
+| 23-dic | La polilla del hero no lleva calavera: el tórax es solo pelo, con collar claro | Alba no la quiere | #140 |
 | 22-dic | En móvil y tableta, la barra pasa a una fila con botón «Menú» y panel a pantalla completa | Alba: el menú ocupaba mucho (tres filas) | #139 |
 | 22-dic | Polilla del hero redibujada: alas largas con bandas, tórax peludo y calavera; más grande y con aleteo a ráfagas | Alba: mejorar la polilla; la primera parecía un icono de mariposa | #139 |
 | 22-dic | Hero nuevo «Penumbra»: titular a oscuras que se enciende con una luz y una polilla que la busca; siempre negro y sin mockups. Sustituye a los tres móviles escalonados | Alba se define como «minimalista goth»; las opciones con mockups le recordaban a páginas de hace años | #138 |
