@@ -1,5 +1,5 @@
 """Dibuja la polilla del hero pelo a pelo. Deja polilla-ala.webp y polilla-cuerpo.webp en la carpeta actual;
-se copian a img/. Necesita numpy y Pillow. fore() y hind() son el dibujo de las alas; skull(), la calavera."""
+se copian a img/. Necesita numpy y Pillow. fore() y hind() son el dibujo de las alas; torax(), el pelo del cuerpo."""
 import math,random
 import numpy as np
 from PIL import Image,ImageDraw
@@ -91,22 +91,15 @@ for _ in range(15000):
     v=.24+.52*band(k,.18,.16)*(1 if abs(u)>.16 else .25)-.2*u*u+.06
     L.append((x,y,math.pi/2-u*.55,2.6+random.random()*1.4,v,5))
 L.sort(key=lambda h:-h[1]);hairs(L)
-# tórax: pelo desde el centro; la calavera es pelo claro
-def en(x,y,cx,cy,a,b): return ((x-cx)/a)**2+((y-cy)/b)**2
-def skull(x,y):
-    y+=1.0
-    X=abs(x)
-    c=en(x,y,0,-14.2,6.3,5.9)<1 or (X<3.9 and -10<y<-5.2) or (en(x,y,0,-6.2,3.7,3.2)<1)
-    if not c: return None
-    if en(X,y,2.75,-12.4,1.85,2.05)<1: return .02
-    if y<-7.6 and y>-10.1 and X<.32+(y+10.1)*.42: return .04
-    if -6.5<y<-4.2 and min(abs(X-k) for k in(0,1.15,2.3))<.2: return .12
-    return .97-.30*(en(x,y,-.8,-15,8,10))
+# tórax: pelo desde el centro
+# collar claro tras la cabeza, hombreras claras a los lados y una línea oscura en el centro
+def torax(x,y):
+    return .42*band(y,-19.5+.10*x*x*.3,2.0)*(1 if abs(x)<8 else .4)-.16*band(y,-15.2+.03*x*x,1.5)+.24*math.exp(-((abs(x)-5.6)/1.9)**2-((y+8)/6.5)**2)-.12*band(x,0,.9)*(1 if y>-15 else 0)
 L=[]
 for _ in range(17000):
     a=random.random()*2*math.pi;r=math.sqrt(random.random());x=10.2*r*math.cos(a);y=-10+14.4*r*math.sin(a)
     ang=math.atan2(y+13,x*1.1)*1.0
-    L.append((r,x,y,ang,1.6+3.4*r*r,.17+.40*r*r*r-.12*max(0,min(1,(y+8)/9))))
+    L.append((r,x,y,ang,1.6+3.4*r*r,.17+.40*r*r*r-.12*max(0,min(1,(y+8)/9))+torax(x,y)))
 L.sort(key=lambda h:-h[0]);hairs([(x,y,a,l,v,5) for r,x,y,a,l,v in L])
 # cabeza
 L=[]
@@ -115,13 +108,6 @@ for _ in range(3000):
 L.sort(key=lambda h:-h[0]);hairs([(x,y,a,l,v,4) for r,x,y,a,l,v in L])
 for sg in(1,-1):
     x,y=q(sg*4.7,-25.4);d.ellipse([x-17,y-20,x+17,y+20],fill=(8,7,8,255))
-# calavera encima, pelo corto
-L=[]
-for _ in range(16000):
-    x=random.uniform(-7,7);y=random.uniform(-22,-2);v=skull(x,y)
-    if v is not None: L.append((v<.2,x,y,math.pi/2+x*.05,.75,v,4))
-L.sort(key=lambda h:h[0])
-for _,x,y,a,l,v,w in L: d.line([q(x,y),q(x+l*math.cos(a),y+l*math.sin(a))],fill=col(v+(random.random()-.5)*(.06 if v<.2 else .13))+(255,),width=w)
 im=im.resize((BW*S//2,BH*S//2),Image.LANCZOS);im.save('cuerpo.png')
 for n in ('ala','cuerpo'):
     i=Image.open(n+'.png');i=i.resize((i.width*3//4,i.height*3//4),Image.LANCZOS);i.save('polilla-'+n+'.webp',quality=80,method=6)
