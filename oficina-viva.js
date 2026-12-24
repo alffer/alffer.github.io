@@ -2,8 +2,9 @@
    Qué se publica y cómo se actualiza: docs/oficina.md */
 (function () {
   "use strict";
-  // Traducción (oficina-viva-en.js). En español devuelve el texto tal cual.
+  // Traducción (oficina-viva-en.js) y decorados por época (oficina-viva-epocas.js).
   const T = window.OV_T || ((s) => s);
+  const EPOCAS = window.OV_EPOCAS || null;
   const DATOS = "https://raw.githubusercontent.com/alffer/alffer.github.io/oficina-datos/oficina.json";
   const DATOS_REPARTO = "https://raw.githubusercontent.com/alffer/alffer.github.io/oficina-reparto/reparto.json";
   const TS = 16;
@@ -1979,6 +1980,7 @@
     for (let i = 0; i < SALAS.length; i++) SALAS[i].dibujar(g, noche);
     // Perímetro de cristal de suelo a techo, horizonte exterior y puerta de la calle
     dibujarCristalPerimetro(g, noche);
+    if (EPOCAS) EPOCAS.dibujarFondo(g, epoca, MAPA_EPOCAS, noche);
     return cv;
   }
 
@@ -7290,7 +7292,26 @@
   }
 
   // ---------------- Bucle ----------------
+  const MAPA_EPOCAS = {
+    TS, W, H, COLS, ROWS,
+    MOSTRADOR_RECEP, SALA_DESCANSO, COMEDOR_CHIMENEA, PUERTA_CALLE,
+    HOLO_POSTERS_SUP, CARTEL_INCIDENTES
+  };
+  const FECHA_URL_EPOCA = EPOCAS ? EPOCAS.fechaDeUrl(location.search) : null;
+  let epoca = EPOCAS ? EPOCAS.epocaDe(FECHA_URL_EPOCA || new Date()) : { estacion: null, fiesta: null };
+  let epocaClave = EPOCAS ? EPOCAS.claveDe(epoca) : "|";
   let fondoDia = fondo(false), fondoNoche = fondo(true);
+  function sincronizarEpoca() {
+    if (!EPOCAS || FECHA_URL_EPOCA) return;
+    const nueva = EPOCAS.epocaDe(new Date());
+    const clave = EPOCAS.claveDe(nueva);
+    if (clave === epocaClave) return;
+    epoca = nueva;
+    epocaClave = clave;
+    fondoDia = fondo(false);
+    fondoNoche = fondo(true);
+    if (reduce || pausada || !aLaVista) dibujar(0);
+  }
   const mq = window.matchMedia("(prefers-color-scheme: dark)");
   const esNoche = () => document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && mq.matches);
 
@@ -7445,6 +7466,9 @@
       }
       g.restore();
     }
+
+    // Decorado animado tras la cristalera (antes del cartel digital para no taparlo)
+    if (EPOCAS) EPOCAS.dibujarCristal(g, epoca, MAPA_EPOCAS, noche, t, reduce);
 
     // Cartel digital: días sin incidentes sobre la cristalera de Servidores
     const dias = diasSinIncidentes();
@@ -7607,6 +7631,7 @@
       // Sensor superior de apertura automática
       px(g, "#1d2430", dxP + 13, dyP, 6, 2);
       px(g, puertaCalleApertura > 0.08 ? "#5ce6ff" : "#3ee07a", dxP + 15, dyP, 2, 1);
+      if (EPOCAS) EPOCAS.dibujarPuerta(g, epoca, MAPA_EPOCAS, noche, puertaCalleApertura);
     }
 
     // 4. Recepción: halo nocturno suave junto al mostrador y la puerta
@@ -7789,9 +7814,14 @@
           g.drawImage(s, 0, 12, 16, 8, x, y + 12, 16, 8);
           g.drawImage(s, 0, 0, 16, 12, x + sw, y, 16, 12);
         } else if (m.t === "plantaAlta") {
-          const sw = reduce ? 0 : (Math.floor(t * 0.45 + m.x * 0.6 + m.y * 0.4) % 2);
-          g.drawImage(s, 0, 14, 16, 12, x, y + 14, 16, 12);
-          g.drawImage(s, 0, 0, 16, 14, x + sw, y, 16, 14);
+          const sprEp = EPOCAS ? EPOCAS.plantaAltaSprite(epoca, m, MAPA_EPOCAS, t, reduce) : null;
+          if (sprEp) {
+            g.drawImage(sprEp, x, y);
+          } else {
+            const sw = reduce ? 0 : (Math.floor(t * 0.45 + m.x * 0.6 + m.y * 0.4) % 2);
+            g.drawImage(s, 0, 14, 16, 12, x, y + 14, 16, 12);
+            g.drawImage(s, 0, 0, 16, 14, x + sw, y, 16, 14);
+          }
         } else {
           g.drawImage(s, x, y);
         }
@@ -8415,9 +8445,14 @@
           g.drawImage(s, 0, 12, 16, 8, x, y + 12, 16, 8);
           g.drawImage(s, 0, 0, 16, 12, x + sw, y, 16, 12);
         } else if (m.t === "plantaAlta") {
-          const sw = reduce ? 0 : (Math.floor(t * 0.45 + m.x * 0.6 + m.y * 0.4) % 2);
-          g.drawImage(s, 0, 14, 16, 12, x, y + 14, 16, 12);
-          g.drawImage(s, 0, 0, 16, 14, x + sw, y, 16, 14);
+          const sprEp = EPOCAS ? EPOCAS.plantaAltaSprite(epoca, m, MAPA_EPOCAS, t, reduce) : null;
+          if (sprEp) {
+            g.drawImage(sprEp, x, y);
+          } else {
+            const sw = reduce ? 0 : (Math.floor(t * 0.45 + m.x * 0.6 + m.y * 0.4) % 2);
+            g.drawImage(s, 0, 14, 16, 12, x, y + 14, 16, 12);
+            g.drawImage(s, 0, 0, 16, 14, x + sw, y, 16, 14);
+          }
         } else {
           g.drawImage(s, x, y);
         }
@@ -9135,6 +9170,7 @@
         g.closePath();
         g.fill();
       }
+      if (EPOCAS) EPOCAS.dibujarLuzNoche(g, epoca, MAPA_EPOCAS, t, reduce);
       g.restore();
     }
     dibujarFiesta(t);
@@ -10225,7 +10261,8 @@
 
   let parteLeido = false;
   pintarPanel();
-  setInterval(() => { intentarPizza(); revisarCumple(); pintarPanel(); }, 60000);
+  setInterval(() => { sincronizarEpoca(); intentarPizza(); revisarCumple(); pintarPanel(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) sincronizarEpoca(); });
 
   // El parte: un JSON público que Rober deja en la rama oficina-datos al final de cada ronda
   async function pedirParte() {
