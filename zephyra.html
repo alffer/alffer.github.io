@@ -18,9 +18,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23171717'/%3E%3Ctext x='32' y='41' font-family='Gloock,Georgia,serif' font-size='30' text-anchor='middle' fill='%23FFFFFF'%3EAF%3C/text%3E%3Cpath d='M12 49H52' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fuentes/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fuentes.css">
 <script src="movimiento.js"></script>
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="placa.css">
@@ -318,7 +318,7 @@ main:focus{outline:none}
       </dl>
     </div>
     <figure class="hero-shot">
-      <div class="dev dev-pc"><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="(max-width: 900px) 92vw, 50vw" alt="Zephyra en el ordenador: ficha de cliente con el seguimiento mensual" width="2000" height="1046" fetchpriority="high"></div>
+      <div class="dev dev-pc"><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="(min-width:1600px) 1021px, (min-width:900px) 47vw, 92vw" alt="Zephyra en el ordenador: ficha de cliente con el seguimiento mensual" width="2000" height="1046" fetchpriority="high"></div>
       <figcaption>Ficha de cliente · datos ficticios · pulsa para ampliar</figcaption>
     </figure>
   </div>
@@ -350,11 +350,11 @@ main:focus{outline:none}
       <p>Zephyra tiene dos caras: la web del entrenador, pensada para el ordenador, y el portal del cliente, pensado para el móvil. Capturas con datos ficticios.</p>
     </div>
         <ul class="galeria tira" aria-label="Capturas de Zephyra: web del entrenador y portal móvil del cliente" tabindex="0">
-      <li><figure><div class="dev dev-pc"><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="(max-width: 900px) 90vw, 1100px" alt="Ficha del cliente Carlos Ruiz en la pestaña Seguimiento: peso actual, variación mensual, historial de revisiones y la revisión de noviembre pendiente, con las cuatro fotos de progreso sin enviar" width="2000" height="1046" loading="lazy" decoding="async"></div><figcaption>Entrenador · Ficha del cliente · seguimiento</figcaption></figure></li>
-      <li><figure><div class="dev dev-pc"><img src="img/zephyra-plan.webp" srcset="img/zephyra-plan-1000.webp 1000w, img/zephyra-plan.webp 2000w" sizes="(max-width: 900px) 90vw, 1100px" alt="Pestaña Plan actual: tabla de alimentación con desayuno, comida y cena, sus opciones y los objetivos diarios de calorías y macronutrientes" width="2000" height="1046" decoding="async"></div><figcaption>Entrenador · Plan actual · alimentación por comidas</figcaption></figure></li>
-      <li><figure><div class="dev dev-pc"><img src="img/zephyra-cuestionarios.webp" srcset="img/zephyra-cuestionarios-1000.webp 1000w, img/zephyra-cuestionarios.webp 2000w" sizes="(max-width: 900px) 90vw, 1100px" alt="Editor del cuestionario de revisión mensual: preguntas con su tipo de respuesta y, a la derecha, la vista previa de cómo lo verá el cliente" width="2000" height="1046" decoding="async"></div><figcaption>Entrenador · Cuestionarios · preguntas de la revisión</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/zephyra-movil-plan.webp" srcset="img/zephyra-movil-plan-400.webp 400w, img/zephyra-movil-plan.webp 800w" sizes="(max-width: 900px) 90vw, 1100px" alt="Portal del cliente en el móvil, pestaña Mi plan, con la estructura nutricional para días de entrenamiento y de descanso" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Cliente · Mi plan</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/zephyra-movil-seguimiento.webp" srcset="img/zephyra-movil-seguimiento-400.webp 400w, img/zephyra-movil-seguimiento.webp 800w" sizes="(max-width: 900px) 90vw, 1100px" alt="Portal del cliente en el móvil, pestaña Seguimiento, con el formulario de la revisión mensual: peso y medidas con instrucciones" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Cliente · Revisión mensual</figcaption></figure></li>
+      <li><figure><div class="dev dev-pc"><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="(min-width:901px) max(574px, 54vw), 86vw" alt="Ficha del cliente Carlos Ruiz en la pestaña Seguimiento: peso actual, variación mensual, historial de revisiones y la revisión de noviembre pendiente, con las cuatro fotos de progreso sin enviar" width="2000" height="1046" loading="lazy" decoding="async"></div><figcaption>Entrenador · Ficha del cliente · seguimiento</figcaption></figure></li>
+      <li><figure><div class="dev dev-pc"><img src="img/zephyra-plan.webp" srcset="img/zephyra-plan-1000.webp 1000w, img/zephyra-plan.webp 2000w" sizes="(min-width:901px) max(574px, 54vw), 86vw" alt="Pestaña Plan actual: tabla de alimentación con desayuno, comida y cena, sus opciones y los objetivos diarios de calorías y macronutrientes" width="2000" height="1046" decoding="async"></div><figcaption>Entrenador · Plan actual · alimentación por comidas</figcaption></figure></li>
+      <li><figure><div class="dev dev-pc"><img src="img/zephyra-cuestionarios.webp" srcset="img/zephyra-cuestionarios-1000.webp 1000w, img/zephyra-cuestionarios.webp 2000w" sizes="(min-width:901px) max(574px, 54vw), 86vw" alt="Editor del cuestionario de revisión mensual: preguntas con su tipo de respuesta y, a la derecha, la vista previa de cómo lo verá el cliente" width="2000" height="1046" decoding="async"></div><figcaption>Entrenador · Cuestionarios · preguntas de la revisión</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/zephyra-movil-plan.webp" srcset="img/zephyra-movil-plan-400.webp 400w, img/zephyra-movil-plan.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Portal del cliente en el móvil, pestaña Mi plan, con la estructura nutricional para días de entrenamiento y de descanso" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Cliente · Mi plan</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/zephyra-movil-seguimiento.webp" srcset="img/zephyra-movil-seguimiento-400.webp 400w, img/zephyra-movil-seguimiento.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Portal del cliente en el móvil, pestaña Seguimiento, con el formulario de la revisión mensual: peso y medidas con instrucciones" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Cliente · Revisión mensual</figcaption></figure></li>
     </ul>
     <div class="tira-ctrl">
       <button type="button" data-t="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6"/></svg></button>

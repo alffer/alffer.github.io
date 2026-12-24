@@ -19,9 +19,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alba Fernández","jobTitle":"Product Designer","url":"https://alffer.github.io/","email":"mailto:ffernandezalba@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Gijón","addressRegion":"Asturias","addressCountry":"ES"},"worksFor":{"@type":"Organization","name":"Econocom Products & Solutions"},"knowsLanguage":["es","en"],"sameAs":["https://www.linkedin.com/in/albaff/","https://www.behance.net/albaff"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23171717'/%3E%3Ctext x='32' y='41' font-family='Gloock,Georgia,serif' font-size='30' text-anchor='middle' fill='%23FFFFFF'%3EAF%3C/text%3E%3Cpath d='M12 49H52' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}setTimeout(function(){if(!window.__ok)document.documentElement.classList.remove('js');},2500);</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Oswald:wght@600&family=Poppins:wght@500&family=VT323&display=swap" rel="stylesheet">
+<link rel="preload" href="fuentes/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fuentes.css">
 <script src="movimiento.js"></script>
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="placa.css">
@@ -779,7 +779,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
               <div class="mv-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mv-url">molorramo.com</span></div>
               <div class="mv-screen">
                 <div class="mv-panel" id="mv-p-figma" role="tabpanel" aria-labelledby="mv-tab-figma" aria-hidden="true" inert>
-                  <img src="img/molorramo-figma-paginas.webp" alt="Vista general del diseño en Figma: paleta de color, componente de tarjeta y las cuatro páginas de Molorramo (inicio, mesas, contacto y empresa)" width="1369" height="1036" loading="lazy">
+                  <img src="img/molorramo-figma-paginas.webp" srcset="img/molorramo-figma-paginas-800.webp 800w, img/molorramo-figma-paginas.webp 1369w" sizes="(min-width:1600px) 1018px, (min-width:901px) 43vw, 90vw" alt="Vista general del diseño en Figma: paleta de color, componente de tarjeta y las cuatro páginas de Molorramo (inicio, mesas, contacto y empresa)" width="1369" height="1036" loading="lazy">
                   <button type="button" class="mv-live" hidden data-pending="figma-publico" data-src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F2PqQHJQ4Ikp9ZcrsJfDje3%2FMolorramo%3Fnode-id%3D0-1">Explorar el Figma en vivo</button>
                 </div>
                 <div class="mv-panel is-active" id="mv-p-web" role="tabpanel" aria-labelledby="mv-tab-web">
@@ -916,7 +916,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
       </div>
       <div class="about-notes">
         <figure class="about-art" data-reveal>
-          <img src="img/about-gatos.webp" alt="Dibujo a tinta de Alba, con gafas y la barbilla apoyada en la mano, rodeada de sus tres gatos, Freyja, Floki y Trasgu, con un pequeño corazón" width="1222" height="950" loading="lazy">
+          <img src="img/about-gatos.webp" srcset="img/about-gatos-800.webp 800w, img/about-gatos.webp 1222w" sizes="(min-width:1600px) 880px, (min-width:901px) 52vw, 92vw" alt="Dibujo a tinta de Alba, con gafas y la barbilla apoyada en la mano, rodeada de sus tres gatos, Freyja, Floki y Trasgu, con un pequeño corazón" width="1222" height="950" loading="lazy">
           <figcaption>Freyja, Floki, Trasgu y yo</figcaption>
         </figure>
       </div>

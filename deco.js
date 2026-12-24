@@ -50,8 +50,11 @@
     return '<path class="'+(cls||'f1')+' a-titila" d="M'+x+' '+(y-s)+'C'+(x+s*.12)+' '+(y-s*.2)+' '+(x+s*.2)+' '+(y-s*.12)+' '+(x+s)+' '+y+'C'+(x+s*.2)+' '+(y+s*.12)+' '+(x+s*.12)+' '+(y+s*.2)+' '+x+' '+(y+s)+'C'+(x-s*.12)+' '+(y+s*.2)+' '+(x-s*.2)+' '+(y+s*.12)+' '+(x-s)+' '+y+'C'+(x-s*.2)+' '+(y-s*.12)+' '+(x-s*.12)+' '+(y-s*.2)+' '+x+' '+(y-s)+'Z"'+d(del)+'/>';
   }
   // Piezas reales de los assets de Belladonna (img/belladonna-deco)
+  /* Las piezas más pesadas tienen versión pequeña: [ancho en px, tamaño al que se ve] */
+  var CHICAS={'flor-belladonna':[300,'(min-width:861px) clamp(120px,15vw,290px), 120px'],'medalla-alma':[120,'clamp(64px,8.5vw,160px)'],'medalla-baya':[120,'clamp(64px,8.5vw,160px)'],'medalla-floracion':[120,'clamp(64px,8.5vw,160px)']};
   function pieza(cls,nombre,w,h,anim,envoltura){
-    return '<div class="d-img '+cls+(envoltura?' '+envoltura:'')+'"><img class="'+anim+'" src="img/belladonna-deco/'+nombre+'.webp" alt="" width="'+w+'" height="'+h+'" loading="lazy" decoding="async"></div>';
+    var r='img/belladonna-deco/'+nombre, c=CHICAS[nombre];
+    return '<div class="d-img '+cls+(envoltura?' '+envoltura:'')+'"><img class="'+anim+'" src="'+r+'.webp"'+(c?' srcset="'+r+'-'+c[0]+'.webp '+c[0]+'w, '+r+'.webp '+w+'w" sizes="'+c[1]+'"':'')+' alt="" width="'+w+'" height="'+h+'" loading="lazy" decoding="async"></div>';
   }
   function medalla(n,dl){ var m={alma:[240,281],baya:[240,278],floracion:[240,283]}[n]; return pieza('p-medalla','medalla-'+n,m[0],m[1],'a-mece').replace('class="a-mece"','class="a-mece" style="--d:'+(dl||0)+'s"'); }
   var esquina=pieza('p-esquina','esquina',256,256,'a-aparece');
@@ -113,7 +116,8 @@
   }
   // La mascota real de Sandow (el gato), flotando con un halo turquesa
   function gato(cls,pose){
-    return '<div class="'+cls+' s-gato"><img class="a-flota" src="img/cs-sandow-mascota-'+pose+'.webp" alt="" width="600" height="548" loading="lazy" decoding="async"></div>';
+    var r='img/cs-sandow-mascota-'+pose;
+    return '<div class="'+cls+' s-gato"><img class="a-flota" src="'+r+'.webp" srcset="'+r+'-300.webp 300w, '+r+'.webp 600w" sizes="'+(cls==='d-mid'?'clamp(120px,16vw,280px)':'clamp(110px,11vw,210px)')+'" alt="" width="600" height="548" loading="lazy" decoding="async"></div>';
   }
   var S={
     hero: '<div class="s-suelo"></div><div class="s-escaner"></div>'+circuito('d-tr')+gato('d-robot','hola'),
