@@ -5,6 +5,7 @@
   // Traducción (oficina-viva-en.js). En español devuelve el texto tal cual.
   const T = window.OV_T || ((s) => s);
   const DATOS = "https://raw.githubusercontent.com/alffer/alffer.github.io/oficina-datos/oficina.json";
+  const DATOS_REPARTO = "https://raw.githubusercontent.com/alffer/alffer.github.io/oficina-reparto/reparto.json";
   const TS = 16;
   const $ = (id) => document.getElementById(id);
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -140,12 +141,28 @@
     publicacion: "Preparando una publicación de {p}",
     idea: "Probando una idea en {p}",
     textos: "Puliendo los textos de {p}",
-    organizacion: "Organizando el trabajo de {p}"
+    organizacion: "Organizando el trabajo de {p}",
+    investigacion: "Haciendo una investigación para {p}"
   };
-  const PROYECTOS = { belladonna: "Belladonna", sandow: "Sandow", zephyra: "Zephyra", web: "esta web" };
-  function textoTarea(t) {
-    const frase = t && Object.hasOwn(TAREAS, t.tipo) && TAREAS[t.tipo], proyecto = t && Object.hasOwn(PROYECTOS, t.proyecto) && PROYECTOS[t.proyecto];
-    return frase && proyecto ? T(frase).replace("{p}", T(proyecto)) : T("Con una revisión");
+  // Lo que tiene asignado en GitHub. Asignado no es trabajando: por eso «le toca».
+  const TOCA = {
+    cambio: "Le toca montar un cambio en {p}",
+    arreglo: "Le toca hacer un arreglo en {p}",
+    mejora: "Le toca montar una mejora en {p}",
+    actualizacion: "Le toca poner al día {p}",
+    accesibilidad: "Le toca repasar la accesibilidad de {p}",
+    diseno: "Le toca ajustar el diseño de {p}",
+    pruebas: "Le toca preparar pruebas para {p}",
+    publicacion: "Le toca preparar una publicación de {p}",
+    idea: "Le toca probar una idea en {p}",
+    textos: "Le toca pulir los textos de {p}",
+    organizacion: "Le toca organizar el trabajo de {p}",
+    investigacion: "Le toca una investigación para {p}"
+  };
+  const PROYECTOS = { belladonna: "Belladonna", sandow: "Sandow", zephyra: "Zephyra", web: "esta web", oficina: "la oficina" };
+  function textoTarea(t, frases = TAREAS, sinDetalle = "Con una revisión") {
+    const frase = t && Object.hasOwn(frases, t.tipo) && frases[t.tipo], proyecto = t && Object.hasOwn(PROYECTOS, t.proyecto) && PROYECTOS[t.proyecto];
+    return frase && proyecto ? T(frase).replace("{p}", T(proyecto)) : T(sinDetalle);
   }
 
   // Lo que dice cada persona al tocarla: se presenta.
@@ -189,6 +206,15 @@
       semana: { porDia: d.semana && Array.isArray(d.semana.porDia) ? d.semana.porDia.slice(0, 7) : [] }
     });
   }
+  // El reparto: a quién le toca cada tarea, leído de GitHub cada hora sin pasar por Rober
+  let reparto = null;
+  function leerReparto(d) {
+    if (!d || !Array.isArray(d.asignado) || !isFinite(new Date(d.actualizado).getTime())) return null;
+    const toca = {};
+    for (const t of d.asignado) if (t && PERSONA_POR_ID[t.quien]) toca[t.quien] = textoTarea(t, TOCA, "Le toca una revisión");
+    return { actualizado: d.actualizado, completo: d.completo === true, toca };
+  }
+  function repartoAlDia() { return reparto && Date.now() - new Date(reparto.actualizado).getTime() < CADUCA ? reparto : null; }
   let estado = VACIO;
   let seleccion = null;
 
@@ -9838,7 +9864,7 @@
     const ids = actores.map((a) => a.p.id), activos = ids.filter((id) => estadoDe(id).estado === "trabajando");
     const orden = activos.concat(ids.filter((id) => !activos.includes(id)), "Bit");
     $("nadie").hidden = activos.length > 0;
-    $("nadie").textContent = T(estado.viejo ? "Hasta el próximo parte no se sabe en qué está cada uno. En el mapa van por libre." : "Ahora nadie tiene un cambio entre manos: toca descansar.");
+    $("nadie").textContent = T(repartoAlDia() && Object.keys(repartoAlDia().toca).length ? "Ahora no consta que nadie esté trabajando. Esto es lo que le toca a cada uno." : estado.viejo ? "Hasta el próximo parte no se sabe en qué está cada uno. En el mapa van por libre." : "Ahora nadie tiene un cambio entre manos: toca descansar.");
     if (orden.join() === ordenEquipo) return;
     ordenEquipo = orden.join();
     const foco = document.activeElement;
@@ -9855,7 +9881,8 @@
       f.est.title = T(enBano && !estado.viejo ? "En el baño" : ESTADOS[e.visible]);
       const p = estado.personas[a.p.id];
       const haciendo = e.estado === "trabajando" && p && p.haciendo ? p.haciendo : T(enBano && !estado.viejo ? "En el baño" : e.visible === "libre" ? "Descansando" : ESTADOS[e.visible]);
-      f.sub.textContent = haciendo;
+      const r = repartoAlDia(), toca = r && r.toca[a.p.id];
+      f.sub.textContent = e.estado === "trabajando" ? haciendo : toca || (estado.viejo && r && r.completo ? T("Sin tarea asignada") : haciendo);
       f.li.classList.toggle("activo", e.estado === "trabajando");
       f.b.setAttribute("aria-pressed", String(seleccion === a.p.id));
     }
@@ -10104,7 +10131,9 @@
     // Si la página lleva rato abierta, el parte caduca sin que llegue otro
     if (!estado.viejo && Date.now() - new Date(estado.actualizado).getTime() >= CADUCA) estado = leerParte(estado);
     $("actualizado").textContent = T(estado.actualizado ? "Último parte de Rober: " + hace(estado.actualizado) : "Esperando el parte de Rober…");
-    const gen = estado.viejo ? ["viejo", "Sin noticias de la oficina"] : estado.rober === "trabajando" || Object.keys(estado.personas).length ? ["trabajando", "El equipo trabaja"] : estado.rober === "pausa" ? ["pausa", "En pausa"] : ["esperando", estado.espera ? ESPERAS[estado.espera] : "El equipo descansa"];
+    const r = repartoAlDia();
+    if (estado.viejo && r) $("actualizado").textContent = T("Reparto de tareas: " + hace(r.actualizado));
+    const gen = estado.viejo ? (r && Object.keys(r.toca).length ? ["esperando", "El trabajo está repartido"] : ["viejo", "Sin noticias de la oficina"]) : estado.rober === "trabajando" || Object.keys(estado.personas).length ? ["trabajando", "El equipo trabaja"] : estado.rober === "pausa" ? ["pausa", "En pausa"] : ["esperando", estado.espera ? ESPERAS[estado.espera] : "El equipo descansa"];
     $("led-general").className = "led " + gen[0];
     $("texto-general").textContent = T(gen[1]);
     pintarEquipo(); pintarDialogo(false);
@@ -10218,6 +10247,13 @@
     }
     if (reduce) { for (const a of actores) actualizar(a, 0); actualizarCamara(0); dibujar(0); }
   }
-  pedirParte();
-  setInterval(() => { if (!document.hidden) pedirParte(); }, 5 * 60000);
+  async function pedirReparto() {
+    try {
+      const r = await fetch(DATOS_REPARTO, { cache: "no-cache" });
+      if (r.ok) reparto = leerReparto(await r.json()) || reparto;
+    } catch (e) { /* sin conexión: se queda el último */ }
+    pintarPanel();
+  }
+  pedirParte(); pedirReparto();
+  setInterval(() => { if (!document.hidden) { pedirParte(); pedirReparto(); } }, 5 * 60000);
 })();
