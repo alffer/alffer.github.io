@@ -4,7 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
-| 24-dic | «Mi cerebro» sin colores y con puntos finos; la forma distingue cada rama | A Alba le cargaban los nodos en colores y tan gruesos | #147 |
+| 24-dic | «Mi cerebro» sin colores y con puntos finos; la forma distingue cada rama | A Alba le cargaban los nodos en colores y tan gruesos | #148 |
 | 24-dic | La placa de accesibilidad del pie parece una plaquita metálica atornillada | Idea de Alba | #147 |
 | 24-dic | «Mi cerebro» con forma de telaraña: radios desde Alba, puntos en los anillos de su nivel e hilos entre radios | Lo pidió Alba | #146 |
 | 24-dic | La accesibilidad se revisa sola en cada cambio, y el pie lleva una placa con la fecha que se renueva sola. Dice «Cumple» solo con el visto bueno de Alba; hasta entonces, «Revisada». Con fallos, se retira | Alba quiere que la web muestre que cumple. La herramienta sola no lo puede asegurar | #144 |
