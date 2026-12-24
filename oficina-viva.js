@@ -125,7 +125,7 @@
       p.visita = PERSONAS.length > 1 ? PERSONAS[(i + 1) % PERSONAS.length].id : p.id;
     }
   }
-  const ESTADOS = { trabajando: "Trabajando", revisando: "Revisando", libre: "Libre", esperando: "Descansando", pausa: "En pausa" };
+  const ESTADOS = { trabajando: "Trabajando", revisando: "Revisando", libre: "Libre", esperando: "Descansando", pausa: "En pausa", viejo: "Sin noticias" };
   const CORTO = { trabajando: "Trabaja", revisando: "Revisa", libre: "Libre", esperando: "Espera", pausa: "Pausa" };
 
   // Qué tarea lleva cada uno. Del parte solo se aceptan estas claves: nunca llega el título del encargo (docs/oficina.md).
@@ -163,7 +163,9 @@
   };
   const FIESTA = "Cuando se fusione, aquí hay fiesta.";
   const CUMPLE = { Belladonna: "09-08", Sandow: "10-16", Zephyra: "11-16" };
-  const VACIO = { actualizado: null, rober: "esperando", espera: null, hoy: {}, personas: {}, cumple: CUMPLE };
+  const VACIO = { actualizado: null, rober: "esperando", espera: null, viejo: true, hoy: {}, personas: {}, cumple: CUMPLE };
+  // Rober pasa cada hora: con dos vueltas y media sin parte ya no se sabe qué hace el equipo
+  const CADUCA = 150 * 60000;
   // Por qué espera el equipo, sin cifras: «turno» (esperan cuota) o «sin-tareas» (no queda nada en la cola).
   const ESPERAS = { turno: "El equipo espera su turno", "sin-tareas": "El equipo descansa: no quedan tareas" };
 
@@ -171,7 +173,7 @@
   // Se copia campo a campo: si algún día llegara algo más, la página no lo enseñaría.
   function leerParte(d) {
     if (!d || typeof d !== "object" || !isFinite(new Date(d.actualizado).getTime())) return VACIO;
-    const reciente = Date.now() - new Date(d.actualizado).getTime() < 150 * 60000;
+    const reciente = Date.now() - new Date(d.actualizado).getTime() < CADUCA;
     const personas = {};
     if (reciente && Array.isArray(d.trabajando)) {
       for (const t of d.trabajando) if (t && PERSONA_POR_ID[t.quien]) personas[t.quien] = { estado: "trabajando", haciendo: textoTarea(t) };
@@ -179,6 +181,7 @@
     if (reciente && d.rober === "trabajando") personas.Rober = { estado: "trabajando", haciendo: T("De ronda por los proyectos") };
     return Object.assign({}, VACIO, {
       actualizado: d.actualizado,
+      viejo: !reciente,
       rober: reciente && ESTADOS[d.rober] ? d.rober : "esperando",
       espera: reciente && d.rober === "esperando" && typeof d.espera === "string" && Object.hasOwn(ESPERAS, d.espera) ? d.espera : null,
       personas,
@@ -194,7 +197,7 @@
     const propio = typeof p.estado === "string" && ESTADOS[p.estado] ? p.estado : null;
     let e = propio || "libre";
     if (estado.rober === "pausa") e = "pausa";
-    const visible = estado.rober === "pausa" ? "pausa" : (propio || (estado.rober === "esperando" ? "esperando" : "libre"));
+    const visible = estado.viejo ? "viejo" : estado.rober === "pausa" ? "pausa" : (propio || (estado.rober === "esperando" ? "esperando" : "libre"));
     return { estado: e, visible, tarea: typeof p.tarea === "string" ? p.tarea : "", bocadillo: typeof p.bocadillo === "string" ? p.bocadillo : "", hora: typeof p.hora === "string" ? p.hora : null };
   }
   function estadoSoloDe(id) {
@@ -9835,6 +9838,7 @@
     const ids = actores.map((a) => a.p.id), activos = ids.filter((id) => estadoDe(id).estado === "trabajando");
     const orden = activos.concat(ids.filter((id) => !activos.includes(id)), "Bit");
     $("nadie").hidden = activos.length > 0;
+    $("nadie").textContent = T(estado.viejo ? "Hasta el próximo parte no se sabe en qué está cada uno. En el mapa van por libre." : "Ahora nadie tiene un cambio entre manos: toca descansar.");
     if (orden.join() === ordenEquipo) return;
     ordenEquipo = orden.join();
     const foco = document.activeElement;
@@ -9848,9 +9852,9 @@
       const enBano = !reduce && estaOcultoEnBano(a);
       f.est.className = "est " + e.visible;
       f.est.textContent = "";
-      f.est.title = T(enBano ? "En el baño" : ESTADOS[e.visible]);
+      f.est.title = T(enBano && !estado.viejo ? "En el baño" : ESTADOS[e.visible]);
       const p = estado.personas[a.p.id];
-      const haciendo = e.estado === "trabajando" && p && p.haciendo ? p.haciendo : T(enBano ? "En el baño" : e.visible === "libre" ? "Descansando" : ESTADOS[e.visible]);
+      const haciendo = e.estado === "trabajando" && p && p.haciendo ? p.haciendo : T(enBano && !estado.viejo ? "En el baño" : e.visible === "libre" ? "Descansando" : ESTADOS[e.visible]);
       f.sub.textContent = haciendo;
       f.li.classList.toggle("activo", e.estado === "trabajando");
       f.b.setAttribute("aria-pressed", String(seleccion === a.p.id));
@@ -10097,8 +10101,10 @@
   });
 
   function pintarPanel() {
-    if (parteLeido) $("actualizado").textContent = T(estado.actualizado ? "Último parte de Rober: " + hace(estado.actualizado) : "Hoy no ha llegado el parte de Rober, así que el equipo va por libre.");
-    const gen = estado.rober === "trabajando" || Object.keys(estado.personas).length ? ["trabajando", "El equipo trabaja"] : estado.rober === "pausa" ? ["pausa", "En pausa"] : ["esperando", estado.espera ? ESPERAS[estado.espera] : "El equipo descansa"];
+    // Si la página lleva rato abierta, el parte caduca sin que llegue otro
+    if (!estado.viejo && Date.now() - new Date(estado.actualizado).getTime() >= CADUCA) estado = leerParte(estado);
+    $("actualizado").textContent = T(estado.actualizado ? "Último parte de Rober: " + hace(estado.actualizado) : "Esperando el parte de Rober…");
+    const gen = estado.viejo ? ["viejo", "Sin noticias de la oficina"] : estado.rober === "trabajando" || Object.keys(estado.personas).length ? ["trabajando", "El equipo trabaja"] : estado.rober === "pausa" ? ["pausa", "En pausa"] : ["esperando", estado.espera ? ESPERAS[estado.espera] : "El equipo descansa"];
     $("led-general").className = "led " + gen[0];
     $("texto-general").textContent = T(gen[1]);
     pintarEquipo(); pintarDialogo(false);
