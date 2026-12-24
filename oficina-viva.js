@@ -163,9 +163,11 @@
   };
   const FIESTA = "Cuando se fusione, aquí hay fiesta.";
   const CUMPLE = { Belladonna: "09-08", Sandow: "10-16", Zephyra: "11-16" };
-  const VACIO = { actualizado: null, rober: "esperando", hoy: {}, personas: {}, cumple: CUMPLE };
+  const VACIO = { actualizado: null, rober: "esperando", espera: null, hoy: {}, personas: {}, cumple: CUMPLE };
+  // Por qué espera el equipo, sin cifras: «turno» (esperan cuota) o «sin-tareas» (no queda nada en la cola).
+  const ESPERAS = { turno: "El equipo espera su turno", "sin-tareas": "El equipo descansa: no quedan tareas" };
 
-  // El parte público solo trae: actualizado, rober, trabajando (quien, tipo y proyecto), hoy.fusionados y semana.porDia.
+  // El parte público solo trae: actualizado, rober, espera (solo el motivo), trabajando (quien, tipo y proyecto), hoy.fusionados y semana.porDia.
   // Se copia campo a campo: si algún día llegara algo más, la página no lo enseñaría.
   function leerParte(d) {
     if (!d || typeof d !== "object" || !isFinite(new Date(d.actualizado).getTime())) return VACIO;
@@ -178,6 +180,7 @@
     return Object.assign({}, VACIO, {
       actualizado: d.actualizado,
       rober: reciente && ESTADOS[d.rober] ? d.rober : "esperando",
+      espera: reciente && d.rober === "esperando" && typeof d.espera === "string" && Object.hasOwn(ESPERAS, d.espera) ? d.espera : null,
       personas,
       hoy: { fusionados: d.hoy && Number.isFinite(d.hoy.fusionados) ? d.hoy.fusionados : null },
       semana: { porDia: d.semana && Array.isArray(d.semana.porDia) ? d.semana.porDia.slice(0, 7) : [] }
@@ -10095,7 +10098,7 @@
 
   function pintarPanel() {
     if (parteLeido) $("actualizado").textContent = T(estado.actualizado ? "Último parte de Rober: " + hace(estado.actualizado) : "Hoy no ha llegado el parte de Rober, así que el equipo va por libre.");
-    const gen = estado.rober === "trabajando" || Object.keys(estado.personas).length ? ["trabajando", "El equipo trabaja"] : estado.rober === "pausa" ? ["pausa", "En pausa"] : ["esperando", "El equipo descansa"];
+    const gen = estado.rober === "trabajando" || Object.keys(estado.personas).length ? ["trabajando", "El equipo trabaja"] : estado.rober === "pausa" ? ["pausa", "En pausa"] : ["esperando", estado.espera ? ESPERAS[estado.espera] : "El equipo descansa"];
     $("led-general").className = "led " + gen[0];
     $("texto-general").textContent = T(gen[1]);
     pintarEquipo(); pintarDialogo(false);
