@@ -18,9 +18,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23171717'/%3E%3Ctext x='32' y='41' font-family='Gloock,Georgia,serif' font-size='30' text-anchor='middle' fill='%23FFFFFF'%3EAF%3C/text%3E%3Cpath d='M12 49H52' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="preload" href="fuentes/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fuentes.css">
 <script src="movimiento.js"></script>
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="placa.css">
@@ -309,7 +309,7 @@ main:focus{outline:none}
       </dl>
     </div>
     <figure class="mock hero-mock" style="--mw:290px">
-      <div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/belladonna-biblioteca.webp" srcset="img/belladonna-biblioteca-400.webp 400w, img/belladonna-biblioteca.webp 800w" sizes="(max-width:900px) 70vw, 380px" alt="Belladonna Society: la biblioteca con los libros para leer" width="800" height="1611"></div></div>
+      <div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/belladonna-biblioteca.webp" srcset="img/belladonna-biblioteca-400.webp 400w, img/belladonna-biblioteca.webp 800w" sizes="(min-width:1920px) 350px, (min-width:1600px) 313px, 267px" alt="Belladonna Society: la biblioteca con los libros para leer" width="800" height="1611"></div></div>
       <figcaption>Biblioteca · datos ficticios</figcaption>
     </figure>
   </div>
@@ -332,11 +332,11 @@ main:focus{outline:none}
       <p>La web en el móvil tal como la usamos hoy: la biblioteca, una sociedad con el progreso de la lectura, los recién salidos, el lector Xteink y el menú.</p>
     </div>
     <ul class="galeria tira" aria-label="Capturas de Belladonna Society" tabindex="0">
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-biblioteca.webp" srcset="img/belladonna-biblioteca-400.webp 400w, img/belladonna-biblioteca.webp 800w" sizes="(max-width:900px) 90vw, 30vw" alt="Belladonna Society, biblioteca en modo oscuro, con los filtros y la cuadrícula de portadas para leer" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Biblioteca</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-sociedad-trinket.webp" srcset="img/belladonna-sociedad-trinket-400.webp 400w, img/belladonna-sociedad-trinket.webp 800w" sizes="(max-width:900px) 90vw, 30vw" alt="Belladonna Society, sociedad Trinket Lovers, con la lectura actual, su progreso y los hitos de cada miembro" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Sociedad</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-recien-salidos.webp" srcset="img/belladonna-recien-salidos-400.webp 400w, img/belladonna-recien-salidos.webp 800w" sizes="(max-width:900px) 90vw, 30vw" alt="Belladonna Society, recién salidos: una portada para deslizar entre «me interesa» y «no me interesa»" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Recién salidos</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-xteink.webp" srcset="img/belladonna-xteink-400.webp 400w, img/belladonna-xteink.webp 800w" sizes="(max-width:900px) 90vw, 30vw" alt="Belladonna Society, Mi Xteink: el lector electrónico conectado y los libros que se sincronizan con su progreso" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Mi Xteink</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-menu.webp" srcset="img/belladonna-menu-400.webp 400w, img/belladonna-menu.webp 800w" sizes="(max-width:900px) 90vw, 30vw" alt="Belladonna Society, menú lateral con sugerir una mejora, Mi Xteink, Mi Kindle y la versión" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Menú</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-biblioteca.webp" srcset="img/belladonna-biblioteca-400.webp 400w, img/belladonna-biblioteca.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Belladonna Society, biblioteca en modo oscuro, con los filtros y la cuadrícula de portadas para leer" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Biblioteca</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-sociedad-trinket.webp" srcset="img/belladonna-sociedad-trinket-400.webp 400w, img/belladonna-sociedad-trinket.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Belladonna Society, sociedad Trinket Lovers, con la lectura actual, su progreso y los hitos de cada miembro" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Sociedad</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-recien-salidos.webp" srcset="img/belladonna-recien-salidos-400.webp 400w, img/belladonna-recien-salidos.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Belladonna Society, recién salidos: una portada para deslizar entre «me interesa» y «no me interesa»" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Recién salidos</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-xteink.webp" srcset="img/belladonna-xteink-400.webp 400w, img/belladonna-xteink.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Belladonna Society, Mi Xteink: el lector electrónico conectado y los libros que se sincronizan con su progreso" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Mi Xteink</figcaption></figure></li>
+      <li><figure><div class="dev dev-movil"><img src="img/belladonna-menu.webp" srcset="img/belladonna-menu-400.webp 400w, img/belladonna-menu.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Belladonna Society, menú lateral con sugerir una mejora, Mi Xteink, Mi Kindle y la versión" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Menú</figcaption></figure></li>
     </ul>
     <div class="tira-ctrl">
       <button type="button" data-t="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6"/></svg></button>
