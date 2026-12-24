@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 24-dic | El dibujo de «Sobre mí» es el de Alba con sus tres gatos (Freyja, Floki y Trasgu); sustituye al que tenía solo a Floki | Lo pidió Alba | #149 |
 | 24-dic | «Mi cerebro» sin colores y con puntos finos; la forma distingue cada rama | A Alba le cargaban los nodos en colores y tan gruesos | #148 |
 | 24-dic | La placa de accesibilidad del pie parece una plaquita metálica atornillada | Idea de Alba | #147 |
 | 24-dic | «Mi cerebro» con forma de telaraña: radios desde Alba, puntos en los anillos de su nivel e hilos entre radios | Lo pidió Alba | #146 |
