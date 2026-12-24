@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 24-dic | Sin parte de Rober, o con uno de más de 150 minutos, la oficina en vivo dice «Sin noticias» y no que descansan | Alba vio que sin parte salían todos descansando, y eso no se sabe | #166 |
 | 24-dic | Cuando Rober espera, la oficina en vivo dice por qué, sin cifras: «espera su turno» (sin cuota) o «no quedan tareas» | Alba veía al equipo siempre descansando con tareas en cola, sin saber que esperaban cuota | — |
 | 24-dic | El pie cuenta la nota de Lighthouse y la huella de carbono, con fecha, en una línea junto a «AA», debajo de la fecha. No es otra placa | Enseña que la calidad se cuida de forma continua. Alba la prefirió junto a «AA» y no bajo la firma: así las revisiones quedan juntas. Solo notas de la web real, y la huella solo con A o A+ | #165 |
 | 24-dic | Una revisión al mes mira Lighthouse, enlaces rotos y erratas, aparte de Aridela, y encarga los arreglos a la oficina | Lo pidió Alba. Con notas de 97 a 100 no compensa en cada cambio, y la placa habla solo de accesibilidad | #163 |

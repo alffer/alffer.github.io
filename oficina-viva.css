@@ -135,6 +135,7 @@
 .ov .est.revisando { color: var(--ok-t); }
 .ov .est.esperando { color: var(--mid-t); }
 .ov .est.libre,
+.ov .est.viejo,
 .ov .est.pausa { color: var(--muted); }
 .ov a { color: var(--accent); font-weight: 700; font-size: 17px; line-height: 1.5; }
 @media (max-width: 520px) {
