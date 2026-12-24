@@ -183,6 +183,8 @@
   const VACIO = { actualizado: null, rober: "esperando", espera: null, viejo: true, hoy: {}, personas: {}, cumple: CUMPLE };
   // Rober pasa cada hora: con dos vueltas y media sin parte ya no se sabe qué hace el equipo
   const CADUCA = 150 * 60000;
+  // El reparto cambia poco y GitHub se salta horas: sigue valiendo un día
+  const CADUCA_REPARTO = 24 * 3600000;
   // Por qué espera el equipo, sin cifras: «turno» (esperan cuota) o «sin-tareas» (no queda nada en la cola).
   const ESPERAS = { turno: "El equipo espera su turno", "sin-tareas": "El equipo descansa: no quedan tareas" };
 
@@ -214,7 +216,7 @@
     for (const t of d.asignado) if (t && PERSONA_POR_ID[t.quien]) toca[t.quien] = textoTarea(t, TOCA, "Le toca una revisión");
     return { actualizado: d.actualizado, completo: d.completo === true, toca };
   }
-  function repartoAlDia() { return reparto && Date.now() - new Date(reparto.actualizado).getTime() < CADUCA ? reparto : null; }
+  function repartoAlDia() { return reparto && Date.now() - new Date(reparto.actualizado).getTime() < CADUCA_REPARTO ? reparto : null; }
   let estado = VACIO;
   let seleccion = null;
 
