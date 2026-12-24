@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&family=VT323&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<script src="movimiento.js"></script>
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="placa.css">
 <style>
@@ -973,7 +974,7 @@ window.AF_D={"title": ["La oficina · Alba Fernández", "The office · Alba Fern
     var t=null; g.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(centro,80); },{passive:true});
     g.addEventListener('mouseenter',function(){ dentro=true; para(); });
     g.addEventListener('mouseleave',function(){ dentro=false; arranca(); });
-    g.addEventListener('focusin',function(){ dentro=true; para(); });
+    g.addEventListener('focusin',function(e){ dentro=true; para(); var k=items.indexOf(e.target.closest('li')); if(k>-1) ve(k); });
     g.addEventListener('focusout',function(e){ if(!g.contains(e.relatedTarget)){ dentro=false; arranca(); } });
     document.addEventListener('visibilitychange',arranca);
     window.addEventListener('resize',function(){ centro(); if(ctrl) ctrl.hidden=cabe(); arranca(); });
