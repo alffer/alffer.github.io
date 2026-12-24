@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 24-dic | En «Mi cerebro», Vigilancia conecta también con Belladonna y Zephyra | Solo salía unida a Sandow y a esta web, y la oficina vigila los cuatro | — |
 | 24-dic | La oficina en vivo vive en la web (`oficina-viva.html`), en versión recortada: mapa, equipo, quién trabaja y fusiones | Alba quería verla en su web y no en un artefacto; eligió no enseñar cuota, decisiones, propuestas, fallos abiertos, tareas ni diario | #156 |
 | 24-dic | Araña blanca pequeña junto a «AA» en la placa, inspirada en la araña cangrejo | Idea de Alba: es la de Aridela | #155 |
 | 24-dic | Botón «Pausar animaciones» en el pie, y los nombres del grafo no bajan de 4,5:1 | Salió de la prueba a mano: son requisitos de WCAG 2.2 AA que el escáner no ve | #155 |
