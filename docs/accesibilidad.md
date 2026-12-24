@@ -5,7 +5,7 @@ Objetivo: WCAG 2.2 AA en todas las páginas.
 ## Revisión automática
 
 - `.github/workflows/accesibilidad.yml` revisa todas las páginas en cada PR, en cada cambio que entra en `main` y el día 2 de cada mes. Móvil y escritorio, claro y oscuro, y a 320 px.
-- El motor se llama Aridela y vive en un repo privado. El flujo lo descarga con el secreto `MOTOR_TOKEN` (solo lectura de ese repo). Sin el secreto, avisa y no revisa nada.
+- El motor se llama Aridela y vive en un repo privado. El flujo lo descarga con el secreto `MOTOR_TOKEN` (solo lectura de ese repo). Sin el secreto, avisa y no revisa nada. Caduca el 24 de diciembre de 2027: ese día la revisión sale en rojo hasta que se renueve.
 - Los fallos van a una única issue con la etiqueta `departamento:accesibilidad`, que se cierra sola cuando se arreglan.
 - La herramienta encuentra solo una parte de los fallos. El teclado, el lector de pantalla y si los textos se entienden los prueba una persona.
 
