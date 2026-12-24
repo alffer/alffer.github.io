@@ -1,0 +1,63 @@
+name: Revisión mensual
+
+# Lighthouse, enlaces rotos y erratas de la web publicada, una vez al mes (docs/revision-mensual.md).
+# El código vive en un repo privado: hace falta el secreto MOTOR_TOKEN (solo lectura de ese repo).
+on:
+  schedule:
+    - cron: '37 7 3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: revision-mensual
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: web
+      - uses: actions/checkout@v4
+        with:
+          repository: alffer/alffer-and-co
+          token: ${{ secrets.MOTOR_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: |
+            accesibilidad
+            calidad-web
+          path: motor
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: motor/calidad-web
+        run: npm ci && npx playwright install --with-deps chromium
+
+      # Lo que haya que arreglar va a una issue y la ejecución acaba en verde: no hay correo de fallo.
+      # Solo falla si no se ha podido revisar la web entera.
+      - name: Revisar la web publicada
+        working-directory: motor/calidad-web
+        run: node revisar.js --url https://alffer.github.io/ --clave portfolio --nombre "Web del CV" --issue "$GITHUB_REPOSITORY" --notas ../../web/notas.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Guardar las notas
+        working-directory: web
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add notas.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Notas de la revisión mensual al día"
+          git pull --rebase origin main
+          git push
+          # Un commit hecho desde Actions no publica la web por sí solo.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::Las notas saldrán en la próxima publicación."

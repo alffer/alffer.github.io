@@ -92,3 +92,5 @@ nav.top .wrap{position:relative;display:flex;align-items:center;gap:20px;height:
   .nav-panel.is-open{animation:none}
 }
 @media print{nav.top{position:static}.nav-dd-menu{display:none}}
+/* Mientras i18n.js traduce la página al inglés (docs/idiomas.md) */
+.traduciendo body{visibility:hidden}

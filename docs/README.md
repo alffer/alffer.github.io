@@ -15,6 +15,7 @@ El contexto general de Alba (forma de trabajar, lenguaje, otros proyectos) vive 
 | [idiomas.md](idiomas.md) | Español/inglés, selector ES/EN e `i18n.js`. |
 | [navegacion.md](navegacion.md) | Barra superior común, cómo añadir un caso al desplegable «Proyectos» y pie. |
 | [accesibilidad.md](accesibilidad.md) | Revisión automática en cada cambio y placa del pie. |
+| [revision-mensual.md](revision-mensual.md) | Lighthouse, enlaces rotos y erratas, una vez al mes. |
 | [ia.md](ia.md) | Herramientas de IA que se citan y de dónde salen. |
 | [cv.md](cv.md) | Cómo se regenera el CV en PDF (ES y EN). |
 | [flujo.md](flujo.md) | Ramas, PR, fusión y tareas programadas. |
