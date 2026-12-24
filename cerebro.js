@@ -32,11 +32,13 @@
     ['proyectos','cat','alba','Proyectos','Projects','Lo que he diseñado y construido con IA.','What I’ve designed and built with AI.','index.html#proyectos'],
     ['apps','cat','proyectos','Apps','Apps','Aplicaciones que se usan a diario.','Apps that get used every day.'],
     ['webs','cat','proyectos','Webs','Websites','Webs para mí y para una marca.','Websites for me and for a brand.'],
+    ['herramientas','cat','proyectos','Herramientas','Tools','Lo que construyo para trabajar mejor.','What I build to work better.'],
     ['belladonna','proy','apps','Belladonna Society','Belladonna Society','Biblioteca y club de lectura sin spoilers.','Spoiler-free library and book club.','belladonna.html'],
     ['sandow','proy','apps','Sandow','Sandow','Dieta, peso y entreno en una app.','Diet, weight and training in one app.','sandow.html'],
     ['zephyra','proy','apps','Zephyra','Zephyra','Plataforma para entrenadores personales.','Platform for personal trainers.','zephyra.html'],
     ['web','proy','webs','Esta web','This website','Mi portfolio, diseñado por mí y construido con IA.','My portfolio, designed by me and built with AI.','index.html'],
     ['molorramo','proy','webs','Molorramo','Molorramo','Web de una marca de mesas de piedra.','Website for a stone table brand.','index.html#molorramo'],
+    ['aridela','proy','herramientas','Aridela','Aridela','Revisa si una web es accesible, explica qué falla y comprueba cada arreglo.','Checks whether a website is accessible, explains what fails and verifies every fix.'],
     ['bel-bib','nota','belladonna','Biblioteca','Library','Los libros que tengo para leer y los que ya he leído.','The books I have to read and the ones I’ve read.'],
     ['bel-club','nota','belladonna','Club de lectura','Book club','Leer en grupo sin que nadie te cuente el final.','Reading together without anyone spoiling the ending.'],
     ['san-menu','nota','sandow','Menú y compra','Menu & shopping','El plan del entrenador convertido en menú diario y lista de la compra.','The trainer’s plan turned into a daily menu and shopping list.'],
@@ -62,7 +64,7 @@
     ['marca','dep','revisan','Marca y comunicación','Brand & communication','Cuida cómo suena todo.','Looks after how everything sounds.']
   ];
   // Enlaces cruzados («origen|destino»): lo que conecta ramas distintas del árbol
-  var X=['identidad|belladonna', 'identidad|sandow', 'identidad|zephyra', 'identidad|molorramo', 'accesible|zephyra', 'accesible|web', 'd-acc|accesible', 'ux|sinbaile', 'marca|tono', 'panel|revisado', 'calidad|revisado', 'direccion|decido', 'ingenieria|conia', 'conia|web', 'conia|sandow', 'escrito|web', 'vigilancia|web', 'vigilancia|sandow', 'tono|web', 'accesible|sandow', 'identidad|web', 'estilo|web', 'revisado|belladonna', 'idiomas|web', 'accesible|zep-app', 'identidad|bel-club'];
+  var X=['identidad|belladonna', 'identidad|sandow', 'identidad|zephyra', 'identidad|molorramo', 'accesible|zephyra', 'accesible|web', 'd-acc|accesible', 'd-acc|aridela', 'aridela|web', 'ux|sinbaile', 'marca|tono', 'panel|revisado', 'calidad|revisado', 'direccion|decido', 'ingenieria|conia', 'conia|web', 'conia|sandow', 'escrito|web', 'vigilancia|web', 'vigilancia|sandow', 'tono|web', 'accesible|sandow', 'identidad|web', 'estilo|web', 'revisado|belladonna', 'idiomas|web', 'accesible|zep-app', 'identidad|bel-club'];
 
   var wrap=document.getElementById('cb-grafo'); if(!wrap) return;
   var svg=wrap.querySelector(':scope > svg'), panel=document.getElementById('cb-panel');
