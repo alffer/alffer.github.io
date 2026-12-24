@@ -12,6 +12,7 @@ Mapa interactivo, al estilo del grafo de Obsidian, de cómo trabaja Alba: su for
 - **Movimiento**: gira muy despacio solo, se para al tocarlo, fuera de pantalla y con `prefers-reduced-motion` (ahí está quieto del todo).
 - **Accesibilidad**: no hay lista visible. El mapa es un solo punto de tabulador; las flechas lo recorren en el orden del árbol e Intro abre la ficha. Para lectores de pantalla hay una copia del árbol en texto oculta a la vista (`#cb-lista`, `.sr-only`).
 - **Añadir algo**: una fila en `N` con su padre (el árbol lo coloca solo) y, si conecta con otra rama, su par en `X`. Las conexiones cruzadas, pocas: si no, el árbol se vuelve maraña.
+- **Mantenerlo al día**: cada domingo una tarea compara lo nuevo con `N` y propone los puntos que falten, con capturas. No se publica ninguno sin el visto bueno de Alba: la página es pública y solo entran temas claros. Lo que está conectado (conectores) no sale en el mapa.
 
 ## Estética
 
