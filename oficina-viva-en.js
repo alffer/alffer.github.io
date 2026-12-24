@@ -13,7 +13,7 @@
     "Trabajando":"Working","Revisando":"Reviewing","Libre":"Free","Descansando":"Resting","En pausa":"Paused","En el baño":"In the toilet",
     // Panel
     "El equipo trabaja":"The team is working","El equipo descansa":"The team is resting","El equipo espera su turno":"The team is waiting its turn","El equipo descansa: no quedan tareas":"The team is resting: nothing left to do","hoy":"today","el último día":"on the last day",
-    "Hoy no ha llegado el parte de Rober, así que el equipo va por libre.":"Rober’s report hasn’t come in today, so the team is doing its own thing.",
+    "Esperando el parte de Rober…":"Waiting for Rober’s report…","Sin noticias de la oficina":"No news from the office","Sin noticias":"No news","Hasta el próximo parte no se sabe en qué está cada uno. En el mapa van por libre.":"Until the next report, there’s no telling what each of them is on. On the map, they’re doing their own thing.","Ahora nadie tiene un cambio entre manos: toca descansar.":"Nobody has a change on the go right now: time to rest.",
     // Lo que dice cada persona
     "Llevo esta oficina como un reloj. Reparto el trabajo del día y, si algo tiene que decidirlo Alba, se lo dejo apuntado en una lista.":"I run this office like clockwork. I share out the day’s work and, if something is Alba’s call, I leave it on a list for her.",
     "Hago la ronda: miro que las webs estén en pie y que nada se haya roto. Sin novedad en el frente.":"I do the rounds: I check the sites are up and nothing has broken. All quiet on the front.",
