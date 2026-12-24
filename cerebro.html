@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<script src="movimiento.js"></script>
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="placa.css">
 <style>
@@ -138,7 +139,10 @@ main:focus{outline:none}
 .cb-links path.cb-x{stroke-dasharray:1 5;stroke-width:.6}
 .cb-links path.is-on{stroke:#fff;stroke-width:.9;opacity:1}
 .cb-links path.is-dim{opacity:.08}
-.cb-n{cursor:pointer;outline:none;opacity:var(--d,1)}
+/* La profundidad atenúa el punto; el nombre no baja de .74 para que se lea (4,5:1) */
+.cb-n{cursor:pointer;outline:none}
+.cb-n .cb-s,.cb-n .cb-core{opacity:var(--d,1)}
+.cb-n text{opacity:max(var(--d,1),.74)}
 .cb-n .cb-s{fill:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.55))}
 .cb-n .cb-halo{fill:transparent}
 .cb-n .cb-ring{fill:none;stroke:var(--cb-c);stroke-width:.6;opacity:0;stroke-dasharray:2 3;transition:opacity .25s}

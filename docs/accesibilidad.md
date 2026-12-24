@@ -21,6 +21,31 @@ Objetivo: WCAG 2.2 AA en todas las páginas.
 
 - La fecha se renueva en cada revisión sin fallos. Si alguna página no se pudo revisar, no cambia.
 - **Dar el visto bueno:** después de probar la web con teclado y lector de pantalla, en Actions › Accesibilidad › Run workflow, marcando la casilla. Vale un año.
-- Es el nivel («AA») en grande con la letra de los títulos, una línea fina y el texto al lado, sin caja. Las letras grandes son decorativas: el lector de pantalla oye la norma entera en la frase.
+- Es el nivel («AA») en grande con la letra de los títulos, una línea fina y el texto al lado, sin caja. Junto a las letras, la araña de Aridela: una araña cangrejo blanca (*Misumena vatia*). Letras y araña son decorativas: el lector de pantalla oye la norma entera en la frase.
 - Los textos, en español e inglés, están al principio de `placa.js`.
 - Una página nueva enlaza `placa.css` después de `nav.css` y `placa.js` después de `nav.js`.
+
+## Pausar animaciones
+
+El pie lleva «Pausar animaciones» en todas las páginas (`movimiento.js`). La norma pide poder parar lo que se mueve solo más de cinco segundos, y la firma, los dibujos y el grafo lo hacen.
+
+- Al pulsarlo, la página se recarga y se comporta como si el sistema pidiera menos movimiento. Se recuerda en todas las páginas.
+- Por eso toda animación nueva solo tiene que respetar `prefers-reduced-motion`, en CSS o en JS.
+- Si el sistema ya pide menos movimiento, el botón no sale.
+- `movimiento.js` va en el `<head>`, sin `defer`, antes de `nav.css`.
+
+## Prueba a mano (24-dic-2026)
+
+Hecha con un navegador real en las seis páginas, en claro y oscuro.
+
+| Qué | Resultado |
+|---|---|
+| Teclado: orden, foco visible, menús, visor, pestañas, grafo, saltar al contenido | Bien. Corregido: en el móvil, la captura con el foco podía quedar casi fuera de la pantalla |
+| Zoom al 200 % y al 400 % | Bien, sin desplazamiento horizontal |
+| Texto con más espaciado | Corregido: el título de la portada se cortaba en el móvil |
+| Nombres, títulos, regiones, idioma y textos alternativos que recibe un lector de pantalla | Bien, en español e inglés |
+| Contraste medido sobre la imagen real de cada texto | Corregido: 19 nombres del grafo de «Mi cerebro» bajaban de 4,5:1 |
+| Movimiento | Corregido: no se podía parar |
+| Vídeos | Sin sonido, con descripción y botón de pausa |
+
+Falta por probar, porque necesita a una persona: escuchar la web con un lector de pantalla de verdad (NVDA o VoiceOver) y usarla con el dedo en un móvil real.
