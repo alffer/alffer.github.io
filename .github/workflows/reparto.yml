@@ -1,0 +1,74 @@
+name: Reparto de tareas
+
+# Asigna cada tarea de la cola a una persona de la oficina, sin IA y sin gastar cuota de Claude.
+# La misma copia vive en los cinco repos (alffer-and-co, belladonna, sandow, zephyra y alffer.github.io);
+# solo cambia RESPONSABLE. Ver REGLAS.md, sección «Reparto en GitHub».
+on:
+  issues:
+    types: [opened, reopened, labeled, unlabeled]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: reparto
+  cancel-in-progress: false
+
+jobs:
+  repartir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Un cambio de etiqueta del propio reparto no vuelve a lanzarlo.
+    if: github.event_name != 'issues' || !startsWith(github.event.label.name || '', 'persona:')
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          RESPONSABLE: Sergio
+        with:
+          script: |
+            // --- reparto (igual en los cinco repos) ---
+            const EN_COLA = ['nivel-a', 'aprobado'];
+            const POR_DEPTO = {
+              direccion: 'Carmen', producto: 'Carmen', vigilancia: 'Rober', seguridad: 'Marta', accesibilidad: 'Leo',
+              ux: 'Lucía', calidad: 'Pablo', ingenieria: 'Dani', release: 'Sergio', publicacion: 'Sergio',
+              innovacion: 'Inés', marca: 'Vera',
+            };
+            const COLOR = 'c5def5';
+            const nombres = (i) => i.labels.map((l) => (typeof l === 'string' ? l : l.name));
+            function personaPara(etiquetas, responsable) {
+              for (const n of etiquetas) {
+                const m = /^departamento:(.+)$/.exec(n);
+                if (m && POR_DEPTO[m[1]]) return POR_DEPTO[m[1]];
+              }
+              return responsable;
+            }
+            const { owner, repo } = context.repo;
+            const abiertas = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', per_page: 100 });
+            const existentes = new Set((await github.paginate(github.rest.issues.listLabelsForRepo, { owner, repo, per_page: 100 })).map((l) => l.name));
+            let cambios = 0;
+            for (const i of abiertas) {
+              if (i.pull_request) continue;
+              const et = nombres(i);
+              const actuales = et.filter((n) => n.startsWith('persona:'));
+              const enCola = et.some((n) => EN_COLA.includes(n));
+              // Lo que ya está en curso no se toca: la persona que lo lleva sigue con ello.
+              if (et.includes('en-curso')) continue;
+              const quiere = enCola ? 'persona:' + personaPara(et, process.env.RESPONSABLE) : null;
+              for (const n of actuales) if (n !== quiere) {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number: i.number, name: n });
+                cambios++;
+              }
+              if (quiere && !actuales.includes(quiere)) {
+                if (!existentes.has(quiere)) {
+                  await github.rest.issues.createLabel({ owner, repo, name: quiere, color: COLOR, description: 'Tarea asignada por el reparto de Alffer and Co' }).catch(() => {});
+                  existentes.add(quiere);
+                }
+                await github.rest.issues.addLabels({ owner, repo, issue_number: i.number, labels: [quiere] });
+                cambios++;
+              }
+            }
+            core.info(`Reparto: ${cambios} cambios.`);
+            // --- fin del reparto ---
