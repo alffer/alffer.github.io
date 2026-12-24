@@ -18,8 +18,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23171717'/%3E%3Ctext x='32' y='41' font-family='Gloock,Georgia,serif' font-size='30' text-anchor='middle' fill='%23FFFFFF'%3EAF%3C/text%3E%3Cpath d='M12 49H52' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>/* En inglés, la página espera a estar traducida (i18n.js): así no se ve un momento en español */(function(){var q=/[?&]lang=(es|en)\b/.exec(location.search),l=(navigator.languages||[navigator.language||'']).map(function(x){return(/^(es|en)\b/i.exec(x)||[])[1]}).filter(Boolean)[0]||'en',h=document.documentElement;if((q?q[1]:l.toLowerCase())==='en'){h.classList.add('traduciendo');setTimeout(function(){h.classList.remove('traduciendo')},3000)}})();</script>
+<link rel="preload" href="fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fuentes.css">
 <script src="movimiento.js"></script>
 <link rel="stylesheet" href="nav.css">
@@ -31,8 +34,8 @@
   --bg:#FFFFFF; --alt:#F4F3F0; --surface:#F4F3F0; --text:#171717; --text-2:#292929; --muted:#525252; --line:#DCDCDC; --line-strong:#171717; --line-control:#767676;
   --mid:#777777; --on-text:#FFFFFF;
   --block:#171717; --on-block:#FFFFFF; --on-block-muted:#B8B8B8; --block-line:#444444;
-  --font-display:Gloock,Georgia,serif;
-  --font-body:"DM Sans",system-ui,sans-serif;
+  --font-display:Gloock,"Gloock reserva",Georgia,serif;
+  --font-body:"DM Sans","DM Sans reserva",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --r-sm:2px; --r-md:4px;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -93,7 +96,7 @@ main:focus{outline:none}
 .p-num{display:flex;align-items:center;gap:12px;font:500 .78rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .p-num::before{content:"";flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#27D6CC}
 .p-num::after{content:"";flex:1 1 40px;max-width:200px;height:1px;background:var(--line-strong);opacity:.35}
-.hero h1{font:800 clamp(3.6rem,10vw,7.4rem)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.045em;margin:20px 0 20px}
+.hero h1{font:800 clamp(3.6rem,10vw,7.4rem)/.9 "Bricolage Grotesque","Bricolage Grotesque reserva",sans-serif;letter-spacing:-.045em;margin:20px 0 20px}
 .tagline{font:400 clamp(1.4rem,2.5vw,2.1rem)/1.25 var(--font-display);color:var(--text-2);max-width:30ch}
 .ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:clamp(24px,3.5vw,40px);border-top:1px solid var(--line-strong)}
 .ficha div{padding:12px 0;border-bottom:1px solid var(--line)}

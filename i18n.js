@@ -158,4 +158,5 @@
     });
     tb.parentNode.insertBefore(g,tb);
   }
+  document.documentElement.classList.remove('traduciendo');
 })();

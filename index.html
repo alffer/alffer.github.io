@@ -19,8 +19,12 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alba Fernández","jobTitle":"Product Designer","url":"https://alffer.github.io/","email":"mailto:ffernandezalba@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Gijón","addressRegion":"Asturias","addressCountry":"ES"},"worksFor":{"@type":"Organization","name":"Econocom Products & Solutions"},"knowsLanguage":["es","en"],"sameAs":["https://www.linkedin.com/in/albaff/","https://www.behance.net/albaff"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23171717'/%3E%3Ctext x='32' y='41' font-family='Gloock,Georgia,serif' font-size='30' text-anchor='middle' fill='%23FFFFFF'%3EAF%3C/text%3E%3Cpath d='M12 49H52' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}setTimeout(function(){if(!window.__ok)document.documentElement.classList.remove('js');},2500);</script>
-<link rel="preload" href="fuentes/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* En inglés, la página espera a estar traducida (i18n.js): así no se ve un momento en español */(function(){var q=/[?&]lang=(es|en)\b/.exec(location.search),l=(navigator.languages||[navigator.language||'']).map(function(x){return(/^(es|en)\b/i.exec(x)||[])[1]}).filter(Boolean)[0]||'en',h=document.documentElement;if((q?q[1]:l.toLowerCase())==='en'){h.classList.add('traduciendo');setTimeout(function(){h.classList.remove('traduciendo')},3000)}})();</script>
+<link rel="preload" href="fuentes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/ibm-plex-mono-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fuentes.css">
 <script src="movimiento.js"></script>
 <link rel="stylesheet" href="nav.css">
@@ -35,8 +39,8 @@
   --on-text:#FFFFFF;                   /* texto sobre elementos --text (botón primario, chips) */
   --block:#171717; --on-block:#FFFFFF; --on-block-muted:#B8B8B8; --block-line:#444444;
   /* Tipografía */
-  --font-display:Gloock,Georgia,serif;
-  --font-body:"DM Sans",system-ui,sans-serif;
+  --font-display:Gloock,"Gloock reserva",Georgia,serif;
+  --font-body:"DM Sans","DM Sans reserva",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   /* Radios y movimiento */
   --r-sm:2px; --r-md:4px;
@@ -112,7 +116,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .hero-name{font:700 .84rem/1.5 var(--font-mono);letter-spacing:.22em}
 .hero .eyebrow{letter-spacing:.12em}
 .pen{position:relative;width:fit-content;max-width:100%;margin-block:clamp(28px,5svh,72px) auto}
-.hero h1,.luz-t{font:600 clamp(3.4rem,min(12.2vw,21svh),15.5rem)/.95 "Fraunces",Georgia,serif;font-optical-sizing:auto;letter-spacing:-.04em;max-width:7.7em;margin:0;padding-bottom:.12em;overflow-wrap:break-word}
+.hero h1,.luz-t{font:600 clamp(3.4rem,min(12.2vw,21svh),15.5rem)/.95 Fraunces,"Fraunces reserva",Georgia,serif;font-optical-sizing:auto;letter-spacing:-.04em;max-width:7.7em;margin:0;padding-bottom:.12em;overflow-wrap:break-word}
 .hero h1 em,.luz-t em{font-style:normal;color:var(--sangre)}
 .pen-on h1,.pen-on h1 em{color:var(--penumbra)}
 .luz,.luz-t{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
@@ -199,8 +203,8 @@ nav.top .wrap,.hero .wrap{max-width:none}
 
 .collab{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);color:var(--text);border-radius:var(--r-sm);padding:3px 10px;margin-left:2px}
 
-#sandow{--sb:#0B1014;--p-accent:#27D6CC;--p-line:var(--line);--p-display:"Bricolage Grotesque",sans-serif;--p-dw:800}
-#sandow h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.045em}
+#sandow{--sb:#0B1014;--p-accent:#27D6CC;--p-line:var(--line);--p-display:"Bricolage Grotesque","Bricolage Grotesque reserva",sans-serif;--p-dw:800}
+#sandow h3{font-family:"Bricolage Grotesque","Bricolage Grotesque reserva",sans-serif;font-weight:800;letter-spacing:-.045em}
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:clamp(32px,6vw,96px);margin:0 0 clamp(32px,4vw,56px)}
 .story>*{min-width:0}
 .story-main{min-width:0}
@@ -208,9 +212,9 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .story-label{margin-top:clamp(8px,1.5vw,16px)}
 .step{padding:clamp(32px,5vw,56px) 0;position:relative;border-top:1px solid var(--line)}
 .step:first-child{border-top:0}
-#sandow .step .n{display:block;font:800 clamp(4.5rem,11vw,9rem)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--text);margin-bottom:10px}
+#sandow .step .n{display:block;font:800 clamp(4.5rem,11vw,9rem)/.9 "Bricolage Grotesque","Bricolage Grotesque reserva",sans-serif;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--text);margin-bottom:10px}
 .step p{font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.55;max-width:34ch}
-#sandow .step p b{display:block;font:800 clamp(1.7rem,3.4vw,2.7rem)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin-bottom:12px;color:var(--text)}
+#sandow .step p b{display:block;font:800 clamp(1.7rem,3.4vw,2.7rem)/1.05 "Bricolage Grotesque","Bricolage Grotesque reserva",sans-serif;letter-spacing:-.03em;margin-bottom:12px;color:var(--text)}
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 2px 12px;margin-top:10px}
 .shots figure{flex:0 0 200px;scroll-snap-align:start}
 .shots .hint{flex:0 0 auto;align-self:center;font:400 .72rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl}
@@ -667,7 +671,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
     <div class="c-stage">
 
   <!-- BELLADONNA -->
-  <article class="project c-slide is-on" id="belladonna" role="tabpanel" aria-labelledby="ct-belladonna">
+  <div class="project c-slide is-on" id="belladonna" role="tabpanel" aria-labelledby="ct-belladonna">
     <div class="wrap">
       <div class="proj-row">
         <div>
@@ -691,10 +695,10 @@ nav.top .wrap,.hero .wrap{max-width:none}
         </div>
       </div>
     </div>
-  </article>
+  </div>
 
   <!-- SANDOW -->
-  <article class="project c-slide" id="sandow" role="tabpanel" aria-labelledby="ct-sandow">
+  <div class="project c-slide" id="sandow" role="tabpanel" aria-labelledby="ct-sandow">
     <div class="wrap">
       <div class="proj-row">
         <div>
@@ -719,10 +723,10 @@ nav.top .wrap,.hero .wrap{max-width:none}
       </div>
       <p class="note">Capturas con datos ficticios.</p>
     </div>
-  </article>
+  </div>
 
   <!-- ZEPHYRA -->
-  <article class="project c-slide" id="zephyra" role="tabpanel" aria-labelledby="ct-zephyra">
+  <div class="project c-slide" id="zephyra" role="tabpanel" aria-labelledby="ct-zephyra">
     <div class="wrap">
       <div class="proj-row">
         <div>
@@ -746,10 +750,10 @@ nav.top .wrap,.hero .wrap{max-width:none}
       </div>
       <p class="note">Capturas con datos ficticios.</p>
     </div>
-  </article>
+  </div>
 
   <!-- MOLORRAMO -->
-  <article class="project c-slide" id="molorramo" role="tabpanel" aria-labelledby="ct-molorramo">
+  <div class="project c-slide" id="molorramo" role="tabpanel" aria-labelledby="ct-molorramo">
     <div class="wrap">
       <div class="proj-row">
         <div>
@@ -805,10 +809,10 @@ nav.top .wrap,.hero .wrap{max-width:none}
         </div>
       </div>
     </div>
-  </article>
+  </div>
 
   <!-- LA OFICINA -->
-  <article class="project c-slide" id="oficina" role="tabpanel" aria-labelledby="ct-oficina">
+  <div class="project c-slide" id="oficina" role="tabpanel" aria-labelledby="ct-oficina">
     <div class="wrap">
       <div class="proj-row">
         <div>
@@ -833,7 +837,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
         </figure>
       </div>
     </div>
-  </article>
+  </div>
 
     </div>
   </div>
