@@ -6,4 +6,5 @@
 - Tareas programadas:
   - Semanal, domingos 20:59 (España): actualizar los gráficos de la oficina.
   - Mensual, día 2: revisión de accesibilidad (GitHub Actions).
+  - Semanal, domingos 21:38 (Madrid): repasar lo nuevo de la semana y proponer puntos para «Mi cerebro» (ver [cerebro.md](cerebro.md)).
   - Mensual, día 1 a las 11:23 (Madrid): añadir el mes nuevo a Sandow, Belladonna y Zephyra.
