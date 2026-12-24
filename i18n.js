@@ -6,6 +6,8 @@
   var C={
     text:{
       "Saltar al contenido":"Skip to content",
+      "Alba Fernández, inicio":"Alba Fernández, home",
+      "Alba Fernández, volver arriba":"Alba Fernández, back to top",
       "Inicio":"Home",
       "Menú":"Menu",
       "Proyectos":"Projects",
@@ -40,7 +42,6 @@
     },
     attr:{
       "aria-label|Principal":"Main",
-      "aria-label|Alba Fernández, inicio":"Alba Fernández, home",
       "aria-label|Cambiar a modo oscuro":"Switch to dark mode",
       "aria-label|Captura anterior":"Previous screenshot",
       "aria-label|Captura siguiente":"Next screenshot",

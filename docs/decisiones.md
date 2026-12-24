@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 24-dic | En «Así se ve» se atenúa solo la captura, no su pie; y la firma toma su nombre accesible de lo que se ve («Creative AF.») | Los pies bajaban a un contraste de 2,6 (mínimo 4,5) y la etiqueta de la firma no incluía su texto visible. Lo encontró el escáner de accesibilidad | #142 |
 | 24-dic | El hero vuelve a la mariposa blanca del prototipo; fuera la polilla | Alba: la polilla resultaba «muy creepy» y le gustaba más la mariposa inicial | #141 |
 | 23-dic | La polilla del hero no lleva calavera: el tórax es solo pelo, con collar claro | Alba no la quiere | #140 |
 | 22-dic | En móvil y tableta, la barra pasa a una fila con botón «Menú» y panel a pantalla completa | Alba: el menú ocupaba mucho (tres filas) | #139 |

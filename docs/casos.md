@@ -11,7 +11,7 @@ Las tres páginas siguen el mismo orden de secciones:
 
 Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las secciones § 3 y § 5 van con fondo alterno (`.sec.alt`).
 
-- § 2 «Así se ve»: una sola tira `.galeria.tira` con móvil y ordenador juntos, altura fija (`--h`), avance automático con pausa si no caben.
+- § 2 «Así se ve»: una sola tira `.galeria.tira` con móvil y ordenador juntos, altura fija (`--h`), avance automático con pausa si no caben. Las que no están en el centro se atenúan solo en la captura, nunca en el pie, para que su texto mantenga el contraste.
 - Ficha «Herramientas» con las IA usadas (ver [ia.md](ia.md)).
 - «¿Hablamos?» al final, a todo el ancho.
 
