@@ -96,11 +96,10 @@
       k.ang=m; k.x=Math.cos(m)*r; k.y=Math.sin(m)*r; k.z=(k.lv%2?1:-1)*k.lv*26+Math.sin(m*3+i)*k.lv*22;
       reparte(k,a+w*.06,a+w*.94); a+=w;});
   })(root,-Math.PI/2-Math.PI*.98,-Math.PI/2+Math.PI*.98);
-  // ---------- Telaraña ----------
-  // Cada punto queda sobre un radio que sale de Alba, en el anillo de su nivel. Entre radios se tienden hilos
-  // en anillos que ceden un poco hacia dentro, como en una red de araña. La red forma un cuenco suave (z) para
-  // que al girarla se vea el volumen.
-  var WEB=RAD[RAD.length-1]+80, CUENCO=120;
+  // ---------- Constelación ----------
+  // Cada punto queda en el anillo de su nivel, en el ángulo de su rama, como estrellas unidas por líneas finísimas.
+  // El conjunto forma un cuenco suave (z) para que al girarlo se vea el volumen. Detrás, un cielo de estrellas tenues.
+  var WEB=RAD[RAD.length-1]+50, CUENCO=60;
   function zc(r){return Math.pow(r/WEB,2)*CUENCO;}
   // Separar puntos del mismo anillo que queden demasiado juntos (solo en ángulo, para no salirse del radio)
   for(var it=0;it<120;it++){
@@ -109,22 +108,18 @@
       if(Math.abs(da)<md){var f=(md-Math.abs(da))*.25*(da<0?-1:1); p.ang-=f; q.ang+=f;}});});
   }
   nodes.forEach(function(n){ if(n===root) return; var r=RAD[n.lv]; n.x=Math.cos(n.ang)*r; n.y=Math.sin(n.ang)*r; n.z=zc(r); });
-  // Radios: uno por punto y, donde quede un hueco grande, radios extra para cerrar la red
+  // Ángulos de los puntos: sirven para centrar el conjunto por su borde exterior
   var radios=nodes.filter(function(n){return n!==root;}).map(function(n){return n.ang;});
-  radios.sort(function(a,b){return a-b;});
-  var todos=[]; radios.forEach(function(a,i){var b=i<radios.length-1?radios[i+1]:radios[0]+Math.PI*2; todos.push(a);
-    var gap=b-a, n=Math.floor(gap/.26); for(var j=1;j<=n;j++) todos.push(a+gap*j/(n+1));});
-  radios=todos.filter(function(a,i){return i===0||a-todos[i-1]>.035;});
-  // Anillos: los de cada nivel (donde se apoyan los puntos) y otros finos entre medias
-  var anillos=[]; for(var rr=58;rr<=WEB;rr+=34) anillos.push({r:rr,nivel:false});
-  RAD.slice(1).forEach(function(r){anillos.push({r:r,nivel:true});});
   var R=0; nodes.forEach(function(n){R=Math.max(R,Math.hypot(n.x,n.y,n.z)+n.r);}); R=Math.max(R,WEB);
 
   // ---------- Dibujo ----------
   function el(t,a,p){var e=document.createElementNS(NS,t);for(var x in a)e.setAttribute(x,a[x]);if(p)p.appendChild(e);return e;}
-  var gW=el('g',{class:'cb-web','aria-hidden':'true'},svg), wRad=el('path',{class:'cb-w-rad'},gW), wHilo=el('path',{class:'cb-w-hilo'},gW), wNivel=el('path',{class:'cb-w-nivel'},gW);
+  // Cielo: estrellas tenues de fondo, siempre en el mismo sitio (semilla fija), ocultas a lectores de pantalla
+  var gS=el('g',{class:'cb-cielo','aria-hidden':'true'},svg), semilla=7;
+  function azar(){semilla=(semilla*9301+49297)%233280; return semilla/233280;}
+  for(var si=0;si<260;si++) el('circle',{cx:((azar()-.5)*2600).toFixed(0),cy:((azar()-.5)*1700).toFixed(0),r:(azar()*.9+.2).toFixed(2),opacity:(azar()*.5+.1).toFixed(2)},gS);
   var gL=el('g',{class:'cb-links'},svg), gN=el('g',{class:'cb-nodes'},svg);
-  links.forEach(function(l){l.el=el('line',{class:l.tree?'cb-t':'cb-x'},gL);});
+  links.forEach(function(l){l.el=el('path',{class:l.tree?'cb-t':'cb-x'},gL);});
   function ruta(n){var r=[],a=n.p; while(a){r.unshift(a.name); a=a.p;} return r;}
   nodes.forEach(function(n){
     var g=el('g',{class:'cb-n cb-'+n.g+' cb-t-'+n.t+' cb-lv'+n.lv,role:'button','aria-pressed':'false','aria-label':n.name+'. '+(n.p?L('Dentro de ','Inside ')+ruta(n).join(' › ')+'. ':'')+(n.kids.length?n.kids.length+L(' elementos dentro',' items inside')+'. ':'')+n.nb.length+L(' conexiones',' connections')});
@@ -175,17 +170,11 @@
     var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; radios.forEach(function(a){var q=pr(Math.cos(a)*WEB,Math.sin(a)*WEB,zc(WEB)); x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);});
     var tx=-(x0+x1)/2, ty=-(y0+y1)/2+6; if(ox===null||arr===false&&tyaw===null&&red.matches){ox=tx;oy=ty;} else {ox+=(tx-ox)*.08; oy+=(ty-oy)*.08;}
     nodes.forEach(function(n){n.px+=ox; n.py+=oy;});
-    // Hilos de la red
-    function P(a,r,k){var q=pr(Math.cos(a)*r*k,Math.sin(a)*r*k,zc(r*k)); return (q[0]+ox).toFixed(1)+' '+(q[1]+oy).toFixed(1);}
-    var dR='', dH='', dN='';
-    radios.forEach(function(a){dR+='M'+P(a,18,1)+'L'+P(a,WEB,1);});
-    anillos.forEach(function(an){var d='M'+P(radios[0],an.r,1);
-      for(var i=0;i<radios.length;i++){var a=radios[i], b=i<radios.length-1?radios[i+1]:radios[0]+Math.PI*2;
-        d+='Q'+P((a+b)/2,an.r,.9+.08*Math.min(1,(b-a)/.3))+' '+P(b,an.r,1);}
-      if(an.nivel) dN+=d; else dH+=d;});
-    wRad.setAttribute('d',dR); wHilo.setAttribute('d',dH); wNivel.setAttribute('d',dN);
     links.forEach(function(l){var h=oculto(l.a)||oculto(l.b); l.el.style.display=h?'none':'';
-      l.el.setAttribute('x1',l.a.px.toFixed(1));l.el.setAttribute('y1',l.a.py.toFixed(1));l.el.setAttribute('x2',l.b.px.toFixed(1));l.el.setAttribute('y2',l.b.py.toFixed(1));
+      // Las del árbol, rectas; las cruzadas se curvan un poco hacia el centro
+      var A=l.a.px.toFixed(1)+' '+l.a.py.toFixed(1), B=l.b.px.toFixed(1)+' '+l.b.py.toFixed(1), d='M'+A+'L'+B;
+      if(!l.tree){var mx=(l.a.px+l.b.px)/2-ox, my=(l.a.py+l.b.py)/2-oy; d='M'+A+'Q'+(mx*.55+ox).toFixed(1)+' '+(my*.55+oy).toFixed(1)+' '+B;}
+      l.el.setAttribute('d',d);
       var z=(l.a.pz+l.b.pz)/2; l.el.style.setProperty('--d',Math.max(.25,Math.min(1,.62-z/(R*1.6))).toFixed(2));});
     var k=Math.max(1,Math.min(1.8,S*1.6))*(small?.8:1);
     nodes.slice().sort(function(a,b){return b.pz-a.pz;}).forEach(function(n){
