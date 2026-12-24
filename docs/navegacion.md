@@ -6,3 +6,9 @@
 - **Añadir un caso**: su `<li>` en el desplegable «Proyectos» de TODAS las páginas, con `aria-current="page"` en la suya, y la traducción de su subtítulo en `i18n.js`.
 - Molorramo enlaza a `index.html#molorramo`.
 - El nombre accesible de la firma sale de su propio texto oculto («Creative AF. Alba Fernández, inicio»), sin `aria-label`: así incluye lo que se ve. El adjetivo que rota es solo visual.
+
+## Pie
+
+- Es un solo bloque con «¿Hablamos?», sin raya que los separe. A la izquierda, el título y la placa de accesibilidad; a la derecha, el contacto, «Gijón (Asturias) · Remoto 100%», el © y «Pausar animaciones».
+- No repite enlaces: Email, LinkedIn, CV y «Volver al portfolio» están en «¿Hablamos?», y el idioma y el inicio, en la barra. Tampoco lleva «AF», para no competir con «AA».
+- Estilos en `pie.css`, el último del `<head>` (después de `grande.css`). También reparte «¿Hablamos?» en dos columnas: desde 1100 px, y en los casos desde 1600 px, porque antes sus dibujos quedarían detrás del texto. En el móvil va todo en una columna.

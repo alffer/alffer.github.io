@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 24-dic | El pie forma un solo bloque con «¿Hablamos?», en dos columnas y sin raya: la placa a la izquierda y la firma con «Pausar animaciones» a la derecha. Fuera «AF» y los enlaces a Email, LinkedIn, Portfolio, CV e idioma | Alba lo veía redundante y desbalanceado: repetía lo que está justo encima, y «AF» competía con «AA». Eligió esta entre tres propuestas | #159 |
 | 24-dic | La revisión de accesibilidad de un PR no manda correos: el fallo se ve en rojo en el PR. En la web publicada sí avisa | A Alba le llegó un correo de una prueba hecha a propósito | #157 |
 | 24-dic | En «Mi cerebro», Vigilancia conecta también con Belladonna y Zephyra | Solo salía unida a Sandow y a esta web, y la oficina vigila los cuatro | — |
 | 24-dic | La oficina en vivo vive en la web (`oficina-viva.html`), en versión recortada: mapa, equipo, quién trabaja y fusiones | Alba quería verla en su web y no en un artefacto; eligió no enseñar cuota, decisiones, propuestas, fallos abiertos, tareas ni diario | #156 |
