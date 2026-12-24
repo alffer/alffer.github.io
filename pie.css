@@ -12,11 +12,15 @@
 .foot-small,.foot-notas{text-wrap:balance}
 /* En el móvil deja sitio al botón de volver arriba */
 @media (max-width:600px){.foot-notas{max-width:calc(100% - 72px)}}
+/* Cada nota va entera; separadas por un punto y, en el móvil, una por línea */
+.nota{white-space:nowrap}
+.nota+.nota::before{content:"· "}
+@media (max-width:600px){.nota{display:block}.nota+.nota::before{content:none}}
 @media (max-width:900px){
   .foot-mov{display:block;margin-left:0;min-height:44px}
 }
 @media (min-width:901px){
-  .foot-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 32px;align-items:end}
+  .foot-inner{display:grid;grid-template-columns:auto minmax(0,max-content);justify-content:space-between;gap:22px 32px;align-items:end}
   .foot-inner>.placa{grid-column:1;grid-row:1}
   .foot-legal:not(:only-child){grid-column:2;grid-row:1}
 }
