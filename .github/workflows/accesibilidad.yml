@@ -1,0 +1,86 @@
+name: Accesibilidad
+
+# Revisa la web en cada cambio y una vez al mes, y mantiene al día la placa del pie.
+# El motor vive en un repo privado: hace falta el secreto MOTOR_TOKEN (solo lectura de ese repo).
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**.md', 'accesibilidad.json']
+  pull_request:
+    paths-ignore: ['docs/**', '**.md', 'accesibilidad.json']
+  schedule:
+    - cron: '17 7 2 * *'
+  workflow_dispatch:
+    inputs:
+      visto_bueno:
+        description: He probado la web con teclado y lector de pantalla, y cumple
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: accesibilidad-${{ github.ref }}
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HAY_LLAVE: ${{ secrets.MOTOR_TOKEN != '' }}
+    steps:
+      - if: env.HAY_LLAVE != 'true'
+        run: echo "::warning::Falta el secreto MOTOR_TOKEN. La web no se ha revisado."
+
+      - if: env.HAY_LLAVE == 'true'
+        uses: actions/checkout@v4
+        with:
+          path: web
+      - if: env.HAY_LLAVE == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: alffer/alffer-and-co
+          token: ${{ secrets.MOTOR_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: accesibilidad
+          path: motor
+      - if: env.HAY_LLAVE == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: env.HAY_LLAVE == 'true'
+        working-directory: motor/accesibilidad
+        run: npm ci && npx playwright install --with-deps chromium
+
+      - name: Revisar el cambio propuesto
+        if: env.HAY_LLAVE == 'true' && github.event_name == 'pull_request'
+        working-directory: motor/accesibilidad
+        run: node revisar.js --carpeta ../../web --clave portfolio --nombre "Web del CV" --estricto
+
+      - name: Revisar la web publicada y actualizar la issue
+        if: env.HAY_LLAVE == 'true' && github.event_name != 'pull_request'
+        working-directory: motor/accesibilidad
+        run: node revisar.js --carpeta ../../web --clave portfolio --nombre "Web del CV" --issue "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Renovar o retirar la placa
+        if: env.HAY_LLAVE == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VISTO_BUENO: ${{ inputs.visto_bueno && '--visto-bueno' || '' }}
+        run: |
+          (cd motor/accesibilidad && node placa.js --archivo ../../web/accesibilidad.json $VISTO_BUENO)
+          cd web
+          git add accesibilidad.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Placa de accesibilidad al día"
+          # Si entre tanto ha entrado otro cambio, su propia revisión pondrá la placa al día.
+          git push || { echo "::notice::Hay un cambio más nuevo: lo revisa su ejecución."; exit 0; }
+          # Un commit hecho desde Actions no publica la web por sí solo.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::La placa saldrá en la próxima publicación."

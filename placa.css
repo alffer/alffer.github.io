@@ -1,0 +1,9 @@
+/* Placa de accesibilidad del pie. El texto y los datos los pone placa.js */
+.placa{justify-self:start;align-self:flex-start;display:inline-flex;align-items:center;gap:14px;margin:0;padding:10px 18px 10px 14px;border:1px solid var(--on-block-muted);color:var(--on-block)}
+.placa svg{flex:0 0 auto;width:22px;height:22px}
+.placa span{display:block;line-height:1.4}
+.placa .placa-t{font-size:.92rem;font-weight:500}
+.placa .placa-f{font-size:.84rem;color:var(--on-block-muted)}
+@media (min-width:901px){.foot-inner>.placa{grid-column:1/-1}}
+/* En el móvil deja sitio al botón de volver arriba */
+@media (max-width:600px){.placa{max-width:calc(100% - 72px)}}
