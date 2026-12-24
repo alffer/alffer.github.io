@@ -125,6 +125,43 @@
     { on: "#fff6d6", off: "#8c96a6", glow: "rgba(255,246,214,0.20)" }
   ];
 
+  // Gorro (16x8): las dos últimas filas caen sobre el pelo; la punta y el pompón, hacia un lado.
+  const GORRO_ALTO = 4; // píxeles que sobresale por encima de la cabeza
+  const GORRO_FRENTE = [
+    "......oooo......",
+    "....ooRRrroo....",
+    "...oRRrrrrrroo..",
+    "...oRrrrrrrdoWo.",
+    "..oRrrrrrrrdWWWo",
+    "..orrrrrrrrdoWo.",
+    ".oWWWWWWWWWWWWo.",
+    ".owwwwwwwwwwwwo."
+  ];
+  const GORRO_LADO = [
+    "......ooooo.....",
+    ".....oRRrrroo...",
+    "....oRrrrrrrroo.",
+    "...oRrrrrrrddoWo",
+    "...oRrrrrrrrdWWW",
+    "...orrrrrrrrdoWo",
+    "..oWWWWWWWWWWWo.",
+    "..owwwwwwwwwwwo."
+  ];
+  const GORRO_PAL = { o: "#2a1f24", R: "#ee5561", r: "#cf2f40", d: "#9c2030", W: "#ffffff", w: "#d8dfe8" };
+
+  // Árbol grande de recepción (44x62), con la base en dos casillas
+  const ARBOL_W = 44;
+  const ARBOL_H = 62;
+  // Pisos: fila de inicio, fila de fin, medio ancho arriba y abajo
+  const ARBOL_PISOS = [[7, 19, 1, 9], [15, 30, 4, 13], [25, 42, 6, 17], [36, 53, 9, 20]];
+  const ARBOL_LUCES = [
+    [21, 12], [18, 17], [25, 18], [16, 24], [22, 22], [28, 25], [12, 31], [19, 30], [26, 32], [32, 34],
+    [9, 41], [16, 38], [23, 40], [30, 42], [35, 46], [6, 50], [13, 47], [20, 49], [27, 50], [33, 52]
+  ];
+  const ARBOL_BOLAS = [[22, 15, 0], [14, 27, 1], [26, 28, 2], [21, 35, 0], [30, 38, 1], [11, 37, 2], [18, 44, 1], [27, 46, 0], [9, 46, 0], [35, 50, 2], [15, 51, 2]];
+
+  let sprGorros = null;
+  let sprArbol = null;
   let sprAbetos = null;
   let sprCorona = null;
 
@@ -215,6 +252,124 @@
     // Máximo 1,5 cambios por segundo (<= 2/s)
     const fase = Math.floor(t * 1.5 + (m.x + m.y) * 0.5) & 1;
     return fase === 0 ? sprs.a : sprs.b;
+  }
+
+  function pintarFilas(g, filas, pal, espejo) {
+    for (let y = 0; y < filas.length; y++) {
+      for (let x = 0; x < 16; x++) {
+        const c = pal[filas[y][espejo ? 15 - x : x]];
+        if (c) px(g, c, x, y);
+      }
+    }
+  }
+
+  function dibujarGorroNavidad(g, x, y, dir) {
+    if (!sprGorros) {
+      const hacer = (filas, espejo) => lienzo(16, 8, (c) => pintarFilas(c, filas, GORRO_PAL, espejo));
+      sprGorros = {
+        down: hacer(GORRO_FRENTE, false),
+        up: hacer(GORRO_FRENTE, true),
+        left: hacer(GORRO_LADO, false),
+        right: hacer(GORRO_LADO, true)
+      };
+    }
+    g.drawImage(sprGorros[dir] || sprGorros.down, x, y - GORRO_ALTO);
+  }
+
+  function hacerSpriteArbol(modo) {
+    // modo: "quieto" (todas encendidas para reduce), "a" o "b"
+    return lienzo(ARBOL_W, ARBOL_H, (g) => {
+      const cx = ARBOL_W / 2;
+      // Tronco y base
+      px(g, "#3d2616", cx - 3, 52, 6, 8);
+      px(g, "#6b4527", cx - 2, 52, 2, 7);
+      px(g, "#2a1f24", cx - 8, 56, 16, 6);
+      px(g, "#a32638", cx - 7, 57, 14, 4);
+      px(g, "#cf3b4c", cx - 7, 57, 14, 1);
+      px(g, "#f2c230", cx - 1, 57, 2, 4);
+      // Ramas, de abajo arriba para que cada piso tape al siguiente
+      for (let i = ARBOL_PISOS.length - 1; i >= 0; i--) {
+        const [y0, y1, a0, a1] = ARBOL_PISOS[i];
+        for (let y = y0; y <= y1; y++) {
+          const m = Math.round(a0 + (a1 - a0) * (y - y0) / (y1 - y0));
+          px(g, "#14331d", cx - m - 1, y, m * 2 + 2, 1);
+          px(g, "#215930", cx - m, y, m * 2, 1);
+          px(g, "#2f7440", cx - m, y, Math.max(1, m - 1), 1);
+          if ((y - y0) % 4 === 1 && m > 3) px(g, "#46995a", cx - m + 1, y, Math.max(1, m >> 1), 1);
+        }
+        // Borde inferior en picos
+        for (let x = -a1; x < a1; x++) {
+          const pico = Math.abs(x) % 5;
+          if (pico < 3) px(g, "#1a4526", cx + x, y1 + 1, 1, 1);
+          if (pico === 1) px(g, "#14331d", cx + x, y1 + 2, 1, 1);
+        }
+      }
+      // Espumillón: una curva dorada por piso
+      const curvas = [[17, 7], [28, 11], [40, 15], [51, 18]];
+      for (const [cy, m] of curvas) {
+        for (let x = -m; x <= m; x++) {
+          const cae = Math.round(3 * (1 - (x * x) / (m * m)));
+          px(g, (x & 1) ? "#f2c230" : "#ffe88a", cx + x, cy - 3 + cae, 1, 1);
+        }
+      }
+      const bolas = [["#d93b4c", "#ff9aa3"], ["#4f8fdc", "#b9dcff"], ["#e9e4f5", "#ffffff"]];
+      for (const [x, y, c] of ARBOL_BOLAS) {
+        px(g, bolas[c][0], x, y, 3, 3);
+        px(g, bolas[c][1], x, y, 1, 1);
+      }
+      const luces = [["#ffe46b", "#a88428"], ["#ff7580", "#942934"], ["#ffffff", "#8b9ea3"]];
+      ARBOL_LUCES.forEach(([x, y], i) => {
+        const on = modo === "quieto" || (i & 1) === (modo === "a" ? 0 : 1);
+        px(g, luces[i % 3][on ? 0 : 1], x, y, 2, 2);
+        if (on) px(g, "#ffffff", x, y, 1, 1);
+      });
+      // Estrella
+      px(g, "#b8860f", cx - 1, 0, 2, 9);
+      px(g, "#b8860f", cx - 5, 3, 10, 2);
+      px(g, "#ffd84a", cx - 4, 3, 8, 2);
+      px(g, "#ffd84a", cx - 1, 1, 2, 7);
+      px(g, "#ffd84a", cx - 3, 5, 6, 2);
+      px(g, "#fff8dc", cx - 1, 3, 2, 2);
+    });
+  }
+
+  function dibujarRegalo(g, x, y, w, h, papel, luz, lazo) {
+    px(g, "#2a1f24", x, y, w, h);
+    px(g, papel, x + 1, y + 1, w - 2, h - 2);
+    px(g, luz, x + 1, y + 1, w - 2, 1);
+    const c = x + (w >> 1) - 1;
+    px(g, lazo, c, y + 1, 2, h - 2);
+    px(g, lazo, c - 2, y - 2, 2, 2);
+    px(g, lazo, c + 2, y - 2, 2, 2);
+    px(g, lazo, c, y - 1, 2, 1);
+  }
+
+  // Casillas que ocupa el árbol: rincón libre de recepción, a la izquierda de la alfombra
+  function casillasArbolNavidad(mapa) {
+    const r = mapa && mapa.SALA_RECEPCION;
+    if (!r) return [];
+    return [{ x: r.x0 + 2, y: r.y1 }, { x: r.x0 + 3, y: r.y1 }];
+  }
+
+  function objetosNavidad(mapa) {
+    const cas = casillasArbolNavidad(mapa);
+    if (!cas.length) return [];
+    const TS = mapa.TS;
+    const cx = cas[1].x * TS;
+    const base = (cas[0].y + 1) * TS;
+    return [{
+      base,
+      dibujar(g, noche, t, reduce) {
+        if (!sprArbol) sprArbol = { quieto: hacerSpriteArbol("quieto"), a: hacerSpriteArbol("a"), b: hacerSpriteArbol("b") };
+        const spr = reduce ? sprArbol.quieto : ((Math.floor(t * 1.5) & 1) ? sprArbol.b : sprArbol.a);
+        g.fillStyle = "rgba(0,0,0,0.20)";
+        g.fillRect(cx - 18, base - 2, 36, 2);
+        g.drawImage(spr, cx - ARBOL_W / 2, base - ARBOL_H - 1);
+        dibujarRegalo(g, cx - 19, base - 9, 10, 8, "#3f77c2", "#79aeea", "#ffffff");
+        dibujarRegalo(g, cx + 8, base - 11, 9, 10, "#5e3f9e", "#9474d4", "#f2c230");
+        dibujarRegalo(g, cx - 8, base - 7, 8, 6, "#e9e4d8", "#ffffff", "#cf2f40");
+      }
+    }];
   }
 
   function dibujarFondoNavidad(g, mapa) {
@@ -322,6 +477,13 @@
     const abetos = [];
     if (r) abetos.push([r.x - 1, r.y], [r.x + r.w, r.y]);
     if (d) abetos.push([d.x0, d.y0], [d.x1, d.y0]);
+    const arbol = casillasArbolNavidad(mapa);
+    if (arbol.length) {
+      const ax = arbol[1].x * TS, ay = (arbol[0].y + 1) * TS;
+      g.fillStyle = "rgba(255,224,128,0.07)";
+      g.fillRect(ax - 24, ay - 34, 48, 36);
+      g.fillRect(ax - 16, ay - 60, 32, 60);
+    }
     g.fillStyle = "rgba(255,224,128,0.16)";
     for (let i = 0; i < abetos.length; i++) {
       const ax = abetos[i][0] * TS;
@@ -527,7 +689,10 @@
       cristal: dibujarCristalNavidad,
       puerta: dibujarPuertaNavidad,
       plantaAlta: spritePlantaNavidad,
-      luzNoche: dibujarLuzNocheNavidad
+      luzNoche: dibujarLuzNocheNavidad,
+      gorro: dibujarGorroNavidad,
+      objetos: objetosNavidad,
+      casillas: casillasArbolNavidad
     }
   };
 
@@ -626,6 +791,25 @@
     }
   }
 
+  function llevaGorro(epoca) {
+    return capasDe(epoca).some((c) => c.gorro);
+  }
+
+  // Gorro sobre la cabeza de cada persona, si la época lo lleva
+  function dibujarGorro(g, epoca, x, y, dir) {
+    for (const c of capasDe(epoca)) if (c.gorro) c.gorro(g, x, y, dir);
+  }
+
+  // Objetos con volumen: { base, dibujar }. La base ordena quién queda delante.
+  function objetos(epoca, mapa) {
+    return capasDe(epoca).flatMap((c) => (c.objetos ? c.objetos(mapa) : []));
+  }
+
+  // Casillas que esos objetos ocupan, para que nadie las pise
+  function casillas(epoca, mapa) {
+    return capasDe(epoca).flatMap((c) => (c.casillas ? c.casillas(mapa) : []));
+  }
+
   return {
     EPOCAS,
     parsearFecha,
@@ -640,6 +824,10 @@
     dibujarPuerta,
     dibujarSofaFondo,
     plantaAltaSprite,
-    dibujarLuzNoche
+    dibujarLuzNoche,
+    llevaGorro,
+    dibujarGorro,
+    objetos,
+    casillas
   };
 });

@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { EPOCAS, epocaDe, enRango, parsearFecha, fechaDeUrl, cielo } = require("../oficina-viva-epocas.js");
+const { EPOCAS, epocaDe, enRango, parsearFecha, fechaDeUrl, cielo, casillas, objetos, llevaGorro } = require("../oficina-viva-epocas.js");
 
 test("epocaDe: primer y último día de Navidad", () => {
   assert.deepEqual(epocaDe("2026-12-01"), { estacion: null, fiesta: "navidad" });
@@ -96,4 +96,18 @@ test("enRango y tabla EPOCAS: admite rangos dentro del año y que cruzan el año
   assert.equal(parsearFecha("2028-02-29") instanceof Date, true);
   assert.ok(EPOCAS.some((e) => e.id === "navidad" && e.capa === "fiesta" && e.inicio === "12-01" && e.fin === "01-06"));
   assert.ok(EPOCAS.some((e) => e.id === "invierno" && e.capa === "estacion" && e.inicio === "12-21" && e.fin === "03-19"));
+});
+
+test("Navidad: árbol y gorros solo del 1 de diciembre al 6 de enero", () => {
+  const mapa = { TS: 16, SALA_RECEPCION: { x0: 2, y1: 27 } };
+  for (const f of ["2026-12-01", "2026-12-25", "2027-01-06", "2027-12-24"]) {
+    assert.deepEqual(casillas(epocaDe(f), mapa), [{ x: 4, y: 27 }, { x: 5, y: 27 }]);
+    assert.equal(objetos(epocaDe(f), mapa).length, 1);
+    assert.equal(llevaGorro(epocaDe(f)), true);
+  }
+  for (const f of ["2026-11-30", "2027-01-07"]) {
+    assert.deepEqual(casillas(epocaDe(f), mapa), []);
+    assert.deepEqual(objetos(epocaDe(f), mapa), []);
+    assert.equal(llevaGorro(epocaDe(f)), false);
+  }
 });
