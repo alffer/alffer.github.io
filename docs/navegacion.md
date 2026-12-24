@@ -5,3 +5,4 @@
 - El HTML de la barra está copiado igual en cada página, no se genera por JS.
 - **Añadir un caso**: su `<li>` en el desplegable «Proyectos» de TODAS las páginas, con `aria-current="page"` en la suya, y la traducción de su subtítulo en `i18n.js`.
 - Molorramo enlaza a `index.html#molorramo`.
+- El nombre accesible de la firma sale de su propio texto oculto («Creative AF. Alba Fernández, inicio»), sin `aria-label`: así incluye lo que se ve. El adjetivo que rota es solo visual.
