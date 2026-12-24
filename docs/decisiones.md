@@ -5,6 +5,7 @@ Lo más nuevo arriba. Fechas de 2026.
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
 | 24-dic | La accesibilidad se revisa sola en cada cambio, y el pie lleva una placa con la fecha que se renueva sola. Dice «Cumple» solo con el visto bueno de Alba; hasta entonces, «Revisada». Con fallos, se retira | Alba quiere que la web muestre que cumple. La herramienta sola no lo puede asegurar | #144 |
+| 24-dic | «Mi cerebro» suma dos puntos: «Estilo propio» (en Diseño) y «Radar de mercado» (en Innovación) | Eran lo nuevo que faltaba desde el 17-dic | — |
 | 24-dic | «Mi cerebro» se revisa cada domingo con una tarea que propone los puntos nuevos; se publican solo con el visto bueno de Alba | El mapa se editaba a mano y llevaba una semana sin lo nuevo | — |
 | 24-dic | En «Así se ve» se atenúa solo la captura, no su pie; y la firma toma su nombre accesible de lo que se ve («Creative AF.») | Los pies bajaban a un contraste de 2,6 (mínimo 4,5) y la etiqueta de la firma no incluía su texto visible. Lo encontró el escáner de accesibilidad | #142 |
 | 24-dic | El hero vuelve a la mariposa blanca del prototipo; fuera la polilla | Alba: la polilla resultaba «muy creepy» y le gustaba más la mariposa inicial | #141 |
