@@ -24,6 +24,7 @@
     ['sinbaile','nota','disenyo','Maquetación','Layout','Textos en columna, lo visual a todo el ancho y nada que se mueva al pasar el ratón.','Text in a column, visuals full width and nothing that jumps on hover.'],
     ['capturas','nota','disenyo','Mockups','Mockups','Capturas reales en dispositivos realistas, sin deformar.','Real screenshots in realistic devices, never distorted.'],
     ['identidad','nota','disenyo','Identidad de marca','Brand identity','Cada proyecto con sus piezas reales: su logo, su mascota, sus colores.','Each project with its real pieces: its logo, its mascot, its colors.'],
+    ['estilo','nota','disenyo','Estilo propio','My own style','Minimalista goth: pocos elementos, mucho vacío, negro y contraste.','Goth minimalist: few elements, lots of empty space, black and contrast.'],
     ['accesible','nota','disenyo','Accesibilidad','Accessibility','Contraste alto, foco visible y movimiento quieto si así lo prefieres.','High contrast, visible focus and no motion if you prefer it that way.'],
     ['decido','nota','decido-c','Permisos','Permissions','Qué se hace sin preguntar y qué decido siempre yo.','What gets done without asking and what I always decide.'],
     ['revisado','nota','decido-c','Revisión','Review','Nada llega a la gente sin que alguien lo haya mirado antes.','Nothing reaches people without someone looking at it first.'],
@@ -50,6 +51,7 @@
     ['direccion','dep','organizan','Dirección','Management','Organiza el día.','Plans the day.'],
     ['vigilancia','dep','organizan','Vigilancia','Monitoring','Mira que todo esté arriba.','Makes sure everything is up.'],
     ['innovacion','dep','organizan','Innovación','Innovation','Trae ideas cada lunes.','Brings ideas every Monday.'],
+    ['radar','nota','innovacion','Radar de mercado','Market radar','Dos veces al mes busca ideas de negocio con hueco real.','Twice a month it looks for business ideas with a real gap in the market.'],
     ['ingenieria','dep','construyen','Ingeniería','Engineering','Hace los arreglos.','Makes the fixes.'],
     ['release','dep','construyen','Release','Release','Publica webs y apps.','Publishes websites and apps.'],
     ['panel','dep','revisan','Panel de revisión','Review panel','Lee cada cambio antes de publicarlo.','Reads every change before it goes live.'],
@@ -60,7 +62,7 @@
     ['marca','dep','revisan','Marca y comunicación','Brand & communication','Cuida cómo suena todo.','Looks after how everything sounds.']
   ];
   // Enlaces cruzados («origen|destino»): lo que conecta ramas distintas del árbol
-  var X=['identidad|belladonna', 'identidad|sandow', 'identidad|zephyra', 'identidad|molorramo', 'accesible|zephyra', 'accesible|web', 'd-acc|accesible', 'ux|sinbaile', 'marca|tono', 'panel|revisado', 'calidad|revisado', 'direccion|decido', 'ingenieria|conia', 'conia|web', 'conia|sandow', 'escrito|web', 'vigilancia|web', 'vigilancia|sandow', 'tono|web', 'accesible|sandow', 'identidad|web', 'revisado|belladonna', 'idiomas|web', 'accesible|zep-app', 'identidad|bel-club'];
+  var X=['identidad|belladonna', 'identidad|sandow', 'identidad|zephyra', 'identidad|molorramo', 'accesible|zephyra', 'accesible|web', 'd-acc|accesible', 'ux|sinbaile', 'marca|tono', 'panel|revisado', 'calidad|revisado', 'direccion|decido', 'ingenieria|conia', 'conia|web', 'conia|sandow', 'escrito|web', 'vigilancia|web', 'vigilancia|sandow', 'tono|web', 'accesible|sandow', 'identidad|web', 'estilo|web', 'revisado|belladonna', 'idiomas|web', 'accesible|zep-app', 'identidad|bel-club'];
 
   var wrap=document.getElementById('cb-grafo'); if(!wrap) return;
   var svg=wrap.querySelector(':scope > svg'), panel=document.getElementById('cb-panel');
