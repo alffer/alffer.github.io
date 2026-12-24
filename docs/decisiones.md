@@ -4,6 +4,8 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 24-dic | Araña blanca pequeña junto a «AA» en la placa, inspirada en la araña cangrejo | Idea de Alba: es la de Aridela | #NNN |
+| 24-dic | Botón «Pausar animaciones» en el pie, y los nombres del grafo no bajan de 4,5:1 | Salió de la prueba a mano: son requisitos de WCAG 2.2 AA que el escáner no ve | #NNN |
 | 24-dic | «Mi cerebro» suma Aridela, el motor de accesibilidad, en una categoría nueva de Proyectos: Herramientas | Ya tiene nombre y revisa esta web en cada cambio | — |
 | 24-dic | «Mi cerebro» deja de girar solo con el ratón encima o el foco dentro, y para siempre en cuanto lo tocas | Alba: el giro le impedía ver las conexiones | #153 |
 | 24-dic | La placa del pie es «AA» en grande con la letra de los títulos y el texto al lado, sin caja. Sustituye a la plaquita metálica (#147) | La metálica no le gustó a Alba; eligió esta entre cuatro propuestas | #151 |
