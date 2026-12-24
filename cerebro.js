@@ -95,16 +95,33 @@
       k.ang=m; k.x=Math.cos(m)*r; k.y=Math.sin(m)*r; k.z=(k.lv%2?1:-1)*k.lv*26+Math.sin(m*3+i)*k.lv*22;
       reparte(k,a+w*.06,a+w*.94); a+=w;});
   })(root,-Math.PI/2-Math.PI*.98,-Math.PI/2+Math.PI*.98);
-  // Separar lo poco que se pise
-  for(var it=0;it<200;it++){
-    for(var i=0;i<nodes.length;i++)for(var j=i+1;j<nodes.length;j++){var p=nodes[i],q=nodes[j],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,md=p.r+q.r+40;
-      if(d<md){var f=(md-d)*.2/d; if(p!==root){p.x-=dx*f;p.y-=dy*f;} if(q!==root){q.x+=dx*f;q.y+=dy*f;}}}
+  // ---------- Telaraña ----------
+  // Cada punto queda sobre un radio que sale de Alba, en el anillo de su nivel. Entre radios se tienden hilos
+  // en anillos que ceden un poco hacia dentro, como en una red de araña. La red forma un cuenco suave (z) para
+  // que al girarla se vea el volumen.
+  var WEB=RAD[RAD.length-1]+80, CUENCO=120;
+  function zc(r){return Math.pow(r/WEB,2)*CUENCO;}
+  // Separar puntos del mismo anillo que queden demasiado juntos (solo en ángulo, para no salirse del radio)
+  for(var it=0;it<120;it++){
+    nodes.forEach(function(p){ if(p===root) return; nodes.forEach(function(q){
+      if(q===p||q.lv!==p.lv||q===root) return; var r=RAD[p.lv], da=q.ang-p.ang, md=(p.r+q.r+26)/r;
+      if(Math.abs(da)<md){var f=(md-Math.abs(da))*.25*(da<0?-1:1); p.ang-=f; q.ang+=f;}});});
   }
-  // Profundidad algo más plana que el ancho: en la vista inicial se lee bien y al girar se ve el volumen
-  var R=0; nodes.forEach(function(n){R=Math.max(R,Math.hypot(n.x,n.y,n.z)+n.r);});
+  nodes.forEach(function(n){ if(n===root) return; var r=RAD[n.lv]; n.x=Math.cos(n.ang)*r; n.y=Math.sin(n.ang)*r; n.z=zc(r); });
+  // Radios: uno por punto y, donde quede un hueco grande, radios extra para cerrar la red
+  var radios=nodes.filter(function(n){return n!==root;}).map(function(n){return n.ang;});
+  radios.sort(function(a,b){return a-b;});
+  var todos=[]; radios.forEach(function(a,i){var b=i<radios.length-1?radios[i+1]:radios[0]+Math.PI*2; todos.push(a);
+    var gap=b-a, n=Math.floor(gap/.26); for(var j=1;j<=n;j++) todos.push(a+gap*j/(n+1));});
+  radios=todos.filter(function(a,i){return i===0||a-todos[i-1]>.035;});
+  // Anillos: los de cada nivel (donde se apoyan los puntos) y otros finos entre medias
+  var anillos=[]; for(var rr=58;rr<=WEB;rr+=34) anillos.push({r:rr,nivel:false});
+  RAD.slice(1).forEach(function(r){anillos.push({r:r,nivel:true});});
+  var R=0; nodes.forEach(function(n){R=Math.max(R,Math.hypot(n.x,n.y,n.z)+n.r);}); R=Math.max(R,WEB);
 
   // ---------- Dibujo ----------
   function el(t,a,p){var e=document.createElementNS(NS,t);for(var x in a)e.setAttribute(x,a[x]);if(p)p.appendChild(e);return e;}
+  var gW=el('g',{class:'cb-web','aria-hidden':'true'},svg), wRad=el('path',{class:'cb-w-rad'},gW), wHilo=el('path',{class:'cb-w-hilo'},gW), wNivel=el('path',{class:'cb-w-nivel'},gW);
   var gL=el('g',{class:'cb-links'},svg), gN=el('g',{class:'cb-nodes'},svg);
   links.forEach(function(l){l.el=el('line',{class:l.tree?'cb-t':'cb-x'},gL);});
   function ruta(n){var r=[],a=n.p; while(a){r.unshift(a.name); a=a.p;} return r;}
@@ -143,20 +160,28 @@
   function oculto(n){ if(n.t==='dec'&&off.dec) return true; return !!(n.rama&&off[n.rama]); }
 
   // ---------- Cámara ----------
-  var W=0,H=0,small=false, yaw=-.28, pitch=.3, zoom=1, D=1500, tyaw=null, tpitch=null;
+  var W=0,H=0,small=false, yaw=-.28, pitch=.22, zoom=1, D=1500, tyaw=null, tpitch=null;
   function fit(){var r=wrap.getBoundingClientRect(); W=r.width; H=r.height; small=W<640; svg.setAttribute('viewBox',(-W/2)+' '+(-H/2)+' '+W+' '+H); wrap.classList.toggle('cb-small',small); nodes.forEach(function(n){n.tw=0;n.lado=null;});}
   function scale(){return Math.min(W/(2*R*1.02+(small?20:60)),H/(2*R*.9+(small?40:110)));}
   var ox=null, oy=null;
   function draw(){
     var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),S=scale()*zoom;
-    nodes.forEach(function(n){
-      var x=n.x*cy-n.z*sy, z=n.x*sy+n.z*cy, y=n.y*cp-z*sp; z=n.y*sp+z*cp;
-      var f=D/(D+z); n.px=x*f*S; n.py=y*f*S; n.pz=z; n.pf=f;
-    });
+    function pr(X,Y,Z){var x=X*cy-Z*sy, z=X*sy+Z*cy, y=Y*cp-z*sp; z=Y*sp+z*cp; var f=D/(D+z); return [x*f*S,y*f*S,z,f];}
+    nodes.forEach(function(n){var q=pr(n.x,n.y,n.z); n.px=q[0]; n.py=q[1]; n.pz=q[2]; n.pf=q[3];});
     // Centrar el conjunto en el visor (suave, para que no salte al girar)
-    var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; nodes.forEach(function(n){if(oculto(n))return; x0=Math.min(x0,n.px);x1=Math.max(x1,n.px);y0=Math.min(y0,n.py);y1=Math.max(y1,n.py);});
-    var tx=-(x0+x1)/2, ty=-(y0+y1)/2+8; if(ox===null||arr===false&&tyaw===null&&red.matches){ox=tx;oy=ty;} else {ox+=(tx-ox)*.08; oy+=(ty-oy)*.08;}
+    // La red se centra por su borde exterior, para que quepa entera al girarla
+    var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; radios.forEach(function(a){var q=pr(Math.cos(a)*WEB,Math.sin(a)*WEB,zc(WEB)); x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);});
+    var tx=-(x0+x1)/2, ty=-(y0+y1)/2+6; if(ox===null||arr===false&&tyaw===null&&red.matches){ox=tx;oy=ty;} else {ox+=(tx-ox)*.08; oy+=(ty-oy)*.08;}
     nodes.forEach(function(n){n.px+=ox; n.py+=oy;});
+    // Hilos de la red
+    function P(a,r,k){var q=pr(Math.cos(a)*r*k,Math.sin(a)*r*k,zc(r*k)); return (q[0]+ox).toFixed(1)+' '+(q[1]+oy).toFixed(1);}
+    var dR='', dH='', dN='';
+    radios.forEach(function(a){dR+='M'+P(a,18,1)+'L'+P(a,WEB,1);});
+    anillos.forEach(function(an){var d='M'+P(radios[0],an.r,1);
+      for(var i=0;i<radios.length;i++){var a=radios[i], b=i<radios.length-1?radios[i+1]:radios[0]+Math.PI*2;
+        d+='Q'+P((a+b)/2,an.r,.9+.08*Math.min(1,(b-a)/.3))+' '+P(b,an.r,1);}
+      if(an.nivel) dN+=d; else dH+=d;});
+    wRad.setAttribute('d',dR); wHilo.setAttribute('d',dH); wNivel.setAttribute('d',dN);
     links.forEach(function(l){var h=oculto(l.a)||oculto(l.b); l.el.style.display=h?'none':'';
       l.el.setAttribute('x1',l.a.px.toFixed(1));l.el.setAttribute('y1',l.a.py.toFixed(1));l.el.setAttribute('x2',l.b.px.toFixed(1));l.el.setAttribute('y2',l.b.py.toFixed(1));
       var z=(l.a.pz+l.b.pz)/2; l.el.style.setProperty('--d',Math.max(.25,Math.min(1,.62-z/(R*1.6))).toFixed(2));});
@@ -266,7 +291,7 @@
   boton('[data-cb-z="-"]',function(){zoom=Math.max(.6,zoom/1.25);});
   boton('[data-cb-g="l"]',function(){tyaw=yaw-.7;tpitch=pitch;});
   boton('[data-cb-g="r"]',function(){tyaw=yaw+.7;tpitch=pitch;});
-  boton('[data-cb-z="0"]',function(){zoom=1; tyaw=-.28; tpitch=.3; if(sel) pick(sel);});
+  boton('[data-cb-z="0"]',function(){zoom=1; tyaw=-.28; tpitch=.22; if(sel) pick(sel);});
 
   // Filtros por rama
   [].forEach.call(document.querySelectorAll('[data-cb-grupo]'),function(b){
