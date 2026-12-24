@@ -37,6 +37,13 @@
     "Poniendo al día {p}":"Bringing {p} up to date","Repasando la accesibilidad de {p}":"Checking accessibility in {p}","Ajustando el diseño de {p}":"Tweaking the design of {p}",
     "Preparando pruebas para {p}":"Preparing tests for {p}","Preparando una publicación de {p}":"Preparing a release of {p}","Probando una idea en {p}":"Trying out an idea in {p}",
     "Puliendo los textos de {p}":"Polishing the copy in {p}","Organizando el trabajo de {p}":"Organising the work on {p}","esta web":"this website",
+    "Haciendo una investigación para {p}":"Doing some research for {p}","la oficina":"the office",
+    "Le toca montar un cambio en {p}":"Next up: a change in {p}","Le toca hacer un arreglo en {p}":"Next up: a fix in {p}","Le toca montar una mejora en {p}":"Next up: an improvement for {p}",
+    "Le toca poner al día {p}":"Next up: bringing {p} up to date","Le toca repasar la accesibilidad de {p}":"Next up: checking accessibility in {p}","Le toca ajustar el diseño de {p}":"Next up: tweaking the design of {p}",
+    "Le toca preparar pruebas para {p}":"Next up: tests for {p}","Le toca preparar una publicación de {p}":"Next up: a release of {p}","Le toca probar una idea en {p}":"Next up: trying out an idea in {p}",
+    "Le toca pulir los textos de {p}":"Next up: polishing the copy in {p}","Le toca organizar el trabajo de {p}":"Next up: organising the work on {p}","Le toca una investigación para {p}":"Next up: some research for {p}",
+    "Le toca una revisión":"Next up: a review","Sin tarea asignada":"Nothing assigned","El trabajo está repartido":"The work is assigned",
+    "Ahora no consta que nadie esté trabajando. Esto es lo que le toca a cada uno.":"As far as we know, nobody is working right now. This is what each of them has next.",
     "Con una revisión":"Doing a review","De ronda por los proyectos":"Doing the rounds of the projects",
     // Objetos y visitantes
     "Bicho de la oficina":"Office bug","Un bicho curioso de la oficina. No cuenta como fallo.":"A curious office bug. It doesn’t count as a fault.","Visitante de la oficina":"Office visitor",
@@ -67,6 +74,7 @@
   function y(s){ return s.replace(/ y /g,' and '); }
   var P=[
     [/^hace (\d+) min$/,'$1 min ago'],[/^hace (\d+) h$/,'$1 h ago'],[/^hace (\d+) d$/,'$1 d ago'],[/^ahora mismo$/,'just now'],
+    [/^Reparto de tareas: (.+)$/,function(m,a){return 'Tasks last assigned: '+T(a);}],
     [/^Último parte de Rober: (.+)$/,function(m,a){return 'Rober’s last report: '+T(a);}],
     
     [/^(\d+\/\d+) caricias$/,'$1 strokes'],[/^(\d+\/\d+) bichos$/,'$1 bugs'],[/^(\d+\/\d+) cafés$/,'$1 coffees'],

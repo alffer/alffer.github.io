@@ -1,0 +1,42 @@
+name: Reparto de la oficina
+
+# Copia cada hora a quién le toca cada tarea, para el panel de oficina.html (docs/oficina.md).
+# El JSON lo prepara la oficina, en un repo privado, ya sin títulos ni nada de seguridad. Aquí se copia campo a campo.
+# Los registros de esta acción son públicos: no imprimir nunca lo que viene de allí.
+on:
+  schedule:
+    - cron: '42 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oficina-reparto
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Si aún no hay reparto, no pasa nada: el panel dice «Sin noticias».
+      - id: privado
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: alffer/alffer-and-co
+          ref: reparto-web
+          token: ${{ secrets.MOTOR_TOKEN || github.token }}
+          persist-credentials: false
+          path: privado
+      - if: steps.privado.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jq -c '{actualizado, completo, asignado: [.asignado[] | {quien, tipo, proyecto} | with_entries(select(.value != null))]}' privado/reparto.json > reparto.json
+          # Un único commit, que se reemplaza: ni historial ni otra publicación de la web.
+          repo="repos/$GITHUB_REPOSITORY/git"
+          arbol=$(jq -n --rawfile c reparto.json '{tree: [{path: "reparto.json", mode: "100644", type: "blob", content: $c}]}' | gh api -X POST "$repo/trees" --input - --jq .sha)
+          commit=$(jq -n --arg a "$arbol" '{message: "Reparto de la oficina", tree: $a, parents: []}' | gh api -X POST "$repo/commits" --input - --jq .sha)
+          gh api -X PATCH "$repo/refs/heads/oficina-reparto" -f sha="$commit" -F force=true --silent \
+            || gh api -X POST "$repo/refs" -f ref=refs/heads/oficina-reparto -f sha="$commit" --silent
