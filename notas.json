@@ -4,5 +4,9 @@
     "max": 100,
     "fecha": "2026-12-24"
   },
-  "carbono": null
+  "carbono": {
+    "nota": "A",
+    "gramos": 0.06,
+    "fecha": "2026-12-24"
+  }
 }
