@@ -80,8 +80,9 @@
   function sube(n){var c=0;n.kids.forEach(function(k){c+=1+sube(k);});n.desc_n=c;return c;}
   sube(by.alba);
   // Tamaño: nivel en el árbol + lo que contiene + sus conexiones. Ningún punto por debajo de un mínimo legible.
-  var BASE=[19,13,9.5,7,6];
-  nodes.forEach(function(n){n.r=BASE[n.lv]+Math.sqrt(n.desc_n)*.9+Math.sqrt(n.nb.length)*.8;});
+  // Puntos finos: el tamaño solo marca el nivel; lo que se pulsa es un círculo invisible más grande
+  var BASE=[8,6,4.6,3.4,3];
+  nodes.forEach(function(n){n.r=BASE[n.lv]+Math.sqrt(n.desc_n)*.25+Math.sqrt(n.nb.length)*.25;});
   var off={}, sel=null, hov=null;
 
   // ---------- Árbol en 3D ----------
@@ -128,15 +129,16 @@
   nodes.forEach(function(n){
     var g=el('g',{class:'cb-n cb-'+n.g+' cb-t-'+n.t+' cb-lv'+n.lv,role:'button','aria-pressed':'false','aria-label':n.name+'. '+(n.p?L('Dentro de ','Inside ')+ruta(n).join(' › ')+'. ':'')+(n.kids.length?n.kids.length+L(' elementos dentro',' items inside')+'. ':'')+n.nb.length+L(' conexiones',' connections')});
     var sh=el('g',{class:'cb-sh'},g);
-    el('circle',{r:n.r*2.2,class:'cb-halo'},sh);
+    el('circle',{r:Math.max(20,n.r*2.2),class:'cb-halo'},sh);
     var s;
-    if(n.t==='dec') s=el('rect',{x:-n.r,y:-n.r,width:n.r*2,height:n.r*2,transform:'rotate(45)',rx:1.5},sh);
-    else if(n.t==='dep') s=el('rect',{x:-n.r,y:-n.r,width:n.r*2,height:n.r*2,rx:1},sh);
+    // Sin colores: la forma dice la rama (puntos, cómo trabajo; rombos, proyectos; cuadrados, la oficina)
+    if(n.t==='dec'||(n.t==='nota'&&n.rama==='proy')) s=el('rect',{x:-n.r,y:-n.r,width:n.r*2,height:n.r*2,transform:'rotate(45)',rx:1.5},sh);
+    else if(n.t==='dep'||(n.t==='nota'&&n.rama==='dep')) s=el('rect',{x:-n.r,y:-n.r,width:n.r*2,height:n.r*2,rx:1},sh);
     else if(n.t==='cat'&&n.lv>1) s=el('polygon',{points:hex(n.r)},sh);
     else s=el('circle',{r:n.r},sh);
     s.setAttribute('class','cb-s');
-    if(n.t==='yo'||n.t==='cat') el('circle',{r:n.r*.38,class:'cb-core'},sh);
-    if(n.t==='yo'||n.lv===1){el('circle',{r:n.r+7,class:'cb-orb'},sh);}
+    if(n.t==='yo') el('circle',{r:n.r*.38,class:'cb-core'},sh);
+    if(n.t==='yo'){el('circle',{r:n.r+6,class:'cb-orb'},sh);}
     el('circle',{r:n.r+5,class:'cb-ring'},sh);
     el('circle',{r:n.r+2,class:'cb-pulse'},sh);
     var t=el('text',{y:n.r+(n.lv<=1?22:15),'text-anchor':'middle'},sh); t.textContent=n.name; n.txt=t;
@@ -247,7 +249,7 @@
     while(tyaw-yaw>Math.PI)tyaw-=Math.PI*2; while(yaw-tyaw>Math.PI)tyaw+=Math.PI*2;
     if(red.matches){yaw=tyaw;pitch=tpitch;tyaw=tpitch=null;draw();} else kick(); }
   var foco=document.querySelector('[data-cb-foco]');
-  function chip(m){return '<li><button type="button" data-id="'+m.id+'"><span class="cb-key cb-'+m.g+' cb-kt-'+m.t+'" aria-hidden="true"></span>'+m.name+'</button></li>';}
+  function chip(m){return '<li><button type="button" data-id="'+m.id+'"><span class="cb-key cb-'+m.g+' cb-kt-'+(m.t==='nota'&&m.rama==='proy'?'dec':m.t==='nota'&&m.rama==='dep'?'dep':m.t)+'" aria-hidden="true"></span>'+m.name+'</button></li>';}
   function pick(n){
     sel=(sel===n)?null:n; paint(); if(foco) foco.textContent=sel?ruta(sel).concat(sel.name).join(' › '):'—';
     if(!panel) return;
