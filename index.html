@@ -77,8 +77,6 @@ section{padding:0}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
 .sec-head h2{font-size:clamp(2.4rem,5.4vw,4.4rem);margin-top:14px;max-width:16ch;line-height:1.02}
 .sec-head p{max-width:46ch;color:var(--muted)}
-.sig{display:flex;align-items:center;gap:14px;font:400 .72rem/1.5 var(--font-mono);letter-spacing:.08em}
-.sig::before{content:"";flex:0 0 28px;height:1px;background:currentColor;opacity:.6}
 
 #progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--text);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:40;pointer-events:none}
 
@@ -376,19 +374,9 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .contact .btn.alt:hover{background:#fff;color:#171717}
 .contact .lede{max-width:46ch;margin-bottom:22px;font-size:1.12rem;color:var(--on-block-muted)}
 .contact-mail{margin-top:22px;font-size:1rem;color:var(--on-block-muted)}
-.contact-mail a,.foot a{color:var(--on-block);text-underline-offset:4px;text-decoration-thickness:1px;transition:opacity .25s}
+.contact-mail a{color:var(--on-block);text-underline-offset:4px;text-decoration-thickness:1px;transition:opacity .25s}
 .contact-mail a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.contact-mail a:hover,.foot a:hover{opacity:.7}
-.foot{color:var(--on-block);padding:0 0 clamp(32px,5vw,48px)}
-.foot-inner{display:flex;flex-direction:column;gap:22px;padding-top:clamp(32px,5vw,48px);border-top:1px solid var(--block-line)}
-.foot-top{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
-.foot-mark{display:inline-flex;color:var(--on-block);text-decoration:none}
-.foot-mark .af-sig,.foot-mark .af-sig *{text-decoration:none}
-.foot-mark .af-sig{font-size:1.9rem}
-.foot-links{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.98rem}
-.foot-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
-.foot .sig{color:var(--on-block-muted)}
-.foot-small{font-size:.84rem;color:var(--on-block-muted)}
+.contact-mail a:hover{opacity:.7}
 
 /* Galería de móviles (componente reutilizable): marcos sobrios */
 .gallery{margin-top:clamp(44px,5.5vw,72px);padding-top:22px;border-top:1px solid var(--line)}
@@ -452,9 +440,6 @@ nav.top .wrap,.hero .wrap{max-width:none}
   .mock{--mw:250px}
   .shots figure{flex-basis:180px}
   .eyebrow{font-size:.7rem}
-  .foot .sig{font-size:.66rem;letter-spacing:.04em}
-  .foot .sig::before{display:none}
-  .foot-mark .af-sig{font-size:1.6rem}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -486,13 +471,6 @@ nav.top .wrap,.hero .wrap{max-width:none}
   .prev li{grid-template-columns:1fr;gap:4px}
   .about{column-gap:clamp(40px,4vw,80px)}
   .about-intro p{max-width:65ch}
-  .contact .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:clamp(48px,5vw,112px);align-items:start}
-  .contact h2{grid-column:1;grid-row:1/span 4;margin-bottom:0}
-  .contact .lede,.contact .avail,.contact .contact-cta,.contact .contact-mail{grid-column:2;justify-self:start}
-  .foot-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 32px;align-items:center}
-  .foot-top{grid-column:1/-1}
-  .foot .sig{grid-column:1}
-  .foot-small{grid-column:2;justify-self:end}
 }
 @media (min-width:2200px){
   .proj-row{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
@@ -610,6 +588,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
 </style>
 <link rel="stylesheet" href="movil.css">
 <link rel="stylesheet" href="grande.css">
+<link rel="stylesheet" href="pie.css">
 </head>
 <body>
 <div class="scroll-prog" aria-hidden="true"></div>
@@ -961,17 +940,10 @@ nav.top .wrap,.hero .wrap{max-width:none}
   </section>
   <footer class="foot">
     <div class="wrap foot-inner">
-      <div class="foot-top">
-        <a class="foot-mark" href="#"><span class="af-sig" data-af><span class="sr-only">Creative AF. </span><span class="sr-only">Alba Fernández, volver arriba</span><span class="af-words" aria-hidden="true"><span class="af-w is-on"><span class="af-adj">Creative</span></span><span class="af-w"><span class="af-adj">Curious</span></span><span class="af-w"><span class="af-adj">Inventive</span></span><span class="af-w"><span class="af-adj">Nerdy</span></span><span class="af-w"><span class="af-adj">Hands-on</span></span><span class="af-w"><span class="af-adj">Thoughtful</span></span><span class="af-w"><span class="af-adj">Resourceful</span></span><span class="af-w"><span class="af-adj">Restless</span></span></span><span class="af-af" aria-hidden="true">AF.</span></span></a>
-        <nav class="foot-links" aria-label="Contacto">
-          <a href="mailto:ffernandezalba@gmail.com">Email</a>
-          <a id="lang-switch" href="?lang=en">English</a>
-          <a href="https://www.linkedin.com/in/albaff/" target="_blank" rel="noopener">LinkedIn<span class="sr-only">, se abre en otra pestaña</span></a>
-          <a href="Alba-Fernandez-CV.pdf" download>CV<span class="sr-only"> (PDF)</span></a>
-        </nav>
+      <div class="foot-legal">
+        <p class="foot-sitio">GIJÓN (ASTURIAS) · REMOTO 100%</p>
+        <p class="foot-small">© <span id="year">2026</span> Alba Fernández · Diseñada por mí y construida con IA.</p>
       </div>
-      <p class="sig">GIJÓN (ASTURIAS) · REMOTO 100%</p>
-      <p class="foot-small">© <span id="year">2026</span> Alba Fernández · Diseñada por mí y construida con IA.</p>
     </div>
   </footer>
 </div>
