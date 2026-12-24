@@ -11,7 +11,7 @@ El contexto general de Alba (forma de trabajar, lenguaje, otros proyectos) vive 
 | [portada.md](portada.md) | `index.html`: hero, carrusel de apps, numeración 01–04, franja de la oficina, experiencia, entrevista con la IA. |
 | [casos.md](casos.md) | Belladonna, Sandow, Zephyra y Molorramo: estructura común, «Mes a mes», decoraciones. |
 | [cerebro.md](cerebro.md) | `cerebro.html`: el mapa interactivo de cómo trabajo, al estilo de Obsidian. |
-| [oficina.md](oficina.md) | `oficina.html`: de dónde salen los datos, gráficos, pixel art, vídeo. |
+| [oficina.md](oficina.md) | `oficina.html`: de dónde salen los datos, gráficos, pixel art, vídeo. Y `oficina-viva.html`: la oficina en vivo. |
 | [idiomas.md](idiomas.md) | Español/inglés, selector ES/EN e `i18n.js`. |
 | [navegacion.md](navegacion.md) | Barra superior común y cómo añadir un caso al desplegable «Proyectos». |
 | [accesibilidad.md](accesibilidad.md) | Revisión automática en cada cambio y placa del pie. |
