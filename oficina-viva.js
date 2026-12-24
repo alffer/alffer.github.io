@@ -1,4 +1,4 @@
-/* La oficina en vivo (oficina-viva.html): el mapa, el equipo y sus rutinas, en canvas.
+/* La oficina en vivo (dentro de oficina.html): el mapa, el equipo y sus rutinas, en canvas.
    Qué se publica y cómo se actualiza: docs/oficina.md */
 (function () {
   "use strict";
@@ -128,7 +128,27 @@
   const ESTADOS = { trabajando: "Trabajando", revisando: "Revisando", libre: "Libre", esperando: "Descansando", pausa: "En pausa" };
   const CORTO = { trabajando: "Trabaja", revisando: "Revisa", libre: "Libre", esperando: "Espera", pausa: "Pausa" };
 
-  // Lo que dice cada persona al tocarla: se presenta. Lo que hace de verdad no se publica (docs/oficina.md).
+  // Qué tarea lleva cada uno. Del parte solo se aceptan estas claves: nunca llega el título del encargo (docs/oficina.md).
+  const TAREAS = {
+    cambio: "Montando un cambio en {p}",
+    arreglo: "Haciendo un arreglo en {p}",
+    mejora: "Montando una mejora en {p}",
+    actualizacion: "Poniendo al día {p}",
+    accesibilidad: "Repasando la accesibilidad de {p}",
+    diseno: "Ajustando el diseño de {p}",
+    pruebas: "Preparando pruebas para {p}",
+    publicacion: "Preparando una publicación de {p}",
+    idea: "Probando una idea en {p}",
+    textos: "Puliendo los textos de {p}",
+    organizacion: "Organizando el trabajo de {p}"
+  };
+  const PROYECTOS = { belladonna: "Belladonna", sandow: "Sandow", zephyra: "Zephyra", web: "esta web" };
+  function textoTarea(t) {
+    const frase = t && Object.hasOwn(TAREAS, t.tipo) && TAREAS[t.tipo], proyecto = t && Object.hasOwn(PROYECTOS, t.proyecto) && PROYECTOS[t.proyecto];
+    return frase && proyecto ? T(frase).replace("{p}", T(proyecto)) : T("Con una revisión");
+  }
+
+  // Lo que dice cada persona al tocarla: se presenta.
   const PRESENTACION = {
     Carmen: "Llevo esta oficina como un reloj. Reparto el trabajo del día y, si algo tiene que decidirlo Alba, se lo dejo apuntado en una lista.",
     Rober: "Hago la ronda: miro que las webs estén en pie y que nada se haya roto. Sin novedad en el frente.",
@@ -141,22 +161,20 @@
     "Inés": "Traigo ideas nuevas cada lunes. ¿Y si probamos una?",
     Vera: "Cuido cómo suena todo. Si un texto no aguanta que lo digas en voz alta, vuelve a mi mesa."
   };
-  const TRABAJANDO = "Ahora mismo estoy con un cambio. Cuando se fusione, aquí hay fiesta.";
-  // Insignias ya ganadas por el equipo; el resto se ganan jugando aquí
-  const INSIGNIAS_EQUIPO = [{ id: "fusiones-10", fecha: "2026-11-30" }, { id: "nocturna", fecha: "2026-12-01" }, { id: "fusiones-100", fecha: "2026-12-10" }];
+  const FIESTA = "Cuando se fusione, aquí hay fiesta.";
   const CUMPLE = { Belladonna: "09-08", Sandow: "10-16", Zephyra: "11-16" };
-  const VACIO = { actualizado: null, rober: "esperando", hoy: {}, personas: {}, insignias: INSIGNIAS_EQUIPO, cumple: CUMPLE };
+  const VACIO = { actualizado: null, rober: "esperando", hoy: {}, personas: {}, cumple: CUMPLE };
 
-  // El parte público solo trae: actualizado, rober, trabajando (nombres), hoy.fusionados y semana.porDia.
+  // El parte público solo trae: actualizado, rober, trabajando (quien, tipo y proyecto), hoy.fusionados y semana.porDia.
   // Se copia campo a campo: si algún día llegara algo más, la página no lo enseñaría.
   function leerParte(d) {
     if (!d || typeof d !== "object" || !isFinite(new Date(d.actualizado).getTime())) return VACIO;
     const reciente = Date.now() - new Date(d.actualizado).getTime() < 150 * 60000;
     const personas = {};
     if (reciente && Array.isArray(d.trabajando)) {
-      for (const id of d.trabajando) if (PERSONA_POR_ID[id]) personas[id] = { estado: "trabajando" };
+      for (const t of d.trabajando) if (t && PERSONA_POR_ID[t.quien]) personas[t.quien] = { estado: "trabajando", haciendo: textoTarea(t) };
     }
-    if (reciente && d.rober === "trabajando") personas.Rober = { estado: "trabajando" };
+    if (reciente && d.rober === "trabajando") personas.Rober = { estado: "trabajando", haciendo: T("De ronda por los proyectos") };
     return Object.assign({}, VACIO, {
       actualizado: d.actualizado,
       rober: reciente && ESTADOS[d.rober] ? d.rober : "esperando",
@@ -231,16 +249,6 @@
     else if (total >= 1) { etapa = "pequena"; etiqueta = "Pequeña"; }
     if (mustia) etiqueta = "Mustia · 3 días sin cambios";
     return { dias, total, ult3, mustia, etapa, etiqueta };
-  }
-  function tieneRacha5() {
-    const sem = datosSemana();
-    if (!sem || sem.dias.length < 5) return false;
-    let racha = 0;
-    for (const n of sem.dias) {
-      if (n > 0) { racha++; if (racha >= 5) return true; }
-      else racha = 0;
-    }
-    return false;
   }
   function propuestasActivas() {
     if (!Array.isArray(estado.propuestas)) return [];
@@ -3116,7 +3124,7 @@
       for (let r = 0; r < 2; r++) {
         for (let c = 0; c < 3; c++) px(g, "#101c1a", 5 + c * 6, 5 + r * 4, 5, 3);
       }
-      // Derecha: tablón de investigación con hilos rojos (secreto ronda-tablon)
+      // Derecha: tablón de investigación con hilos rojos
       px(g, "#3a2518", 25, 3, 20, 11); px(g, "#b88a58", 26, 4, 18, 9);
       px(g, "#fffaf0", 27, 5, 4, 3); px(g, "#4b6382", 28, 6, 2, 1);
       px(g, "#fffaf0", 35, 5, 4, 3); px(g, "#3fa832", 36, 6, 2, 1);
@@ -3496,135 +3504,6 @@
     });
   }
   const SPR_ROBOT = [hacerRobot(0), hacerRobot(1)];
-
-  // ---------------- Insignias (catálogo y sprites 16x16) ----------------
-  function aGris(hex) {
-    const n = parseInt(hex.slice(1), 16);
-    const l = Math.round(((n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11) * 0.78 + 38);
-    const v = Math.max(46, Math.min(188, l));
-    return "#" + ((1 << 24) | (v << 16) | (v << 8) | v).toString(16).slice(1);
-  }
-  const CANDADO_7X8 = [
-    "..ooo..",
-    ".o...o.",
-    ".o...o.",
-    "ooooooo",
-    "oLLLLLo",
-    "oLLoLLo",
-    "oLLoLLo",
-    "ooooooo"
-  ];
-  function hacerInsignia(filas, pal, bloqueada) {
-    return lienzo(16, 16, (ctx) => {
-      for (let y = 0; y < 16; y++) {
-        const f = filas[y] || "";
-        for (let x = 0; x < 16; x++) {
-          const ch = f[x];
-          if (!ch || ch === "." || !pal[ch]) continue;
-          const c = bloqueada ? (ch === "o" ? "#454a56" : aGris(pal[ch])) : pal[ch];
-          px(ctx, c, x, y);
-        }
-      }
-      if (bloqueada) {
-        for (let y = 0; y < CANDADO_7X8.length; y++) {
-          for (let x = 0; x < 7; x++) {
-            const ch = CANDADO_7X8[y][x];
-            if (ch === "o") px(ctx, "#2a1f24", 9 + x, 8 + y);
-            else if (ch === "L") px(ctx, "#cfd5df", 9 + x, 8 + y);
-          }
-        }
-      }
-    });
-  }
-  const CATALOGO_INSIGNIAS = [
-    {
-      id: "fusiones-10", nombre: "10 fusiones", como: "Alcanzar 10 fusiones en la oficina.",
-      pal: { o: "#2a1f24", g: "#2f8a46", G: "#6fd88b", y: "#f2c230", w: "#ffffff", b: "#1d5a33" },
-      filas: [
-        "....oooooooo....", "..ooGGGGGGGGoo..", ".oGGggggggggGGo.", ".oGgwwggggwwgGo.",
-        "oGggwygGGgywggGo", "oGggwwggggwwggGo", "oGgggwwggwwgggGo", "oGggggwwwwggggGo",
-        "oGgggggwwgggggGo", "oGgggggwwgggggGo", "oGgggggwwgggggGo", ".oGggggwwggggGo.",
-        ".oGggbggggbggGo.", "..oobbbbbbbboo..", "....oooooooo....", "................"
-      ]
-    },
-    {
-      id: "fusiones-100", nombre: "100 fusiones", como: "Alcanzar 100 fusiones en la oficina.",
-      pal: { o: "#2a1f24", y: "#f2c230", Y: "#fff3a6", d: "#c48a10", r: "#e03e52" },
-      filas: [
-        "...oooooooooo...", "..oYYYYYYYYYYo..", ".oooyyyyyyyyooo.", "oYyooyyYryyyooy.",
-        "oYyooyyrrryyooy.", ".ooyoyyyryyyoyo.", "..oooyyyyyydooo.", "...ooyyyyyddoo..",
-        "....ooyyyddoo...", ".....ooyddoo....", "......ooydo.....", "......ooydo.....",
-        "....ooyyyyyoo...", "...oYYYYYYYYYo..", "...ooooooooooo..", "................"
-      ]
-    },
-    {
-      id: "nocturna", nombre: "Nocturna", como: "Una fusión entre las 0:00 y las 6:00.",
-      pal: { o: "#2a1f24", n: "#253166", N: "#3b4c94", y: "#ffd84d", w: "#fff6c4" },
-      filas: [
-        "....oooooooo....", "..ooNNNNNNNNoo..", ".oNNnnnnnnnnNNo.", ".oNnnyyynnnwnNo.",
-        "oNnnnyyynnnnnnNo", "oNnnnyynnnnwnnNo", "oNnnnyynnnnnnnNo", "oNnnnyynnnnnnnNo",
-        "oNnnnyyynnnwnnNo", "oNnnnnyyyynnnnNo", "oNnnnnnyyyyyynNo", ".oNnnnnnyyynnNo.",
-        ".oNnnnnnnnnnnNo.", "..oonnnnnnnnoo..", "....oooooooo....", "................"
-      ]
-    },
-    {
-      id: "bit-feliz", nombre: "Bit feliz", como: "Acariciar a Bit 10 veces.",
-      pal: { o: "#2a1f24", q: "#6b6577", n: "#24212a", b: "#4a4655", k: "#e88aa8", g: "#8a8794", p: "#e8437a", w: "#ff9bb8", e: "#d8e85a" },
-      filas: [
-        ".........oo.oo..", "..qq....opwpppo.", ".qnnq..oppppppo.", ".qnbnqq.oppppo..",
-        ".qnnbbnqq.oopo..", ".qnnnnnnnnq.....", ".qnennnnnenq....", "gqnnnkknnnnqg...",
-        "..qnnnnknnnq....", "..qqnnnnnnqq....", "...qnbnnbnq.....", "...qnnnnnnq.....",
-        "....qqqqqq......", "................", "................", "................"
-      ]
-    },
-    {
-      id: "cafe-100", nombre: "100 cafés", como: "Servir 100 cafés en la oficina.",
-      pal: { o: "#2a1f24", s: "#8ecae6", w: "#ffffff", g: "#d8e0e8", c: "#6b3e22", y: "#f2c230" },
-      filas: [
-        ".....s...s......", "....s...s.......", ".....s...s......", "................",
-        "..oooooooooo....", ".ooccccccccoo...", ".owwwwwwwwwwwoo.", ".owwwwwwwwwwowwo",
-        ".owwwwwwywwwowwo", ".owwwwwyyywwowwo", ".owwwwwwywwwwoo.", ".oggggggggggo...",
-        "..oggggggggo....", "..oooooooooo....", ".oooooooooooo...", "................"
-      ]
-    },
-    {
-      id: "cumple", nombre: "Cumpleaños", como: "Celebrar un cumpleaños.",
-      pal: { o: "#2a1f24", f: "#ffe047", r: "#ff6b35", b: "#5ee8ff", p: "#ff85b3", c: "#fff6e5", m: "#c97448" },
-      filas: [
-        "....f...f...f...", "....r...r...r...", "....b...p...b...", "....b...p...b...",
-        "..oooooooooooo..", ".oppppppppppppo.", ".oppppppppppppo.", ".ocpccppccppcco.",
-        ".occcccccccccco.", ".ommmmmmmmmmmmo.", ".occcccccccccco.", ".ommmmmmmmmmmmo.",
-        ".oooooooooooooo.", "oooooooooooooooo", "................", "................"
-      ]
-    },
-    {
-      id: "racha-5", nombre: "Racha de 5", como: "5 días seguidos con alguna fusión.",
-      pal: { o: "#2a1f24", r: "#e84a27", n: "#ff9429", y: "#fff066", w: "#ffffff" },
-      filas: [
-        ".......oo.......", "......orro......", ".....orrrro.....", ".....orrnro.....",
-        "....orrrnnro....", "...orrrnnnrro...", "..orrrnnynnrro..", "..orrnnyyynrro..",
-        "..orrnyywyynro..", "..orrnyywyynro..", "..orrnnyyynrro..", "...orrrnnnrro...",
-        "....orrrrrro....", ".....oooooo.....", "................", "................"
-      ]
-    },
-    {
-      id: "bit-cazador", nombre: "Gato cazador", como: "Que Bit cace 10 bichos.",
-      pal: { o: "#2a1f24", q: "#6b6577", n: "#24212a", b: "#4a4655", p: "#e88aa8", w: "#8a8794", g: "#3fa832", G: "#7ef05c", d: "#256e20", y: "#fff6c4", e: "#d8e85a" },
-      filas: [
-        "..qq....qq......", ".qnnqqqqnnq.....", ".qnnbbbbnnq.....", ".qnnnnnnnnq.....",
-        ".qnennnnenq.....", "wqnnnppnnnqw....", "..qnnnnnnq......", "...qqqqqq.......",
-        "........o...o...", ".......ooooooo..", "..qqq.oGggggGGo.", ".qnbqqoGygdgyGo.",
-        ".qnnq.ogggggggo.", "..qq...ooooooo..", "......o.o.o.o.o.", "................"
-      ]
-    }
-  ];
-  const SPR_INSIGNIAS = {};
-  for (const ins of CATALOGO_INSIGNIAS) {
-    SPR_INSIGNIAS[ins.id] = {
-      ganada: hacerInsignia(ins.filas, ins.pal, false),
-      bloqueada: hacerInsignia(ins.filas, ins.pal, true)
-    };
-  }
 
   // ---------------- Personajes ----------------
   const mapa = $("juego");
@@ -4845,7 +4724,6 @@
       if (a.actividad === "cafeTrabajo") {
         a.espera -= dt;
         if (a.espera <= 0) {
-          registrarCafe();
           if (Math.random() < 0.7) a.conTaza = 20;
           a.actividad = "sitio"; a.metaDestino = null;
           a.proxCafe = 60 + Math.random() * 60;
@@ -4878,7 +4756,6 @@
       if (a.espera > 0) return;
       if (terminarActividadSala(a, true)) return;
       if (a.actividad === "cafe") {
-        registrarCafe();
         if (Math.random() < 0.65) a.conTaza = 20;
         a.actividad = "sitio"; a.metaDestino = null;
         a.espera = 35 + Math.random() * 45;
@@ -4973,7 +4850,6 @@
     if (a.espera > 0) return;
     if (terminarActividadSala(a, false)) return;
     if (a.actividad === "cafe") {
-      registrarCafe();
       if (llevarCompraASiento(a, "cafe")) {
         if (seleccion === a.p.id) pintarDialogo(false);
         return;
@@ -5256,7 +5132,6 @@
   let relojRonroneo = null;
   function acariciarGato() {
     gato.ronroneo = 2.8;
-    registrarCaricia();
     if (reduce) {
       clearTimeout(relojRonroneo);
       relojRonroneo = setTimeout(() => {
@@ -6232,195 +6107,6 @@
     }
   }
 
-  // ---------------- Rincones secretos (14 objetos interactivos, 1 por sala) ----------------
-  const SECRETOS_CLAVE = "alffer-secretos";
-  const secretosEncontrados = new Set();
-  try {
-    const rawS = JSON.parse(localStorage.getItem(SECRETOS_CLAVE) || "[]");
-    if (Array.isArray(rawS)) {
-      for (let i = 0; i < rawS.length; i++) {
-        if (typeof rawS[i] === "string" && rawS[i]) secretosEncontrados.add(rawS[i]);
-      }
-    }
-  } catch (e) { /* sin almacenamiento */ }
-
-  function guardarSecretos() {
-    try { localStorage.setItem(SECRETOS_CLAVE, JSON.stringify(Array.from(secretosEncontrados))); }
-    catch (e) { /* sin almacenamiento */ }
-  }
-
-  function hacerSecreto(id, salaId, nombre, fx, rx, ry, rw, rh, padTop, texto) {
-    const s = SALA_POR_ID[salaId];
-    const x0 = (s.x + rx) * TS;
-    const y0 = (s.y + ry) * TS - (padTop || 0);
-    const x1 = x0 + (rw || 1) * TS;
-    const y1 = (s.y + ry + (rh || 1)) * TS;
-    return {
-      id, salaId, nombre, fx, texto,
-      x0, y0, x1, y1,
-      cx: Math.round((x0 + x1) / 2),
-      cy: Math.round((y0 + y1) / 2),
-      anim: 0,
-      relojReduce: null
-    };
-  }
-
-  const SECRETOS = [];
-  if (PUESTO_CARMEN) SECRETOS.push(hacerSecreto("puente-holo", "puestos", "Mapa estelar holográfico", "holograma",
-    PUESTO_CARMEN.x0 - SALA_PUESTOS.x0 + 1.5, PUESTO_CARMEN.y0 - SALA_PUESTOS.y0 - 1, 1.5, 1, 3,
-    "Proyecta la ruta hacia el próximo hito. Hay una estrella marcada con una chincheta que pone «café»."));
-  if (PUESTO_MARTA) SECRETOS.push(hacerSecreto("camara-cofre", "puestos", "Cofre acorazado", "monedas",
-    PUESTO_MARTA.x0 - SALA_PUESTOS.x0 + 3, PUESTO_MARTA.y0 - SALA_PUESTOS.y0, 1, 1, 2,
-    "Aquí guarda Marta las contraseñas de mentira para pillar despistados. Las de verdad ni existen en papel."));
-  if (PUESTO_LEO) SECRETOS.push(hacerSecreto("jardin-fuente", "puestos", "Fuente de agua serena", "agua",
-    PUESTO_LEO.x0 - SALA_PUESTOS.x0 + 3, PUESTO_LEO.y0 - SALA_PUESTOS.y0, 1, 1, 4,
-    "Su murmullo está afinado para que cualquiera pueda pensar en paz, con pantalla, teclado o lector de voz."));
-  if (PUESTO_LUCIA) SECRETOS.push(hacerSecreto("pociones-matraces", "puestos", "Matraces de píxeles", "burbujas",
-    PUESTO_LUCIA.x0 - SALA_PUESTOS.x0 - 1, PUESTO_LUCIA.y0 - SALA_PUESTOS.y0, 1, 1, 4,
-    "Tres gotas de contraste, una pizca de aire entre botones y cero ventanas emergentes traicioneras."));
-  if (PUESTO_PABLO) SECRETOS.push(hacerSecreto("mazmorra-muneco", "puestos", "Muñeco de pruebas", "golpe",
-    PUESTO_PABLO.x0 - SALA_PUESTOS.x0 + 3, PUESTO_PABLO.y0 - SALA_PUESTOS.y0, 1, 1, 5,
-    "Ha sobrevivido a mil casos límite y todavía sonríe. Pablo le tiene preparado un casco de repuesto."));
-  if (PUESTO_DANI) SECRETOS.push(hacerSecreto("taller-automata", "puestos", "Autómata a medio montar", "chispas",
-    PUESTO_DANI.x0 - SALA_PUESTOS.x0 + 3, PUESTO_DANI.y0 - SALA_PUESTOS.y0, 1, 1, 5,
-    "Todavía le falta el brazo derecho, pero ya sabe saludar y compilar en menos de un segundo."));
-  if (PUESTO_SERGIO) SECRETOS.push(hacerSecreto("despegue-satelite", "puestos", "Satélite solar", "onda",
-    PUESTO_SERGIO.x0 - SALA_PUESTOS.x0 + 3, PUESTO_SERGIO.y0 - SALA_PUESTOS.y0, 1, 1, 4,
-    "Emite señales de prueba cada mañana para comprobar que el botón de publicar sigue bien atornillado."));
-  if (PUESTO_INES) SECRETOS.push(hacerSecreto("invernadero-luciernagas", "puestos", "Tarro de luciérnagas", "luciernagas",
-    PUESTO_INES.x0 - SALA_PUESTOS.x0 - 1, PUESTO_INES.y0 - SALA_PUESTOS.y0 - 1, 1, 1, 3,
-    "Cada luciérnaga es una ocurrencia que todavía busca su momento. Inés las deja respirar."));
-  if (PUESTO_VERA) SECRETOS.push(hacerSecreto("fotogramas-claqueta", "puestos", "Claqueta de rodaje", "flash",
-    PUESTO_VERA.x0 - SALA_PUESTOS.x0 + 3, PUESTO_VERA.y0 - SALA_PUESTOS.y0, 1, 1, 3,
-    "«Toma 42, ¡acción!» Vera la chasquea hasta para anunciar que ha salido una paleta nueva."));
-  if (PUESTO_ROBER) SECRETOS.push(hacerSecreto("ronda-tablon", "puestos", "Tablón de hilos rojos", "lupa",
-    PUESTO_ROBER.x0 - SALA_PUESTOS.x0 + 1.5, PUESTO_ROBER.y0 - SALA_PUESTOS.y0 - 1, 1.5, 0.8125, 3,
-    "Todos los hilos rojos acaban señalando al mismo sospechoso: un punto y coma olvidado a las tres de la mañana."));
-  SECRETOS.push(
-    hacerSecreto("comedor-caldero", "comedor", "Caldero de café", "vapor",
-      COMEDOR_BARRA.x - SALA_COMEDOR.x0, COMEDOR_BARRA.y - SALA_COMEDOR.y0, COMEDOR_BARRA.w, 1, 8,
-      "Lleva a fuego lento desde el primer día de la oficina. Nadie conoce la receta, pero despeja al instante."),
-    hacerSecreto("granero-gallina", "servidores", "Gallina Clotilde", "plumas",
-      SERVER_RACK_PANTALLA.x - SALA_SERVIDORES.x0, SERVER_RACK_PANTALLA.y - SALA_SERVIDORES.y0, 1, 2, 6,
-      "Vigila que nadie se salte el descanso y picotea cualquier reunión que pase de diez minutos."),
-    hacerSecreto("abisal-escafandra", "descanso", "Pecera abisal", "marino",
-      PECERA_POS.tx - SALA_DESCANSO.x0, PECERA_POS.ty - SALA_DESCANSO.y0, PECERA_POS.w, 1, 10,
-      "Si pegas la oreja al cristal de la pecera se oye el rumor de las profundidades… y un eco lejano de teclas."),
-    hacerSecreto("recepcion-vitrina", "recepcion", "Vitrina de figuras", "vitrina",
-      VITRINA_POS.x - SALA_RECEPCION.x0, VITRINA_POS.y - SALA_RECEPCION.y0, 1, 1, 12,
-      "Colección oficial de la casa: un gatito de píxeles, un mini cohete, un dragoncito verde y un d20 que siempre saca 20.")
-  );
-  const SECRETO_POR_ID = Object.fromEntries(SECRETOS.map((s) => [s.id, s]));
-  const SECRETOS_POR_SALA = {};
-  for (const sc of SECRETOS) {
-    if (!SECRETOS_POR_SALA[sc.salaId]) SECRETOS_POR_SALA[sc.salaId] = [];
-    SECRETOS_POR_SALA[sc.salaId].push(sc);
-  }
-  // Limpiar posibles claves antiguas que no correspondan a secretos actuales
-  for (const id of Array.from(secretosEncontrados)) {
-    if (!SECRETO_POR_ID[id]) secretosEncontrados.delete(id);
-  }
-
-  function actualizarSecretos(dt) {
-    if (reduce) return;
-    for (let i = 0; i < SECRETOS.length; i++) {
-      if (SECRETOS[i].anim > 0) SECRETOS[i].anim = Math.max(0, SECRETOS[i].anim - dt);
-    }
-  }
-
-  function dibujarAnimSecretos(t) {
-    for (let i = 0; i < SECRETOS.length; i++) {
-      const sc = SECRETOS[i];
-      if (sc.anim <= 0) continue;
-      const p = reduce ? 0.45 : (1 - sc.anim / 1.8);
-      const cx = sc.cx, cy = sc.cy;
-      if (sc.fx === "holograma") {
-        for (let k = 0; k < 6; k++) {
-          const ang = (reduce ? 0 : t * 5) + k * (Math.PI / 3);
-          const r = 4 + p * 8;
-          px(g, k & 1 ? "#ffe156" : "#7ee5f0", Math.round(cx + Math.cos(ang) * r), Math.round(cy - 3 + Math.sin(ang) * r * 0.65), 2, 1);
-        }
-      } else if (sc.fx === "monedas") {
-        for (let k = 0; k < 5; k++) {
-          const dx = (k - 2) * 5;
-          const dy = Math.round(Math.sin(Math.min(1, p * 1.3) * Math.PI) * (7 + (k % 2) * 3));
-          px(g, k & 1 ? "#fff6b3" : "#f2c230", cx + dx, cy - 3 - dy, 2, 2);
-        }
-      } else if (sc.fx === "agua") {
-        for (let k = 0; k < 5; k++) {
-          const dx = Math.round((k - 2) * (2 + p * 3));
-          const dy = Math.round(Math.sin(p * Math.PI) * 9);
-          px(g, k & 1 ? "#ffffff" : "#5ce6ff", cx + dx, cy - 2 - dy, 2, 1);
-        }
-      } else if (sc.fx === "burbujas") {
-        for (let k = 0; k < 6; k++) {
-          const colB = k % 3 === 0 ? "#4ce0ff" : (k % 3 === 1 ? "#ff7aa8" : "#6fd88b");
-          const bx = cx - 10 + k * 4 + (reduce ? 0 : Math.round(Math.sin(t * 6 + k) * 1.5));
-          const by = Math.round(cy - 2 - p * (10 + (k % 3) * 3));
-          px(g, colB, bx, by, 2, 2);
-          px(g, "#ffffff", bx, by, 1, 1);
-        }
-      } else if (sc.fx === "golpe") {
-        for (let k = 0; k < 5; k++) {
-          const ang = k * 1.25 + (reduce ? 0 : t * 4);
-          const r = 4 + p * 7;
-          px(g, k & 1 ? "#ffffff" : "#ffe156", Math.round(cx + Math.cos(ang) * r), Math.round(cy - 2 + Math.sin(ang) * r), 2, 1);
-        }
-      } else if (sc.fx === "chispas") {
-        for (let k = 0; k < 6; k++) {
-          const ang = k * 1.05 + (reduce ? 0 : t * 5);
-          const r = 3 + p * 8;
-          px(g, k & 1 ? "#5ce6ff" : "#f2c230", Math.round(cx + Math.cos(ang) * r), Math.round(cy - 4 + Math.sin(ang) * r * 0.8), 2, 1);
-        }
-      } else if (sc.fx === "onda") {
-        const r1 = 3 + Math.round(p * 8);
-        px(g, "#7ee5f0", cx - r1, cy - 6 - Math.round(p * 4), r1 * 2, 1);
-        px(g, "#ffe156", cx - Math.max(1, r1 - 3), cy - 9 - Math.round(p * 4), Math.max(2, (r1 - 3) * 2), 1);
-      } else if (sc.fx === "luciernagas") {
-        for (let k = 0; k < 6; k++) {
-          const ang = (reduce ? 0 : t * 4.5) + k * 1.05;
-          const r = 4 + Math.sin(p * Math.PI) * 6;
-          px(g, "#fff699", Math.round(cx + Math.cos(ang) * r), Math.round(cy - 2 + Math.sin(ang) * r * 0.7), 2, 2);
-        }
-      } else if (sc.fx === "flash") {
-        const rad = 2 + Math.round(Math.sin(p * Math.PI) * 7);
-        px(g, "#ffffff", cx - rad, cy - 2, rad * 2 + 1, 1);
-        px(g, "#ffffff", cx, cy - 2 - rad, 1, rad * 2 + 1);
-        px(g, "#ffe156", cx - 2, cy - 4, 5, 5);
-      } else if (sc.fx === "lupa") {
-        const sx = sc.x0 + 4 + Math.round(p * (sc.x1 - sc.x0 - 8));
-        px(g, "#ff4d4d", cx - 1, cy - 1, 3, 3);
-        px(g, "#a6f6ff", sx, cy - 3, 3, 6);
-        px(g, "#ffffff", sx + 1, cy - 2, 1, 4);
-      } else if (sc.fx === "vapor") {
-        for (let k = 0; k < 5; k++) {
-          const sx = cx - 8 + k * 4;
-          const sy = Math.round(cy - 6 - p * (8 + (k % 2) * 4));
-          px(g, k & 1 ? "#ffe156" : "#fff6dc", sx, sy, 2, 2);
-        }
-      } else if (sc.fx === "plumas") {
-        for (let k = 0; k < 4; k++) {
-          const sx = cx - 5 + k * 3 + (reduce ? 0 : Math.round(Math.sin(t * 5 + k) * 2));
-          const sy = Math.round(cy - 3 - Math.sin(p * Math.PI) * (7 + (k % 2) * 3));
-          px(g, k === 2 ? "#ffe156" : "#fffaf0", sx, sy, 2, 2);
-        }
-      } else if (sc.fx === "marino") {
-        for (let k = 0; k < 5; k++) {
-          const sx = cx - 4 + k * 2 + (reduce ? 0 : Math.round(Math.sin(t * 5 + k) * 1.5));
-          const sy = Math.round(cy - 3 - p * (9 + (k % 3) * 3));
-          px(g, k & 1 ? "#ffffff" : "#7ee5f0", sx, sy, 2, 2);
-        }
-      } else {
-        for (let k = 0; k < 6; k++) {
-          const ang = (reduce ? 0 : t * 4.5) + k * 1.05;
-          const r = 4 + p * 6;
-          const cV = k % 3 === 0 ? "#ff7aa8" : (k % 3 === 1 ? "#ffe156" : "#7ee5f0");
-          px(g, cV, Math.round(cx + Math.cos(ang) * r), Math.round(cy + Math.sin(ang) * r), 2, 1);
-        }
-      }
-    }
-  }
-
   // ---------------- Fiesta al fusionar ----------------
   let fusionadosVistos = null;
   try {
@@ -7111,7 +6797,6 @@
   function iniciarCumple(proyectos) {
     const texto = "¡Feliz cumpleaños, " + proyectos.join(" y ") + "!";
     encolarAviso(texto, 6);
-    marcarCumpleGanado();
     if (reduce) {
       dibujar(0);
       return;
@@ -7445,7 +7130,7 @@
   });
   let toquesReloj = 0, ultimoToqueReloj = 0;
 
-  // ---------------- Insignias (locales + datos) ----------------
+  // ---------------- Lo que se guarda en el navegador ----------------
   function leerNumLocal(clave) {
     try { const n = Number(localStorage.getItem(clave)); return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0; }
     catch (e) { return 0; }
@@ -7453,113 +7138,13 @@
   function guardarLocal(clave, val) {
     try { localStorage.setItem(clave, String(val)); } catch (e) { /* sin almacenamiento */ }
   }
-  let cariciasBit = leerNumLocal("alffer-bit-caricias");
-  let cafesServidos = leerNumLocal("alffer-cafes");
-  let cumpleGanadoLocal = leerNumLocal("alffer-cumple-ganado") > 0;
   let bichosCazados = leerNumLocal("alffer-bichos-cazados");
-  let insigniaSel = null;
 
-  function registrarCaricia() {
-    cariciasBit += 1;
-    guardarLocal("alffer-bit-caricias", cariciasBit);
-    pintarInsignias();
-  }
   function registrarBichoCazado() {
     bichosCazados += 1;
     guardarLocal("alffer-bichos-cazados", bichosCazados);
-    pintarInsignias();
     pintarGatoUI();
   }
-  function registrarCafe() {
-    cafesServidos += 1;
-    guardarLocal("alffer-cafes", cafesServidos);
-    pintarInsignias();
-  }
-  function marcarCumpleGanado() {
-    if (!cumpleGanadoLocal) {
-      cumpleGanadoLocal = true;
-      guardarLocal("alffer-cumple-ganado", 1);
-      pintarInsignias();
-    }
-  }
-  function estadoInsignias() {
-    const docMap = new Map();
-    if (Array.isArray(estado.insignias)) {
-      for (const item of estado.insignias) {
-        if (typeof item === "string") docMap.set(item, "");
-        else if (item && typeof item.id === "string") docMap.set(item.id, typeof item.fecha === "string" ? item.fecha : "");
-      }
-    }
-    const res = {};
-    for (const ins of CATALOGO_INSIGNIAS) {
-      let ganada = docMap.has(ins.id);
-      const fecha = docMap.get(ins.id) || "";
-      let progreso = "";
-      if (ins.id === "bit-feliz") {
-        if (cariciasBit >= 10) ganada = true;
-        progreso = Math.min(10, cariciasBit) + "/10 caricias";
-      } else if (ins.id === "bit-cazador") {
-        if (bichosCazados >= 10) ganada = true;
-        progreso = Math.min(10, bichosCazados) + "/10 bichos";
-      } else if (ins.id === "cafe-100") {
-        if (cafesServidos >= 100) ganada = true;
-        progreso = Math.min(100, cafesServidos) + "/100 cafés";
-      } else if (ins.id === "cumple") {
-        if (cumpleGanadoLocal || cumpleHoy().length > 0) ganada = true;
-      } else if (ins.id === "racha-5") {
-        if (tieneRacha5()) ganada = true;
-      }
-      res[ins.id] = { ganada, fecha, progreso };
-    }
-    return res;
-  }
-
-  const listaInsignias = $("insignias");
-  const botonesInsignias = {};
-  if (listaInsignias) {
-    for (const ins of CATALOGO_INSIGNIAS) {
-      const li = document.createElement("li");
-      const btn = document.createElement("button");
-      btn.type = "button"; btn.className = "insignia-btn bloqueada";
-      const cv = document.createElement("canvas");
-      cv.width = 16; cv.height = 16; cv.setAttribute("aria-hidden", "true");
-      btn.append(cv);
-      btn.addEventListener("click", () => {
-        insigniaSel = insigniaSel === ins.id ? null : ins.id;
-        pintarInsignias();
-      });
-      li.append(btn); listaInsignias.append(li);
-      botonesInsignias[ins.id] = { btn, cv, ctx: cv.getContext("2d") };
-    }
-  }
-  function pintarInsignias() {
-    if (!listaInsignias) return;
-    const est = estadoInsignias();
-    for (const ins of CATALOGO_INSIGNIAS) {
-      const ref = botonesInsignias[ins.id];
-      const info = est[ins.id];
-      ref.btn.className = "insignia-btn " + (info.ganada ? "ganada" : "bloqueada");
-      ref.btn.setAttribute("aria-pressed", String(insigniaSel === ins.id));
-      ref.btn.setAttribute("aria-label", T(ins.nombre) + " (" + T(info.ganada ? "ganada" : "bloqueada") + "): " + T(ins.como));
-      ref.ctx.clearRect(0, 0, 16, 16);
-      ref.ctx.drawImage(info.ganada ? SPR_INSIGNIAS[ins.id].ganada : SPR_INSIGNIAS[ins.id].bloqueada, 0, 0);
-    }
-    const det = $("insignia-detalle");
-    if (!det) return;
-    if (!insigniaSel) {
-      const totalG = CATALOGO_INSIGNIAS.filter((i) => est[i.id].ganada).length;
-      det.textContent = T(totalG + " de " + CATALOGO_INSIGNIAS.length + " ganadas. Toca una insignia para ver cómo se gana.");
-      return;
-    }
-    const ins = CATALOGO_INSIGNIAS.find((i) => i.id === insigniaSel);
-    const info = est[insigniaSel];
-    det.replaceChildren();
-    const b = document.createElement("b");
-    b.textContent = T(ins.nombre + (info.ganada ? " · Ganada" : " · Pendiente"));
-    const extra = info.fecha ? " (" + info.fecha + ")" : (info.progreso ? " (" + T(info.progreso) + ")" : "");
-    det.append(b, document.createTextNode(extra + ": " + T(ins.como)));
-  }
-
   // ---------------- Bocadillos de emoción ----------------
   const GLIFOS = {
     "!": ["1", "1", "1", "0", "1"],
@@ -8114,10 +7699,6 @@
     if (seleccion === "Planta") return (PLANTA_SEM_POS.y + 1) * TS;
     if (seleccion === "Pizarra") return (PIZARRA_POS.y + 1) * TS;
     if (seleccion === "Robot") return robot.y;
-    if (seleccion.startsWith("Secreto:")) {
-      const sc = SECRETO_POR_ID[seleccion.slice(8)];
-      return sc ? sc.cy : H * 0.5;
-    }
     return porId[seleccion] ? porId[seleccion].y : 0;
   }
 
@@ -9265,7 +8846,6 @@
     } });
     cosas.sort((p, q) => p.base - q.base);
     for (const c of cosas) c.f();
-    dibujarAnimSecretos(t);
     // Notas musicales pixel saliendo de la radio
     if (!reduce && notasRadio.length) {
       for (const n of notasRadio) {
@@ -9850,7 +9430,6 @@
       actualizarRotulos();
       colocarNombres();
       actualizarPosicionDialogo();
-      pintarPanelSecretos();
     }
   }
   function irACamara(cx, cy, zoom, inmediato) {
@@ -9949,7 +9528,6 @@
         : "Mover mapa desactivado: activar para arrastrar en todas direcciones"));
     }
     actualizarIndicadorNavSalas();
-    pintarPanelSecretos();
   }
   function verTodo(inmediato) {
     cam.siguiendo = false;
@@ -10184,117 +9762,28 @@
     const cg = cara.getContext("2d"); cg.drawImage(a.spr.down[0], 0, 0);
     const nw = document.createElement("span"); nw.className = "nom-wrap";
     const nb = document.createElement("span"); nb.className = "nom"; nb.textContent = a.p.id;
-    const sub = document.createElement("span"); sub.className = "sub-est"; sub.hidden = true;
-    nw.append(nb, sub);
+    const sub = document.createElement("span"); sub.className = "sub-est";
+    nw.append(nb, " ", sub);
     const est = document.createElement("span"); est.className = "est"; est.setAttribute("aria-hidden", "true");
     b.append(cara, nw, est);
     b.addEventListener("click", () => elegir(a.p.id, false));
-    li.append(b); lista.append(li); filas[a.p.id] = { b, est, sub };
+    li.append(b); lista.append(li); filas[a.p.id] = { li, b, est, sub };
   }
   {
     const li = document.createElement("li");
     const b = document.createElement("button"); b.type = "button"; b.className = "miembro";
     const cara = document.createElement("canvas"); cara.width = 16; cara.height = 16; cara.setAttribute("aria-hidden", "true");
     const cg = cara.getContext("2d"); cg.drawImage(SPR_GATO.sentado, 0, 2);
-    const nb = document.createElement("span"); nb.className = "nom"; nb.textContent = "Bit";
+    const nb = document.createElement("span"); nb.className = "nom-wrap";
+    const nomBit = document.createElement("span"); nomBit.className = "nom"; nomBit.textContent = "Bit";
+    const sub = document.createElement("span"); sub.className = "sub-est"; nb.append(nomBit, " ", sub);
     const est = document.createElement("span"); est.className = "est"; est.setAttribute("aria-hidden", "true");
     b.append(cara, nb, est);
     b.addEventListener("click", () => { acariciarGato(); elegir("Bit", false); });
-    li.append(b); lista.append(li); filas.Bit = { b, est };
+    li.append(b); lista.append(li); filas.Bit = { li, b, est, sub };
   }
 
   let firmaDialogo = "", ultimoTexto = "", escribiendo = null, eleccionDesdeLienzo = false;
-  let ultFirmaSecretos = "";
-  const botonesSecretos = {};
-
-  const TODAS_SALAS_IDS = SALAS.map((s) => s.id);
-  function salasVisiblesCamara() {
-    if (cam.salaActiva && SALA_POR_ID[cam.salaActiva]) return [cam.salaActiva];
-    if (cam.modo === "todo") return TODAS_SALAS_IDS;
-    const { vw, vh } = tamVentana();
-    const z = Math.max(0.1, cam.zoom);
-    const halfW = (vw / 2) / z, halfH = (vh / 2) / z;
-    const vx0 = cam.cx - halfW, vx1 = cam.cx + halfW;
-    const vy0 = cam.cy - halfH, vy1 = cam.cy + halfH;
-    const vis = [];
-    for (let i = 0; i < SALAS.length; i++) {
-      const s = SALAS[i];
-      const sx0 = s.x * TS, sx1 = (s.x + s.w) * TS;
-      const sy0 = s.y * TS, sy1 = (s.y + s.h) * TS;
-      if (sx1 >= vx0 && sx0 <= vx1 && sy1 >= vy0 && sy0 <= vy1) vis.push(s.id);
-    }
-    if (vis.length) return vis;
-    let mejorId = SALAS[0].id, mejorD = 1e9;
-    for (let i = 0; i < SALAS.length; i++) {
-      const s = SALAS[i];
-      const d = Math.hypot((s.x + s.w / 2) * TS - cam.cx, (s.y + s.h / 2) * TS - cam.cy);
-      if (d < mejorD) { mejorD = d; mejorId = s.id; }
-    }
-    return [mejorId];
-  }
-
-  function pintarPanelSecretos() {
-    const cuenta = $("secretos-cuenta");
-    const cont = $("secretos-lista");
-    if (!cuenta || !cont) return;
-    cuenta.textContent = T("Secretos encontrados: " + secretosEncontrados.size + " de " + SECRETOS.length);
-    const visIds = salasVisiblesCamara();
-    const firma = visIds.join(",") + "|" + secretosEncontrados.size + "|" + (seleccion || "");
-    if (firma === ultFirmaSecretos) return;
-    ultFirmaSecretos = firma;
-    cont.replaceChildren();
-    for (const k in botonesSecretos) delete botonesSecretos[k];
-    for (let i = 0; i < visIds.length; i++) {
-      const listaS = SECRETOS_POR_SALA[visIds[i]];
-      if (!listaS) continue;
-      const sala = SALA_POR_ID[visIds[i]];
-      for (let j = 0; j < listaS.length; j++) {
-        const sc = listaS[j];
-        const btn = document.createElement("button");
-        const enc = secretosEncontrados.has(sc.id);
-        const sel = seleccion === "Secreto:" + sc.id;
-        btn.type = "button";
-        btn.className = "secreto-btn" + (enc ? " encontrado" : "");
-        btn.textContent = T(sc.nombre);
-        btn.title = T(sala ? sala.nombre : sc.nombre);
-        btn.setAttribute("aria-pressed", String(sel));
-        btn.setAttribute("aria-label", T(sc.nombre) + (sala ? ", " + T(sala.nombre) : "") + (enc ? " (" + T("encontrado") + ")" : ""));
-        btn.addEventListener("click", () => activarSecreto(sc, false));
-        cont.append(btn);
-        botonesSecretos[sc.id] = btn;
-      }
-    }
-  }
-
-  function activarSecreto(sc, desdeLienzo) {
-    if (!sc) return;
-    if (!secretosEncontrados.has(sc.id)) {
-      secretosEncontrados.add(sc.id);
-      guardarSecretos();
-    }
-    clearTimeout(sc.relojReduce);
-    sc.anim = 1.8;
-    if (reduce) {
-      sc.relojReduce = setTimeout(() => {
-        sc.anim = 0;
-        dibujar(0);
-      }, 1800);
-    }
-    seleccion = "Secreto:" + sc.id;
-    eleccionDesdeLienzo = Boolean(desdeLienzo);
-    roberNotaEntrega = false;
-    cam.siguiendo = false;
-    ultimoTexto = "";
-    if (!desdeLienzo) {
-      cam.siguiendoBit = false;
-      cam.modo = "libre";
-      cam.salaActiva = sc.salaId;
-      irACamara(sc.cx, sc.cy, zoomSala(SALA_POR_ID[sc.salaId]), reduce);
-      if (botonesSalas[sc.salaId]) asegurarBotonSalaVisible(botonesSalas[sc.salaId]);
-    }
-    pintarEquipo(); pintarBarraSalas(); pintarPanelSecretos(); pintarDialogo(true);
-    if (reduce) dibujar(0);
-  }
 
   function elegir(id, desdeLienzo) {
     seleccion = seleccion === id ? null : id;
@@ -10307,7 +9796,7 @@
       if (seleccion !== "Bit") cam.siguiendoBit = false;
       centrarEnObjetivo(obj, reduce);
     }
-    pintarEquipo(); pintarBarraSalas(); pintarPanelSecretos(); pintarDialogo(true);
+    pintarEquipo(); pintarBarraSalas(); pintarDialogo(true);
     if (reduce) dibujar(0);
   }
   $("dlg-cerrar").addEventListener("click", () => {
@@ -10317,11 +9806,9 @@
     eleccionDesdeLienzo = false;
     roberNotaEntrega = false;
     cam.siguiendo = false;
-    pintarEquipo(); pintarBarraSalas(); pintarPanelSecretos(); pintarDialogo(true);
+    pintarEquipo(); pintarBarraSalas(); pintarDialogo(true);
     if (desdeLienzo) {
       if (visor) visor.focus({ preventScroll: true });
-    } else if (id && id.startsWith("Secreto:") && botonesSecretos[id.slice(8)]) {
-      botonesSecretos[id.slice(8)].focus({ preventScroll: true });
     } else if (id && filas[id]) {
       filas[id].b.focus({ preventScroll: true });
     }
@@ -10335,9 +9822,21 @@
     f.est.className = "est libre";
     f.est.textContent = "";
     f.est.title = T(cortoGato());
+    f.sub.textContent = T(cortoGato());
     f.b.setAttribute("aria-pressed", String(seleccion === "Bit"));
-    f.b.setAttribute("aria-label", T("Bit, el gato") + ": " + T(textoGato()));
     if (seleccion === "Bit") pintarDialogo(false);
+  }
+  // Primero quien tiene algo entre manos; solo se mueve la lista cuando cambia el orden, sin perder el foco
+  let ordenEquipo = "";
+  function ordenarEquipo() {
+    const ids = actores.map((a) => a.p.id), activos = ids.filter((id) => estadoDe(id).estado === "trabajando");
+    const orden = activos.concat(ids.filter((id) => !activos.includes(id)), "Bit");
+    $("nadie").hidden = activos.length > 0;
+    if (orden.join() === ordenEquipo) return;
+    ordenEquipo = orden.join();
+    const foco = document.activeElement;
+    for (const id of orden) lista.append(filas[id].li);
+    if (foco && lista.contains(foco)) foco.focus({ preventScroll: true });
   }
   function pintarEquipo() {
     for (const a of actores) {
@@ -10347,13 +9846,13 @@
       f.est.className = "est " + e.visible;
       f.est.textContent = "";
       f.est.title = T(enBano ? "En el baño" : ESTADOS[e.visible]);
-      if (f.sub) {
-        f.sub.textContent = enBano ? T("En el baño") : "";
-        f.sub.hidden = !enBano;
-      }
+      const p = estado.personas[a.p.id];
+      const haciendo = e.estado === "trabajando" && p && p.haciendo ? p.haciendo : T(enBano ? "En el baño" : e.visible === "libre" ? "Descansando" : ESTADOS[e.visible]);
+      f.sub.textContent = haciendo;
+      f.li.classList.toggle("activo", e.estado === "trabajando");
       f.b.setAttribute("aria-pressed", String(seleccion === a.p.id));
-      f.b.setAttribute("aria-label", a.p.id + ", " + T(a.p.depto) + ": " + T(enBano ? "En el baño" : ESTADOS[e.visible]));
     }
+    ordenarEquipo();
     pintarGatoUI();
   }
   function etiquetaActividadSala(a, estadoVis) {
@@ -10475,14 +9974,6 @@
       srQuien = "Robot de limpieza";
       texto = textoRobot();
       meta = metaRobot();
-    } else if (seleccion.startsWith("Secreto:")) {
-      const sc = SECRETO_POR_ID[seleccion.slice(8)];
-      if (!sc) { seleccion = null; pintarDialogo(true); return; }
-      const sSec = SALA_POR_ID[sc.salaId];
-      quien = sc.nombre;
-      srQuien = sc.nombre;
-      texto = sc.texto;
-      meta = (sSec ? sSec.nombre + " · " : "") + "Secretos encontrados: " + secretosEncontrados.size + " de " + SECRETOS.length;
     } else {
       const a = porId[seleccion], e = estadoDe(seleccion);
       if (!a) { seleccion = null; pintarDialogo(true); return; }
@@ -10492,7 +9983,8 @@
       if (propsInes.length) {
         texto = "Ideas en la pizarra:\n" + propsInes.map((p) => "· " + p).join("\n");
       } else {
-        texto = e.estado === "trabajando" ? TRABAJANDO : PRESENTACION[a.p.id];
+        const p = estado.personas[a.p.id];
+        texto = e.estado === "trabajando" && p && p.haciendo && a.p.id !== "Rober" ? p.haciendo + ". " + T(FIESTA) : PRESENTACION[a.p.id];
       }
       if (a.p.id === "Rober" && roberNotaEntrega) {
         texto += "\nBit me ha traído un bicho. Ya lo tengo apuntado";
@@ -10556,10 +10048,6 @@
     if (x >= RADIO_POS.x - 8 && x <= RADIO_POS.x + 8 && y >= RADIO_POS.y - 15 && y <= RADIO_POS.y) {
       return "Radio";
     }
-    for (let i = 0; i < SECRETOS.length; i++) {
-      const sc = SECRETOS[i];
-      if (x >= sc.x0 && x <= sc.x1 && y >= sc.y0 && y <= sc.y1) return "Secreto:" + sc.id;
-    }
     return null;
   }
   function clic(ev) {
@@ -10585,9 +10073,6 @@
     if (mejor === "Radio") alternarRadio();
     else if (mejor === "Bit") { acariciarGato(); elegir("Bit", true); }
     else if (mejor === "Robot") { tocarRobot(); elegir("Robot", true); }
-    else if (mejor && mejor.startsWith("Secreto:")) {
-      activarSecreto(SECRETO_POR_ID[mejor.slice(8)], true);
-    }
     else if (mejor) elegir(mejor, true);
   }
   mapa.addEventListener("click", clic);
@@ -10613,12 +10098,7 @@
     const gen = estado.rober === "trabajando" || Object.keys(estado.personas).length ? ["trabajando", "El equipo trabaja"] : estado.rober === "pausa" ? ["pausa", "En pausa"] : ["esperando", "El equipo descansa"];
     $("led-general").className = "led " + gen[0];
     $("texto-general").textContent = T(gen[1]);
-    const n = estado.hoy.fusionados, sem = datosSemana();
-    const deHoy = estado.actualizado && new Date(estado.actualizado).toDateString() === new Date().toDateString();
-    $("c-fusionados").textContent = typeof n === "number" ? n : "—";
-    $("l-fusionados").textContent = T(deHoy || !estado.actualizado ? "hoy" : "el último día");
-    $("c-semana").textContent = sem ? sem.total : "—";
-    pintarEquipo(); pintarInsignias(); pintarPanelSecretos(); pintarDialogo(false);
+    pintarEquipo(); pintarDialogo(false);
   }
 
   function procesarDatosNuevos(esSnapshot) {
@@ -10635,7 +10115,6 @@
     }
     intentarPizza();
     revisarCumple();
-    pintarInsignias();
   }
 
   // ---------------- Arranque ----------------
@@ -10665,7 +10144,6 @@
     for (const a of actores) actualizar(a, dt);
     actualizarGato(dt);
     actualizarRobot(dt);
-    actualizarSecretos(dt);
     actualizarObjetosCaidos(dt);
     actualizarNotasRadio(dt);
     actualizarDiscoteca(dt);
