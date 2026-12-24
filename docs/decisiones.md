@@ -4,6 +4,8 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 24-dic | La oficina en vivo va dentro de `oficina.html`: un solo rectángulo, con el mapa y a la derecha qué hace cada uno. Fuera el vídeo, las ampliaciones, las insignias y los rincones secretos | Alba quiere ver la oficina, no capturas de ella; los rincones secretos no le aportaban nada | #160 |
+| 24-dic | De cada tarea en curso se enseñan el tipo y el proyecto, nunca el título ni nada de seguridad. Cambia lo decidido el mismo día, que dejaba fuera las tareas | Alba quiere ver qué hacen; la web es pública y los encargos no | #160 |
 | 24-dic | El pie forma un solo bloque con «¿Hablamos?», en dos columnas y sin raya: la placa a la izquierda y la firma con «Pausar animaciones» a la derecha. Fuera «AF» y los enlaces a Email, LinkedIn, Portfolio, CV e idioma | Alba lo veía redundante y desbalanceado: repetía lo que está justo encima, y «AF» competía con «AA». Eligió esta entre tres propuestas | #159 |
 | 24-dic | La revisión de accesibilidad de un PR no manda correos: el fallo se ve en rojo en el PR. En la web publicada sí avisa | A Alba le llegó un correo de una prueba hecha a propósito | #157 |
 | 24-dic | En «Mi cerebro», Vigilancia conecta también con Belladonna y Zephyra | Solo salía unida a Sandow y a esta web, y la oficina vigila los cuatro | — |
