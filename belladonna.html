@@ -63,8 +63,6 @@ a{color:inherit}
 .eyebrow{display:flex;align-items:center;gap:12px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .eyebrow .sec-n{color:var(--text)}
 .eyebrow.rule::after{content:"";flex:0 0 clamp(32px,6vw,72px);height:1px;background:var(--line-strong);opacity:.5}
-.sig{display:flex;align-items:center;gap:14px;font:400 .72rem/1.5 var(--font-mono);letter-spacing:.08em}
-.sig::before{content:"";flex:0 0 28px;height:1px;background:currentColor;opacity:.6}
 
 /* Nav */
 .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;border-radius:var(--r-sm)}
@@ -123,19 +121,6 @@ main:focus{outline:none}
 .contact .btn:hover{background:#E6E6E6}
 .contact .btn.alt{background:transparent;color:#fff}
 .contact .btn.alt:hover{background:#fff;color:#171717}
-.contact-mail{margin-top:20px;font-size:1rem;color:var(--on-block-muted)}
-.contact-mail a,.foot a{color:var(--on-block);text-underline-offset:4px;text-decoration-thickness:1px;transition:opacity .25s}
-.contact-mail a{font-weight:600}
-.contact-mail a:hover,.foot a:hover{opacity:.7}
-.foot{color:var(--on-block);padding:0 0 clamp(32px,5vw,48px)}
-.foot-inner{display:flex;flex-direction:column;gap:22px;padding-top:clamp(32px,5vw,48px);border-top:1px solid var(--block-line)}
-.foot-top{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
-.foot-mark{display:inline-flex;color:var(--on-block)}
-.foot-mark svg{width:64px;height:46px}
-.foot-links{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.98rem}
-.foot-links a{font-weight:500;display:inline-flex;align-items:center;min-height:44px}
-.foot .sig{color:var(--on-block-muted)}
-.foot-small{font-size:.84rem;color:var(--on-block-muted)}
 /* ===== Belladonna ===== */
 .sec-top h2{max-width:24ch}
 .checks{list-style:none;padding:0;display:grid;gap:10px;max-width:68ch}
@@ -163,8 +148,6 @@ main:focus{outline:none}
 @media (max-width:620px){
   .ficha{grid-template-columns:1fr}
   .mock{--mw:230px}
-  .foot .sig{font-size:.66rem;letter-spacing:.04em}
-  .foot .sig::before{display:none}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -181,13 +164,6 @@ main:focus{outline:none}
   .hero-mock{width:340px;max-width:340px}
   #encargo .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0 clamp(48px,5vw,112px);align-items:start}
   #encargo .sec-top{margin-bottom:0}
-  .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(48px,5vw,112px);align-items:start}
-  .contact h2{grid-column:1;grid-row:1/span 3;margin-bottom:0}
-  .contact .lede,.contact .contact-cta{grid-column:2;justify-self:start}
-  .foot-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 32px;align-items:center}
-  .foot-top{grid-column:1/-1}
-  .foot .sig{grid-column:1}
-  .foot-small{grid-column:2;justify-self:end}
 }
 @media (min-width:2200px){
   .hero-mock{width:380px;max-width:380px}
@@ -283,11 +259,11 @@ main:focus{outline:none}
 <link rel="stylesheet" href="deco.css">
 <link rel="stylesheet" href="movil.css">
 <link rel="stylesheet" href="grande.css">
+<link rel="stylesheet" href="pie.css">
 <script src="deco.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="af-mark" viewBox="0 0 72 52"><text x="36" y="38" text-anchor="middle" font-family="Gloock,Georgia,serif" font-size="40" fill="currentColor">AF</text><path d="M7 46.5H65" stroke="currentColor" stroke-width="1.2" fill="none"/></symbol></defs></svg>
 
 
 <nav class="top" aria-label="Principal"><div class="wrap">
@@ -454,16 +430,10 @@ main:focus{outline:none}
   </section>
   <footer class="foot">
     <div class="wrap foot-inner">
-      <div class="foot-top">
-        <a class="foot-mark" href="index.html" aria-label="Alba Fernández, volver al portfolio"><svg viewBox="0 0 72 52" aria-hidden="true" focusable="false"><use href="#af-mark"/></svg></a>
-        <nav class="foot-links" aria-label="Contacto">
-          <a href="mailto:ffernandezalba@gmail.com">Email</a>
-          <a href="https://www.linkedin.com/in/albaff/" target="_blank" rel="noopener">LinkedIn<span class="sr-only">, se abre en otra pestaña</span></a>
-          <a href="index.html">Portfolio</a>
-        </nav>
+      <div class="foot-legal">
+        <p class="foot-sitio">GIJÓN (ASTURIAS) · REMOTO 100%</p>
+        <p class="foot-small">© <span id="year">2026</span> Alba Fernández · Diseñada por mí y construida con IA.</p>
       </div>
-      <p class="sig">GIJÓN (ASTURIAS) · REMOTO 100%</p>
-      <p class="foot-small">© <span id="year">2026</span> Alba Fernández · Diseñada por mí y construida con IA.</p>
     </div>
   </footer>
 </div>

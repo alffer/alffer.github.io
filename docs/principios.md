@@ -2,7 +2,7 @@
 
 ## Maquetación
 - Los textos van contenidos en columna; lo visual o decorativo (cabeceras, «Así se ve», «¿Hablamos?») va al 100 % del ancho.
-- Desde 1600 px, todas las páginas (también la barra superior y el pie) comparten un ancho máximo de 1920 px (`grande.css`, que se carga al final del `<head>` de cada página). Galerías hasta 1800 px, y hasta 2240 px desde 1920 px. `grande.css` va después del `<style>` de la página, de `deco.css` y de `movil.css`; una página nueva lo enlaza al final del `<head>`. Desde 1920 px crecen las galerías, el monitor de Zephyra, el vídeo de la oficina y los móviles del carrusel. Por debajo de 1600 px no cambia nada.
+- Desde 1600 px, todas las páginas (también la barra superior y el pie) comparten un ancho máximo de 1920 px (`grande.css`, que se carga al final del `<head>` de cada página). Galerías hasta 1800 px, y hasta 2240 px desde 1920 px. `grande.css` va después del `<style>` de la página, de `deco.css` y de `movil.css`; una página nueva lo enlaza al final del `<head>`, seguido de `pie.css` (ver [navegacion.md](navegacion.md)). Desde 1920 px crecen las galerías, el monitor de Zephyra, el vídeo de la oficina y los móviles del carrusel. Por debajo de 1600 px no cambia nada.
 - Desde 1920 px el texto sube a 18 px (y lo que va en rem, un 12,5 %).
 - No mostrar una imagen por encima de su tamaño natural: se ve borrosa (por ejemplo, la cabecera de Belladonna mide 380 px).
 - Títulos de sección siempre dentro de `.sec-top`.
