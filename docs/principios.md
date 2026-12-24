@@ -18,7 +18,8 @@
 - Cada imagen pesada lleva `srcset` con una versión pequeña, y `sizes` dice el ancho al que se ve de verdad en cada pantalla (no el del hueco ni el del visor). El visor abre siempre la grande, que es la del `src`.
 
 ## Letras
-- Las letras están en `fuentes/` y se declaran en `fuentes.css`; no se piden a Google Fonts. Cada página lo enlaza antes que los demás estilos y precarga Gloock y DM Sans, que son las que se ven primero. El navegador baja solo las que la página usa.
+- Las letras están en `fuentes/` y se declaran en `fuentes.css`; no se piden a Google Fonts. Cada página lo enlaza antes que los demás estilos y precarga las que se ven primero (en la portada, Fraunces para el título). El navegador baja solo las que la página usa.
+- Mientras llega una letra se ve otra del sistema, ajustada para ocupar lo mismo («Fraunces reserva», al final de `fuentes.css`), y el texto no salta al cambiar.
 - Para añadir una letra o un grosor: el `.woff2` en `fuentes/` y su `@font-face` en `fuentes.css`, con licencia que permita servirla (las actuales son SIL OFL).
 
 ## Textos
