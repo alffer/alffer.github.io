@@ -13,7 +13,7 @@ El contexto general de Alba (forma de trabajar, lenguaje, otros proyectos) vive 
 | [cerebro.md](cerebro.md) | `cerebro.html`: el mapa interactivo de cómo trabajo, al estilo de Obsidian. |
 | [oficina.md](oficina.md) | `oficina.html`: de dónde salen los datos, gráficos, pixel art, vídeo. Y `oficina-viva.html`: la oficina en vivo. |
 | [idiomas.md](idiomas.md) | Español/inglés, selector ES/EN e `i18n.js`. |
-| [navegacion.md](navegacion.md) | Barra superior común y cómo añadir un caso al desplegable «Proyectos». |
+| [navegacion.md](navegacion.md) | Barra superior común, cómo añadir un caso al desplegable «Proyectos» y pie. |
 | [accesibilidad.md](accesibilidad.md) | Revisión automática en cada cambio y placa del pie. |
 | [ia.md](ia.md) | Herramientas de IA que se citan y de dónde salen. |
 | [cv.md](cv.md) | Cómo se regenera el CV en PDF (ES y EN). |

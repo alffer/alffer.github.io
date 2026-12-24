@@ -166,6 +166,8 @@
   .p-flor{width:120px;opacity:.8}
   .p-mariposa{top:auto;bottom:30%;right:auto;left:62%}
   .p-mariposa-c{right:12%;top:12%}
+  /* La luna de «¿Hablamos?», en el hueco a la derecha de «Volver al portfolio»: así no queda detrás de ningún botón */
+  [data-caso="belladonna"] .contact .d-mid{top:auto;bottom:93px;right:8px;translate:none;width:78px}
   .p-esquina{width:64px;opacity:.7}
   .p-hojas{opacity:.35}
 }
