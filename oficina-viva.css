@@ -1,5 +1,5 @@
 /* La oficina en vivo (dentro de oficina.html): juego de rol en pixel art.
-   El mapa a la izquierda y los menús a la derecha; en el móvil, uno debajo del otro.
+   Un solo rectángulo: el mapa a la izquierda y qué hace cada uno a la derecha; en el móvil, debajo.
    Todo cuelga de .ov para no tocar la barra ni el pie comunes. */
 .ov { --bg: #d7e4dc; --bg-2: #cddbd2; --win: #fbfaf4; --ink: #23222b; --muted: #4c5059; --marco2: #5b86c4; --sel: #e2ecfa; --accent: #2d62b0; --ok: #2f8a46; --ok-t: #1f6b34; --mid: #b07a00; --mid-t: #8a5d00; --low: #c0392b; --bar-bg: #3b3f4a; --font-pixel: "Pixelify Sans", system-ui, sans-serif; --font-text: "Atkinson Hyperlegible", system-ui, sans-serif; }
 @media (prefers-color-scheme: dark) {
@@ -7,23 +7,16 @@
 }
 :root[data-theme="dark"] .ov { --bg: #121827; --bg-2: #161d2f; --win: #1d2435; --ink: #eef1f7; --muted: #b3bccc; --marco2: #6f95d6; --sel: #2a3550; --accent: #8fb4ff; --ok: #6fd88b; --ok-t: #6fd88b; --mid: #f2c14e; --mid-t: #f2c14e; --low: #ff7a6b; --bar-bg: #0c111c; color-scheme: dark; }
 .ov * { box-sizing: border-box; }
-.ov { margin: 0; background-color: var(--bg); background-image: linear-gradient(45deg, var(--bg-2) 25%, transparent 25%, transparent 75%, var(--bg-2) 75%), linear-gradient(45deg, var(--bg-2) 25%, transparent 25%, transparent 75%, var(--bg-2) 75%); background-size: 16px 16px; background-position: 0 0, 8px 8px; color: var(--ink); font-family: var(--font-text); font-size: 17px; line-height: 1.5; }
-.ov .ov-rejilla { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 28px; max-width: 2560px; margin: 0 auto; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) clamp(360px, 21vw, 420px); grid-template-areas: "head head" "mapa menus"; align-items: start; }
-@media (min-width: 2200px) {
-  .ov .ov-rejilla { grid-template-columns: minmax(0, 1fr) clamp(738px, 31vw, 858px); }
-}
+.ov { padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); color: var(--ink); font-family: var(--font-text); font-size: 17px; line-height: 1.5; }
+.ov .ov-rejilla { max-width: 2240px; margin: 0 auto; display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr) clamp(330px, 24vw, 460px); grid-template-areas: "mapa menus"; align-items: start; }
 @media (max-width: 900px) {
-  .ov .ov-rejilla { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "mapa" "menus"; padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
-  .ov .mapa { justify-self: stretch; }
+  .ov { padding-inline: max(8px, env(safe-area-inset-left, 0px)) max(8px, env(safe-area-inset-right, 0px)); }
+  .ov .ov-rejilla { grid-template-columns: minmax(0, 1fr); grid-template-areas: "mapa" "menus"; }
 }
 .ov .ventana { background: var(--win); color: var(--ink); border: 3px solid var(--ink); border-radius: 10px; box-shadow: inset 0 0 0 3px var(--win), inset 0 0 0 5px var(--marco2), 4px 4px 0 rgb(0 0 0 / 0.18); padding: 16px; min-width: 0; }
-.ov .ventana h4 { font-family: var(--font-pixel); font-size: 18px; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 12px; font-weight: 600; line-height: 1.25; }
-.ov .ov-cab { grid-area: head; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
-.ov .cab-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .ov h3 { font-family: var(--font-pixel); font-weight: 600; font-size: clamp(22px, 1.4vw + 16px, 28px); line-height: 1.25; letter-spacing: 0.02em; margin: 0; text-wrap: balance; }
 .ov .sub { margin: 6px 0 0; color: var(--muted); font-size: 17px; line-height: 1.5; }
-.ov .chip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-text); font-weight: 700; font-size: 17px; line-height: 1.2; padding: 8px 12px; min-height: 44px; border: 3px solid var(--ink); border-radius: 8px; background: var(--win); }
-.ov .btn-radio { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-text); font-weight: 700; font-size: 17px; line-height: 1.2; padding: 8px 14px; min-height: 44px; border: 3px solid var(--ink); border-radius: 8px; background: var(--win); color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 rgb(0 0 0 / 0.16); }
+.ov .btn-radio { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-text); font-weight: 700; font-size: 16px; line-height: 1.2; padding: 0 10px; height: 44px; border: 2px solid var(--ink); border-radius: 8px; background: var(--win); color: var(--ink); cursor: pointer; }
 .ov .btn-radio:hover { background: var(--sel); }
 .ov .btn-radio[aria-pressed="true"] { background: var(--accent); color: var(--win); box-shadow: inset 2px 2px 0 rgb(0 0 0 / 0.22); }
 .ov .btn-radio svg { width: 16px; height: 16px; flex: none; display: block; }
@@ -33,7 +26,7 @@
 .ov .led.pausa,
 .ov .led.viejo { background: var(--muted); }
 .ov .mapa { grid-area: mapa; min-width: 0; max-width: 100%; display: grid; gap: 12px; justify-self: stretch; }
-.ov .nav-mapa { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 14px; padding: 10px 12px; min-width: 0; max-width: 100%; }
+.ov .nav-mapa { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 14px; min-width: 0; max-width: 100%; }
 .ov .nav-salas-wrap { position: relative; min-width: 0; flex: 1 1 420px; }
 .ov .nav-salas { position: relative; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; align-items: center; }
 .ov .nav-salas-ind { display: none; }
@@ -101,7 +94,6 @@
 .ov .cerrar { position: absolute; top: 8px; right: 10px; font-family: var(--font-text); font-weight: 700; font-size: 17px; line-height: 1; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 8px; min-width: 36px; min-height: 36px; }
 .ov .cerrar:focus-visible,
 .ov .miembro:focus-visible,
-.ov .insignia-btn:focus-visible,
 .ov .btn-radio:focus-visible,
 .ov .btn-nav:focus-visible,
 .ov a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -113,7 +105,7 @@
 }
 @media (max-width: 900px) {
   .ov .marco { padding: 4px; }
-  .ov .nav-mapa { display: grid; gap: 8px; padding: 8px 10px; }
+  .ov .nav-mapa { display: grid; gap: 8px; }
   .ov .nav-salas-wrap { flex: none; max-width: 100%; overflow: hidden; }
   .ov .nav-salas { flex: none; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: thin; padding: 2px 26px 4px 2px; max-width: 100%; }
   .ov .nav-salas-wrap::before { content: ""; position: absolute; top: 0; bottom: 4px; left: 0; width: 24px; pointer-events: none; opacity: 0; transition: opacity 0.16s ease; background: linear-gradient(to right, var(--win) 20%, transparent); z-index: 2; }
@@ -123,43 +115,30 @@
   .ov .capa.zoom-cerca .rotulo-puesto .dep-p { display: none; }
   .ov .lienzo { height: min(105vw, 62vh); }
 }
-.ov .menus { grid-area: menus; display: grid; gap: 18px; min-width: 0; grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 2200px) {
-  .ov .menus { display: block; columns: 2; column-gap: 18px; }
-  .ov .menus > .ventana { break-inside: avoid; margin-bottom: 18px; }
-}
-.ov .equipo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
-.ov .miembro { width: 100%; display: grid; grid-template-columns: 16px minmax(0, 1fr) 10px; align-items: center; gap: 8px; background: var(--win); border: 2px solid color-mix(in srgb, var(--ink) 28%, transparent); border-radius: 6px; padding: 8px 10px; min-height: 44px; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.ov .menus { grid-area: menus; min-width: 0; }
+.ov .menus h3 { font-size: 22px; }
+.ov .menus .cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.ov .menus .led { display: inline-block; margin-right: 10px; }
+.ov .nadie { margin: 14px 0 0; padding: 12px 14px; border-left: 4px solid var(--marco2); background: var(--bg-2); font-size: 17px; line-height: 1.5; }
+.ov .equipo { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.ov .equipo .activo .miembro { border-color: var(--ok-t); }
+.ov .equipo .activo .sub-est { color: var(--ink); }
+.ov .miembro { width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr) 10px; align-items: center; gap: 12px; background: var(--win); border: 2px solid color-mix(in srgb, var(--ink) 28%, transparent); border-radius: 6px; padding: 8px 10px; min-height: 44px; text-align: left; color: inherit; font: inherit; cursor: pointer; }
 .ov .miembro:hover { background: color-mix(in srgb, var(--sel) 60%, var(--win)); border-color: var(--marco2); }
 .ov .miembro[aria-pressed="true"] { background: var(--sel); border-color: var(--accent); }
-.ov .miembro canvas { width: 16px; height: 16px; flex: none; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.ov .miembro canvas { width: 32px; height: 32px; flex: none; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
 .ov .miembro .nom-wrap { min-width: 0; display: grid; gap: 1px; }
 .ov .miembro .nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-pixel); font-size: 16px; line-height: 1.2; font-weight: 600; }
-.ov .miembro .sub-est { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-text); font-size: 12px; line-height: 1.1; color: var(--muted); }
+.ov .miembro .sub-est { min-width: 0; font-family: var(--font-text); font-size: 16px; line-height: 1.35; color: var(--muted); }
 .ov .est { width: 10px; height: 10px; border-radius: 50%; flex: none; background: currentColor; overflow: hidden; font-size: 0; line-height: 0; text-indent: 100%; white-space: nowrap; }
 .ov .est.trabajando,
 .ov .est.revisando { color: var(--ok-t); }
 .ov .est.esperando { color: var(--mid-t); }
 .ov .est.libre,
 .ov .est.pausa { color: var(--muted); }
-.ov .cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.ov .cifra { text-align: center; padding: 8px 4px; border: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 6px; }
-.ov .cifra b { display: block; font-family: var(--font-text); font-size: 22px; font-weight: 700; line-height: 1.2; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
-.ov .cifra span { display: block; font-size: 17px; line-height: 1.3; color: var(--muted); overflow-wrap: anywhere; }
-.ov .insignias { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.ov .insignia-btn { width: 100%; display: grid; place-items: center; padding: 6px 4px; min-height: 48px; background: var(--win); border: 2px solid color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 6px; cursor: pointer; color: inherit; font: inherit; }
-.ov .insignia-btn.ganada { border-color: var(--ink); background: color-mix(in srgb, var(--sel) 65%, var(--win)); box-shadow: 2px 2px 0 rgb(0 0 0 / 0.14); }
-.ov .insignia-btn.bloqueada { border-style: dashed; opacity: 0.82; }
-.ov .insignia-btn:hover,
-.ov .insignia-btn[aria-pressed="true"] { background: var(--sel); border-color: var(--accent); border-style: solid; opacity: 1; }
-.ov .insignia-btn canvas { width: 32px; height: 32px; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
-.ov .insignia-detalle { margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: var(--muted); min-height: 1.5em; }
-.ov .insignia-detalle b { color: var(--ink); font-weight: 700; }
 .ov a { color: var(--accent); font-weight: 700; font-size: 17px; line-height: 1.5; }
 @media (max-width: 520px) {
   .ov .ventana { padding: 12px; }
-  .ov .cifra { padding: 8px 2px; }
-  .ov .equipo { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
   .ov .miembro { padding: 6px 8px; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -168,6 +147,4 @@
 
 /* Encaje en la web */
 .ov [hidden] { display: none !important; }
-.ov h3, .ov h4, .ov p { margin-top: 0; }
-.ov .ov-entrada { margin: 6px 0 0; max-width: 62ch; font-size: 17px; line-height: 1.5; }
-.ov .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ov h3, .ov p { margin-top: 0; }

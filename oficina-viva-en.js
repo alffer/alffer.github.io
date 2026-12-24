@@ -25,17 +25,19 @@
     "Pongo los cambios en la calle. ¡No hay nada como un estreno!":"I get the changes out the door. Nothing beats a launch!",
     "Traigo ideas nuevas cada lunes. ¿Y si probamos una?":"I bring new ideas every Monday. What if we try one?",
     "Cuido cómo suena todo. Si un texto no aguanta que lo digas en voz alta, vuelve a mi mesa.":"I look after how everything sounds. If a text doesn’t survive being read aloud, it comes back to my desk.",
-    "Ahora mismo estoy con un cambio. Cuando se fusione, aquí hay fiesta.":"I’m working on a change right now. When it’s merged, there’s a party here.",
+    "Cuando se fusione, aquí hay fiesta.":"When it’s merged, there’s a party here.",
     // Avisos y mandos
     "¡Se ha fusionado un cambio!":"A change has been merged!","Bit ha cazado un bicho":"Bit has caught a bug",
     "Radio encendida, pulsar para apagar":"Radio on, press to turn off","Radio apagada, pulsar para encender":"Radio off, press to turn on",
     "Seguir: elige primero a alguien del equipo o a Bit":"Follow: choose someone from the team or Bit first","Elige primero a alguien del equipo o a Bit":"Choose someone from the team or Bit first",
     "Mover mapa activado: arrastra en cualquier dirección":"Move map on: drag in any direction","Mover mapa desactivado: activar para arrastrar en todas direcciones":"Move map off: turn on to drag in all directions",
     // Insignias
-    "10 fusiones":"10 merges","Alcanzar 10 fusiones en la oficina.":"Reach 10 merges in the office.","100 fusiones":"100 merges","Alcanzar 100 fusiones en la oficina.":"Reach 100 merges in the office.",
-    "Nocturna":"Night owl","Una fusión entre las 0:00 y las 6:00.":"A merge between midnight and 6 am.","Bit feliz":"Happy Bit","Acariciar a Bit 10 veces.":"Stroke Bit 10 times.","100 cafés":"100 coffees","Servir 100 cafés en la oficina.":"Serve 100 coffees in the office.",
-    "Cumpleaños":"Birthday","Celebrar un cumpleaños.":"Celebrate a birthday.","Racha de 5":"5-day streak","5 días seguidos con alguna fusión.":"5 days in a row with a merge.","Gato cazador":"Hunter cat","Que Bit cace 10 bichos.":"Have Bit catch 10 bugs.",
-    "ganada":"earned","bloqueada":"locked","Ganada":"Earned","Pendiente":"Not yet",
+    // Qué está haciendo cada uno
+    "Montando un cambio en {p}":"Building a change in {p}","Haciendo un arreglo en {p}":"Fixing something in {p}","Montando una mejora en {p}":"Building an improvement for {p}",
+    "Poniendo al día {p}":"Bringing {p} up to date","Repasando la accesibilidad de {p}":"Checking accessibility in {p}","Ajustando el diseño de {p}":"Tweaking the design of {p}",
+    "Preparando pruebas para {p}":"Preparing tests for {p}","Preparando una publicación de {p}":"Preparing a release of {p}","Probando una idea en {p}":"Trying out an idea in {p}",
+    "Puliendo los textos de {p}":"Polishing the copy in {p}","Organizando el trabajo de {p}":"Organising the work on {p}","esta web":"this website",
+    "Con una revisión":"Doing a review","De ronda por los proyectos":"Doing the rounds of the projects",
     // Objetos y visitantes
     "Bicho de la oficina":"Office bug","Un bicho curioso de la oficina. No cuenta como fallo.":"A curious office bug. It doesn’t count as a fault.","Visitante de la oficina":"Office visitor",
     "Tarro de bichos":"Bug jar","El tarro donde Rober guarda los bichos que le trae Bit.":"The jar where Rober keeps the bugs Bit brings him.","Planta de la semana":"Plant of the week","Brote":"Sprout","Pequeña":"Small","Mediana":"Medium","Grande con flores":"Large, in flower","Enorme con flores y frutos":"Huge, with flowers and fruit","Mustia":"Wilting","3 días sin cambios":"3 days without changes",
@@ -66,7 +68,7 @@
   var P=[
     [/^hace (\d+) min$/,'$1 min ago'],[/^hace (\d+) h$/,'$1 h ago'],[/^hace (\d+) d$/,'$1 d ago'],[/^ahora mismo$/,'just now'],
     [/^Último parte de Rober: (.+)$/,function(m,a){return 'Rober’s last report: '+T(a);}],
-    [/^(\d+) de (\d+) ganadas\. Toca una insignia para ver cómo se gana\.$/,'$1 of $2 earned. Tap a badge to see how it’s earned.'],
+    
     [/^(\d+\/\d+) caricias$/,'$1 strokes'],[/^(\d+\/\d+) bichos$/,'$1 bugs'],[/^(\d+\/\d+) cafés$/,'$1 coffees'],
     [/^Bichos cazados: (\d+)$/,'Bugs caught: $1'],
     [/^Esta semana se han fusionado (\d+) cambios$/,'$1 changes merged this week'],

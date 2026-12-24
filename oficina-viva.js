@@ -128,7 +128,27 @@
   const ESTADOS = { trabajando: "Trabajando", revisando: "Revisando", libre: "Libre", esperando: "Descansando", pausa: "En pausa" };
   const CORTO = { trabajando: "Trabaja", revisando: "Revisa", libre: "Libre", esperando: "Espera", pausa: "Pausa" };
 
-  // Lo que dice cada persona al tocarla: se presenta. Lo que hace de verdad no se publica (docs/oficina.md).
+  // Qué tarea lleva cada uno. Del parte solo se aceptan estas claves: nunca llega el título del encargo (docs/oficina.md).
+  const TAREAS = {
+    cambio: "Montando un cambio en {p}",
+    arreglo: "Haciendo un arreglo en {p}",
+    mejora: "Montando una mejora en {p}",
+    actualizacion: "Poniendo al día {p}",
+    accesibilidad: "Repasando la accesibilidad de {p}",
+    diseno: "Ajustando el diseño de {p}",
+    pruebas: "Preparando pruebas para {p}",
+    publicacion: "Preparando una publicación de {p}",
+    idea: "Probando una idea en {p}",
+    textos: "Puliendo los textos de {p}",
+    organizacion: "Organizando el trabajo de {p}"
+  };
+  const PROYECTOS = { belladonna: "Belladonna", sandow: "Sandow", zephyra: "Zephyra", web: "esta web" };
+  function textoTarea(t) {
+    const frase = t && Object.hasOwn(TAREAS, t.tipo) && TAREAS[t.tipo], proyecto = t && Object.hasOwn(PROYECTOS, t.proyecto) && PROYECTOS[t.proyecto];
+    return frase && proyecto ? T(frase).replace("{p}", T(proyecto)) : T("Con una revisión");
+  }
+
+  // Lo que dice cada persona al tocarla: se presenta.
   const PRESENTACION = {
     Carmen: "Llevo esta oficina como un reloj. Reparto el trabajo del día y, si algo tiene que decidirlo Alba, se lo dejo apuntado en una lista.",
     Rober: "Hago la ronda: miro que las webs estén en pie y que nada se haya roto. Sin novedad en el frente.",
@@ -141,22 +161,20 @@
     "Inés": "Traigo ideas nuevas cada lunes. ¿Y si probamos una?",
     Vera: "Cuido cómo suena todo. Si un texto no aguanta que lo digas en voz alta, vuelve a mi mesa."
   };
-  const TRABAJANDO = "Ahora mismo estoy con un cambio. Cuando se fusione, aquí hay fiesta.";
-  // Insignias ya ganadas por el equipo; el resto se ganan jugando aquí
-  const INSIGNIAS_EQUIPO = [{ id: "fusiones-10", fecha: "2026-11-30" }, { id: "nocturna", fecha: "2026-12-01" }, { id: "fusiones-100", fecha: "2026-12-10" }];
+  const FIESTA = "Cuando se fusione, aquí hay fiesta.";
   const CUMPLE = { Belladonna: "09-08", Sandow: "10-16", Zephyra: "11-16" };
-  const VACIO = { actualizado: null, rober: "esperando", hoy: {}, personas: {}, insignias: INSIGNIAS_EQUIPO, cumple: CUMPLE };
+  const VACIO = { actualizado: null, rober: "esperando", hoy: {}, personas: {}, cumple: CUMPLE };
 
-  // El parte público solo trae: actualizado, rober, trabajando (nombres), hoy.fusionados y semana.porDia.
+  // El parte público solo trae: actualizado, rober, trabajando (quien, tipo y proyecto), hoy.fusionados y semana.porDia.
   // Se copia campo a campo: si algún día llegara algo más, la página no lo enseñaría.
   function leerParte(d) {
     if (!d || typeof d !== "object" || !isFinite(new Date(d.actualizado).getTime())) return VACIO;
     const reciente = Date.now() - new Date(d.actualizado).getTime() < 150 * 60000;
     const personas = {};
     if (reciente && Array.isArray(d.trabajando)) {
-      for (const id of d.trabajando) if (PERSONA_POR_ID[id]) personas[id] = { estado: "trabajando" };
+      for (const t of d.trabajando) if (t && PERSONA_POR_ID[t.quien]) personas[t.quien] = { estado: "trabajando", haciendo: textoTarea(t) };
     }
-    if (reciente && d.rober === "trabajando") personas.Rober = { estado: "trabajando" };
+    if (reciente && d.rober === "trabajando") personas.Rober = { estado: "trabajando", haciendo: T("De ronda por los proyectos") };
     return Object.assign({}, VACIO, {
       actualizado: d.actualizado,
       rober: reciente && ESTADOS[d.rober] ? d.rober : "esperando",
@@ -231,16 +249,6 @@
     else if (total >= 1) { etapa = "pequena"; etiqueta = "Pequeña"; }
     if (mustia) etiqueta = "Mustia · 3 días sin cambios";
     return { dias, total, ult3, mustia, etapa, etiqueta };
-  }
-  function tieneRacha5() {
-    const sem = datosSemana();
-    if (!sem || sem.dias.length < 5) return false;
-    let racha = 0;
-    for (const n of sem.dias) {
-      if (n > 0) { racha++; if (racha >= 5) return true; }
-      else racha = 0;
-    }
-    return false;
   }
   function propuestasActivas() {
     if (!Array.isArray(estado.propuestas)) return [];
@@ -3497,135 +3505,6 @@
   }
   const SPR_ROBOT = [hacerRobot(0), hacerRobot(1)];
 
-  // ---------------- Insignias (catálogo y sprites 16x16) ----------------
-  function aGris(hex) {
-    const n = parseInt(hex.slice(1), 16);
-    const l = Math.round(((n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11) * 0.78 + 38);
-    const v = Math.max(46, Math.min(188, l));
-    return "#" + ((1 << 24) | (v << 16) | (v << 8) | v).toString(16).slice(1);
-  }
-  const CANDADO_7X8 = [
-    "..ooo..",
-    ".o...o.",
-    ".o...o.",
-    "ooooooo",
-    "oLLLLLo",
-    "oLLoLLo",
-    "oLLoLLo",
-    "ooooooo"
-  ];
-  function hacerInsignia(filas, pal, bloqueada) {
-    return lienzo(16, 16, (ctx) => {
-      for (let y = 0; y < 16; y++) {
-        const f = filas[y] || "";
-        for (let x = 0; x < 16; x++) {
-          const ch = f[x];
-          if (!ch || ch === "." || !pal[ch]) continue;
-          const c = bloqueada ? (ch === "o" ? "#454a56" : aGris(pal[ch])) : pal[ch];
-          px(ctx, c, x, y);
-        }
-      }
-      if (bloqueada) {
-        for (let y = 0; y < CANDADO_7X8.length; y++) {
-          for (let x = 0; x < 7; x++) {
-            const ch = CANDADO_7X8[y][x];
-            if (ch === "o") px(ctx, "#2a1f24", 9 + x, 8 + y);
-            else if (ch === "L") px(ctx, "#cfd5df", 9 + x, 8 + y);
-          }
-        }
-      }
-    });
-  }
-  const CATALOGO_INSIGNIAS = [
-    {
-      id: "fusiones-10", nombre: "10 fusiones", como: "Alcanzar 10 fusiones en la oficina.",
-      pal: { o: "#2a1f24", g: "#2f8a46", G: "#6fd88b", y: "#f2c230", w: "#ffffff", b: "#1d5a33" },
-      filas: [
-        "....oooooooo....", "..ooGGGGGGGGoo..", ".oGGggggggggGGo.", ".oGgwwggggwwgGo.",
-        "oGggwygGGgywggGo", "oGggwwggggwwggGo", "oGgggwwggwwgggGo", "oGggggwwwwggggGo",
-        "oGgggggwwgggggGo", "oGgggggwwgggggGo", "oGgggggwwgggggGo", ".oGggggwwggggGo.",
-        ".oGggbggggbggGo.", "..oobbbbbbbboo..", "....oooooooo....", "................"
-      ]
-    },
-    {
-      id: "fusiones-100", nombre: "100 fusiones", como: "Alcanzar 100 fusiones en la oficina.",
-      pal: { o: "#2a1f24", y: "#f2c230", Y: "#fff3a6", d: "#c48a10", r: "#e03e52" },
-      filas: [
-        "...oooooooooo...", "..oYYYYYYYYYYo..", ".oooyyyyyyyyooo.", "oYyooyyYryyyooy.",
-        "oYyooyyrrryyooy.", ".ooyoyyyryyyoyo.", "..oooyyyyyydooo.", "...ooyyyyyddoo..",
-        "....ooyyyddoo...", ".....ooyddoo....", "......ooydo.....", "......ooydo.....",
-        "....ooyyyyyoo...", "...oYYYYYYYYYo..", "...ooooooooooo..", "................"
-      ]
-    },
-    {
-      id: "nocturna", nombre: "Nocturna", como: "Una fusión entre las 0:00 y las 6:00.",
-      pal: { o: "#2a1f24", n: "#253166", N: "#3b4c94", y: "#ffd84d", w: "#fff6c4" },
-      filas: [
-        "....oooooooo....", "..ooNNNNNNNNoo..", ".oNNnnnnnnnnNNo.", ".oNnnyyynnnwnNo.",
-        "oNnnnyyynnnnnnNo", "oNnnnyynnnnwnnNo", "oNnnnyynnnnnnnNo", "oNnnnyynnnnnnnNo",
-        "oNnnnyyynnnwnnNo", "oNnnnnyyyynnnnNo", "oNnnnnnyyyyyynNo", ".oNnnnnnyyynnNo.",
-        ".oNnnnnnnnnnnNo.", "..oonnnnnnnnoo..", "....oooooooo....", "................"
-      ]
-    },
-    {
-      id: "bit-feliz", nombre: "Bit feliz", como: "Acariciar a Bit 10 veces.",
-      pal: { o: "#2a1f24", q: "#6b6577", n: "#24212a", b: "#4a4655", k: "#e88aa8", g: "#8a8794", p: "#e8437a", w: "#ff9bb8", e: "#d8e85a" },
-      filas: [
-        ".........oo.oo..", "..qq....opwpppo.", ".qnnq..oppppppo.", ".qnbnqq.oppppo..",
-        ".qnnbbnqq.oopo..", ".qnnnnnnnnq.....", ".qnennnnnenq....", "gqnnnkknnnnqg...",
-        "..qnnnnknnnq....", "..qqnnnnnnqq....", "...qnbnnbnq.....", "...qnnnnnnq.....",
-        "....qqqqqq......", "................", "................", "................"
-      ]
-    },
-    {
-      id: "cafe-100", nombre: "100 cafés", como: "Servir 100 cafés en la oficina.",
-      pal: { o: "#2a1f24", s: "#8ecae6", w: "#ffffff", g: "#d8e0e8", c: "#6b3e22", y: "#f2c230" },
-      filas: [
-        ".....s...s......", "....s...s.......", ".....s...s......", "................",
-        "..oooooooooo....", ".ooccccccccoo...", ".owwwwwwwwwwwoo.", ".owwwwwwwwwwowwo",
-        ".owwwwwwywwwowwo", ".owwwwwyyywwowwo", ".owwwwwwywwwwoo.", ".oggggggggggo...",
-        "..oggggggggo....", "..oooooooooo....", ".oooooooooooo...", "................"
-      ]
-    },
-    {
-      id: "cumple", nombre: "Cumpleaños", como: "Celebrar un cumpleaños.",
-      pal: { o: "#2a1f24", f: "#ffe047", r: "#ff6b35", b: "#5ee8ff", p: "#ff85b3", c: "#fff6e5", m: "#c97448" },
-      filas: [
-        "....f...f...f...", "....r...r...r...", "....b...p...b...", "....b...p...b...",
-        "..oooooooooooo..", ".oppppppppppppo.", ".oppppppppppppo.", ".ocpccppccppcco.",
-        ".occcccccccccco.", ".ommmmmmmmmmmmo.", ".occcccccccccco.", ".ommmmmmmmmmmmo.",
-        ".oooooooooooooo.", "oooooooooooooooo", "................", "................"
-      ]
-    },
-    {
-      id: "racha-5", nombre: "Racha de 5", como: "5 días seguidos con alguna fusión.",
-      pal: { o: "#2a1f24", r: "#e84a27", n: "#ff9429", y: "#fff066", w: "#ffffff" },
-      filas: [
-        ".......oo.......", "......orro......", ".....orrrro.....", ".....orrnro.....",
-        "....orrrnnro....", "...orrrnnnrro...", "..orrrnnynnrro..", "..orrnnyyynrro..",
-        "..orrnyywyynro..", "..orrnyywyynro..", "..orrnnyyynrro..", "...orrrnnnrro...",
-        "....orrrrrro....", ".....oooooo.....", "................", "................"
-      ]
-    },
-    {
-      id: "bit-cazador", nombre: "Gato cazador", como: "Que Bit cace 10 bichos.",
-      pal: { o: "#2a1f24", q: "#6b6577", n: "#24212a", b: "#4a4655", p: "#e88aa8", w: "#8a8794", g: "#3fa832", G: "#7ef05c", d: "#256e20", y: "#fff6c4", e: "#d8e85a" },
-      filas: [
-        "..qq....qq......", ".qnnqqqqnnq.....", ".qnnbbbbnnq.....", ".qnnnnnnnnq.....",
-        ".qnennnnenq.....", "wqnnnppnnnqw....", "..qnnnnnnq......", "...qqqqqq.......",
-        "........o...o...", ".......ooooooo..", "..qqq.oGggggGGo.", ".qnbqqoGygdgyGo.",
-        ".qnnq.ogggggggo.", "..qq...ooooooo..", "......o.o.o.o.o.", "................"
-      ]
-    }
-  ];
-  const SPR_INSIGNIAS = {};
-  for (const ins of CATALOGO_INSIGNIAS) {
-    SPR_INSIGNIAS[ins.id] = {
-      ganada: hacerInsignia(ins.filas, ins.pal, false),
-      bloqueada: hacerInsignia(ins.filas, ins.pal, true)
-    };
-  }
-
   // ---------------- Personajes ----------------
   const mapa = $("juego");
   mapa.width = W;
@@ -4845,7 +4724,6 @@
       if (a.actividad === "cafeTrabajo") {
         a.espera -= dt;
         if (a.espera <= 0) {
-          registrarCafe();
           if (Math.random() < 0.7) a.conTaza = 20;
           a.actividad = "sitio"; a.metaDestino = null;
           a.proxCafe = 60 + Math.random() * 60;
@@ -4878,7 +4756,6 @@
       if (a.espera > 0) return;
       if (terminarActividadSala(a, true)) return;
       if (a.actividad === "cafe") {
-        registrarCafe();
         if (Math.random() < 0.65) a.conTaza = 20;
         a.actividad = "sitio"; a.metaDestino = null;
         a.espera = 35 + Math.random() * 45;
@@ -4973,7 +4850,6 @@
     if (a.espera > 0) return;
     if (terminarActividadSala(a, false)) return;
     if (a.actividad === "cafe") {
-      registrarCafe();
       if (llevarCompraASiento(a, "cafe")) {
         if (seleccion === a.p.id) pintarDialogo(false);
         return;
@@ -5256,7 +5132,6 @@
   let relojRonroneo = null;
   function acariciarGato() {
     gato.ronroneo = 2.8;
-    registrarCaricia();
     if (reduce) {
       clearTimeout(relojRonroneo);
       relojRonroneo = setTimeout(() => {
@@ -6922,7 +6797,6 @@
   function iniciarCumple(proyectos) {
     const texto = "¡Feliz cumpleaños, " + proyectos.join(" y ") + "!";
     encolarAviso(texto, 6);
-    marcarCumpleGanado();
     if (reduce) {
       dibujar(0);
       return;
@@ -7256,7 +7130,7 @@
   });
   let toquesReloj = 0, ultimoToqueReloj = 0;
 
-  // ---------------- Insignias (locales + datos) ----------------
+  // ---------------- Lo que se guarda en el navegador ----------------
   function leerNumLocal(clave) {
     try { const n = Number(localStorage.getItem(clave)); return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0; }
     catch (e) { return 0; }
@@ -7264,113 +7138,13 @@
   function guardarLocal(clave, val) {
     try { localStorage.setItem(clave, String(val)); } catch (e) { /* sin almacenamiento */ }
   }
-  let cariciasBit = leerNumLocal("alffer-bit-caricias");
-  let cafesServidos = leerNumLocal("alffer-cafes");
-  let cumpleGanadoLocal = leerNumLocal("alffer-cumple-ganado") > 0;
   let bichosCazados = leerNumLocal("alffer-bichos-cazados");
-  let insigniaSel = null;
 
-  function registrarCaricia() {
-    cariciasBit += 1;
-    guardarLocal("alffer-bit-caricias", cariciasBit);
-    pintarInsignias();
-  }
   function registrarBichoCazado() {
     bichosCazados += 1;
     guardarLocal("alffer-bichos-cazados", bichosCazados);
-    pintarInsignias();
     pintarGatoUI();
   }
-  function registrarCafe() {
-    cafesServidos += 1;
-    guardarLocal("alffer-cafes", cafesServidos);
-    pintarInsignias();
-  }
-  function marcarCumpleGanado() {
-    if (!cumpleGanadoLocal) {
-      cumpleGanadoLocal = true;
-      guardarLocal("alffer-cumple-ganado", 1);
-      pintarInsignias();
-    }
-  }
-  function estadoInsignias() {
-    const docMap = new Map();
-    if (Array.isArray(estado.insignias)) {
-      for (const item of estado.insignias) {
-        if (typeof item === "string") docMap.set(item, "");
-        else if (item && typeof item.id === "string") docMap.set(item.id, typeof item.fecha === "string" ? item.fecha : "");
-      }
-    }
-    const res = {};
-    for (const ins of CATALOGO_INSIGNIAS) {
-      let ganada = docMap.has(ins.id);
-      const fecha = docMap.get(ins.id) || "";
-      let progreso = "";
-      if (ins.id === "bit-feliz") {
-        if (cariciasBit >= 10) ganada = true;
-        progreso = Math.min(10, cariciasBit) + "/10 caricias";
-      } else if (ins.id === "bit-cazador") {
-        if (bichosCazados >= 10) ganada = true;
-        progreso = Math.min(10, bichosCazados) + "/10 bichos";
-      } else if (ins.id === "cafe-100") {
-        if (cafesServidos >= 100) ganada = true;
-        progreso = Math.min(100, cafesServidos) + "/100 cafés";
-      } else if (ins.id === "cumple") {
-        if (cumpleGanadoLocal || cumpleHoy().length > 0) ganada = true;
-      } else if (ins.id === "racha-5") {
-        if (tieneRacha5()) ganada = true;
-      }
-      res[ins.id] = { ganada, fecha, progreso };
-    }
-    return res;
-  }
-
-  const listaInsignias = $("insignias");
-  const botonesInsignias = {};
-  if (listaInsignias) {
-    for (const ins of CATALOGO_INSIGNIAS) {
-      const li = document.createElement("li");
-      const btn = document.createElement("button");
-      btn.type = "button"; btn.className = "insignia-btn bloqueada";
-      const cv = document.createElement("canvas");
-      cv.width = 16; cv.height = 16; cv.setAttribute("aria-hidden", "true");
-      btn.append(cv);
-      btn.addEventListener("click", () => {
-        insigniaSel = insigniaSel === ins.id ? null : ins.id;
-        pintarInsignias();
-      });
-      li.append(btn); listaInsignias.append(li);
-      botonesInsignias[ins.id] = { btn, cv, ctx: cv.getContext("2d") };
-    }
-  }
-  function pintarInsignias() {
-    if (!listaInsignias) return;
-    const est = estadoInsignias();
-    for (const ins of CATALOGO_INSIGNIAS) {
-      const ref = botonesInsignias[ins.id];
-      const info = est[ins.id];
-      ref.btn.className = "insignia-btn " + (info.ganada ? "ganada" : "bloqueada");
-      ref.btn.setAttribute("aria-pressed", String(insigniaSel === ins.id));
-      ref.btn.setAttribute("aria-label", T(ins.nombre) + " (" + T(info.ganada ? "ganada" : "bloqueada") + "): " + T(ins.como));
-      ref.ctx.clearRect(0, 0, 16, 16);
-      ref.ctx.drawImage(info.ganada ? SPR_INSIGNIAS[ins.id].ganada : SPR_INSIGNIAS[ins.id].bloqueada, 0, 0);
-    }
-    const det = $("insignia-detalle");
-    if (!det) return;
-    if (!insigniaSel) {
-      const totalG = CATALOGO_INSIGNIAS.filter((i) => est[i.id].ganada).length;
-      det.textContent = T(totalG + " de " + CATALOGO_INSIGNIAS.length + " ganadas. Toca una insignia para ver cómo se gana.");
-      return;
-    }
-    const ins = CATALOGO_INSIGNIAS.find((i) => i.id === insigniaSel);
-    const info = est[insigniaSel];
-    det.replaceChildren();
-    const b = document.createElement("b");
-    b.textContent = T(ins.nombre + (info.ganada ? " · Ganada" : " · Pendiente"));
-    const extra = info.fecha ? " (" + info.fecha + ")" : (info.progreso ? " (" + T(info.progreso) + ")" : "");
-    det.append(b, document.createTextNode(extra + ": " + T(ins.como)));
-  }
-
   // ---------------- Bocadillos de emoción ----------------
   const GLIFOS = {
     "!": ["1", "1", "1", "0", "1"],
@@ -9988,23 +9762,25 @@
     const cg = cara.getContext("2d"); cg.drawImage(a.spr.down[0], 0, 0);
     const nw = document.createElement("span"); nw.className = "nom-wrap";
     const nb = document.createElement("span"); nb.className = "nom"; nb.textContent = a.p.id;
-    const sub = document.createElement("span"); sub.className = "sub-est"; sub.hidden = true;
-    nw.append(nb, sub);
+    const sub = document.createElement("span"); sub.className = "sub-est";
+    nw.append(nb, " ", sub);
     const est = document.createElement("span"); est.className = "est"; est.setAttribute("aria-hidden", "true");
     b.append(cara, nw, est);
     b.addEventListener("click", () => elegir(a.p.id, false));
-    li.append(b); lista.append(li); filas[a.p.id] = { b, est, sub };
+    li.append(b); lista.append(li); filas[a.p.id] = { li, b, est, sub };
   }
   {
     const li = document.createElement("li");
     const b = document.createElement("button"); b.type = "button"; b.className = "miembro";
     const cara = document.createElement("canvas"); cara.width = 16; cara.height = 16; cara.setAttribute("aria-hidden", "true");
     const cg = cara.getContext("2d"); cg.drawImage(SPR_GATO.sentado, 0, 2);
-    const nb = document.createElement("span"); nb.className = "nom"; nb.textContent = "Bit";
+    const nb = document.createElement("span"); nb.className = "nom-wrap";
+    const nomBit = document.createElement("span"); nomBit.className = "nom"; nomBit.textContent = "Bit";
+    const sub = document.createElement("span"); sub.className = "sub-est"; nb.append(nomBit, " ", sub);
     const est = document.createElement("span"); est.className = "est"; est.setAttribute("aria-hidden", "true");
     b.append(cara, nb, est);
     b.addEventListener("click", () => { acariciarGato(); elegir("Bit", false); });
-    li.append(b); lista.append(li); filas.Bit = { b, est };
+    li.append(b); lista.append(li); filas.Bit = { li, b, est, sub };
   }
 
   let firmaDialogo = "", ultimoTexto = "", escribiendo = null, eleccionDesdeLienzo = false;
@@ -10046,9 +9822,21 @@
     f.est.className = "est libre";
     f.est.textContent = "";
     f.est.title = T(cortoGato());
+    f.sub.textContent = T(cortoGato());
     f.b.setAttribute("aria-pressed", String(seleccion === "Bit"));
-    f.b.setAttribute("aria-label", T("Bit, el gato") + ": " + T(textoGato()));
     if (seleccion === "Bit") pintarDialogo(false);
+  }
+  // Primero quien tiene algo entre manos; solo se mueve la lista cuando cambia el orden, sin perder el foco
+  let ordenEquipo = "";
+  function ordenarEquipo() {
+    const ids = actores.map((a) => a.p.id), activos = ids.filter((id) => estadoDe(id).estado === "trabajando");
+    const orden = activos.concat(ids.filter((id) => !activos.includes(id)), "Bit");
+    $("nadie").hidden = activos.length > 0;
+    if (orden.join() === ordenEquipo) return;
+    ordenEquipo = orden.join();
+    const foco = document.activeElement;
+    for (const id of orden) lista.append(filas[id].li);
+    if (foco && lista.contains(foco)) foco.focus({ preventScroll: true });
   }
   function pintarEquipo() {
     for (const a of actores) {
@@ -10058,13 +9846,13 @@
       f.est.className = "est " + e.visible;
       f.est.textContent = "";
       f.est.title = T(enBano ? "En el baño" : ESTADOS[e.visible]);
-      if (f.sub) {
-        f.sub.textContent = enBano ? T("En el baño") : "";
-        f.sub.hidden = !enBano;
-      }
+      const p = estado.personas[a.p.id];
+      const haciendo = e.estado === "trabajando" && p && p.haciendo ? p.haciendo : T(enBano ? "En el baño" : e.visible === "libre" ? "Descansando" : ESTADOS[e.visible]);
+      f.sub.textContent = haciendo;
+      f.li.classList.toggle("activo", e.estado === "trabajando");
       f.b.setAttribute("aria-pressed", String(seleccion === a.p.id));
-      f.b.setAttribute("aria-label", a.p.id + ", " + T(a.p.depto) + ": " + T(enBano ? "En el baño" : ESTADOS[e.visible]));
     }
+    ordenarEquipo();
     pintarGatoUI();
   }
   function etiquetaActividadSala(a, estadoVis) {
@@ -10195,7 +9983,8 @@
       if (propsInes.length) {
         texto = "Ideas en la pizarra:\n" + propsInes.map((p) => "· " + p).join("\n");
       } else {
-        texto = e.estado === "trabajando" ? TRABAJANDO : PRESENTACION[a.p.id];
+        const p = estado.personas[a.p.id];
+        texto = e.estado === "trabajando" && p && p.haciendo && a.p.id !== "Rober" ? p.haciendo + ". " + T(FIESTA) : PRESENTACION[a.p.id];
       }
       if (a.p.id === "Rober" && roberNotaEntrega) {
         texto += "\nBit me ha traído un bicho. Ya lo tengo apuntado";
@@ -10309,12 +10098,7 @@
     const gen = estado.rober === "trabajando" || Object.keys(estado.personas).length ? ["trabajando", "El equipo trabaja"] : estado.rober === "pausa" ? ["pausa", "En pausa"] : ["esperando", "El equipo descansa"];
     $("led-general").className = "led " + gen[0];
     $("texto-general").textContent = T(gen[1]);
-    const n = estado.hoy.fusionados, sem = datosSemana();
-    const deHoy = estado.actualizado && new Date(estado.actualizado).toDateString() === new Date().toDateString();
-    $("c-fusionados").textContent = typeof n === "number" ? n : "—";
-    $("l-fusionados").textContent = T(deHoy || !estado.actualizado ? "hoy" : "el último día");
-    $("c-semana").textContent = sem ? sem.total : "—";
-    pintarEquipo(); pintarInsignias(); pintarDialogo(false);
+    pintarEquipo(); pintarDialogo(false);
   }
 
   function procesarDatosNuevos(esSnapshot) {
@@ -10331,7 +10115,6 @@
     }
     intentarPizza();
     revisarCumple();
-    pintarInsignias();
   }
 
   // ---------------- Arranque ----------------
