@@ -64,7 +64,7 @@
     ['marca','dep','revisan','Marca y comunicación','Brand & communication','Cuida cómo suena todo.','Looks after how everything sounds.']
   ];
   // Enlaces cruzados («origen|destino»): lo que conecta ramas distintas del árbol
-  var X=['identidad|belladonna', 'identidad|sandow', 'identidad|zephyra', 'identidad|molorramo', 'accesible|zephyra', 'accesible|web', 'd-acc|accesible', 'd-acc|aridela', 'aridela|web', 'ux|sinbaile', 'marca|tono', 'panel|revisado', 'calidad|revisado', 'direccion|decido', 'ingenieria|conia', 'conia|web', 'conia|sandow', 'escrito|web', 'vigilancia|web', 'vigilancia|sandow', 'tono|web', 'accesible|sandow', 'identidad|web', 'estilo|web', 'revisado|belladonna', 'idiomas|web', 'accesible|zep-app', 'identidad|bel-club'];
+  var X=['identidad|belladonna', 'identidad|sandow', 'identidad|zephyra', 'identidad|molorramo', 'accesible|zephyra', 'accesible|web', 'd-acc|accesible', 'd-acc|aridela', 'aridela|web', 'ux|sinbaile', 'marca|tono', 'panel|revisado', 'calidad|revisado', 'direccion|decido', 'ingenieria|conia', 'conia|web', 'conia|sandow', 'escrito|web', 'vigilancia|web', 'vigilancia|sandow', 'vigilancia|belladonna', 'vigilancia|zephyra', 'tono|web', 'accesible|sandow', 'identidad|web', 'estilo|web', 'revisado|belladonna', 'idiomas|web', 'accesible|zep-app', 'identidad|bel-club'];
 
   var wrap=document.getElementById('cb-grafo'); if(!wrap) return;
   var svg=wrap.querySelector(':scope > svg'), panel=document.getElementById('cb-panel');
