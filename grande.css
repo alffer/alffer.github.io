@@ -28,7 +28,3 @@
   .proj-row{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
   .proj-shots .mock{--mw:clamp(240px,14.5vw,340px)}
 }
-/* La oficina: el vídeo en el portátil, más cerca de su tamaño real (1280 px) */
-@media (min-width:1920px){
-  .galeria.solo{width:min(100vw,1560px)}
-}

@@ -1,4 +1,4 @@
-/* La oficina en vivo (oficina-viva.html): el mapa, el equipo y sus rutinas, en canvas.
+/* La oficina en vivo (dentro de oficina.html): el mapa, el equipo y sus rutinas, en canvas.
    Qué se publica y cómo se actualiza: docs/oficina.md */
 (function () {
   "use strict";
@@ -3116,7 +3116,7 @@
       for (let r = 0; r < 2; r++) {
         for (let c = 0; c < 3; c++) px(g, "#101c1a", 5 + c * 6, 5 + r * 4, 5, 3);
       }
-      // Derecha: tablón de investigación con hilos rojos (secreto ronda-tablon)
+      // Derecha: tablón de investigación con hilos rojos
       px(g, "#3a2518", 25, 3, 20, 11); px(g, "#b88a58", 26, 4, 18, 9);
       px(g, "#fffaf0", 27, 5, 4, 3); px(g, "#4b6382", 28, 6, 2, 1);
       px(g, "#fffaf0", 35, 5, 4, 3); px(g, "#3fa832", 36, 6, 2, 1);
@@ -6232,195 +6232,6 @@
     }
   }
 
-  // ---------------- Rincones secretos (14 objetos interactivos, 1 por sala) ----------------
-  const SECRETOS_CLAVE = "alffer-secretos";
-  const secretosEncontrados = new Set();
-  try {
-    const rawS = JSON.parse(localStorage.getItem(SECRETOS_CLAVE) || "[]");
-    if (Array.isArray(rawS)) {
-      for (let i = 0; i < rawS.length; i++) {
-        if (typeof rawS[i] === "string" && rawS[i]) secretosEncontrados.add(rawS[i]);
-      }
-    }
-  } catch (e) { /* sin almacenamiento */ }
-
-  function guardarSecretos() {
-    try { localStorage.setItem(SECRETOS_CLAVE, JSON.stringify(Array.from(secretosEncontrados))); }
-    catch (e) { /* sin almacenamiento */ }
-  }
-
-  function hacerSecreto(id, salaId, nombre, fx, rx, ry, rw, rh, padTop, texto) {
-    const s = SALA_POR_ID[salaId];
-    const x0 = (s.x + rx) * TS;
-    const y0 = (s.y + ry) * TS - (padTop || 0);
-    const x1 = x0 + (rw || 1) * TS;
-    const y1 = (s.y + ry + (rh || 1)) * TS;
-    return {
-      id, salaId, nombre, fx, texto,
-      x0, y0, x1, y1,
-      cx: Math.round((x0 + x1) / 2),
-      cy: Math.round((y0 + y1) / 2),
-      anim: 0,
-      relojReduce: null
-    };
-  }
-
-  const SECRETOS = [];
-  if (PUESTO_CARMEN) SECRETOS.push(hacerSecreto("puente-holo", "puestos", "Mapa estelar holográfico", "holograma",
-    PUESTO_CARMEN.x0 - SALA_PUESTOS.x0 + 1.5, PUESTO_CARMEN.y0 - SALA_PUESTOS.y0 - 1, 1.5, 1, 3,
-    "Proyecta la ruta hacia el próximo hito. Hay una estrella marcada con una chincheta que pone «café»."));
-  if (PUESTO_MARTA) SECRETOS.push(hacerSecreto("camara-cofre", "puestos", "Cofre acorazado", "monedas",
-    PUESTO_MARTA.x0 - SALA_PUESTOS.x0 + 3, PUESTO_MARTA.y0 - SALA_PUESTOS.y0, 1, 1, 2,
-    "Aquí guarda Marta las contraseñas de mentira para pillar despistados. Las de verdad ni existen en papel."));
-  if (PUESTO_LEO) SECRETOS.push(hacerSecreto("jardin-fuente", "puestos", "Fuente de agua serena", "agua",
-    PUESTO_LEO.x0 - SALA_PUESTOS.x0 + 3, PUESTO_LEO.y0 - SALA_PUESTOS.y0, 1, 1, 4,
-    "Su murmullo está afinado para que cualquiera pueda pensar en paz, con pantalla, teclado o lector de voz."));
-  if (PUESTO_LUCIA) SECRETOS.push(hacerSecreto("pociones-matraces", "puestos", "Matraces de píxeles", "burbujas",
-    PUESTO_LUCIA.x0 - SALA_PUESTOS.x0 - 1, PUESTO_LUCIA.y0 - SALA_PUESTOS.y0, 1, 1, 4,
-    "Tres gotas de contraste, una pizca de aire entre botones y cero ventanas emergentes traicioneras."));
-  if (PUESTO_PABLO) SECRETOS.push(hacerSecreto("mazmorra-muneco", "puestos", "Muñeco de pruebas", "golpe",
-    PUESTO_PABLO.x0 - SALA_PUESTOS.x0 + 3, PUESTO_PABLO.y0 - SALA_PUESTOS.y0, 1, 1, 5,
-    "Ha sobrevivido a mil casos límite y todavía sonríe. Pablo le tiene preparado un casco de repuesto."));
-  if (PUESTO_DANI) SECRETOS.push(hacerSecreto("taller-automata", "puestos", "Autómata a medio montar", "chispas",
-    PUESTO_DANI.x0 - SALA_PUESTOS.x0 + 3, PUESTO_DANI.y0 - SALA_PUESTOS.y0, 1, 1, 5,
-    "Todavía le falta el brazo derecho, pero ya sabe saludar y compilar en menos de un segundo."));
-  if (PUESTO_SERGIO) SECRETOS.push(hacerSecreto("despegue-satelite", "puestos", "Satélite solar", "onda",
-    PUESTO_SERGIO.x0 - SALA_PUESTOS.x0 + 3, PUESTO_SERGIO.y0 - SALA_PUESTOS.y0, 1, 1, 4,
-    "Emite señales de prueba cada mañana para comprobar que el botón de publicar sigue bien atornillado."));
-  if (PUESTO_INES) SECRETOS.push(hacerSecreto("invernadero-luciernagas", "puestos", "Tarro de luciérnagas", "luciernagas",
-    PUESTO_INES.x0 - SALA_PUESTOS.x0 - 1, PUESTO_INES.y0 - SALA_PUESTOS.y0 - 1, 1, 1, 3,
-    "Cada luciérnaga es una ocurrencia que todavía busca su momento. Inés las deja respirar."));
-  if (PUESTO_VERA) SECRETOS.push(hacerSecreto("fotogramas-claqueta", "puestos", "Claqueta de rodaje", "flash",
-    PUESTO_VERA.x0 - SALA_PUESTOS.x0 + 3, PUESTO_VERA.y0 - SALA_PUESTOS.y0, 1, 1, 3,
-    "«Toma 42, ¡acción!» Vera la chasquea hasta para anunciar que ha salido una paleta nueva."));
-  if (PUESTO_ROBER) SECRETOS.push(hacerSecreto("ronda-tablon", "puestos", "Tablón de hilos rojos", "lupa",
-    PUESTO_ROBER.x0 - SALA_PUESTOS.x0 + 1.5, PUESTO_ROBER.y0 - SALA_PUESTOS.y0 - 1, 1.5, 0.8125, 3,
-    "Todos los hilos rojos acaban señalando al mismo sospechoso: un punto y coma olvidado a las tres de la mañana."));
-  SECRETOS.push(
-    hacerSecreto("comedor-caldero", "comedor", "Caldero de café", "vapor",
-      COMEDOR_BARRA.x - SALA_COMEDOR.x0, COMEDOR_BARRA.y - SALA_COMEDOR.y0, COMEDOR_BARRA.w, 1, 8,
-      "Lleva a fuego lento desde el primer día de la oficina. Nadie conoce la receta, pero despeja al instante."),
-    hacerSecreto("granero-gallina", "servidores", "Gallina Clotilde", "plumas",
-      SERVER_RACK_PANTALLA.x - SALA_SERVIDORES.x0, SERVER_RACK_PANTALLA.y - SALA_SERVIDORES.y0, 1, 2, 6,
-      "Vigila que nadie se salte el descanso y picotea cualquier reunión que pase de diez minutos."),
-    hacerSecreto("abisal-escafandra", "descanso", "Pecera abisal", "marino",
-      PECERA_POS.tx - SALA_DESCANSO.x0, PECERA_POS.ty - SALA_DESCANSO.y0, PECERA_POS.w, 1, 10,
-      "Si pegas la oreja al cristal de la pecera se oye el rumor de las profundidades… y un eco lejano de teclas."),
-    hacerSecreto("recepcion-vitrina", "recepcion", "Vitrina de figuras", "vitrina",
-      VITRINA_POS.x - SALA_RECEPCION.x0, VITRINA_POS.y - SALA_RECEPCION.y0, 1, 1, 12,
-      "Colección oficial de la casa: un gatito de píxeles, un mini cohete, un dragoncito verde y un d20 que siempre saca 20.")
-  );
-  const SECRETO_POR_ID = Object.fromEntries(SECRETOS.map((s) => [s.id, s]));
-  const SECRETOS_POR_SALA = {};
-  for (const sc of SECRETOS) {
-    if (!SECRETOS_POR_SALA[sc.salaId]) SECRETOS_POR_SALA[sc.salaId] = [];
-    SECRETOS_POR_SALA[sc.salaId].push(sc);
-  }
-  // Limpiar posibles claves antiguas que no correspondan a secretos actuales
-  for (const id of Array.from(secretosEncontrados)) {
-    if (!SECRETO_POR_ID[id]) secretosEncontrados.delete(id);
-  }
-
-  function actualizarSecretos(dt) {
-    if (reduce) return;
-    for (let i = 0; i < SECRETOS.length; i++) {
-      if (SECRETOS[i].anim > 0) SECRETOS[i].anim = Math.max(0, SECRETOS[i].anim - dt);
-    }
-  }
-
-  function dibujarAnimSecretos(t) {
-    for (let i = 0; i < SECRETOS.length; i++) {
-      const sc = SECRETOS[i];
-      if (sc.anim <= 0) continue;
-      const p = reduce ? 0.45 : (1 - sc.anim / 1.8);
-      const cx = sc.cx, cy = sc.cy;
-      if (sc.fx === "holograma") {
-        for (let k = 0; k < 6; k++) {
-          const ang = (reduce ? 0 : t * 5) + k * (Math.PI / 3);
-          const r = 4 + p * 8;
-          px(g, k & 1 ? "#ffe156" : "#7ee5f0", Math.round(cx + Math.cos(ang) * r), Math.round(cy - 3 + Math.sin(ang) * r * 0.65), 2, 1);
-        }
-      } else if (sc.fx === "monedas") {
-        for (let k = 0; k < 5; k++) {
-          const dx = (k - 2) * 5;
-          const dy = Math.round(Math.sin(Math.min(1, p * 1.3) * Math.PI) * (7 + (k % 2) * 3));
-          px(g, k & 1 ? "#fff6b3" : "#f2c230", cx + dx, cy - 3 - dy, 2, 2);
-        }
-      } else if (sc.fx === "agua") {
-        for (let k = 0; k < 5; k++) {
-          const dx = Math.round((k - 2) * (2 + p * 3));
-          const dy = Math.round(Math.sin(p * Math.PI) * 9);
-          px(g, k & 1 ? "#ffffff" : "#5ce6ff", cx + dx, cy - 2 - dy, 2, 1);
-        }
-      } else if (sc.fx === "burbujas") {
-        for (let k = 0; k < 6; k++) {
-          const colB = k % 3 === 0 ? "#4ce0ff" : (k % 3 === 1 ? "#ff7aa8" : "#6fd88b");
-          const bx = cx - 10 + k * 4 + (reduce ? 0 : Math.round(Math.sin(t * 6 + k) * 1.5));
-          const by = Math.round(cy - 2 - p * (10 + (k % 3) * 3));
-          px(g, colB, bx, by, 2, 2);
-          px(g, "#ffffff", bx, by, 1, 1);
-        }
-      } else if (sc.fx === "golpe") {
-        for (let k = 0; k < 5; k++) {
-          const ang = k * 1.25 + (reduce ? 0 : t * 4);
-          const r = 4 + p * 7;
-          px(g, k & 1 ? "#ffffff" : "#ffe156", Math.round(cx + Math.cos(ang) * r), Math.round(cy - 2 + Math.sin(ang) * r), 2, 1);
-        }
-      } else if (sc.fx === "chispas") {
-        for (let k = 0; k < 6; k++) {
-          const ang = k * 1.05 + (reduce ? 0 : t * 5);
-          const r = 3 + p * 8;
-          px(g, k & 1 ? "#5ce6ff" : "#f2c230", Math.round(cx + Math.cos(ang) * r), Math.round(cy - 4 + Math.sin(ang) * r * 0.8), 2, 1);
-        }
-      } else if (sc.fx === "onda") {
-        const r1 = 3 + Math.round(p * 8);
-        px(g, "#7ee5f0", cx - r1, cy - 6 - Math.round(p * 4), r1 * 2, 1);
-        px(g, "#ffe156", cx - Math.max(1, r1 - 3), cy - 9 - Math.round(p * 4), Math.max(2, (r1 - 3) * 2), 1);
-      } else if (sc.fx === "luciernagas") {
-        for (let k = 0; k < 6; k++) {
-          const ang = (reduce ? 0 : t * 4.5) + k * 1.05;
-          const r = 4 + Math.sin(p * Math.PI) * 6;
-          px(g, "#fff699", Math.round(cx + Math.cos(ang) * r), Math.round(cy - 2 + Math.sin(ang) * r * 0.7), 2, 2);
-        }
-      } else if (sc.fx === "flash") {
-        const rad = 2 + Math.round(Math.sin(p * Math.PI) * 7);
-        px(g, "#ffffff", cx - rad, cy - 2, rad * 2 + 1, 1);
-        px(g, "#ffffff", cx, cy - 2 - rad, 1, rad * 2 + 1);
-        px(g, "#ffe156", cx - 2, cy - 4, 5, 5);
-      } else if (sc.fx === "lupa") {
-        const sx = sc.x0 + 4 + Math.round(p * (sc.x1 - sc.x0 - 8));
-        px(g, "#ff4d4d", cx - 1, cy - 1, 3, 3);
-        px(g, "#a6f6ff", sx, cy - 3, 3, 6);
-        px(g, "#ffffff", sx + 1, cy - 2, 1, 4);
-      } else if (sc.fx === "vapor") {
-        for (let k = 0; k < 5; k++) {
-          const sx = cx - 8 + k * 4;
-          const sy = Math.round(cy - 6 - p * (8 + (k % 2) * 4));
-          px(g, k & 1 ? "#ffe156" : "#fff6dc", sx, sy, 2, 2);
-        }
-      } else if (sc.fx === "plumas") {
-        for (let k = 0; k < 4; k++) {
-          const sx = cx - 5 + k * 3 + (reduce ? 0 : Math.round(Math.sin(t * 5 + k) * 2));
-          const sy = Math.round(cy - 3 - Math.sin(p * Math.PI) * (7 + (k % 2) * 3));
-          px(g, k === 2 ? "#ffe156" : "#fffaf0", sx, sy, 2, 2);
-        }
-      } else if (sc.fx === "marino") {
-        for (let k = 0; k < 5; k++) {
-          const sx = cx - 4 + k * 2 + (reduce ? 0 : Math.round(Math.sin(t * 5 + k) * 1.5));
-          const sy = Math.round(cy - 3 - p * (9 + (k % 3) * 3));
-          px(g, k & 1 ? "#ffffff" : "#7ee5f0", sx, sy, 2, 2);
-        }
-      } else {
-        for (let k = 0; k < 6; k++) {
-          const ang = (reduce ? 0 : t * 4.5) + k * 1.05;
-          const r = 4 + p * 6;
-          const cV = k % 3 === 0 ? "#ff7aa8" : (k % 3 === 1 ? "#ffe156" : "#7ee5f0");
-          px(g, cV, Math.round(cx + Math.cos(ang) * r), Math.round(cy + Math.sin(ang) * r), 2, 1);
-        }
-      }
-    }
-  }
-
   // ---------------- Fiesta al fusionar ----------------
   let fusionadosVistos = null;
   try {
@@ -8114,10 +7925,6 @@
     if (seleccion === "Planta") return (PLANTA_SEM_POS.y + 1) * TS;
     if (seleccion === "Pizarra") return (PIZARRA_POS.y + 1) * TS;
     if (seleccion === "Robot") return robot.y;
-    if (seleccion.startsWith("Secreto:")) {
-      const sc = SECRETO_POR_ID[seleccion.slice(8)];
-      return sc ? sc.cy : H * 0.5;
-    }
     return porId[seleccion] ? porId[seleccion].y : 0;
   }
 
@@ -9265,7 +9072,6 @@
     } });
     cosas.sort((p, q) => p.base - q.base);
     for (const c of cosas) c.f();
-    dibujarAnimSecretos(t);
     // Notas musicales pixel saliendo de la radio
     if (!reduce && notasRadio.length) {
       for (const n of notasRadio) {
@@ -9850,7 +9656,6 @@
       actualizarRotulos();
       colocarNombres();
       actualizarPosicionDialogo();
-      pintarPanelSecretos();
     }
   }
   function irACamara(cx, cy, zoom, inmediato) {
@@ -9949,7 +9754,6 @@
         : "Mover mapa desactivado: activar para arrastrar en todas direcciones"));
     }
     actualizarIndicadorNavSalas();
-    pintarPanelSecretos();
   }
   function verTodo(inmediato) {
     cam.siguiendo = false;
@@ -10204,97 +10008,6 @@
   }
 
   let firmaDialogo = "", ultimoTexto = "", escribiendo = null, eleccionDesdeLienzo = false;
-  let ultFirmaSecretos = "";
-  const botonesSecretos = {};
-
-  const TODAS_SALAS_IDS = SALAS.map((s) => s.id);
-  function salasVisiblesCamara() {
-    if (cam.salaActiva && SALA_POR_ID[cam.salaActiva]) return [cam.salaActiva];
-    if (cam.modo === "todo") return TODAS_SALAS_IDS;
-    const { vw, vh } = tamVentana();
-    const z = Math.max(0.1, cam.zoom);
-    const halfW = (vw / 2) / z, halfH = (vh / 2) / z;
-    const vx0 = cam.cx - halfW, vx1 = cam.cx + halfW;
-    const vy0 = cam.cy - halfH, vy1 = cam.cy + halfH;
-    const vis = [];
-    for (let i = 0; i < SALAS.length; i++) {
-      const s = SALAS[i];
-      const sx0 = s.x * TS, sx1 = (s.x + s.w) * TS;
-      const sy0 = s.y * TS, sy1 = (s.y + s.h) * TS;
-      if (sx1 >= vx0 && sx0 <= vx1 && sy1 >= vy0 && sy0 <= vy1) vis.push(s.id);
-    }
-    if (vis.length) return vis;
-    let mejorId = SALAS[0].id, mejorD = 1e9;
-    for (let i = 0; i < SALAS.length; i++) {
-      const s = SALAS[i];
-      const d = Math.hypot((s.x + s.w / 2) * TS - cam.cx, (s.y + s.h / 2) * TS - cam.cy);
-      if (d < mejorD) { mejorD = d; mejorId = s.id; }
-    }
-    return [mejorId];
-  }
-
-  function pintarPanelSecretos() {
-    const cuenta = $("secretos-cuenta");
-    const cont = $("secretos-lista");
-    if (!cuenta || !cont) return;
-    cuenta.textContent = T("Secretos encontrados: " + secretosEncontrados.size + " de " + SECRETOS.length);
-    const visIds = salasVisiblesCamara();
-    const firma = visIds.join(",") + "|" + secretosEncontrados.size + "|" + (seleccion || "");
-    if (firma === ultFirmaSecretos) return;
-    ultFirmaSecretos = firma;
-    cont.replaceChildren();
-    for (const k in botonesSecretos) delete botonesSecretos[k];
-    for (let i = 0; i < visIds.length; i++) {
-      const listaS = SECRETOS_POR_SALA[visIds[i]];
-      if (!listaS) continue;
-      const sala = SALA_POR_ID[visIds[i]];
-      for (let j = 0; j < listaS.length; j++) {
-        const sc = listaS[j];
-        const btn = document.createElement("button");
-        const enc = secretosEncontrados.has(sc.id);
-        const sel = seleccion === "Secreto:" + sc.id;
-        btn.type = "button";
-        btn.className = "secreto-btn" + (enc ? " encontrado" : "");
-        btn.textContent = T(sc.nombre);
-        btn.title = T(sala ? sala.nombre : sc.nombre);
-        btn.setAttribute("aria-pressed", String(sel));
-        btn.setAttribute("aria-label", T(sc.nombre) + (sala ? ", " + T(sala.nombre) : "") + (enc ? " (" + T("encontrado") + ")" : ""));
-        btn.addEventListener("click", () => activarSecreto(sc, false));
-        cont.append(btn);
-        botonesSecretos[sc.id] = btn;
-      }
-    }
-  }
-
-  function activarSecreto(sc, desdeLienzo) {
-    if (!sc) return;
-    if (!secretosEncontrados.has(sc.id)) {
-      secretosEncontrados.add(sc.id);
-      guardarSecretos();
-    }
-    clearTimeout(sc.relojReduce);
-    sc.anim = 1.8;
-    if (reduce) {
-      sc.relojReduce = setTimeout(() => {
-        sc.anim = 0;
-        dibujar(0);
-      }, 1800);
-    }
-    seleccion = "Secreto:" + sc.id;
-    eleccionDesdeLienzo = Boolean(desdeLienzo);
-    roberNotaEntrega = false;
-    cam.siguiendo = false;
-    ultimoTexto = "";
-    if (!desdeLienzo) {
-      cam.siguiendoBit = false;
-      cam.modo = "libre";
-      cam.salaActiva = sc.salaId;
-      irACamara(sc.cx, sc.cy, zoomSala(SALA_POR_ID[sc.salaId]), reduce);
-      if (botonesSalas[sc.salaId]) asegurarBotonSalaVisible(botonesSalas[sc.salaId]);
-    }
-    pintarEquipo(); pintarBarraSalas(); pintarPanelSecretos(); pintarDialogo(true);
-    if (reduce) dibujar(0);
-  }
 
   function elegir(id, desdeLienzo) {
     seleccion = seleccion === id ? null : id;
@@ -10307,7 +10020,7 @@
       if (seleccion !== "Bit") cam.siguiendoBit = false;
       centrarEnObjetivo(obj, reduce);
     }
-    pintarEquipo(); pintarBarraSalas(); pintarPanelSecretos(); pintarDialogo(true);
+    pintarEquipo(); pintarBarraSalas(); pintarDialogo(true);
     if (reduce) dibujar(0);
   }
   $("dlg-cerrar").addEventListener("click", () => {
@@ -10317,11 +10030,9 @@
     eleccionDesdeLienzo = false;
     roberNotaEntrega = false;
     cam.siguiendo = false;
-    pintarEquipo(); pintarBarraSalas(); pintarPanelSecretos(); pintarDialogo(true);
+    pintarEquipo(); pintarBarraSalas(); pintarDialogo(true);
     if (desdeLienzo) {
       if (visor) visor.focus({ preventScroll: true });
-    } else if (id && id.startsWith("Secreto:") && botonesSecretos[id.slice(8)]) {
-      botonesSecretos[id.slice(8)].focus({ preventScroll: true });
     } else if (id && filas[id]) {
       filas[id].b.focus({ preventScroll: true });
     }
@@ -10475,14 +10186,6 @@
       srQuien = "Robot de limpieza";
       texto = textoRobot();
       meta = metaRobot();
-    } else if (seleccion.startsWith("Secreto:")) {
-      const sc = SECRETO_POR_ID[seleccion.slice(8)];
-      if (!sc) { seleccion = null; pintarDialogo(true); return; }
-      const sSec = SALA_POR_ID[sc.salaId];
-      quien = sc.nombre;
-      srQuien = sc.nombre;
-      texto = sc.texto;
-      meta = (sSec ? sSec.nombre + " · " : "") + "Secretos encontrados: " + secretosEncontrados.size + " de " + SECRETOS.length;
     } else {
       const a = porId[seleccion], e = estadoDe(seleccion);
       if (!a) { seleccion = null; pintarDialogo(true); return; }
@@ -10556,10 +10259,6 @@
     if (x >= RADIO_POS.x - 8 && x <= RADIO_POS.x + 8 && y >= RADIO_POS.y - 15 && y <= RADIO_POS.y) {
       return "Radio";
     }
-    for (let i = 0; i < SECRETOS.length; i++) {
-      const sc = SECRETOS[i];
-      if (x >= sc.x0 && x <= sc.x1 && y >= sc.y0 && y <= sc.y1) return "Secreto:" + sc.id;
-    }
     return null;
   }
   function clic(ev) {
@@ -10585,9 +10284,6 @@
     if (mejor === "Radio") alternarRadio();
     else if (mejor === "Bit") { acariciarGato(); elegir("Bit", true); }
     else if (mejor === "Robot") { tocarRobot(); elegir("Robot", true); }
-    else if (mejor && mejor.startsWith("Secreto:")) {
-      activarSecreto(SECRETO_POR_ID[mejor.slice(8)], true);
-    }
     else if (mejor) elegir(mejor, true);
   }
   mapa.addEventListener("click", clic);
@@ -10618,7 +10314,7 @@
     $("c-fusionados").textContent = typeof n === "number" ? n : "—";
     $("l-fusionados").textContent = T(deHoy || !estado.actualizado ? "hoy" : "el último día");
     $("c-semana").textContent = sem ? sem.total : "—";
-    pintarEquipo(); pintarInsignias(); pintarPanelSecretos(); pintarDialogo(false);
+    pintarEquipo(); pintarInsignias(); pintarDialogo(false);
   }
 
   function procesarDatosNuevos(esSnapshot) {
@@ -10665,7 +10361,6 @@
     for (const a of actores) actualizar(a, dt);
     actualizarGato(dt);
     actualizarRobot(dt);
-    actualizarSecretos(dt);
     actualizarObjetosCaidos(dt);
     actualizarNotasRadio(dt);
     actualizarDiscoteca(dt);
