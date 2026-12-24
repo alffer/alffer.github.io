@@ -7,7 +7,6 @@
     text:{
       "Saltar al contenido":"Skip to content",
       "Alba Fernández, inicio":"Alba Fernández, home",
-      "Alba Fernández, volver arriba":"Alba Fernández, back to top",
       "Inicio":"Home",
       "Menú":"Menu",
       "Proyectos":"Projects",
@@ -50,7 +49,6 @@
       "aria-label|Cerrar":"Close",
       "aria-label|Navegación entre casos":"Case study navigation",
       "aria-label|Navegación":"Navigation",
-      "aria-label|Alba Fernández, volver al portfolio":"Alba Fernández, back to portfolio",
       "aria-label|Contacto":"Contact",
       "aria-label|Volver arriba":"Back to top",
       "content|es_ES":"en_US",
@@ -160,6 +158,4 @@
     });
     tb.parentNode.insertBefore(g,tb);
   }
-  var sw=document.getElementById('lang-switch');
-  if(sw){ sw.textContent=en?'Español':'English'; sw.setAttribute('lang',en?'es':'en'); sw.setAttribute('href',href(en?'es':'en')); }
 })();

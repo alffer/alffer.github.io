@@ -7,7 +7,6 @@
 .placa-t,.placa-f{display:block}
 .placa-t{font-size:.95rem;font-weight:500;line-height:1.5}
 .placa-f{font:400 .72rem/1.6 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--on-block-muted)}
-@media (min-width:901px){.foot-inner>.placa{grid-column:1/-1}}
 /* En el móvil deja sitio al botón de volver arriba */
 @media (max-width:600px){.placa{gap:16px;max-width:calc(100% - 72px)}.placa-n{font-size:3.8rem}.placa-x{padding-left:16px}}
 .foot-mov{appearance:none;margin-left:14px;padding:6px 0;min-height:32px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}

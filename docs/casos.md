@@ -36,5 +36,5 @@ Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las 
 ## Decoraciones (`deco.js` + `deco.css`, `html[data-caso]`)
 - Viven en `deco.js` (un SVG por caso) y `deco.css`.
 - **Zephyra**: sutil. Motivo = las dos barras romboides inclinadas unos 20° de su logo (rojas, la segunda algo más apagada; función `zBarras`), también en el punto del título y el subrayado de «¿Hablamos?», círculos punteados finos y rejillas de puntos tenues, una pieza por sección. Nada de cuadrados, triángulos ni semicírculos.
-- **Belladonna**: dorado y estrellas con piezas reales de sus assets (flor, mariposa, medallas, esquina, hojas en `img/belladonna-deco`). Nada de ramas dibujadas a mano.
+- **Belladonna**: dorado y estrellas con piezas reales de sus assets (flor, mariposa, medallas, esquina, hojas en `img/belladonna-deco`). Nada de ramas dibujadas a mano. En el móvil, la luna de «¿Hablamos?» va en el hueco a la derecha de «Volver al portfolio», nunca detrás de un botón.
 - **Sandow**: turquesa `#27D6CC` (no azul) y su gato mascota real, no un robot.
