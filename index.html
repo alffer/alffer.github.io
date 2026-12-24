@@ -117,14 +117,13 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .pen-on h1,.pen-on h1 em{color:var(--penumbra)}
 .luz,.luz-t{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
 .luz{width:calc(var(--r)*2);height:calc(var(--r)*2);overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 40%,rgba(0,0,0,.5) 68%,transparent);mask-image:radial-gradient(closest-side,#000 40%,rgba(0,0,0,.5) 68%,transparent)}
-/* Polilla: busca la luz. Cada ala bate sobre el eje del cuerpo. Quieta y con las alas abiertas si no hay movimiento */
-.polilla{--m:clamp(150px,13vw,290px);position:absolute;left:77%;top:44%;z-index:2;width:0;height:0;pointer-events:none;perspective:900px;rotate:12deg}
-.polilla i{position:absolute;top:calc(var(--m)*-.274);height:calc(var(--m)*.547);background:center/100% 100% no-repeat}
-.polilla .ala{left:calc(var(--m)*-.0094);width:calc(var(--m)*.547);background-image:url(img/polilla-ala.webp);transform-origin:1.72% 50%}
-.polilla .izq{transform:scaleX(-1)}
-.polilla .cuerpo{left:calc(var(--m)*-.17);width:calc(var(--m)*.34);background-image:url(img/polilla-cuerpo.webp)}
-.polilla.vuela{left:0;top:0;rotate:none;will-change:transform}
-@media (max-width:900px){.polilla{left:66%;top:62%}.hero .wrap{min-height:max(500px,calc(100svh - 57px))}}
+/* Mariposa: busca la luz. Cada ala bate sobre el eje del cuerpo. Quieta y con las alas abiertas si no hay movimiento */
+.mariposa{--m:clamp(96px,8.6vw,166px);position:absolute;left:77%;top:44%;z-index:2;width:0;height:0;pointer-events:none;perspective:600px;rotate:14deg}
+.mariposa i{position:absolute;top:calc(var(--m)*-.3825);height:calc(var(--m)*.765);background:center/100% 100% no-repeat}
+.mariposa .izq{right:0;width:calc(var(--m)*.476);background-image:url(img/mariposa-izq.webp);transform-origin:100% 50%}
+.mariposa .der{left:0;width:calc(var(--m)*.524);background-image:url(img/mariposa-der.webp);transform-origin:0 50%}
+.mariposa.vuela{left:0;top:0;rotate:none;will-change:transform}
+@media (max-width:900px){.mariposa{left:66%;top:62%}.hero .wrap{min-height:max(500px,calc(100svh - 57px))}}
 .hero-pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-top:clamp(32px,5svh,64px)}
 .hero .lede{font:400 clamp(1rem,1.1vw,1.15rem)/1.6 var(--font-body);color:var(--muted);max-width:52ch}
 .hero .cta{gap:4px 30px;margin:0}
@@ -649,7 +648,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
       <p class="eyebrow" lang="en">PRODUCT DESIGNER / UX/UI / DESIGN QA</p>
     </div>
     <div class="pen"><h1>Algunas ideas merecen <em>salir de&nbsp;la&nbsp;cabeza.</em></h1></div>
-    <div class="polilla" aria-hidden="true"><i class="ala izq"></i><i class="ala der"></i><i class="cuerpo"></i></div>
+    <div class="mariposa" aria-hidden="true"><i class="izq"></i><i class="der"></i></div>
     <div class="hero-pie">
       <p class="lede">Soy Alba. Me gusta detectar qué podría hacerse mejor y darle forma. Tengo más de ocho años de experiencia en UX/UI y frontend.</p>
       <div class="cta">
@@ -1305,7 +1304,7 @@ window.AF_D={"text": {"«Descubrir»: novedades según lo que lees, una a una.":
 </script>
 <script>
 /* Hero «Penumbra»: una copia encendida del titular se ve solo dentro de un círculo de luz. El círculo sigue
-   al puntero (o al dedo) y, si nadie lo mueve, recorre la frase. Una polilla revolotea buscando esa luz.
+   al puntero (o al dedo) y, si nadie lo mueve, recorre la frase. Una mariposa revolotea buscando esa luz.
    Solo se animan transform y opacity. */
 (function(){
   var hero=document.querySelector('.hero'), pen=hero&&hero.querySelector('.pen');
@@ -1313,7 +1312,7 @@ window.AF_D={"text": {"«Descubrir»: novedades según lo que lees, una a una.":
   var h1=pen.querySelector('h1'), luz=document.createElement('div'), txt=document.createElement('div');
   luz.className='luz'; txt.className='luz-t'; luz.setAttribute('aria-hidden','true');
   txt.innerHTML=h1.innerHTML; luz.appendChild(txt); pen.appendChild(luz); pen.classList.add('pen-on');
-  var pol=hero.querySelector('.polilla'), izq=pol.querySelector('.izq'), der=pol.querySelector('.der');
+  var mar=hero.querySelector('.mariposa'), izq=mar.querySelector('.izq'), der=mar.querySelector('.der');
   var ox=0,oy=0,HW=0,HH=0,hueco=0,mx=0,my=0,vx=0,vy=0,ala=0;
   var W=0,H=0,R=0,x=0,y=0,px=0,py=0,last=-1e9,visible=true,raf=0;
   function size(){
@@ -1331,7 +1330,7 @@ window.AF_D={"text": {"«Descubrir»: novedades según lo que lees, una a una.":
     luz.style.transform='translate3d('+(x-R)+'px,'+(y-R)+'px,0)';
     txt.style.transform='translate3d('+(R-x)+'px,'+(R-y)+'px,0)';
     luz.style.opacity=(.96+.025*Math.sin(t/90)+.015*Math.sin(t/37)).toFixed(3);
-    /* La polilla rodea la luz con un vuelo irregular. Si nadie mueve la luz, ronda el vacío (a la derecha
+    /* La mariposa rodea la luz con un vuelo irregular. Si nadie mueve la luz, ronda el vacío (a la derecha
        del titular, o debajo en pantallas estrechas) para no tapar las letras */
     var a=Math.sin(t/1130), b=Math.sin(t/870+1), c=Math.sin(t/410), d=Math.sin(t/330), gx, gy;
     if(live){ gx=ox+x+R*(.62*a+.22*c); gy=oy+y+R*(.5*b+.2*d); }
@@ -1339,15 +1338,15 @@ window.AF_D={"text": {"«Descubrir»: novedades según lo que lees, una a una.":
     else{ gx=HW*(.77+.12*a+.03*c); gy=HH*(.45+.2*b+.05*d); }
     gx=Math.max(80,Math.min(HW-80,gx)); gy=Math.max(60,Math.min(HH-60,gy));
     vx=(vx+(gx-mx)*.0022)*.95; vy=(vy+(gy-my)*.0022)*.95; mx+=vx; my+=vy;
-    /* Ráfagas de aleteo y planeos: con la luz lejos bate más; parada, abre las alas y tiembla */
-    var vel=Math.min(1,Math.hypot(vx,vy)/7), brio=Math.max(vel,.5+.5*Math.sin(t/1700+Math.sin(t/2900)*2)); ala+=.1+.42*brio;
-    var g=8+(14+46*brio)*(.5+.5*Math.sin(ala));
-    pol.style.transform='translate3d('+mx.toFixed(1)+'px,'+my.toFixed(1)+'px,0) rotate('+Math.max(-34,Math.min(34,vx*6)).toFixed(1)+'deg)';
-    der.style.transform='rotateY('+(-g).toFixed(1)+'deg)'; izq.style.transform='scaleX(-1) rotateY('+(-g).toFixed(1)+'deg)';
+    /* Aleteo suave en reposo y más vivo cuanto más deprisa vuela */
+    var vel=Math.min(1,Math.hypot(vx,vy)/7); ala+=.13+.12*vel;
+    var g=34+32*Math.sin(ala);
+    mar.style.transform='translate3d('+mx.toFixed(1)+'px,'+my.toFixed(1)+'px,0) rotate('+(14+Math.max(-34,Math.min(34,vx*6))).toFixed(1)+'deg)';
+    izq.style.transform='rotateY('+g.toFixed(1)+'deg)'; der.style.transform='rotateY('+(-g).toFixed(1)+'deg)';
     raf=requestAnimationFrame(frame);
   }
   function go(){ if(!raf) raf=requestAnimationFrame(frame); }
-  size(); x=W*.2; y=H*.3; mx=HW*.8; my=HH*.75; pol.classList.add('vuela');
+  size(); x=W*.2; y=H*.3; mx=HW*.8; my=HH*.75; mar.classList.add('vuela');
   if('ResizeObserver' in window) new ResizeObserver(size).observe(hero); else window.addEventListener('resize',size);
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){ visible=e[e.length-1].isIntersecting; if(visible) go(); }).observe(hero);
   document.addEventListener('visibilitychange',go); go();
