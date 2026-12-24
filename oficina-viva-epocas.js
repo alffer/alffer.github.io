@@ -330,8 +330,198 @@
     }
   }
 
+  // ---------------- Decorado: Invierno (21 dic – 19 mar) ----------------
+  const CIELO_INVIERNO_DIA = {
+    top: "#7faec9",
+    mid: "#a6cbe0",
+    low: "#d2e4f0"
+  };
+
+  // Manta doblada en dos capas con rayas crema y flecos (12x7 px) para el sofá de descanso
+  const MANTA_FILAS = [
+    ".ooooooooo..",
+    "oBHHHHHHHbo.",
+    "oCcCcCcCcCof",
+    "obBBBBBBBdo.",
+    "ooooooooooo.",
+    "oBBCBBCBBdof",
+    ".ooooooooo.."
+  ];
+
+  let sprManta = null;
+
+  function obtenerSpriteManta() {
+    if (!sprManta) {
+      const pal = {
+        o: "#2a1f24",
+        H: "#a63d55",
+        B: "#80293e",
+        b: "#661f30",
+        d: "#4f1624",
+        C: "#ebe2d3",
+        c: "#cfc2b0",
+        f: "#dfd4c2"
+      };
+      sprManta = lienzo(12, 7, (g) => {
+        for (let y = 0; y < MANTA_FILAS.length; y++) {
+          const fila = MANTA_FILAS[y];
+          for (let x = 0; x < 12; x++) {
+            const c = pal[fila[x]];
+            if (c) px(g, c, x, y);
+          }
+        }
+      });
+    }
+    return sprManta;
+  }
+
+  function cieloInvierno(noche) {
+    return noche ? null : CIELO_INVIERNO_DIA;
+  }
+
+  function dibujarHorizonteInvierno(g, mapa, noche) {
+    // Capa fina de nieve en los tejados de SKYLINE_EDIFICIOS (tras el cristal, los pósters y los montantes)
+    const eds = mapa && mapa.SKYLINE_EDIFICIOS;
+    if (!eds) return;
+    const W = mapa.W;
+    const cNieve = noche ? "#e4f0fc" : "#f5faff";
+    const cBorde = noche ? "#a6c2de" : "#d4e6f5";
+    for (let i = 0; i < eds.length; i++) {
+      const ed = eds[i];
+      const ex = ed[0], eh = ed[2];
+      if (ex >= W) continue;
+      const ew = Math.min(ed[1], W - ex);
+      if (ew <= 0) continue;
+      const ey = 31 - eh;
+      if (i % 4 === 1 && ew > 4) {
+        px(g, cNieve, ex + 2, ey - 1, ew - 4, 1);
+        px(g, cNieve, ex, ey, 2, 1);
+        px(g, cNieve, ex + ew - 2, ey, 2, 1);
+        px(g, cBorde, ex + 3, ey, Math.max(1, ew - 6), 1);
+      } else {
+        px(g, cNieve, ex, ey, ew, 1);
+        if (!(noche && i % 5 === 2) && ew >= 8) {
+          const dx = (i & 1) ? 1 : (ew - 4);
+          px(g, cBorde, ex + dx, ey + 1, 3, 1);
+        }
+      }
+    }
+  }
+
+  function dibujarEsquinaEscarcha(g, cx, cy, dx, dy, cFuerte, cSuave) {
+    px(g, cFuerte, cx, cy);
+    px(g, cFuerte, cx + dx, cy);
+    px(g, cFuerte, cx + dx * 2, cy);
+    px(g, cSuave, cx + dx * 3, cy);
+    px(g, cFuerte, cx, cy + dy);
+    px(g, cFuerte, cx + dx, cy + dy);
+    px(g, cSuave, cx + dx * 2, cy + dy);
+    px(g, cFuerte, cx, cy + dy * 2);
+    px(g, cSuave, cx + dx, cy + dy * 2);
+    px(g, cSuave, cx, cy + dy * 3);
+  }
+
+  function tocaPosterLateral(y0, y1, posters) {
+    if (!posters) return false;
+    for (let i = 0; i < posters.length; i++) {
+      const py = posters[i].y;
+      if (y1 >= py && y0 < py + 24) return true;
+    }
+    return false;
+  }
+
+  function dibujarFondoInvierno(g, mapa, noche) {
+    // Escarcha fina en las esquinas de los cristales laterales (sin pisar los pósters laterales)
+    if (!mapa) return;
+    const TS = mapa.TS;
+    const W = mapa.W;
+    const ROWS = mapa.ROWS;
+    const postersIzq = mapa.HOLO_POSTERS_IZQ;
+    const cFuerte = noche ? "#e0f2ff" : "#ffffff";
+    const cSuave = noche ? "rgba(186,226,255,0.48)" : "rgba(255,255,255,0.62)";
+    const lados = [0, W - TS];
+
+    for (let l = 0; l < lados.length; l++) {
+      const sx = lados[l];
+      const xL = sx + 3;
+      const xR = sx + TS - 3;
+      for (let ty = 2; ty < ROWS - 1; ty += 2) {
+        const yT = ty * TS + 2;
+        const yB = Math.min((ty + 2) * TS, (ROWS - 1) * TS) - 1;
+        if (yB - yT < 8) continue;
+        if (sx !== 0 || !tocaPosterLateral(yT, yT + 3, postersIzq)) {
+          dibujarEsquinaEscarcha(g, xL, yT, 1, 1, cFuerte, cSuave);
+          dibujarEsquinaEscarcha(g, xR, yT, -1, 1, cFuerte, cSuave);
+        }
+        if (sx !== 0 || !tocaPosterLateral(yB - 3, yB, postersIzq)) {
+          dibujarEsquinaEscarcha(g, xL, yB, 1, -1, cFuerte, cSuave);
+          dibujarEsquinaEscarcha(g, xR, yB, -1, -1, cFuerte, cSuave);
+        }
+      }
+    }
+  }
+
+  function enPosterCristalSup(x, y, mapa) {
+    if (!mapa) return false;
+    const posters = mapa.POSTERS_CRISTAL_SUP;
+    if (posters) {
+      for (let i = 0; i < posters.length; i++) {
+        const p = posters[i];
+        if (x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h) return true;
+      }
+      return false;
+    }
+    const holo = mapa.HOLO_POSTERS_SUP;
+    if (holo) {
+      for (let i = 0; i < holo.length; i++) {
+        const p = holo[i];
+        if (x >= p.x && x < p.x + 24 && y >= 12 && y < 27) return true;
+      }
+    }
+    return false;
+  }
+
+  function dibujarCristalInvierno(g, mapa, noche, t, reduce) {
+    // Copos de nieve de 1 px cayendo despacio tras la cristalera superior (quietos con reduce)
+    if (!mapa) return;
+    const TS = mapa.TS;
+    const W = mapa.W;
+    const xMin = TS + 2;
+    const xMax = W - TS - 2;
+    const yMin = 3;
+    const spanY = 26;
+    const tt = reduce ? 0 : t;
+    const c1 = "#ffffff";
+    const c2 = noche ? "#cfe4ff" : "#eaf5ff";
+
+    for (let i = 0, baseX = xMin + 4; baseX < xMax; i++, baseX += 16) {
+      const vel = 4.2 + ((i * 7) % 5) * 0.85;
+      const faseY = (i * 11) % spanY;
+      const pasoY = reduce ? faseY : (((faseY + tt * vel) % spanY) + spanY) % spanY;
+      const fy = yMin + Math.floor(pasoY);
+      const vaiven = reduce ? 0 : Math.round(Math.sin(tt * (0.65 + (i % 4) * 0.15) + i * 1.73) * 2);
+      const fx = baseX + ((i * 5) % 9) - 4 + vaiven;
+      if (fx < xMin || fx >= xMax) continue;
+      if ((fx & 31) < 2 || fy === 15) continue;
+      if (enPosterCristalSup(fx, fy, mapa)) continue;
+      px(g, (i % 3 === 0) ? c2 : c1, fx, fy, 1, 1);
+    }
+  }
+
+  function dibujarSofaFondoInvierno(g, x, y) {
+    // Manta doblada en la capa trasera del sofá de descanso (siempre detrás de quien se siente)
+    g.drawImage(obtenerSpriteManta(), x + 4, y + 10);
+  }
+
   // Registro de decorados con dibujo implementado (lo que no está aquí devuelve null en epocaDe)
   const DECORADOS = {
+    invierno: {
+      cielo: cieloInvierno,
+      horizonte: dibujarHorizonteInvierno,
+      fondo: dibujarFondoInvierno,
+      cristal: dibujarCristalInvierno,
+      sofaFondo: dibujarSofaFondoInvierno
+    },
     navidad: {
       fondo: dibujarFondoNavidad,
       cristal: dibujarCristalNavidad,
@@ -367,6 +557,26 @@
     return out;
   }
 
+  function cielo(epoca, noche) {
+    if (!epoca) return null;
+    if (epoca.fiesta && Object.prototype.hasOwnProperty.call(DECORADOS, epoca.fiesta) && DECORADOS[epoca.fiesta].cielo) {
+      const c = DECORADOS[epoca.fiesta].cielo(noche);
+      if (c) return c;
+    }
+    if (epoca.estacion && Object.prototype.hasOwnProperty.call(DECORADOS, epoca.estacion) && DECORADOS[epoca.estacion].cielo) {
+      const c = DECORADOS[epoca.estacion].cielo(noche);
+      if (c) return c;
+    }
+    return null;
+  }
+
+  function dibujarHorizonte(g, epoca, mapa, noche) {
+    const capas = capasDe(epoca);
+    for (let i = 0; i < capas.length; i++) {
+      if (capas[i].horizonte) capas[i].horizonte(g, mapa, noche);
+    }
+  }
+
   function dibujarFondo(g, epoca, mapa, noche) {
     const capas = capasDe(epoca);
     for (let i = 0; i < capas.length; i++) {
@@ -385,6 +595,13 @@
     const capas = capasDe(epoca);
     for (let i = 0; i < capas.length; i++) {
       if (capas[i].puerta) capas[i].puerta(g, mapa, noche, apertura);
+    }
+  }
+
+  function dibujarSofaFondo(g, epoca, x, y, noche) {
+    const capas = capasDe(epoca);
+    for (let i = 0; i < capas.length; i++) {
+      if (capas[i].sofaFondo) capas[i].sofaFondo(g, x, y, noche);
     }
   }
 
@@ -416,9 +633,12 @@
     epocaDe,
     fechaDeUrl,
     claveDe,
+    cielo,
+    dibujarHorizonte,
     dibujarFondo,
     dibujarCristal,
     dibujarPuerta,
+    dibujarSofaFondo,
     plantaAltaSprite,
     dibujarLuzNoche
   };
