@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 24-dic | La revisión de accesibilidad de un PR no manda correos: el fallo se ve en rojo en el PR. En la web publicada sí avisa | A Alba le llegó un correo de una prueba hecha a propósito | #NNN |
 | 24-dic | Araña blanca pequeña junto a «AA» en la placa, inspirada en la araña cangrejo | Idea de Alba: es la de Aridela | #155 |
 | 24-dic | Botón «Pausar animaciones» en el pie, y los nombres del grafo no bajan de 4,5:1 | Salió de la prueba a mano: son requisitos de WCAG 2.2 AA que el escáner no ve | #155 |
 | 24-dic | «Mi cerebro» suma Aridela, el motor de accesibilidad, en una categoría nueva de Proyectos: Herramientas | Ya tiene nombre y revisa esta web en cada cambio | — |

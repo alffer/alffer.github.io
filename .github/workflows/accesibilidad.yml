@@ -20,6 +20,7 @@ on:
 permissions:
   contents: write
   issues: write
+  statuses: write
   pages: write
 
 concurrency:
@@ -55,10 +56,20 @@ jobs:
         working-directory: motor/accesibilidad
         run: npm ci && npx playwright install --with-deps chromium
 
+      # Los fallos de un cambio propuesto salen en rojo en su PR, como estado del commit.
+      # La ejecución acaba en verde a propósito: si fallase, GitHub mandaría un correo por cada prueba.
       - name: Revisar el cambio propuesto
         if: env.HAY_LLAVE == 'true' && github.event_name == 'pull_request'
         working-directory: motor/accesibilidad
-        run: node revisar.js --carpeta ../../web --clave portfolio --nombre "Web del CV" --estricto
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ github.event.pull_request.head.sha }}
+          DETALLE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          estado=success; texto="Sin fallos automáticos"
+          node revisar.js --carpeta ../../web --clave portfolio --nombre "Web del CV" --estricto || { estado=failure; texto="Hay fallos: mira el informe"; }
+          gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$COMMIT" --silent \
+            -f state="$estado" -f context="Aridela" -f description="$texto" -f target_url="$DETALLE"
 
       - name: Revisar la web publicada y actualizar la issue
         if: env.HAY_LLAVE == 'true' && github.event_name != 'pull_request'
@@ -84,3 +95,9 @@ jobs:
           git push || { echo "::notice::Hay un cambio más nuevo: lo revisa su ejecución."; exit 0; }
           # Un commit hecho desde Actions no publica la web por sí solo.
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::La placa saldrá en la próxima publicación."
+
+      # Aquí sí: un fallo en la web publicada tiene que llegar por correo.
+      - name: Avisar si la web publicada tiene fallos
+        if: env.HAY_LLAVE == 'true' && github.event_name != 'pull_request'
+        working-directory: motor/accesibilidad
+        run: node -e 'const r = require("./informes/ultimo.json"); if (r.fallos.length || !r.completo) { console.log("::error::La web publicada tiene fallos de accesibilidad o no se ha podido revisar entera."); process.exit(1); }'
