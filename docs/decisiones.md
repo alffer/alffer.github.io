@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 24-dic | La oficina en vivo vive en la web (`oficina-viva.html`), en versión recortada: mapa, equipo, quién trabaja y fusiones | Alba quería verla en su web y no en un artefacto; eligió no enseñar cuota, decisiones, propuestas, fallos abiertos, tareas ni diario | — |
 | 24-dic | «Mi cerebro» suma Aridela, el motor de accesibilidad, en una categoría nueva de Proyectos: Herramientas | Ya tiene nombre y revisa esta web en cada cambio | — |
 | 24-dic | «Mi cerebro» deja de girar solo con el ratón encima o el foco dentro, y para siempre en cuanto lo tocas | Alba: el giro le impedía ver las conexiones | #153 |
 | 24-dic | La placa del pie es «AA» en grande con la letra de los títulos y el texto al lado, sin caja. Sustituye a la plaquita metálica (#147) | La metálica no le gustó a Alba; eligió esta entre cuatro propuestas | #151 |
