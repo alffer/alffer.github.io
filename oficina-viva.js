@@ -877,6 +877,12 @@
     bloqueado[b.planta.y][b.planta.x] = true;
     bloqueado[b.inodoro.y][b.inodoro.x] = true;
   }
+  // Decorado de época con volumen (el árbol de Navidad): se reserva su hueco al cargar
+  const FECHA_URL_EPOCA = EPOCAS ? EPOCAS.fechaDeUrl(location.search) : null;
+  if (EPOCAS) {
+    const ocupadas = EPOCAS.casillas(EPOCAS.epocaDe(FECHA_URL_EPOCA || new Date()), { SALA_RECEPCION });
+    for (const c of ocupadas) bloqueado[c.y][c.x] = true;
+  }
 
   const ASIENTO_PUESTO_SET = new Set(PUESTOS.map((p) => p.asiento.x + "," + p.asiento.y));
   function esAsientoPuesto(x, y) { return ASIENTO_PUESTO_SET.has(x + "," + y); }
@@ -7303,13 +7309,13 @@
   }
   const MAPA_EPOCAS = {
     TS, W, H, COLS, ROWS,
-    MOSTRADOR_RECEP, SALA_DESCANSO, COMEDOR_CHIMENEA, PUERTA_CALLE,
+    MOSTRADOR_RECEP, SALA_RECEPCION, SALA_DESCANSO, COMEDOR_CHIMENEA, PUERTA_CALLE,
     SKYLINE_EDIFICIOS, HOLO_POSTERS_SUP, HOLO_POSTERS_IZQ, POSTERS_CRISTAL_SUP,
     CARTEL_INCIDENTES
   };
-  const FECHA_URL_EPOCA = EPOCAS ? EPOCAS.fechaDeUrl(location.search) : null;
   let epoca = EPOCAS ? EPOCAS.epocaDe(FECHA_URL_EPOCA || new Date()) : { estacion: null, fiesta: null };
   let epocaClave = EPOCAS ? EPOCAS.claveDe(epoca) : "|";
+  let objetosEpoca = EPOCAS ? EPOCAS.objetos(epoca, MAPA_EPOCAS) : [];
   let fondoDia = fondo(false), fondoNoche = fondo(true);
   function sincronizarEpoca() {
     if (!EPOCAS || FECHA_URL_EPOCA) return;
@@ -7318,8 +7324,10 @@
     if (clave === epocaClave) return;
     epoca = nueva;
     epocaClave = clave;
+    objetosEpoca = EPOCAS.objetos(epoca, MAPA_EPOCAS);
     fondoDia = fondo(false);
     fondoNoche = fondo(true);
+    pintarCaras();
     if (reduce || pausada || !aLaVista) dibujar(0);
   }
   const mq = window.matchMedia("(prefers-color-scheme: dark)");
@@ -7809,6 +7817,7 @@
     const props = propuestasActivas();
     const hayCumple = cumpleHoy().length > 0;
     const sonando = musicaSonando();
+    for (const o of objetosEpoca) cosas.push({ base: o.base, f: () => o.dibujar(g, noche, t, reduce) });
     for (const m of MUEBLES) {
       const s = m.t === "mesaPuesto"
         ? SPR["mesa" + (m.puesto.estilo === "blanco" ? "Blanca" : "Grafito") + m.puesto.monitores]
@@ -8653,6 +8662,7 @@
         // Quien está libre cerca de la radio mueve la cabeza al ritmo
         const mueveCabeza = sonando && !reduce && !disco.activa && esVidaLibre(e) && quieto && !sentado && !estirando && Math.hypot(a.x - RADIO_POS.x, a.y - RADIO_POS.y) < 76;
         const sprA = a.spr[dirDib][fr];
+        let cabezaY = y;
         if (estirando) {
           g.drawImage(sprA, 0, 13, 16, 3, x, baseY + 13, 16, 3);
           g.drawImage(sprA, 0, 0, 16, 14, x, y, 16, 14);
@@ -8662,11 +8672,14 @@
           }
         } else if (mueveCabeza) {
           const cabDy = Math.floor(t * 4.6 + a.fase) % 2;
+          cabezaY = y + cabDy;
           g.drawImage(sprA, 0, 10, 16, 6, x, y + 10, 16, 6);
           g.drawImage(sprA, 0, 0, 16, 10, x, y + cabDy, 16, 10);
         } else {
           g.drawImage(sprA, x, y + tecDy);
+          cabezaY = y + tecDy;
         }
+        if (EPOCAS) EPOCAS.dibujarGorro(g, epoca, x, cabezaY, dirDib);
         if (enSillaPuesto && dirDib !== "down") { px(g, "#343d4f", x + 3, baseY + 11, 10, 6); px(g, "#7ec4e8", x + 4, baseY + 11, 8, 1); }
         // Cara de gusto en el sillón de masaje: ojos cerrados y sonrisa sobre el sprite mirando abajo
         if (enMasaje && dirDib === "down" && !enFiesta) {
@@ -9840,7 +9853,7 @@
     const li = document.createElement("li");
     const b = document.createElement("button"); b.type = "button"; b.className = "miembro";
     const cara = document.createElement("canvas"); cara.width = 16; cara.height = 16; cara.setAttribute("aria-hidden", "true");
-    const cg = cara.getContext("2d"); cg.drawImage(a.spr.down[0], 0, 0);
+    const cg = cara.getContext("2d");
     const nw = document.createElement("span"); nw.className = "nom-wrap";
     const nb = document.createElement("span"); nb.className = "nom"; nb.textContent = a.p.id;
     const sub = document.createElement("span"); sub.className = "sub-est";
@@ -9848,8 +9861,19 @@
     const est = document.createElement("span"); est.className = "est"; est.setAttribute("aria-hidden", "true");
     b.append(cara, nw, est);
     b.addEventListener("click", () => elegir(a.p.id, false));
-    li.append(b); lista.append(li); filas[a.p.id] = { li, b, est, sub };
+    li.append(b); lista.append(li); filas[a.p.id] = { li, b, est, sub, cg };
   }
+  // Con gorro, la cara baja lo justo para que quepa
+  function pintarCaras() {
+    for (const a of actores) {
+      const { cg } = filas[a.p.id];
+      cg.clearRect(0, 0, 16, 16);
+      const cy = EPOCAS && EPOCAS.llevaGorro(epoca) ? 4 : 0;
+      cg.drawImage(a.spr.down[0], 0, cy);
+      if (cy) EPOCAS.dibujarGorro(cg, epoca, 0, cy, "down");
+    }
+  }
+  pintarCaras();
   {
     const li = document.createElement("li");
     const b = document.createElement("button"); b.type = "button"; b.className = "miembro";
