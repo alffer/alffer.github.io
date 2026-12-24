@@ -255,10 +255,18 @@
 
   // ---------- Movimiento: giro lento solo, pausado fuera de pantalla y nada con reduced-motion ----------
   var raf=0, visible=true, quieto=0, ultimo=0, arr=false;
+  // Solo gira sola mientras nadie lo usa: se para con el ratón encima o el foco dentro, y en cuanto lo tocas no vuelve a girar sola
+  var encima=false, tocado=false;
+  wrap.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse') encima=true;});
+  wrap.addEventListener('pointerleave',function(){encima=false;});
+  wrap.addEventListener('focusin',function(){encima=true;});
+  wrap.addEventListener('focusout',function(){encima=false;});
+  wrap.addEventListener('pointerdown',function(){tocado=true;});
+  wrap.addEventListener('wheel',function(){tocado=true;},{passive:true});
   function loop(t){ raf=0; if(!visible) return;
     var dt=ultimo?Math.min(50,t-ultimo):16; ultimo=t;
     if(tyaw!==null){yaw+=(tyaw-yaw)*.1; pitch+=(tpitch-pitch)*.1; if(Math.abs(tyaw-yaw)<.002&&Math.abs(tpitch-pitch)<.002){tyaw=tpitch=null;}}
-    else if(!arr&&t>quieto&&!sel) yaw+=dt*.00006;
+    else if(!arr&&!tocado&&!encima&&!sel&&!hov&&t>quieto) yaw+=dt*.00006;
     draw(); if(!red.matches) raf=requestAnimationFrame(loop); }
   function kick(){ if(red.matches){draw();return;} if(!raf) raf=requestAnimationFrame(loop); }
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){visible=es[0].isIntersecting; ultimo=0; if(visible) kick();}).observe(wrap); }
