@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 24-dic | Las tareas de la oficina se asignan en GitHub con una acción sin IA (`persona:<Nombre>`), y no las reparte Rober | Alba quiere que los agentes cojan ellos las tareas y que el panel sepa quién lleva qué | — |
 | 24-dic | El panel de la oficina enseña qué le toca a cada uno, leído de GitHub cada hora, aunque Rober no pase. No dice que trabajan: eso solo sale del parte de Rober | Alba no quiere que el panel dependa de Rober | #168 |
 | 24-dic | Sin parte de Rober, o con uno de más de 150 minutos, la oficina en vivo dice «Sin noticias» y no que descansan | Alba vio que sin parte salían todos descansando, y eso no se sabe | #166 |
 | 24-dic | Cuando Rober espera, la oficina en vivo dice por qué, sin cifras: «espera su turno» (sin cuota) o «no quedan tareas» | Alba veía al equipo siempre descansando con tareas en cola, sin saber que esperaban cuota | — |
