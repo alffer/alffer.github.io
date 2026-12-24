@@ -41,3 +41,28 @@
     pie.appendChild(p);
   }).catch(function(){});
 })();
+
+/* Notas de calidad, bajo la firma del pie. Salen de notas.json, que renueva la revisión mensual
+   (docs/revision-mensual.md). Solo se cuentan si son buenas y recientes; si no, no hay línea. */
+(function(){
+  var pie=document.querySelector('.foot-legal'), en=window.AF_EN;
+  if(!pie||!window.fetch) return;
+  function dia(s){
+    if(!en) return s.split('-').reverse().join('.');
+    return new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  }
+  function reciente(x){ return x&&x.fecha&&Date.now()-Date.parse(x.fecha)<75*864e5; } // dos revisiones y pico
+  fetch('notas.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+    if(!d) return;
+    var l=d.lighthouse, c=d.carbono, partes=[];
+    if(reciente(l)&&l.min>=95) partes.push(['Lighthouse '+(l.min===l.max?l.min:l.min+'–'+l.max),l.fecha]);
+    if(reciente(c)&&/^A\+?$/.test(c.nota)) partes.push([(en?'Carbon footprint ':'Huella de carbono ')+c.nota,c.fecha]);
+    if(!partes.length) return;
+    var misma=partes.every(function(x){ return x[1]===partes[0][1]; });
+    var p=document.createElement('p'); p.className='foot-notas';
+    var datos=misma?partes.map(function(x){ return x[0]; }).concat(dia(partes[0][1]))
+      :partes.map(function(x){ return x[0]+' ('+dia(x[1])+')'; });
+    p.textContent=datos.map(function(x){ return x.replace(/ /g,'\u00a0'); }).join('\u00a0· '); // cada dato, sin partirse
+    pie.appendChild(p);
+  }).catch(function(){});
+})();

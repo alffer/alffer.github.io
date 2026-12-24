@@ -8,6 +8,10 @@
 .foot-legal p{margin:0}
 .foot-sitio{font:400 .72rem/1.5 var(--font-mono);letter-spacing:.08em}
 .foot-small{font-size:.84rem}
+.foot-notas{font:400 .72rem/1.6 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.foot-small,.foot-notas{text-wrap:balance}
+/* En el móvil deja sitio al botón de volver arriba */
+@media (max-width:600px){.foot-notas{max-width:calc(100% - 72px)}}
 @media (max-width:900px){
   .foot-mov{display:block;margin-left:0;min-height:44px}
 }
