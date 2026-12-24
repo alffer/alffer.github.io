@@ -28,7 +28,7 @@
       "Escríbeme un email":"Send me an email",
       ", se abre en otra pestaña":", opens in a new tab",
       "GIJÓN (ASTURIAS) · REMOTO 100%":"GIJÓN (ASTURIAS) · 100% REMOTE",
-      "Alba Fernández · Diseñada por mí y construida con IA.":"Alba Fernández · Designed by me and built with AI.",
+      "Alba Fernández · Diseñada por mí, construida con IA y revisada en cada cambio.":"Alba Fernández · Designed by me, built with AI and checked on every change.",
       "Pantallas":"Screens",
       "Herramientas":"Tools",
       "Plataforma":"Platform",

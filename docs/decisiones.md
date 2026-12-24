@@ -5,6 +5,7 @@ Lo más nuevo arriba. Fechas de 2026.
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
 | 24-dic | Cuando Rober espera, la oficina en vivo dice por qué, sin cifras: «espera su turno» (sin cuota) o «no quedan tareas» | Alba veía al equipo siempre descansando con tareas en cola, sin saber que esperaban cuota | — |
+| 24-dic | El pie cuenta la nota de Lighthouse y la huella de carbono, con fecha, en una línea junto a «AA», debajo de la fecha. No es otra placa | Enseña que la calidad se cuida de forma continua. Alba la prefirió junto a «AA» y no bajo la firma: así las revisiones quedan juntas. Solo notas de la web real, y la huella solo con A o A+ | #165 |
 | 24-dic | Una revisión al mes mira Lighthouse, enlaces rotos y erratas, aparte de Aridela, y encarga los arreglos a la oficina | Lo pidió Alba. Con notas de 97 a 100 no compensa en cada cambio, y la placa habla solo de accesibilidad | #163 |
 | 24-dic | En inglés, la página espera a estar traducida antes de enseñarse, y las letras de reserva ocupan lo mismo que las buenas | PageSpeed, en la web real: el título de la portada saltaba al cargar y el rendimiento en móvil bajaba a 97 | #163 |
 | 24-dic | Las miniaturas cargan la imagen de su tamaño, y las letras se sirven desde la propia web en vez de Google Fonts | Lighthouse: sobraban hasta 600 KB por caso y las letras retrasaban lo primero que se ve en el móvil. El diseño no cambia | #162 |
