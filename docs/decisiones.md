@@ -4,7 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
-| 24-dic | La placa del pie es «AA» en grande con la letra de los títulos y el texto al lado, sin caja. Sustituye a la plaquita metálica (#147) | La metálica no le gustó a Alba; eligió esta entre cuatro propuestas | #NNN |
+| 24-dic | La placa del pie es «AA» en grande con la letra de los títulos y el texto al lado, sin caja. Sustituye a la plaquita metálica (#147) | La metálica no le gustó a Alba; eligió esta entre cuatro propuestas | #151 |
 | 24-dic | El dibujo de «Sobre mí» es el de Alba con sus tres gatos (Freyja, Floki y Trasgu); sustituye al que tenía solo a Floki | Lo pidió Alba | #149 |
 | 24-dic | «Mi cerebro» sin colores y con puntos finos; la forma distingue cada rama | A Alba le cargaban los nodos en colores y tan gruesos | #148 |
 | 24-dic | La placa de accesibilidad del pie parece una plaquita metálica atornillada | Idea de Alba | #147 |
