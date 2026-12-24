@@ -21,5 +21,6 @@ Objetivo: WCAG 2.2 AA en todas las páginas.
 
 - La fecha se renueva en cada revisión sin fallos. Si alguna página no se pudo revisar, no cambia.
 - **Dar el visto bueno:** después de probar la web con teclado y lector de pantalla, en Actions › Accesibilidad › Run workflow, marcando la casilla. Vale un año.
+- Tiene aspecto de chapa de acero cepillado con cuatro tornillos, igual en claro y en oscuro. Está hecha solo con CSS (`placa.css`) y no se mueve. Con el contraste alto del sistema, el metal desaparece y quedan el borde y el texto.
 - Los textos, en español e inglés, están al principio de `placa.js`.
 - Una página nueva enlaza `placa.css` después de `nav.css` y `placa.js` después de `nav.js`.
