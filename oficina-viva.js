@@ -1428,9 +1428,10 @@
 
   function dibujarCristalPerimetro(g, noche) {
     // 1. Banda superior de ventanal panorámico (y=0..1, 32 px de alto)
-    const skyTop = noche ? "#081024" : "#58a8df";
-    const skyMid = noche ? "#112042" : "#84c7ef";
-    const skyLow = noche ? "#1c315e" : "#bce4fa";
+    const cieloEp = EPOCAS && EPOCAS.cielo ? EPOCAS.cielo(epoca, noche) : null;
+    const skyTop = cieloEp ? cieloEp.top : (noche ? "#081024" : "#58a8df");
+    const skyMid = cieloEp ? cieloEp.mid : (noche ? "#112042" : "#84c7ef");
+    const skyLow = cieloEp ? cieloEp.low : (noche ? "#1c315e" : "#bce4fa");
     px(g, skyTop, 0, 0, W, 10);
     px(g, skyMid, 0, 10, W, 11);
     px(g, skyLow, 0, 21, W, 11);
@@ -1482,6 +1483,7 @@
         }
       }
     }
+    if (EPOCAS && EPOCAS.dibujarHorizonte) EPOCAS.dibujarHorizonte(g, epoca, MAPA_EPOCAS, noche);
 
     // Veladura azulada translúcida del cristal y reflejos diagonales continuos
     px(g, noche ? "rgba(85,145,220,0.16)" : "rgba(185,228,250,0.20)", 0, 0, W, 32);
@@ -7292,10 +7294,18 @@
   }
 
   // ---------------- Bucle ----------------
+  const POSTERS_CRISTAL_SUP = HOLO_POSTERS_SUP.map((p) => ({ x: p.x, y: 12, w: 24, h: 15 }));
+  if (PUESTO_CARMEN && PUESTO_CARMEN.y0 === PUESTOS_FILAS[0]) {
+    POSTERS_CRISTAL_SUP.push({ x: PUESTO_CARMEN.x0 * TS + 2, y: 12, w: 44, h: 15 });
+  }
+  if (PUESTO_LEO && PUESTO_LEO.y0 === PUESTOS_FILAS[0]) {
+    POSTERS_CRISTAL_SUP.push({ x: PUESTO_LEO.x0 * TS + 2, y: 12, w: 44, h: 15 });
+  }
   const MAPA_EPOCAS = {
     TS, W, H, COLS, ROWS,
     MOSTRADOR_RECEP, SALA_DESCANSO, COMEDOR_CHIMENEA, PUERTA_CALLE,
-    HOLO_POSTERS_SUP, CARTEL_INCIDENTES
+    SKYLINE_EDIFICIOS, HOLO_POSTERS_SUP, HOLO_POSTERS_IZQ, POSTERS_CRISTAL_SUP,
+    CARTEL_INCIDENTES
   };
   const FECHA_URL_EPOCA = EPOCAS ? EPOCAS.fechaDeUrl(location.search) : null;
   let epoca = EPOCAS ? EPOCAS.epocaDe(FECHA_URL_EPOCA || new Date()) : { estacion: null, fiesta: null };
@@ -8416,6 +8426,7 @@
         cosas.push({ base: m.y * TS + 10, f: () => {
           g.fillStyle = "rgba(0,0,0,0.16)"; g.fillRect(x, base - 1, 48, 2);
           g.drawImage(SPR.sofaFondo, x, y);
+          if (EPOCAS && EPOCAS.dibujarSofaFondo) EPOCAS.dibujarSofaFondo(g, epoca, x, y, noche);
         } });
         cosas.push({ base: base + 1, f: () => {
           g.drawImage(SPR.sofaFrente, x, y);
