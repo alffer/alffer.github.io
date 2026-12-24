@@ -132,6 +132,11 @@ main:focus{outline:none}
 .scan{position:absolute;left:0;right:0;top:0;height:120px;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--cb-comun) 6%,transparent),transparent);transform:translateY(-130px);animation:scan 9s linear infinite;opacity:calc(.4 + var(--cx-glow)*.6)}
 @keyframes scan{to{transform:translateY(1100px)}}
 
+.cb-web path{fill:none;stroke-linecap:round}
+.cb-w-rad{stroke:var(--cb-edge-t);stroke-width:.8;opacity:.7}
+.cb-w-hilo{stroke:var(--cb-edge-t);stroke-width:.7;opacity:.5}
+.cb-w-nivel{stroke:var(--cb-edge-t);stroke-width:1}
+.cb-small .cb-w-hilo{opacity:.28}.cb-small .cb-w-rad{opacity:.45}.cb-small .cb-w-nivel{opacity:.7}
 .cb-links line{stroke:var(--cb-edge);stroke-width:1;opacity:var(--d,1);transition:stroke .3s}
 .cb-links line.cb-t{stroke:var(--cb-edge-t);stroke-width:1.3}
 .cb-links line.cb-x{stroke-dasharray:3 5;stroke-width:.8}
