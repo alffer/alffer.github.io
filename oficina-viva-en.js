@@ -12,7 +12,7 @@
     "Puestos":"Desks","Zona de puestos":"Desk area","Servidores":"Servers","Sala de servidores":"Server room","Comedor":"Dining hall","Comedor del castillo":"Castle dining hall","Descanso":"Break","Zona de descanso":"Break area","Recepción":"Reception","Baños":"Toilets","Baño 1":"Toilet 1","Baño 2":"Toilet 2",
     "Trabajando":"Working","Revisando":"Reviewing","Libre":"Free","Descansando":"Resting","En pausa":"Paused","En el baño":"In the toilet",
     // Panel
-    "El equipo trabaja":"The team is working","El equipo descansa":"The team is resting","hoy":"today","el último día":"on the last day",
+    "El equipo trabaja":"The team is working","El equipo descansa":"The team is resting","El equipo espera su turno":"The team is waiting its turn","El equipo descansa: no quedan tareas":"The team is resting: nothing left to do","hoy":"today","el último día":"on the last day",
     "Hoy no ha llegado el parte de Rober, así que el equipo va por libre.":"Rober’s report hasn’t come in today, so the team is doing its own thing.",
     // Lo que dice cada persona
     "Llevo esta oficina como un reloj. Reparto el trabajo del día y, si algo tiene que decidirlo Alba, se lo dejo apuntado en una lista.":"I run this office like clockwork. I share out the day’s work and, if something is Alba’s call, I leave it on a list for her.",
