@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 24-dic | «Mi cerebro» suma Aridela, el motor de accesibilidad, en una categoría nueva de Proyectos: Herramientas | Ya tiene nombre y revisa esta web en cada cambio | — |
 | 24-dic | «Mi cerebro» deja de girar solo con el ratón encima o el foco dentro, y para siempre en cuanto lo tocas | Alba: el giro le impedía ver las conexiones | #153 |
 | 24-dic | La placa del pie es «AA» en grande con la letra de los títulos y el texto al lado, sin caja. Sustituye a la plaquita metálica (#147) | La metálica no le gustó a Alba; eligió esta entre cuatro propuestas | #151 |
 | 24-dic | «Mi cerebro» pasa de telaraña a constelación: estrellas finas, líneas finísimas, cielo tenue y nombres en serif | Alba la eligió entre cuatro propuestas; la telaraña no la convencía | #150 |
