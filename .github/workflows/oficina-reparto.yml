@@ -22,7 +22,7 @@ jobs:
       # Si aún no hay reparto, no pasa nada: el panel dice «Sin noticias».
       - id: privado
         continue-on-error: true
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: alffer/alffer-and-co
           ref: reparto-web
