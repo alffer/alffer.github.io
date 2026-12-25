@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 25-dic | Las capturas de la galería de Sandow pasan a un perfil de prueba, con peso, altura y medidas ficticios | Privacidad: el nombre difuminado se podía leer | — |
 | 24-dic | En Navidad, la oficina en vivo lleva un árbol grande con regalos en recepción y todo el equipo, gorro navideño | Alba: no es Navidad en la oficina sin un árbol ni gorritos. Los abetos en maceta no bastaban | — |
 | 24-dic | La oficina en vivo se decora según la época (`oficina-viva-epocas.js`), con capas de estación y fiesta, `?fecha=AAAA-MM-DD` para previsualizar y cambio automático al pasar de día. Estrena Navidad (1 dic – 6 ene) | Alba quiere que la oficina se decore según la estación y las fiestas del año, empezando por Navidad | — |
 | 24-dic | El reparto que enseña la oficina en vivo vale 24 horas, y no 150 minutos. El parte de Rober sigue en 150 minutos | La copia de cada hora no se ejecutó en toda la tarde: GitHub no garantiza sus horarios, y el panel se quedaba sin saber qué le toca a cada uno | #170 |
