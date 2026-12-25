@@ -23,8 +23,3 @@
   .recorrido .dev-movil{--w:clamp(318px,16vw,410px)}
   .hero-pc .hero-grid{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
 }
-/* Portada: con el ancho común, las capturas del carrusel ganan sitio frente al texto */
-@media (min-width:1920px){
-  .proj-row{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
-  .proj-shots .mock{--mw:clamp(240px,14.5vw,340px)}
-}
