@@ -23,7 +23,7 @@ Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las 
 ## Sandow
 - § 3 «Mes a mes» (primera versión 16-oct). § 5 Identidad: el gato y sus poses; las imágenes se hacen con ChatGPT dándole ella la dirección y una guía de estilo.
 - Fuente: repo de Sandow, `CHANGELOG.md` y `docs/decisiones.md`; las cifras de la página salen de ahí.
-- Las capturas reales van solo en la galería de `sandow.html`; portada, cabecera y antes/después usan las de datos ficticios.
+- Todas las capturas llevan un perfil de prueba («Demo»), con peso, altura y medidas ficticios. Nunca un nombre ni datos del cuerpo reales, tampoco difuminados: un difuminado se puede leer.
 - «Hecha a mi medida» usa iconos de línea, no 01–08.
 
 ## Zephyra
