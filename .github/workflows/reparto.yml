@@ -5,7 +5,7 @@ name: Reparto de tareas
 # solo cambia RESPONSABLE. Ver REGLAS.md, sección «Reparto en GitHub».
 on:
   issues:
-    types: [opened, reopened, labeled, unlabeled]
+    types: [reopened, labeled, unlabeled] # al abrirla, cada etiqueta ya lanza la suya
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
@@ -21,8 +21,12 @@ jobs:
   repartir:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # Un cambio de etiqueta del propio reparto no vuelve a lanzarlo.
-    if: github.event_name != 'issues' || !startsWith(github.event.label.name || '', 'persona:')
+    # Solo lo lanzan las etiquetas que cambian el reparto: las de la cola, y el departamento o «en-curso» de lo que ya está en ella.
+    if: >-
+      github.event_name != 'issues' || github.event.action == 'reopened' ||
+      contains(fromJSON('["nivel-a", "aprobado"]'), github.event.label.name) ||
+      ((startsWith(github.event.label.name, 'departamento:') || (github.event.label.name == 'en-curso' && github.event.action == 'unlabeled')) &&
+      (contains(github.event.issue.labels.*.name, 'nivel-a') || contains(github.event.issue.labels.*.name, 'aprobado')))
     steps:
       - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         env:
