@@ -267,9 +267,9 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .path-sec{padding:clamp(72px,10vw,140px) 0 clamp(80px,12vw,160px);background:var(--alt);color:var(--text);border-top:1px solid var(--line)}
 .path{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
 .now-role{border-top:2px solid var(--line-strong);padding-top:20px}
-.now-role time,.prev time{font:400 .78rem/1.5 var(--font-mono);letter-spacing:.06em;color:var(--muted)}
+.now-role .exp-date,.prev .exp-date{font:400 .78rem/1.5 var(--font-mono);letter-spacing:.06em;color:var(--muted)}
 .now-role h3{font:600 clamp(1.5rem,2.6vw,2.1rem)/1.15 var(--font-body);letter-spacing:-.01em;margin:6px 0 20px}
-.now-role p{font-size:clamp(1.02rem,1.3vw,1.12rem);color:var(--text-2);max-width:62ch}
+.now-role p:not(.exp-date){font-size:clamp(1.02rem,1.3vw,1.12rem);color:var(--text-2);max-width:62ch}
 .now-role p+p{margin-top:1em}
 .resp{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
 .resp li{position:relative;padding-left:20px;font-size:.95rem;line-height:1.55;color:var(--text-2)}
@@ -470,7 +470,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
   .proj-shots .mock:nth-child(2){margin-bottom:36px}
   .mv-phone{width:clamp(104px,15%,156px)}
   .path{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(48px,4.5vw,96px)}
-  .now-role p,.ai-mini p,.conf-note{max-width:66ch}
+  .now-role p:not(.exp-date),.ai-mini p,.conf-note{max-width:66ch}
   .prev{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
   .prev li{grid-template-columns:1fr;gap:4px}
   .about{column-gap:clamp(40px,4vw,80px)}
@@ -483,8 +483,8 @@ nav.top .wrap,.hero .wrap{max-width:none}
   .mv-phone{width:clamp(124px,14%,180px)}
   .path{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
   .now-role{display:grid;grid-template-columns:minmax(0,66ch) minmax(0,1fr);column-gap:clamp(36px,3vw,64px);align-items:start}
-  .now-role time,.now-role h3{grid-column:1/-1}
-  .now-role p{grid-column:1}
+  .now-role .exp-date,.now-role h3{grid-column:1/-1}
+  .now-role p:not(.exp-date){grid-column:1}
   .now-role .resp{grid-column:2;grid-row:3/span 3;margin-top:0;grid-template-columns:1fr}
 }
 .scroll-prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--text);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:40;pointer-events:none}
@@ -611,7 +611,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
         <li><a href="belladonna.html"><span class="nav-dd-name">Belladonna Society</span><span class="nav-dd-sub">Biblioteca y sociedad de lectura sin spoilers</span></a></li>
         <li><a href="sandow.html"><span class="nav-dd-name">Sandow</span><span class="nav-dd-sub">Dieta, peso y entreno en una app</span></a></li>
         <li><a href="zephyra.html"><span class="nav-dd-name">Zephyra</span><span class="nav-dd-sub">Plataforma para entrenadores personales</span></a></li>
-        <li><a href="index.html#molorramo"><span class="nav-dd-name">Molorramo</span><span class="nav-dd-sub">Web de una marca de mesas de piedra</span></a></li>
+        <li><a href="#molorramo"><span class="nav-dd-name">Molorramo</span><span class="nav-dd-sub">Web de una marca de mesas de piedra</span></a></li>
         <li><a href="oficina.html"><span class="nav-dd-name">La oficina</span><span class="nav-dd-sub">Mi equipo de agentes de IA</span></a></li>
         <li class="nav-dd-all"><a href="#proyectos">Ver todos en la portada</a></li>
       </ul>
@@ -852,7 +852,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
     <div class="path">
       <div class="path-main">
         <article class="now-role" data-reveal>
-          <time>jul 2021 – actualidad · más de cinco años</time>
+          <p class="exp-date">jul 2021 – actualidad · más de cinco años</p>
           <h3>Product Designer · Econocom Products &amp; Solutions</h3>
           <p>Llevo más de cinco años en el mismo equipo. Empecé maquetando aplicaciones Angular y la web en WordPress, cuidando la marca y la usabilidad.</p>
           <p>Hoy ayudo a concretar necesidades y requisitos, diseño cómo debe funcionar cada solución y reviso con desarrollo que el resultado sea cómodo de usar.</p>
@@ -867,8 +867,8 @@ nav.top .wrap,.hero .wrap{max-width:none}
           </ul>
         </article>
         <ul class="prev" data-stagger aria-label="Experiencia anterior">
-          <li><time>jun 2018 – jul 2021</time><div><b>Front End Designer · Techpump</b><span>Maquetación HTML, CSS y JS, y propuestas de diseño para nuevas funcionalidades y productos.</span></div></li>
-          <li><time>abr 2017 – may 2018</time><div><b>Front End Developer · Vorago Tecnología / Talento Corporativo</b><span>Del diseño al código: responsive y compatibilidad entre navegadores.</span></div></li>
+          <li><p class="exp-date">jun 2018 – jul 2021</p><div><b>Front End Designer · Techpump</b><span>Maquetación HTML, CSS y JS, y propuestas de diseño para nuevas funcionalidades y productos.</span></div></li>
+          <li><p class="exp-date">abr 2017 – may 2018</p><div><b>Front End Developer · Vorago Tecnología / Talento Corporativo</b><span>Del diseño al código: responsive y compatibilidad entre navegadores.</span></div></li>
         </ul>
         <p class="conf-note">Puedo contar dónde trabajo y en qué etapa; el contenido de mi trabajo en la empresa es confidencial, y encantada de hablarlo en una conversación.</p>
       </div>
@@ -883,7 +883,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
         </dl>
       </div>
     </div>
-    <div class="ia-dice" aria-labelledby="h-ia-dice">
+    <section class="ia-dice" aria-labelledby="h-ia-dice">
       <div class="ia-deco" aria-hidden="true"><div class="ia-red a"><svg viewBox="0 0 360 300" focusable="false"><g class="l"><line x1="131" y1="288" x2="108" y2="250"/><line x1="131" y1="288" x2="76" y2="199"/><line x1="76" y1="199" x2="108" y2="250"/><line x1="319" y1="252" x2="286" y2="253"/><line x1="319" y1="252" x2="277" y2="209"/><line x1="330" y1="43" x2="320" y2="16"/><line x1="330" y1="43" x2="292" y2="129"/><line x1="320" y1="16" x2="292" y2="129"/><line x1="250" y1="142" x2="292" y2="129"/><line x1="250" y1="142" x2="213" y2="87"/><line x1="292" y1="129" x2="277" y2="209"/><line x1="286" y1="253" x2="277" y2="209"/><line x1="213" y1="87" x2="128" y2="87"/><line x1="128" y1="87" x2="91" y2="31"/><line x1="17" y1="42" x2="91" y2="31"/><line x1="17" y1="42" x2="128" y2="87"/></g><g class="n"><circle cx="131" cy="288" r="4.5" style="--d:0.0s"/><circle cx="76" cy="199" r="3" style="--d:0.7s"/><circle cx="319" cy="252" r="3" style="--d:1.4s"/><circle cx="330" cy="43" r="3" style="--d:2.1s"/><circle cx="320" cy="16" r="4.5" style="--d:2.8s"/><circle cx="250" cy="142" r="3" style="--d:3.5s"/><circle cx="292" cy="129" r="3" style="--d:4.2s"/><circle cx="108" cy="250" r="3" style="--d:4.9s"/><circle cx="286" cy="253" r="4.5" style="--d:0.6s"/><circle cx="213" cy="87" r="3" style="--d:1.3s"/><circle cx="128" cy="87" r="3" style="--d:2.0s"/><circle cx="277" cy="209" r="3" style="--d:2.7s"/><circle cx="17" cy="42" r="4.5" style="--d:3.4s"/><circle cx="91" cy="31" r="3" style="--d:4.1s"/></g></svg></div><div class="ia-red b"><svg viewBox="0 0 360 300" focusable="false"><g class="l"><line x1="241" y1="248" x2="241" y2="270"/><line x1="241" y1="248" x2="314" y2="212"/><line x1="241" y1="270" x2="314" y2="212"/><line x1="310" y1="107" x2="253" y2="105"/><line x1="310" y1="107" x2="241" y2="90"/><line x1="104" y1="272" x2="56" y2="285"/><line x1="104" y1="272" x2="58" y2="238"/><line x1="253" y1="105" x2="241" y2="90"/><line x1="58" y1="238" x2="56" y2="285"/><line x1="165" y1="82" x2="241" y2="90"/><line x1="165" y1="82" x2="253" y2="105"/><line x1="334" y1="31" x2="329" y2="17"/><line x1="334" y1="31" x2="280" y2="42"/><line x1="241" y1="90" x2="280" y2="42"/><line x1="329" y1="17" x2="280" y2="42"/><line x1="40" y1="28" x2="165" y2="82"/><line x1="40" y1="28" x2="241" y2="90"/></g><g class="n"><circle cx="241" cy="248" r="4.5" style="--d:0.0s"/><circle cx="241" cy="270" r="3" style="--d:0.7s"/><circle cx="310" cy="107" r="3" style="--d:1.4s"/><circle cx="104" cy="272" r="3" style="--d:2.1s"/><circle cx="253" cy="105" r="4.5" style="--d:2.8s"/><circle cx="58" cy="238" r="3" style="--d:3.5s"/><circle cx="165" cy="82" r="3" style="--d:4.2s"/><circle cx="56" cy="285" r="3" style="--d:4.9s"/><circle cx="334" cy="31" r="4.5" style="--d:0.6s"/><circle cx="314" cy="212" r="3" style="--d:1.3s"/><circle cx="241" cy="90" r="3" style="--d:2.0s"/><circle cx="329" cy="17" r="3" style="--d:2.7s"/><circle cx="280" cy="42" r="4.5" style="--d:3.4s"/><circle cx="40" cy="28" r="3" style="--d:4.1s"/></g></svg></div></div>
       <p class="eyebrow rule" aria-hidden="true">Cómo trabajo con IA</p>
       <h3 id="h-ia-dice" class="display">Le pedí a la IA que me describiera</h3>
@@ -904,7 +904,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
         <li class="ia"><div class="bur"><p class="quien">La IA</p><p>Que en tu oficina de agentes me tienes vetado por ser el modelo más caro. Y aun así aquí estoy, haciéndote la entrevista.</p></div></li>
       </ol>
       <p class="ia-dice-fin">Y si quieres verla trabajar, aquí está <a href="oficina.html">mi equipo de agentes →</a></p>
-    </div>
+    </section>
   </div>
 </section>
 
