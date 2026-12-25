@@ -4,6 +4,10 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 25-dic | Las capturas antiguas que ya no están en la web se borran también del historial público del repo. Quien tenga un clon anterior lo descarga de nuevo y no sube nada desde él | Alba: «Si borralas» | #190 |
+| 25-dic | Belladonna y Zephyra pasan al formato de Sandow: motivo, cómo decide, cómo trabaja con la IA y lo que se lleva. Fuera la galería, el vídeo, la arquitectura y el «Mes a mes», y sus archivos | A Alba le gusta más el nuevo Sandow: «Está mejor me gusta» | #190 |
+| 25-dic | Cada caso lleva dos recortes con datos ficticios junto a las decisiones, además de la cabecera | Alba: «aunque no enseñas muchas capturas». Se añaden recortadas, para no enseñar pantallas enteras que alguien pueda copiar | #190 |
+| 25-dic | La tarea del día 1 deja de poner el «Mes a mes» en los casos según se rehacen | Alba dijo que sí al preguntárselo | #190 |
 | 25-dic | Los casos hablan de Alba, no de la app: fuera funciones, «Mes a mes», desplegables y tono de anuncio. Sandow queda en el motivo, cómo decide, cómo trabaja con la IA y lo que se lleva, con una sola captura. Sustituye a lo de plegar el contenido | Alba: «no quiero que vendas la app ni que digas como funciona o que metimos, no estoy vendiendo la app» | #189 |
 | 25-dic | Los casos cuentan qué llevó a Alba a hacerlo y de qué es capaz, más que lo que hizo exactamente | Alba: «Supongo que la gente no quiere ver exactamente lo que hice sino que me llevo a hacerlo y que soy capaz» | #188 |
 | 25-dic | Menos capturas de las apps: Sandow se queda con cuatro, recortadas, y se borran de `img/` las que no se usan. Belladonna y Zephyra, cuando les toque | Alba: «quizá no quiera enseñar tantas capturas de las aplicaciones a ver si me las van a copiar» | #188 |

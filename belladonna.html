@@ -90,6 +90,7 @@ main:focus{outline:none}
 
 /* Móvil (componente del portfolio) */
 
+
 /* Contacto + footer */
 .contact-wrap{background:var(--block);color:var(--on-block)}
 .contact-wrap :focus-visible{outline-color:#fff}
@@ -101,87 +102,19 @@ main:focus{outline:none}
 .contact .btn:hover{background:#E6E6E6}
 .contact .btn.alt{background:transparent;color:#fff}
 .contact .btn.alt:hover{background:#fff;color:#171717}
-/* ===== Belladonna ===== */
-.sec-top h2{max-width:24ch}
-.checks{list-style:none;padding:0;display:grid;gap:10px;max-width:68ch}
-.checks li{position:relative;padding-left:24px;color:var(--text-2);font-size:1rem}
-.checks li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:#D4AF37}
-.checks b{color:var(--text);font-weight:600}
-.note{font-size:.92rem;color:var(--muted);max-width:56ch;margin-top:16px}
-.feat{list-style:none;padding:0;margin-top:20px}
-.feat li{padding:14px 0;border-top:1px solid var(--line)}
-.feat li:first-child{border-top:1px solid var(--line-strong)}
-.feat b{display:block;font-size:1.04rem;margin-bottom:2px}
-.feat span{font-size:.96rem;color:var(--text-2)}
-.feat strong{color:var(--text);font-weight:600}
-.meses{list-style:none;padding:0;margin:0;display:grid;gap:clamp(28px,4vw,44px)}
-.mes{padding-top:16px;border-top:1px solid var(--line-strong)}
-.mes-n{font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.mes h3{font:400 clamp(1.5rem,2.2vw,1.9rem)/1.15 var(--font-display);margin:2px 0 14px}
-@media (min-width:760px){.meses{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,48px) clamp(28px,4vw,56px)}}
-@media (min-width:1280px){.meses{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.sub{margin-top:clamp(32px,4.5vw,52px);max-width:68ch}
-.sub h3{font:400 clamp(1.5rem,2.2vw,1.9rem)/1.15 var(--font-display);margin-bottom:10px}
-.sub .checks+h3{margin-top:clamp(24px,3vw,36px)}
-.sub .note{margin-top:0}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .btn:hover{transform:none!important}
 }
-
 /* Pantallas anchas (1600 px y 2200 px+) */
 @media (min-width:1600px){
   .wrap{max-width:none;padding-inline:clamp(48px,5vw,144px)}
   .tagline{max-width:36ch}
-  #encargo .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0 clamp(48px,5vw,112px);align-items:start}
-  #encargo .sec-top{margin-bottom:0}
 }
 /* ===== Ancho: el texto se contiene, lo visual llega a los bordes ===== */
 @media (min-width:1600px){.wrap{max-width:1600px;margin-inline:auto}}
-/* ===== Galería «Así se ve»: la misma en todos los casos ===== */
-.galeria{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0 clamp(16px,3vw,48px);width:min(100vw,1800px);position:relative;left:50%;transform:translateX(-50%);display:grid;gap:clamp(12px,1.6vw,24px);align-items:start}
-.galeria>li,.galeria figure{margin:0;min-width:0}
-.galeria img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
-.galeria figcaption{margin-top:10px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.galeria.movil{display:flex;justify-content:center}
-.galeria.movil>li{flex:0 0 calc((100% - (var(--n,5) - 1) * clamp(12px,1.6vw,24px)) / var(--n,5))}
-.galeria.movil img{border-radius:12px;background:#0B1014}
-.galeria.web{grid-template-columns:repeat(2,minmax(0,1fr))}
-.galeria.web .ancha{grid-column:1/-1}
-.galeria-sub{margin-top:clamp(36px,5vw,64px)}
-.galeria-sub+.galeria{margin-top:16px}
-@media (max-width:900px){
-  .galeria.movil{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:12px;-webkit-overflow-scrolling:touch}
-  .galeria.movil>li{flex:0 0 min(62vw,300px);scroll-snap-align:start}
-}
-@media (max-width:640px){.galeria.web{grid-template-columns:1fr}}
-/* Mockups de las galerías: móvil y ordenador, sin recortar ni deformar */
-.dev{position:relative;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5)}
-.galeria .dev img{border:0;border-radius:0;background:#0B1014}
-.dev-movil::before{content:"";position:absolute;left:50%;translate:-50% 0;width:28%;border-radius:99px;background:#000}
-.dev-movil::after{content:"";position:absolute;left:50%;translate:-50% 0;width:32%;border-radius:99px;background:#3a3a3a}
-/* MacBook: tapa negra con borde de aluminio, muesca con cámara y base plateada */
-.dev-pc{background:#0a0a0b;border-radius:clamp(10px,1.3vw,20px) clamp(10px,1.3vw,20px) clamp(3px,.3vw,5px) clamp(3px,.3vw,5px);padding:2.3% 1.7% 1.9%;margin:0 7.5% 4.2%;box-shadow:0 0 0 1px #c4c5c8,0 0 0 2px #e6e7e9,inset 0 0 0 1px #262628,0 22px 40px -26px rgba(0,0,0,.55)}
-.dev-pc::before{content:"";position:absolute;z-index:2;top:2.3%;left:50%;translate:-50% 0;width:11%;height:0;padding-top:1.9%;border-radius:0 0 clamp(4px,.5vw,8px) clamp(4px,.5vw,8px);background:radial-gradient(circle at 50% 45%,#2b3a4a 0 9%,#151618 10% 17%,#0a0a0b 18%)}
-.dev-pc::after{content:"";position:absolute;top:100%;left:-9%;right:-9%;height:0;padding-top:3.4%;border-radius:0 0 46% 46% / 0 0 100% 100%;background:radial-gradient(ellipse 8% 52% at 50% 0,#a3a4a7 96%,transparent 100%),linear-gradient(#f1f2f3 0,#d9dadc 22%,#b9babd 70%,#9a9b9e 100%);box-shadow:inset 0 1px 0 #8c8d90,0 14px 24px -14px rgba(0,0,0,.5)}
-.galeria .dev-pc img{border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0}
-/* Pantalla de Mac siempre 16:9: la captura se recorta, nunca se estira */
-.dev-pc img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;object-position:top center}
-/* Visor: ampliar capturas */
-.ampliable{cursor:zoom-in}
-.ampliable:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #171717}
-.visor{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}
-.visor::backdrop{background:rgba(10,10,11,.9)}
-.visor-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:clamp(12px,2vw,28px);gap:12px;color:#fff}
-.visor-top{display:flex;justify-content:flex-end}
-.visor-fig{margin:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;min-height:0;min-width:0}
-.visor-fig img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.visor-pie{display:flex;align-items:center;justify-content:center;gap:16px;font:500 .78rem/1.5 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
-.visor button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);border-radius:4px;background:rgba(0,0,0,.3);color:#fff;cursor:pointer}
-.visor button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.visor button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.visor-txt{max-width:60ch;text-align:center}
 
 /* Volver arriba: aparece tras bajar dos pantallas */
 .to-top{position:fixed;right:clamp(16px,2.4vw,40px);bottom:clamp(16px,2.4vw,40px);z-index:35;display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--text);border-radius:var(--r-sm,2px);background:var(--bg);color:var(--text);text-decoration:none;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s ease,translate .3s ease,visibility 0s .3s,background-color .25s,color .25s}
@@ -191,24 +124,11 @@ main:focus{outline:none}
 .to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
 @media (prefers-reduced-motion: reduce){.to-top,.to-top.is-on{transition:none;translate:none}}
 @media print{.to-top{display:none}}
-
-/* Recorrido en vídeo */
-.recorrido{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(48px,6vw,88px)}
-.recorrido h3{font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.05;margin-bottom:14px}
-.recorrido video{display:block;width:100%;height:auto;aspect-ratio:540/1088;border-radius:clamp(6px,.8vw,12px);background:#0B1014}
-.recorrido-ctrl{display:flex;justify-content:center;margin-top:16px}
-.recorrido-ctrl button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-control);border-radius:var(--r-sm,2px);background:transparent;color:var(--text);cursor:pointer}
-.recorrido-ctrl button:hover{border-color:var(--text)}
-.recorrido-ctrl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
-.recorrido-ctrl .i-play{display:none}
-.recorrido-ctrl [aria-pressed="true"] .i-play{display:block}
-.recorrido-ctrl [aria-pressed="true"] .i-pausa{display:none}
-@media (max-width:760px){.recorrido{grid-template-columns:1fr;justify-items:center}}
 </style>
 <link rel="stylesheet" href="deco.css">
-<link rel="stylesheet" href="movil.css">
 <link rel="stylesheet" href="grande.css">
 <link rel="stylesheet" href="casos.css">
+<link rel="stylesheet" href="aire.css">
 <link rel="stylesheet" href="pie.css">
 <script src="deco.js" defer></script>
 </head>
@@ -262,94 +182,89 @@ main:focus{outline:none}
   </div>
 </header>
 
-<section class="sec" id="encargo" aria-labelledby="h-encargo">
+<section class="aire" id="motivo" aria-labelledby="h-motivo">
   <div class="wrap">
-    <div class="sec-top"><h2 class="display" id="h-encargo">Por qué lo hice</h2></div>
-    <div class="prose">
-<p>Tengo una sociedad de lectura y queríamos un sitio mejor donde comentar los libros sin spoilers y votar el siguiente.</p>
-<p>Empezó en septiembre como una app sencilla: un lector de ePub en el móvil donde dejar notas que el resto veía al llegar a esa página. Luego se me fueron ocurriendo más cosas y fue creciendo mes a mes. Hoy es una web pensada para el móvil, y también mi biblioteca virtual, en ePub y en papel.</p>
-    </div>
+    <h2 id="h-motivo">Qué me llevó a hacerla</h2>
+    <p class="frase">Tengo una sociedad de lectura y queríamos comentar los libros sin spoilers.</p>
+    <p class="apunte">Empezó en septiembre como algo sencillo. Luego se me fueron ocurriendo más cosas y fue creciendo.</p>
   </div>
 </section>
 
-<section class="sec" id="capturas" aria-labelledby="h-capturas">
+<section class="aire banda" id="decisiones" aria-labelledby="h-decisiones">
   <div class="wrap">
-    <div class="sec-top"><h2 class="display" id="h-capturas">Así se ve en el móvil</h2></div>
-    <div class="prose">
-      <p>La web en el móvil tal como la usamos hoy: la biblioteca, una sociedad con el progreso de la lectura, los recién salidos, el lector Xteink y el menú.</p>
-    </div>
-    <ul class="galeria pantallas" aria-label="Capturas de Belladonna Society">
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-biblioteca.webp" srcset="img/belladonna-biblioteca-400.webp 400w, img/belladonna-biblioteca.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Belladonna Society, biblioteca en modo oscuro, con los filtros y la cuadrícula de portadas para leer" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Biblioteca</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-sociedad-trinket.webp" srcset="img/belladonna-sociedad-trinket-400.webp 400w, img/belladonna-sociedad-trinket.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Belladonna Society, sociedad Trinket Lovers, con la lectura actual, su progreso y los hitos de cada miembro" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Sociedad</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-recien-salidos.webp" srcset="img/belladonna-recien-salidos-400.webp 400w, img/belladonna-recien-salidos.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Belladonna Society, recién salidos: una portada para deslizar entre «me interesa» y «no me interesa»" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Recién salidos</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-xteink.webp" srcset="img/belladonna-xteink-400.webp 400w, img/belladonna-xteink.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Belladonna Society, Mi Xteink: el lector electrónico conectado y los libros que se sincronizan con su progreso" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Mi Xteink</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/belladonna-menu.webp" srcset="img/belladonna-menu-400.webp 400w, img/belladonna-menu.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Belladonna Society, menú lateral con sugerir una mejora, Mi Xteink, Mi Kindle y la versión" width="800" height="1611" loading="lazy" decoding="async"></div><figcaption>Menú</figcaption></figure></li>
+    <h2 id="h-decisiones">Cómo decido</h2>
+    <p class="frase">Pienso en quien lee, no en la pantalla.</p>
+    <ul class="decisiones">
+      <li>
+        <h3>Esconder, pero dejar elegir</h3>
+        <dl>
+          <dt>Lo que descarté</dt>
+          <dd>Poner solo un aviso, con el spoiler a la vista.</dd>
+          <dt>Con qué me quedé</dt>
+          <dd class="elegida">Esconderlo de verdad, y que cada cual decida si lo abre antes de tiempo.</dd>
+        </dl>
+      </li>
+      <li class="con-img">
+        <div>
+          <h3>Acompañar, no comparar</h3>
+          <dl>
+            <dt>Lo que descarté</dt>
+            <dd>Señalar quién iba por delante en la lectura.</dd>
+            <dt>Con qué me quedé</dt>
+            <dd class="elegida">El mismo tono para todo el mundo. Leer en grupo no es una carrera.</dd>
+          </dl>
+        </div>
+        <img src="img/belladonna-caso-sociedad.webp" srcset="img/belladonna-caso-sociedad-400.webp 400w, img/belladonna-caso-sociedad.webp 800w" sizes="(max-width:800px) 92vw, (min-width:2375px) 760px, 32vw" alt="Belladonna Society, una sociedad de lectura con su libro en curso" width="800" height="960" loading="lazy" decoding="async">
+      </li>
+      <li class="con-img">
+        <div>
+          <h3>Cada cosa en su sitio</h3>
+          <dl>
+            <dt>Lo que descarté</dt>
+            <dd>Una barra y un menú que repetían lo mismo.</dd>
+            <dt>Con qué me quedé</dt>
+            <dd class="elegida">La barra para lo principal y el menú para lo secundario.</dd>
+          </dl>
+        </div>
+        <img src="img/belladonna-caso-menu.webp" srcset="img/belladonna-caso-menu-400.webp 400w, img/belladonna-caso-menu.webp 800w" sizes="(max-width:800px) 92vw, (min-width:2375px) 760px, 32vw" alt="Belladonna Society, el menú lateral con pocas opciones" width="800" height="760" loading="lazy" decoding="async">
+      </li>
     </ul>
-    <div class="recorrido">
-      <div class="prose">
-        <h3 class="display">Un recorrido de treinta segundos</h3>
-        <p>Del inicio a la biblioteca, una ficha de libro, la cuenta y el lector Xteink, grabado en el móvil. Sin sonido.</p>
+  </div>
+</section>
+
+<section class="aire" id="como" aria-labelledby="h-como">
+  <div class="wrap">
+    <h2 id="h-como">Cómo trabajo con la IA</h2>
+    <p class="frase">Pido maquetas antes de cambiar una estructura.</p>
+    <div class="papeles">
+      <div>
+        <h3>Yo</h3>
+        <ul>
+          <li>Decido por fases pequeñas y compruebo cada una antes de seguir.</li>
+          <li>Corrijo el rumbo cuando algo no encaja.</li>
+          <li>Dirijo la marca y el tono.</li>
+        </ul>
       </div>
-      <figure>
-        <div class="dev dev-movil"><video muted loop playsinline preload="none" poster="img/belladonna-recorrido-poster.webp" width="540" height="1088" aria-label="Vídeo: recorrido por Belladonna Society en el móvil"><source src="img/belladonna-recorrido.mp4" type="video/mp4"></video></div>
-        <div class="recorrido-ctrl"><button type="button" aria-pressed="false" aria-label="Pausar el vídeo"><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></div>
-      </figure>
+      <div>
+        <h3>La IA</h3>
+        <ul>
+          <li>Escribe el código.</li>
+          <li>Prepara las maquetas entre las que elijo.</li>
+          <li>Revisa el diseño de cada pantalla que cambia.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec alt" id="meses" aria-labelledby="h-meses">
+<section class="aire" id="demuestra" aria-labelledby="h-demuestra">
   <div class="wrap">
-    <div class="sec-top"><h2 class="display" id="h-meses">Cómo ha ido creciendo</h2></div>
-    <ol class="meses">
-    <li class="mes">
-      <p class="mes-n">Mes 1</p>
-      <h3>Septiembre</h3>
-      <ul class="checks">
-<li>Una app de Android con lector de ePub: subir un libro y leerlo.</li>
-<li>Notas en el texto que ve toda la sociedad, ocultas hasta que llegas a esa página.</li>
-<li>Invitar a la sociedad, poner metas de lectura y valorar el libro entre todas.</li>
-<li>Mi propia biblioteca, con sagas.</li>
-      </ul>
-    </li>
-    <li class="mes">
-      <p class="mes-n">Mes 2</p>
-      <h3>Octubre</h3>
-      <ul class="checks">
-<li>Temas de lectura para el día y la noche, y marcar página.</li>
-<li>La primera web de la sociedad: seguir el progreso, comentar y votar desde el navegador.</li>
-<li>Proponer libros, con la ficha rellenada sola desde internet.</li>
-<li>Avisos en el móvil cuando alguien comenta o llega a un hito.</li>
-<li>Conectar un lector electrónico Xteink.</li>
-      </ul>
-    </li>
-    <li class="mes">
-      <p class="mes-n">Mes 3</p>
-      <h3>Noviembre</h3>
-      <ul class="checks">
-<li>La web hace lo mismo que la app, y se puede leer en el navegador.</li>
-<li>Cómics y PDF, además de ePub.</li>
-<li>Libros en papel, carpetas automáticas, papelera y estadísticas.</li>
-<li>Enviar un libro al Kindle.</li>
-<li>Ver por dónde va cada persona en la lectura de la sociedad.</li>
-      </ul>
-    </li>
-    <li class="mes">
-      <p class="mes-n">Mes 4</p>
-      <h3>Diciembre</h3>
-      <ul class="checks">
-<li>«Descubrir»: novedades según lo que lees, una a una.</li>
-<li>Libros de tus autores favoritos, y un aviso el día que sale uno que guardaste.</li>
-<li>Importar y exportar con Goodreads.</li>
-<li>Logros, retos del mes y un calendario de lectura.</li>
-<li>Una ruleta que elige tu próximo libro.</li>
-<li>«Tu año en Belladonna»: resumen del año en estadísticas, para compartir.</li>
-<li>Felicitación de año nuevo en las sociedades, con el resumen de lo leído juntas.</li>
-<li>Al leer en la web, seleccionar un fragmento para anotarlo y ver las notas del libro subrayadas.</li>
-<li>En las sociedades, cada libro lleva una insignia: «Leyendo» mientras sigue en curso y «Leído» al acabar.</li>
-      </ul>
-    </li>
-    </ol>
+    <h2 id="h-demuestra">Lo que me llevo</h2>
+    <ul class="ideas">
+      <li><b>De idea a sitio propio</b><p>Empezó como una app sencilla y hoy es donde lee mi sociedad.</p></li>
+      <li><b>Ver antes de aprobar</b><p>Una maqueta cambió la navegación antes de escribir el código.</p></li>
+      <li><b>Una marca con mundo</b><p>Sellos, tomos y una flor de belladona: todo habla el mismo idioma.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -381,7 +296,7 @@ main:focus{outline:none}
 </div>
 
 <script>
-window.AF_D={"title": ["Belladonna Society · Caso de estudio · Alba Fernández", "Belladonna Society · Case study · Alba Fernández"], "text": {"Claude Code, Gemini (Antigravity) y Codex": "Claude Code, Gemini (Antigravity) and Codex", "Caso de estudio / 01 · Reading & Community": "Case study / 01 · Reading & Community", "Una sociedad de lectura sin spoilers que empezó como app y hoy es una web pensada para el móvil.": "A spoiler-free reading society that started as an app and is now a mobile-first website.", "Idea, producto, UX/UI, marca y desarrollo con IA": "Idea, product, UX/UI, branding and development with AI", "Web pensada para el móvil": "Web designed for mobile", "En desarrollo, con fases cerradas": "In development, with completed phases", "Uso": "Usage", "Pendiente de medir": "Not measured yet", "Biblioteca · datos ficticios": "Library · fictional data", "Qué es": "What it is", "Por qué lo hice": "Why I made it", "Importar y exportar con Goodreads.": "Importing from and exporting to Goodreads.", "Siguiente caso: Sandow →": "Next case: Sandow →", "La web en el móvil tal como la usamos hoy: la biblioteca, una sociedad con el progreso de la lectura, los recién salidos, el lector Xteink y el menú.": "The website on mobile as we use it today: the library, a society with the reading progress, new releases, the Xteink reader and the menu.", "Biblioteca": "Library", "Sociedad": "Society", "Recién salidos": "New releases", "Mi Xteink": "My Xteink", "Menú": "Menu", "Un recorrido de treinta segundos": "A thirty-second walkthrough", "Del inicio a la biblioteca, una ficha de libro, la cuenta y el lector Xteink, grabado en el móvil. Sin sonido.": "From home to the library, a book page, the account and the Xteink reader, recorded on a phone. No sound.", "Tengo una sociedad de lectura y queríamos un sitio mejor donde comentar los libros sin spoilers y votar el siguiente.": "I have a reading society, and we wanted a better place to talk about books without spoilers and vote on the next one.", "Empezó en septiembre como una app sencilla: un lector de ePub en el móvil donde dejar notas que el resto veía al llegar a esa página. Luego se me fueron ocurriendo más cosas y fue creciendo mes a mes. Hoy es una web pensada para el móvil, y también mi biblioteca virtual, en ePub y en papel.": "It started in September as a simple app: an ePub reader on my phone where I could leave notes that the others saw when they reached that page. Then I kept coming up with more ideas and it grew month by month. Today it’s a mobile-first website, and also my virtual library, for both ePub and paper books.", "Una app de Android con lector de ePub: subir un libro y leerlo.": "An Android app with an ePub reader: upload a book and read it.", "Notas en el texto que ve toda la sociedad, ocultas hasta que llegas a esa página.": "Notes in the text that the whole society can see, hidden until you reach that page.", "Invitar a la sociedad, poner metas de lectura y valorar el libro entre todas.": "Inviting people to the society, setting reading goals and rating the book together.", "Mi propia biblioteca, con sagas.": "My own library, with series.", "Mes 1": "Month 1", "Septiembre": "September", "Temas de lectura para el día y la noche, y marcar página.": "Reading themes for day and night, and bookmarks.", "La primera web de la sociedad: seguir el progreso, comentar y votar desde el navegador.": "The society’s first website: follow progress, comment and vote from the browser.", "Proponer libros, con la ficha rellenada sola desde internet.": "Suggesting books, with the details filled in automatically from the internet.", "Avisos en el móvil cuando alguien comenta o llega a un hito.": "Phone notifications when someone comments or reaches a milestone.", "Conectar un lector electrónico Xteink.": "Connecting an Xteink e-reader.", "Mes 2": "Month 2", "Octubre": "October", "La web hace lo mismo que la app, y se puede leer en el navegador.": "The website does the same as the app, and you can read in the browser.", "Cómics y PDF, además de ePub.": "Comics and PDFs, as well as ePub.", "Libros en papel, carpetas automáticas, papelera y estadísticas.": "Paper books, automatic folders, a trash bin and statistics.", "Enviar un libro al Kindle.": "Sending a book to a Kindle.", "Ver por dónde va cada persona en la lectura de la sociedad.": "Seeing where each person is in the society’s current read.", "Mes 3": "Month 3", "Noviembre": "November", "«Descubrir»: novedades según lo que lees, una a una.": "“Discover”: new releases based on what you read, one at a time.", "Libros de tus autores favoritos, y un aviso el día que sale uno que guardaste.": "Books by your favorite authors, and a notice on the day one you saved comes out.", "Logros, retos del mes y un calendario de lectura.": "Achievements, monthly challenges and a reading calendar.", "Una ruleta que elige tu próximo libro.": "A wheel that picks your next book.", "«Tu año en Belladonna»: resumen del año en estadísticas, para compartir.": "“Your year in Belladonna”: a summary of the year in stats, ready to share.", "Felicitación de año nuevo en las sociedades, con el resumen de lo leído juntas.": "New Year’s greeting in societies, with a summary of what you read together.", "Al leer en la web, seleccionar un fragmento para anotarlo y ver las notas del libro subrayadas.": "When reading on the web, select a passage to add a note and see the book’s notes underlined.", "En las sociedades, cada libro lleva una insignia: «Leyendo» mientras sigue en curso y «Leído» al acabar.": "In societies, each book shows a badge: “Reading” while in progress and “Read” once finished.", "Mes 4": "Month 4", "Diciembre": "December", "Mes a mes": "Month by month", "Cómo ha ido creciendo": "How it has grown", "Pantallas": "Screens"}, "attr": {"content|Caso de estudio de Belladonna Society: una app para sociedades de lectura sin spoilers, que empezó como app y hoy es una web pensada para el móvil. Por Alba Fernández, diseñadora de producto.": "Case study of Belladonna Society: an app for spoiler-free reading societies that started as an app and is now a mobile-first website. By Alba Fernández, product designer.", "content|Belladonna Society · Caso de estudio · Alba Fernández": "Belladonna Society · Case study · Alba Fernández", "content|Una sociedad de lectura sin spoilers que empezó como app y hoy es una web pensada para el móvil.": "A spoiler-free reading society that started as an app and is now a mobile-first website.", "alt|Belladonna Society: inicio con los libros en curso": "Belladonna Society: home screen with the books in progress", "aria-label|Capturas de Belladonna Society": "Belladonna Society screenshots", "alt|Belladonna Society, inicio en modo oscuro, con la sociedad destacada y los libros en curso": "Belladonna Society, home in dark mode, with the featured society and books in progress", "alt|Belladonna Society, sociedad Midnight Thorns Book Club en modo oscuro, con las próximas lecturas ordenadas por votos": "Belladonna Society, the Midnight Thorns Book Club society in dark mode, with upcoming reads sorted by votes", "alt|Belladonna Society, ficha de libro en modo oscuro, con el botón para seguir leyendo y los datos de la lectura": "Belladonna Society, book page in dark mode, with the continue reading button and reading details", "alt|Belladonna Society, inicio en modo claro, con la sociedad destacada y los libros en curso": "Belladonna Society, home in light mode, with the featured society and books in progress", "alt|Belladonna Society, sociedad en modo claro, con la lectura actual y las próximas lecturas": "Belladonna Society, society in light mode, with the current read and upcoming reads", "alt|Belladonna Society, ficha de libro en modo claro, con las páginas, notas, fecha de inicio y sesiones": "Belladonna Society, book page in light mode, with pages, notes, start date and sessions", "alt|Belladonna Society, biblioteca en modo oscuro, con los filtros y la cuadrícula de portadas para leer": "Belladonna Society, dark-mode library with filters and the grid of covers to read", "alt|Belladonna Society, sociedad Trinket Lovers, con la lectura actual, su progreso y los hitos de cada miembro": "Belladonna Society, the Trinket Lovers society, with the current read, its progress and each member’s milestones", "alt|Belladonna Society, recién salidos: una portada para deslizar entre «me interesa» y «no me interesa»": "Belladonna Society, new releases: a cover to swipe between “interested” and “not interested”", "alt|Belladonna Society, Mi Xteink: el lector electrónico conectado y los libros que se sincronizan con su progreso": "Belladonna Society, My Xteink: the connected e-reader and the books that sync their progress", "alt|Belladonna Society, menú lateral con sugerir una mejora, Mi Xteink, Mi Kindle y la versión": "Belladonna Society, side menu with suggest an improvement, My Xteink, My Kindle and the version", "alt|Belladonna Society: la biblioteca con los libros para leer": "Belladonna Society: the library with the books to read", "aria-label|Vídeo: recorrido por Belladonna Society en el móvil": "Video: a walkthrough of Belladonna Society on a phone", "aria-label|Pausar el vídeo": "Pause the video"}};
+window.AF_D={"title": ["Belladonna Society · Caso de estudio · Alba Fernández", "Belladonna Society · Case study · Alba Fernández"], "text": {"Claude Code, Gemini (Antigravity) y Codex": "Claude Code, Gemini (Antigravity) and Codex", "Una sociedad de lectura sin spoilers que empezó como app y hoy es una web pensada para el móvil.": "A spoiler-free reading society that started as an app and is now a mobile-first website.", "Idea, producto, UX/UI, marca y desarrollo con IA": "Idea, product, UX/UI, branding and development with AI", "Web pensada para el móvil": "Web designed for mobile", "En desarrollo, con fases cerradas": "In development, with completed phases", "Uso": "Usage", "Pendiente de medir": "Not measured yet", "Biblioteca · datos ficticios": "Library · fictional data", "Siguiente caso: Sandow →": "Next case: Sandow →", "Menú": "Menu", "Qué me llevó a hacerla": "What led me to make it", "Tengo una sociedad de lectura y queríamos comentar los libros sin spoilers.": "I have a reading society, and we wanted to talk about books without spoilers.", "Empezó en septiembre como algo sencillo. Luego se me fueron ocurriendo más cosas y fue creciendo.": "It started in September as something simple. Then I kept having more ideas, and it grew.", "Cómo decido": "How I decide", "Pienso en quien lee, no en la pantalla.": "I think about the reader, not the screen.", "Esconder, pero dejar elegir": "Hide it, but let people choose", "Lo que descarté": "What I ruled out", "Poner solo un aviso, con el spoiler a la vista.": "Just adding a warning, with the spoiler in plain sight.", "Con qué me quedé": "What I kept", "Esconderlo de verdad, y que cada cual decida si lo abre antes de tiempo.": "Really hiding it, and letting each person decide whether to open it early.", "Acompañar, no comparar": "Keep company, don’t compare", "Señalar quién iba por delante en la lectura.": "Pointing out who was ahead in the reading.", "El mismo tono para todo el mundo. Leer en grupo no es una carrera.": "The same tone for everyone. Reading together isn’t a race.", "Cada cosa en su sitio": "Everything in its place", "Una barra y un menú que repetían lo mismo.": "A bar and a menu that repeated the same things.", "La barra para lo principal y el menú para lo secundario.": "The bar for the main things and the menu for the rest.", "Cómo trabajo con la IA": "How I work with AI", "Pido maquetas antes de cambiar una estructura.": "I ask for mockups before changing a structure.", "Yo": "Me", "Decido por fases pequeñas y compruebo cada una antes de seguir.": "I decide in small phases and check each one before moving on.", "Corrijo el rumbo cuando algo no encaja.": "I change course when something doesn’t fit.", "Dirijo la marca y el tono.": "I direct the brand and the tone.", "La IA": "AI", "Escribe el código.": "Writes the code.", "Prepara las maquetas entre las que elijo.": "Prepares the mockups I choose from.", "Revisa el diseño de cada pantalla que cambia.": "Reviews the design of every screen that changes.", "Lo que me llevo": "What I take away", "De idea a sitio propio": "From idea to a place of our own", "Empezó como una app sencilla y hoy es donde lee mi sociedad.": "It started as a simple app, and today it’s where my society reads.", "Ver antes de aprobar": "See it before approving", "Una maqueta cambió la navegación antes de escribir el código.": "A mockup changed the navigation before any code was written.", "Una marca con mundo": "A brand with its own world", "Sellos, tomos y una flor de belladona: todo habla el mismo idioma.": "Seals, tomes and a belladonna flower: everything speaks the same language."}, "attr": {"content|Caso de estudio de Belladonna Society: una app para sociedades de lectura sin spoilers, que empezó como app y hoy es una web pensada para el móvil. Por Alba Fernández, diseñadora de producto.": "Case study of Belladonna Society: an app for spoiler-free reading societies that started as an app and is now a mobile-first website. By Alba Fernández, product designer.", "content|Belladonna Society · Caso de estudio · Alba Fernández": "Belladonna Society · Case study · Alba Fernández", "content|Una sociedad de lectura sin spoilers que empezó como app y hoy es una web pensada para el móvil.": "A spoiler-free reading society that started as an app and is now a mobile-first website.", "alt|Belladonna Society: la biblioteca con los libros para leer": "Belladonna Society: the library with the books to read", "alt|Belladonna Society, una sociedad de lectura con su libro en curso": "Belladonna Society, a reading society with its current book", "alt|Belladonna Society, el menú lateral con pocas opciones": "Belladonna Society, the side menu with just a few options"}};
 </script>
 <script src="i18n.js"></script>
 <script src="nav.js" defer></script>
@@ -404,36 +319,6 @@ window.AF_D={"title": ["Belladonna Society · Caso de estudio · Alba Fernández
   var yr=document.getElementById('year'); if(yr) yr.textContent=new Date().getFullYear();
 })();
 </script>
-<script>
-(function(){
-  var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches, ancho=window.matchMedia('(min-width: 901px)');
-  // Visor para ampliar capturas
-  var imgs=[].slice.call(document.querySelectorAll('.dev img'));
-  if(!imgs.length || !window.HTMLDialogElement) return;
-  var d=document.createElement('dialog'); d.className='visor'; d.setAttribute('aria-label',AF_T(AF_T(AF_T('Captura ampliada'))));
-  d.innerHTML='<div class="visor-in"><div class="visor-top"><button type="button" class="visor-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><figure class="visor-fig"><img alt=""></figure><div class="visor-pie"><button type="button" data-v="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><p class="visor-txt" aria-live="polite"></p><button type="button" data-v="1" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div></div>';
-  if(window.AF_tr) AF_tr(d);
-  document.body.appendChild(d);
-  var vi=d.querySelector('.visor-fig img'), vt=d.querySelector('.visor-txt'), idx=0, origen=null;
-  function muestra(i){
-    idx=(i+imgs.length)%imgs.length; var im=imgs[idx], fig=im.closest('figure'), cap=fig&&fig.querySelector('figcaption');
-    vi.src=im.getAttribute('src'); vi.alt=im.alt;
-    vt.textContent=(cap?cap.textContent+' · ':'')+(idx+1)+AF_T(' de ')+imgs.length;
-  }
-  imgs.forEach(function(im,i){
-    im.classList.add('ampliable'); im.tabIndex=0; im.setAttribute('role','button');
-    im.setAttribute('aria-label',AF_T(AF_T(AF_T('Ampliar captura: ')))+im.alt);
-    function abre(){ origen=im; muestra(i); d.showModal(); }
-    im.addEventListener('click',abre);
-    im.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abre(); } });
-  });
-  d.querySelector('.visor-cerrar').addEventListener('click',function(){ d.close(); });
-  [].forEach.call(d.querySelectorAll('[data-v]'),function(b){ b.addEventListener('click',function(){ muestra(idx+ +b.getAttribute('data-v')); }); });
-  d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') muestra(idx+1); if(e.key==='ArrowLeft') muestra(idx-1); });
-  d.addEventListener('click',function(e){ if(e.target===d||e.target.classList.contains('visor-fig')||e.target.classList.contains('visor-in')) d.close(); });
-  d.addEventListener('close',function(){ if(origen) origen.focus(); });
-})();
-</script>
 <a class="to-top" href="#" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
 <script>
 (function(){
@@ -449,19 +334,6 @@ window.AF_D={"title": ["Belladonna Society · Caso de estudio · Alba Fernández
     if(f) f.focus({preventScroll:true});
   });
   upd();
-})();
-</script>
-<script>
-/* Recorrido en vídeo: arranca al verse, se pausa fuera de pantalla y respeta el movimiento reducido */
-(function(){
-  var v=document.querySelector('.recorrido video'), b=document.querySelector('.recorrido-ctrl button'); if(!v||!b) return;
-  var EN=!!window.AF_EN, parado=window.matchMedia('(prefers-reduced-motion: reduce)').matches, visto=false;
-  function pinta(){ b.setAttribute('aria-pressed',parado?'true':'false'); b.setAttribute('aria-label',parado?(EN?'Play the video':'Reproducir el vídeo'):(EN?'Pause the video':'Pausar el vídeo')); }
-  function aplica(){ if(!parado&&visto){ v.preload='auto'; var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); }
-  b.addEventListener('click',function(){ parado=!parado; pinta(); aplica(); });
-  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ visto=e[0].isIntersecting; aplica(); },{threshold:.3}).observe(v);
-  else { visto=true; aplica(); }
-  pinta();
 })();
 </script>
 </body>

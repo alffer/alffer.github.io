@@ -1,7 +1,9 @@
-/* Cuerpo de los casos: pocas palabras y mucho aire. Hoy lo usa Sandow. Se carga después de casos.css. Ver docs/casos.md */
+/* Cuerpo de los casos: pocas palabras y mucho aire. Se carga después de casos.css. Ver docs/casos.md */
 .aire{padding:clamp(88px,12vw,260px) 0;background:var(--bg);color:var(--text)}
 .aire:not(.banda)+.aire:not(.banda){padding-top:0}
 .aire.banda{--c:#0B1217;--text:#F3EFE8;--text-2:#E6E1D8;--muted:#B9B4AB;--line:#2A343B;background:var(--c)}
+[data-caso="belladonna"] .aire.banda{--c:#0C1812}
+[data-caso="zephyra"] .aire.banda{--c:#0A0A0A}
 .aire h2{margin:0 0 clamp(20px,2vw,32px);font:600 clamp(1.05rem,1.15vw,1.35rem)/1.3 var(--font-body);color:var(--muted)}
 .frase{max-width:21ch;margin:0;font:400 clamp(1.9rem,3.6vw,4.8rem)/1.12 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
 .apunte{max-width:44ch;margin-top:clamp(20px,2vw,36px);font-size:clamp(1.1rem,1.4vw,1.5rem);line-height:1.5;color:var(--text-2)}
@@ -14,6 +16,11 @@
 .decisiones dt:first-child{margin-top:0}
 .decisiones dd{margin:4px 0 0;font-size:clamp(1.1rem,1.4vw,1.5rem);line-height:1.5;color:var(--muted)}
 .decisiones .elegida{color:var(--text)}
+/* Con captura: siempre un recorte, nunca la pantalla entera */
+.decisiones .con-img{grid-template-columns:minmax(0,1fr) min(32vw,760px);align-items:center}
+.con-img h3{margin-bottom:clamp(24px,2.6vw,48px)}
+.con-img img{width:100%;height:auto;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+.con-img .entera{-webkit-mask:none;mask:none}
 /* Ella y la IA */
 .papeles,.cifras{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,120px);margin:clamp(56px,6vw,120px) 0 0}
 .papeles h3{margin:0 0 16px;font:400 clamp(1.6rem,2.4vw,3.2rem)/1.1 var(--font-display)}
@@ -27,6 +34,6 @@
 .ideas b{display:block;font:400 clamp(1.5rem,2vw,2.6rem)/1.15 var(--font-display);text-wrap:balance}
 .ideas p{max-width:32ch;margin:12px 0 0;font-size:clamp(1rem,1.15vw,1.25rem);color:var(--text-2)}
 @media (max-width:800px){
-  .decisiones li,.papeles,.ideas{grid-template-columns:minmax(0,1fr)}
+  .decisiones li,.decisiones .con-img,.papeles,.ideas{grid-template-columns:minmax(0,1fr)}
   .decisiones h3{max-width:none}
 }
