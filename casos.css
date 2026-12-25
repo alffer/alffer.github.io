@@ -1,0 +1,26 @@
+/* Casos (Belladonna, Sandow y Zephyra): «Así se ve» sin mockups. Las pantallas van sin marco, todas a la
+   vista y sin moverse solas; se amplían en el visor. Ver docs/casos.md. Se carga después de grande.css. */
+.galeria.pantallas{grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:clamp(28px,3vw,56px) clamp(12px,1.6vw,28px);max-width:1240px}
+.pantallas .dev{padding:0;margin:0;background:none;box-shadow:none;border-radius:0}
+.pantallas .dev::before,.pantallas .dev::after{display:none}
+.galeria.pantallas .dev img{width:100%;height:auto;aspect-ratio:auto;border-radius:clamp(8px,.8vw,14px);box-shadow:0 0 0 1px var(--line)}
+/* Zephyra: la web del entrenador, grande; debajo, dos más y el portal del cliente */
+.pantallas:has(.dev-pc){grid-template-columns:repeat(12,minmax(0,1fr))}
+.pantallas>li:has(.dev-pc){grid-column:1/span 6}
+.pantallas>li:has(.dev-pc):first-child{grid-column:1/-1}
+.pantallas:has(.dev-pc)>li:has(.dev-movil){grid-column:7/span 3;grid-row:2/span 2}
+.pantallas:has(.dev-pc)>li:has(.dev-movil)+li:has(.dev-movil){grid-column:10/span 3}
+@media (min-width:1600px){.galeria.pantallas{max-width:1920px;padding-inline:clamp(48px,3.75vw,96px)}}
+/* En el móvil, los móviles se pasan con el dedo y la siguiente pantalla asoma */
+@media (max-width:760px){
+  .galeria.pantallas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding-bottom:12px;scrollbar-width:thin}
+  .galeria.pantallas>li{flex:0 0 62vw;scroll-snap-align:start}
+  .galeria.pantallas>li:has(.dev-pc){flex-basis:86vw}
+}
+/* Lista de ideas de Sandow: título grande y texto al lado, sin iconos */
+.sec .feats{display:block}
+.sec .feats li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px clamp(24px,4vw,64px);align-items:baseline;padding:clamp(16px,1.6vw,24px) 0;border-top:1px solid var(--line)}
+.sec .feats li:first-child{border-top-color:var(--line-strong)}
+.sec .feats b{margin:0;font-size:clamp(1.45rem,2.3vw,2.2rem)}
+.sec .feats p{max-width:58ch;font-size:clamp(1rem,1.2vw,1.08rem)}
+@media (max-width:640px){.sec .feats li{grid-template-columns:1fr}}
