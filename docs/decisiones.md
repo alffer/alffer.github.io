@@ -4,7 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
-| 25-dic | Los casos hablan de Alba, no de la app: fuera funciones, «Mes a mes», desplegables y tono de anuncio. Sandow queda en el motivo, cómo decide, cómo trabaja con la IA y lo que se lleva, con una sola captura. Sustituye a lo de plegar el contenido | Alba: «no quiero que vendas la app ni que digas como funciona o que metimos, no estoy vendiendo la app» | #PRN |
+| 25-dic | Los casos hablan de Alba, no de la app: fuera funciones, «Mes a mes», desplegables y tono de anuncio. Sandow queda en el motivo, cómo decide, cómo trabaja con la IA y lo que se lleva, con una sola captura. Sustituye a lo de plegar el contenido | Alba: «no quiero que vendas la app ni que digas como funciona o que metimos, no estoy vendiendo la app» | #189 |
 | 25-dic | Los casos cuentan qué llevó a Alba a hacerlo y de qué es capaz, más que lo que hizo exactamente | Alba: «Supongo que la gente no quiere ver exactamente lo que hice sino que me llevo a hacerlo y que soy capaz» | #188 |
 | 25-dic | Menos capturas de las apps: Sandow se queda con cuatro, recortadas, y se borran de `img/` las que no se usan. Belladonna y Zephyra, cuando les toque | Alba: «quizá no quiera enseñar tantas capturas de las aplicaciones a ver si me las van a copiar» | #188 |
 | 25-dic | En el caso de Sandow, el diseño del gato pasa a una nota al final, con las poses plegadas | Alba: «Quiero que en sandow la parte de diseño del gato no tenga tanta importancia» | #188 |
