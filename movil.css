@@ -4,12 +4,11 @@
    <style> de cada página y antes de grande.css. */
 
 /* .mock (portada, cabeceras de los casos, oficina): proporciones de un móvil de 250 px */
-.mock,.mv-phone,.z-phone{container-type:inline-size}
+.mock{container-type:inline-size}
 .mock-frame{padding:4cqw;border-radius:17.6cqw}
 .mock-frame .mock-screen{border-radius:13.6cqw}
 .island{top:8cqw;height:9.6cqw;border-radius:5.6cqw}
 .mock-screen>img.shot{top:16cqw;height:calc(100% - 16cqw)}
-.mv-phone .mock-screen>img.shot,.z-phone .mock-screen>img.shot{top:0;height:100%}
 
 /* .dev-movil («Así se ve» y el vídeo del recorrido): todo sale de --w, el ancho de la pantalla */
 .dev-movil{--w:200px;border-radius:calc(var(--w) * .13);padding:calc(var(--w) * .11) calc(var(--w) * .035) calc(var(--w) * .07)}
