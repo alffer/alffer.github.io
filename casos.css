@@ -17,13 +17,6 @@
   .galeria.pantallas>li{flex:0 0 62vw;scroll-snap-align:start}
   .galeria.pantallas>li:has(.dev-pc){flex-basis:86vw}
 }
-/* Lista de ideas de Sandow: título grande y texto al lado, sin iconos */
-.sec .feats{display:block}
-.sec .feats li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px clamp(24px,4vw,64px);align-items:baseline;padding:clamp(16px,1.6vw,24px) 0;border-top:1px solid var(--line)}
-.sec .feats li:first-child{border-top-color:var(--line-strong)}
-.sec .feats b{margin:0;font-size:clamp(1.45rem,2.3vw,2.2rem)}
-.sec .feats p{max-width:58ch;font-size:clamp(1rem,1.2vw,1.08rem)}
-@media (max-width:640px){.sec .feats li{grid-template-columns:1fr}}
 /* Cabecera: el banner del carrusel de la portada, que sigue en el caso. Fondo del color del proyecto (--c, el
    mismo que en index.html), igual en claro y en oscuro; una pantalla sin marco sale de la penumbra y la ficha va abajo */
 .hero{--c:#0B1217;--text:#F3EFE8;--text-2:#E6E1D8;--muted:#B9B4AB;--line-strong:rgba(255,255,255,.22);position:relative;overflow:hidden;background:var(--c);color:var(--text)}
