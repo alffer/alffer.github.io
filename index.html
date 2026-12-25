@@ -135,17 +135,6 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .hero-link:hover{text-decoration-thickness:2px}
 @media (max-width:600px){.hero .wrap{min-height:max(460px,calc(100svh - 57px))}.hero-pie{margin-top:150px}}
 
-/* Portátil frontal reutilizable (Zephyra y Molorramo en sus fichas) */
-.laptop{position:relative;margin:0 0 clamp(14px,2vw,22px);width:100%}
-.laptop .lid{position:relative;padding:2.3% 1.7% 1.9%;border-radius:clamp(10px,1.3vw,20px) clamp(10px,1.3vw,20px) clamp(3px,.3vw,5px) clamp(3px,.3vw,5px);background:#0a0a0b;box-shadow:0 0 0 1px #c4c5c8,0 0 0 2px #e6e7e9,inset 0 0 0 1px #262628}
-.laptop .lid::before{content:"";position:absolute;z-index:2;top:2.3%;left:50%;translate:-50% 0;width:11%;height:0;padding-top:1.9%;border-radius:0 0 clamp(4px,.5vw,8px) clamp(4px,.5vw,8px);background:radial-gradient(circle at 50% 45%,#2b3a4a 0 9%,#151618 10% 17%,#0a0a0b 18%)}
-.laptop .lid>.scr{aspect-ratio:16/9;overflow:hidden;background:#0d0d0d;border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0}
-.laptop .lid>.scr>img{width:100%;height:100%;object-fit:cover;object-position:top center}
-.laptop .deck{position:relative;margin:0 -9%;height:0;padding-top:3.4%;border-radius:0 0 46% 46% / 0 0 100% 100%;background:radial-gradient(ellipse 8% 52% at 50% 0,#a3a4a7 96%,transparent 100%),linear-gradient(#f1f2f3 0,#d9dadc 22%,#b9babd 70%,#9a9b9e 100%);box-shadow:inset 0 1px 0 #8c8d90,0 18px 30px -18px rgba(0,0,0,.55)}
-.proj-shots .laptop{max-width:none;flex:1 1 auto;margin-inline:7% 4%}
-.mv-stage .laptop .lid{padding:1.8% 1.8% 2.4%}
-.mv-stage .laptop .mv-frame{border:0;border-radius:0}
-
 /* Proyectos: contenedor neutro; el color lo aportan las capturas */
 .project{position:relative;color:var(--text);background:var(--bg);padding:clamp(64px,8vw,112px) 0;overflow-x:clip;border-top:1px solid var(--line)}
 .project:nth-of-type(even){background:var(--alt)}
@@ -164,16 +153,9 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .grid.solo{grid-template-columns:1fr}
 .grid.solo>div{display:grid;grid-template-columns:1.1fr 1fr;column-gap:clamp(32px,5vw,80px);align-items:start}
 .grid.solo>div>*{grid-column:1}
-.grid.solo>div>.mine{grid-column:2;grid-row:1/span 2}
 .grid.solo>div>.bd-mini{grid-column:2;grid-row:3/span 2;margin-top:0}
-.grid.solo .mine ul{margin-bottom:0}
 .why{font-size:clamp(1.05rem,1.35vw,1.18rem);margin:0 0 28px;line-height:1.65;color:var(--text-2)}
 .why::before{content:"Por qué la hice";display:block;font:500 .74rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-.mine h4{font:500 .74rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
-.mine ul{list-style:none;padding:0;display:grid;gap:12px;margin-bottom:28px}
-.mine li{padding-left:24px;position:relative}
-.mine li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--p-accent)}
-.mine li b{font-weight:600}
 /* Dato de uso (una línea, no una métrica) y reparto de autoría */
 .fact-line{margin:0 0 24px;padding:14px 0;border-block:1px solid var(--line);font-size:.95rem;line-height:1.6;color:var(--text-2);max-width:62ch}
 .role-line{margin:0 0 28px;font-size:1rem;line-height:1.65;color:var(--text-2);max-width:62ch}
@@ -247,19 +229,6 @@ nav.top .wrap,.hero .wrap{max-width:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .about-art img{background:#F4F3F0;padding:4%}}
 .about-art figcaption{font:400 .72rem/1.5 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:12px}
 
-.proj-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;margin-bottom:clamp(28px,4vw,48px)}
-.proj-row>*{min-width:0}
-.proj-shots{display:flex;gap:clamp(10px,1.6vw,20px);justify-content:flex-end;align-items:flex-end}
-.proj-shots .mock{--mw:clamp(120px,15vw,190px);margin:0;flex:1 1 0;width:auto;min-width:0;max-width:var(--mw)}
-.proj-shots .mock:nth-child(2){margin-bottom:28px}
-.proj-shots .mock figcaption{display:none}
-.proj-wide{margin:0}
-.app-shot{display:block;width:100%;height:auto}
-.proj-wide img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--r-sm)}
-.proj-row .mine ul{margin-bottom:0}
-.proj-row .case-link{margin:clamp(28px,3.4vw,40px) 0 0}
-.proj-row .mine{margin-top:clamp(24px,3vw,36px)}
-@media (max-width:800px){.proj-row{grid-template-columns:1fr}.proj-shots{justify-content:flex-start}.proj-shots .mock{--mw:clamp(104px,31vw,150px)}}
 .case-link{margin:0 0 28px}
 .chips+.case-link,.decision+.case-link,.fact-line+.case-link{margin-top:28px}
 
@@ -278,38 +247,6 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .prev li{display:grid;grid-template-columns:minmax(130px,.38fr) minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--line)}
 .prev b{display:block;font-weight:600;font-size:.98rem;line-height:1.35}
 .prev span{display:block;margin-top:2px;font-size:.9rem;color:var(--text-2)}
-/* Visor de Molorramo: marco de navegador con pestañas */
-.mv{min-width:0}
-.mv-tabs{display:flex;flex-wrap:wrap;gap:0 4px;margin-bottom:12px;border-bottom:1px solid var(--line)}
-.mv-tab{appearance:none;background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 14px;min-height:44px;font:500 .74rem/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:color .25s,border-color .25s}
-.mv-tab:hover{color:var(--text)}
-.mv-tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--text)}
-.mv-stage{position:relative;transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
-.mv-frame{border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--bg);overflow:hidden}
-.mv-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--alt)}
-.mv-bar i{flex:0 0 auto;width:9px;height:9px;border-radius:50%;border:1px solid var(--mid)}
-.mv-url{flex:0 1 260px;min-width:0;margin-left:10px;padding:2px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg);font:400 .72rem/1.6 var(--font-mono);letter-spacing:.04em;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mv-screen{position:relative;aspect-ratio:16/9;background:var(--alt);overflow:hidden}
-.mv-panel{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
-.mv-panel.is-active{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
-.mv-panel>img{width:100%;height:100%;object-fit:cover;object-position:top}
-#mv-p-figma>img{object-fit:contain;object-position:center}
-.mv-panel.scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--mid) transparent}
-.mv-panel.scroll>img{width:min(100%,496px);height:auto;margin:0 auto}
-[data-pending="figma-publico"]{display:none!important}
-.mv-live{position:absolute;left:50%;bottom:16px;translate:-50% 0;appearance:none;padding:10px 20px;min-height:44px;border:1px solid var(--text);border-radius:var(--r-sm);background:var(--bg);color:var(--text);font:500 .9rem var(--font-body);cursor:pointer;white-space:nowrap;transition:background-color .25s,color .25s}
-.mv-live:hover{background:var(--text);color:var(--on-text)}
-.mv-panel.live>img,.mv-panel.live>.mv-live{display:none}
-.mv-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
-.mv-phone{position:absolute;right:-14px;bottom:-30px;width:clamp(78px,17%,116px);margin:0;transition:opacity .5s ease,translate .5s var(--ease)}
-.mv-phone .mock-frame .mock-screen{aspect-ratio:412/892;background:#111}
-.mv-phone .mock-screen>img.shot{object-fit:cover}
-.mv.is-figma .mv-phone{opacity:0;translate:16px 0;pointer-events:none}
-.mv-foot{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 20px;padding:20px 64px 0 0;min-height:56px}
-.mv-cap{margin:0;font:400 .72rem/1.5 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.mv-open{display:none;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.05em;color:var(--text);text-underline-offset:4px;text-decoration-thickness:1px}
-.mv.is-figma .mv-open{display:inline}
-@media (max-width:700px){.mv-live{display:none}.mv-phone{right:-6px}.mv-foot{padding-right:56px}}
 .conf-note{margin-top:18px;font:400 .76rem/1.6 var(--font-mono);letter-spacing:.04em;color:var(--muted)}
 .side{display:grid;gap:clamp(28px,3.5vw,40px)}
 /* Le pedí a la IA que me describiera: preguntas y respuestas en burbujas */
@@ -401,7 +338,6 @@ nav.top .wrap,.hero .wrap{max-width:none}
 /* Pantalla común: barra de estado de 40px con el color de la app (--sb) y la captura debajo */
 .mock-frame .mock-screen{aspect-ratio:412/890;background:var(--sb,#0B1014)}
 .mock-screen>img.shot{position:absolute;left:0;width:100%;object-fit:cover;object-position:top}
-#sandow .mock-screen>img.shot{object-fit:contain}
 .mock figcaption{text-align:center;font:400 .74rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;margin-top:18px;color:var(--muted)}
 .mock-screen>img.shot.day{opacity:0;transition:opacity .6s ease}
 .gallery[data-mode="day"] .mock-screen>img.shot.day{opacity:1}
@@ -440,7 +376,6 @@ nav.top .wrap,.hero .wrap{max-width:none}
   .prev li{grid-template-columns:1fr}
 }
 @media (max-width:520px){
-  .mv-cap{font-size:.75rem}
   .mock{--mw:250px}
   .shots figure{flex-basis:180px}
   .eyebrow{font-size:.7rem}
@@ -454,7 +389,6 @@ nav.top .wrap,.hero .wrap{max-width:none}
   .mock,.mock.active,.mock:hover,.mock:focus-within{transform:none!important;scale:1!important;translate:none!important}
   .btn:hover{transform:none!important;translate:none!important}
   [data-par]{transform:none!important}
-  .mv-stage{transform:none!important}
   #progress{display:none}
 }
 
@@ -462,13 +396,6 @@ nav.top .wrap,.hero .wrap{max-width:none}
 @media (min-width:1600px){
   .wrap{max-width:none;padding-inline:clamp(48px,5vw,144px)}
   .sec-head p{max-width:58ch}
-  .proj-row{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(48px,4.5vw,96px)}
-  .proj-row .tagline{max-width:38ch}
-  .proj-row .mine{max-width:66ch}
-  .proj-shots{gap:clamp(16px,1.8vw,28px)}
-  .proj-shots .mock{--mw:clamp(190px,14vw,280px)}
-  .proj-shots .mock:nth-child(2){margin-bottom:36px}
-  .mv-phone{width:clamp(104px,15%,156px)}
   .path{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(48px,4.5vw,96px)}
   .now-role p:not(.exp-date),.ai-mini p,.conf-note{max-width:66ch}
   .prev{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
@@ -477,10 +404,6 @@ nav.top .wrap,.hero .wrap{max-width:none}
   .about-intro p{max-width:65ch}
 }
 @media (min-width:2200px){
-  .proj-row{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
-  .proj-shots{gap:clamp(22px,1.8vw,36px)}
-  .proj-shots .mock{--mw:clamp(240px,14.5vw,360px)}
-  .mv-phone{width:clamp(124px,14%,180px)}
   .path{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
   .now-role{display:grid;grid-template-columns:minmax(0,66ch) minmax(0,1fr);column-gap:clamp(36px,3vw,64px);align-items:start}
   .now-role .exp-date,.now-role h3{grid-column:1/-1}
@@ -494,7 +417,6 @@ nav.top .wrap,.hero .wrap{max-width:none}
           @keyframes parallax-y{from{transform:translateY(28px)}to{transform:translateY(-28px)}}
         }
       }
-@media (min-width:801px){#zephyra .proj-row{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}}
 
 /* Carrusel de apps: las tres fichas ocupan la misma celda (altura fija, sin saltos) y se funden */
 .carrusel{background:var(--alt);border-top:1px solid var(--line);color:var(--text)}
@@ -525,62 +447,72 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .c-play .i-play{display:none}
 .c-play[aria-pressed="true"] .i-play{display:block}.c-play[aria-pressed="true"] .i-pause{display:none}
 .c-play .i-play path{fill:currentColor}
-.c-stage{display:grid}
-.c-slide{grid-area:1/1;border-top:0;background:transparent!important;padding-top:clamp(36px,5vw,64px);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+.c-stage{display:grid;margin-top:clamp(20px,2vw,32px)}
+/* Cada ficha es un banner entero: el fondo toma el color del proyecto (--c) y la pantalla real, sin marco,
+   sale de la penumbra por la derecha (en el móvil, por arriba). El texto va siempre sobre color liso */
+.c-slide{--c:#0C1812;--text:#F3EFE8;--text-2:#E6E1D8;--muted:#B9B4AB;--line:rgba(255,255,255,.16);--line-strong:#F3EFE8;--bg:var(--c);--on-text:#171717;
+  grid-area:1/1;display:grid;align-items:center;min-height:min(46vw,1000px);padding:clamp(36px,5vw,64px) 0;border-top:0;background:var(--c)!important;color:var(--text);overflow:hidden;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+#sandow{--c:#0B1217}
+#zephyra{--c:#0A0A0A}
+#molorramo{--c:#E9E0D8;--text:#171717;--text-2:#292929;--muted:#4C4742;--line:rgba(0,0,0,.14);--line-strong:#171717;--on-text:#FFFFFF}
+#oficina{--c:#1B1320}
+.c-slide .wrap{position:relative;z-index:1;width:100%}
+.c-slide h3{font-size:clamp(3rem,6.6vw,8.4rem)}
+.c-slide .tagline{max-width:23ch}
+@media (min-width:801px){.c-slide .wrap>*{max-width:31vw}.c-slide .tagline{max-width:min(23ch,31vw)}}
+@media (min-width:1920px){.c-slide .ofi-stats,.c-slide .ofi-note{max-width:24vw}}
+.c-slide .case-link{margin:clamp(28px,3.4vw,40px) 0 0}
+.escena{position:absolute;inset:0;overflow:hidden;container-type:size}
+.escena img{position:absolute;display:block;max-width:none;height:auto}
+.escena::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c) 41%,transparent 58%),linear-gradient(0deg,var(--c),transparent 30%)}
+.escena .e1,.escena .e2{width:min(29cqw,800px)}
+.escena .e1{right:30.5cqw;top:-22cqw}
+.escena .e2{right:0;top:0}
+/* Sandow: capturas de datos ficticios, que miden 412 px. No crecen más: en pantallas anchas entra una tercera */
+#sandow .escena img{width:min(29cqw,412px)}
+#sandow .e1{right:min(30.5cqw,440px);top:-4cqw}
+#sandow .e3{right:880px;top:0;display:none}
+@media (min-width:1700px){#sandow .e3{display:block}}
+.escena .ew{left:42cqw;top:0;width:min(92cqw,2000px)}
+#molorramo .ew{left:43cqw;width:auto;height:112%}
+#oficina .escena img{right:0;top:0;width:58%;height:100%;object-fit:cover;object-position:62% 50%;image-rendering:pixelated}
+#oficina .escena::after{background:linear-gradient(90deg,var(--c) 42%,transparent 60%)}
 .c-slide.is-on{opacity:1;visibility:visible;transition:opacity .5s ease}
 @media (prefers-reduced-motion:reduce){.c-slide,.c-slide.is-on{transition:none}}
-/* En las fichas, las capturas no se mueven al pasar el ratón */
-.proj-shots .mock,.proj-shots .mock:hover,.proj-shots .mock:focus-within{opacity:1;filter:none;scale:1;translate:none;transform:none}
 .p-meta{margin-top:14px;font:500 .76rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.mine .meses{position:relative}
-.mine .meses::before{content:"";position:absolute;left:5.5px;top:.7em;bottom:.7em;width:1px;background:var(--line-strong);opacity:.4}
-.mine .meses li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px}
-.mine .meses li b{font:500 .78rem/1.9 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 #zephyra{--p-accent:#C8102E}
 /* Cada ficha lleva el título con la letra de su marca: Zephyra (Oswald, como su app), Molorramo (Poppins, como su web) y la oficina (VT323, su pixel art) */
 #zephyra h3{font-family:Oswald,var(--font-body);font-weight:600;text-transform:uppercase;letter-spacing:-.01em;line-height:1}
 #molorramo{--p-accent:var(--text)}
-#molorramo h3{font-family:Poppins,var(--font-body);font-weight:500;letter-spacing:-.035em}
+#molorramo h3{font-family:Poppins,var(--font-body);font-weight:500;font-size:clamp(3rem,5.6vw,7rem);letter-spacing:-.035em}
 #oficina{--p-accent:#3A8FC4}
 #oficina h3{font-family:VT323,var(--font-mono);font-weight:400;font-size:clamp(3rem,7.4vw,6.6rem);line-height:.86;letter-spacing:-.01em}
 #oficina .case-link{display:flex;flex-wrap:wrap;gap:12px}
-#oficina .ofi-stats{margin-top:clamp(24px,3vw,36px)}
-.z-shots{position:relative;align-items:center}
-.z-shots .laptop{margin-inline:4% 12%}
-/* Zephyra en monitor de escritorio: la captura entera, sin recortar los lados */
-.laptop.monitor .lid{padding:1.4%;border-radius:clamp(8px,1vw,16px);box-shadow:0 0 0 1px #5a5b60,0 0 0 clamp(2px,.25vw,4px) #26272a,inset 0 0 0 1px #202124,0 26px 44px -28px rgba(0,0,0,.6)}
-.laptop.monitor .lid::before{display:none}
-.laptop.monitor .lid>.scr{aspect-ratio:auto;border-radius:clamp(2px,.3vw,5px)}
-.laptop.monitor .lid>.scr>img{display:block;height:auto}
-.laptop.monitor{padding-bottom:2.4%}
-.z-shots .laptop.monitor{margin-inline:0 18%}
-.laptop.monitor .deck{width:11%;margin:0 auto;padding-top:7.6%;border-radius:0;background:linear-gradient(90deg,#26272b,#4a4b50 45%,#2e2f33);box-shadow:inset 0 10px 12px -8px rgba(0,0,0,.7)}
-.laptop.monitor .deck::after{content:"";position:absolute;top:100%;left:50%;translate:-50% 0;width:309%;height:0;padding-top:15.5%;border-radius:999px;background:linear-gradient(#55565b,#2a2b2f);box-shadow:inset 0 1px 0 #6a6b70,0 10px 18px -10px rgba(0,0,0,.55)}
-.z-phone{position:absolute;right:0;bottom:-2%;width:clamp(72px,21%,170px);margin:0}
-.z-phone .mock-frame .mock-screen{aspect-ratio:800/1696;background:#111}
-.z-phone .mock-screen>img.shot{object-fit:cover}
 /* En el móvil: carrusel solo con pestañas (sin flechas ni pausa), se cambia tocando o deslizando, y no avanza solo */
 @media (max-width:800px){
   .c-ctrl{display:none}
   .c-top{padding-top:clamp(20px,5vw,32px)}
   .c-tabs{--g:clamp(16px,4vw,48px);flex:1 1 100%;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g)}
-  .c-slide{padding-top:clamp(28px,7vw,44px)}
+  .c-slide{display:flex;flex-direction:column;align-items:stretch;padding:0 0 40px}
+  .c-slide .tagline{max-width:34ch}
+  .escena,#oficina .escena{position:relative;inset:auto;flex:none;height:112vw;margin-bottom:-22vw}
+  .escena::after,#oficina .escena::after{background:linear-gradient(0deg,var(--c) 14%,transparent 55%)}
+  .escena .e1{display:none}
+  .escena .e2{width:100cqw}
+  #sandow .escena .e2{width:100cqw;top:-46cqw}
+  .escena .ew,#molorramo .ew{left:0;width:210cqw;height:auto}
+  #oficina .escena img{width:100%}
   .c-stage{touch-action:pan-y}
 }
 .c-slide{scroll-margin-top:clamp(80px,14vw,150px)}
 
 /* La oficina en el carrusel */
-.ofi-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin:clamp(28px,3.4vw,40px) 0 0;max-width:560px}
+.ofi-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:clamp(28px,3.4vw,40px) 0 0;max-width:560px}
 .ofi-stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px;border-top:1px solid var(--line-strong);padding-top:12px}
 .ofi-stats dt{font:500 .72rem/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .ofi-stats dd{margin:0;font:600 clamp(2rem,4vw,3.2rem)/1 var(--font-display);letter-spacing:-.03em}
 .ofi-stats dd small{font-size:.4em;letter-spacing:0;color:var(--muted)}
 .ofi-note{margin-top:14px;font:400 .74rem/1.5 var(--font-mono);letter-spacing:.04em;color:var(--muted)}
-.ofi-escena{margin:0;justify-self:end;width:100%;max-width:720px}
-.ofi-escena img{display:block;width:100%;height:auto;image-rendering:pixelated;border:4px solid #23222b;border-radius:6px;box-shadow:6px 6px 0 rgba(35,34,43,.18);background:#a8744a}
-.ofi-escena figcaption{margin-top:12px;font:500 .72rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-@media (max-width:800px){.ofi-escena{justify-self:start;max-width:520px}}
-
 /* Volver arriba: aparece tras bajar dos pantallas */
 .to-top{position:fixed;right:clamp(16px,2.4vw,40px);bottom:clamp(16px,2.4vw,40px);z-index:35;display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--text);border-radius:var(--r-sm,2px);background:var(--bg);color:var(--text);text-decoration:none;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s ease,translate .3s ease,visibility 0s .3s,background-color .25s,color .25s}
 .to-top.is-on{opacity:1;visibility:visible;translate:none;transition:opacity .3s ease,translate .3s ease,visibility 0s,background-color .25s,color .25s}
@@ -672,170 +604,85 @@ nav.top .wrap,.hero .wrap{max-width:none}
 
   <!-- BELLADONNA -->
   <div class="project c-slide is-on" id="belladonna" role="tabpanel" aria-labelledby="ct-belladonna">
+    <div class="escena">
+      <img class="e1" src="img/belladonna-biblioteca.webp" srcset="img/belladonna-biblioteca-400.webp 400w, img/belladonna-biblioteca.webp 800w" sizes="(max-width:800px) 1px, (min-width:2760px) 800px, 29vw" alt="Biblioteca de Belladonna: los libros para leer" width="800" height="1611" loading="lazy">
+      <img class="e2" src="img/belladonna-sociedad-trinket.webp" srcset="img/belladonna-sociedad-trinket-400.webp 400w, img/belladonna-sociedad-trinket.webp 800w" sizes="(max-width:800px) 100vw, (min-width:2760px) 800px, 29vw" alt="Sociedad: la lectura actual y el progreso de cada miembro" width="800" height="1611" loading="lazy">
+    </div>
     <div class="wrap">
-      <div class="proj-row">
-        <div>
-          <div class="p-head"><img src="img/belladonna-icon.webp" alt="" width="160" height="160" loading="lazy"><span class="kind">Personal</span><span class="tag">Web pensada para el móvil</span></div>
-          <h3>Belladonna Society</h3>
-          <p class="p-meta">Desde septiembre de 2026 · En desarrollo</p>
-          <p class="tagline">Empezó como una app para comentar libros sin spoilers con mi sociedad de lectura. Fue creciendo mes a mes, y hoy es una web pensada para el móvil y mi biblioteca virtual.</p>
-          <div class="mine">
-            <ul>
-              <li><b>Nuevo · Diciembre 26:</b> «Descubrir»: novedades según lo que lees, una a una.</li>
-              <li><b>Nuevo · Diciembre 26:</b> libros de tus autores favoritos, y un aviso el día que sale uno que guardaste.</li>
-              <li><b>Nuevo · Diciembre 26:</b> importar y exportar con Goodreads.</li>
-            </ul>
-          </div>
-          <p class="case-link"><a class="btn ghost" href="belladonna.html">Ver caso de estudio de Belladonna Society →</a></p>
-        </div>
-        <div class="proj-shots">
-          <figure class="mock"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/belladonna-biblioteca.webp" srcset="img/belladonna-biblioteca-400.webp 400w, img/belladonna-biblioteca.webp 800w" sizes="(max-width:800px) 31vw, 15vw" alt="Biblioteca de Belladonna: los libros para leer" width="800" height="1611" loading="lazy"></div></div></figure>
-          <figure class="mock"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/belladonna-sociedad-trinket.webp" srcset="img/belladonna-sociedad-trinket-400.webp 400w, img/belladonna-sociedad-trinket.webp 800w" sizes="(max-width:800px) 31vw, 15vw" alt="Sociedad: la lectura actual y el progreso de cada miembro" width="800" height="1611" loading="lazy"></div></div></figure>
-          <figure class="mock"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/belladonna-recien-salidos.webp" srcset="img/belladonna-recien-salidos-400.webp 400w, img/belladonna-recien-salidos.webp 800w" sizes="(max-width:800px) 31vw, 15vw" alt="Recién salidos: desliza la portada para decidir" width="800" height="1611" loading="lazy"></div></div></figure>
-        </div>
-      </div>
+      <div class="p-head"><img src="img/belladonna-icon.webp" alt="" width="160" height="160" loading="lazy"><span class="kind">Personal</span><span class="tag">Web pensada para el móvil</span></div>
+      <h3>Belladonna Society</h3>
+      <p class="p-meta">Desde septiembre de 2026 · En desarrollo</p>
+      <p class="tagline">Empezó como una app para comentar libros sin spoilers con mi sociedad de lectura. Fue creciendo mes a mes, y hoy es una web pensada para el móvil y mi biblioteca virtual.</p>
+      <p class="case-link"><a class="btn ghost" href="belladonna.html">Ver caso de estudio de Belladonna Society →</a></p>
     </div>
   </div>
 
   <!-- SANDOW -->
   <div class="project c-slide" id="sandow" role="tabpanel" aria-labelledby="ct-sandow">
+    <div class="escena">
+      <img class="e3" src="img/sandow-3.webp" alt="Sandow: progreso por fase y tendencia" width="412" height="890" loading="lazy">
+      <img class="e1" src="img/sandow-4.webp" alt="Sandow: vitrina de logros" width="412" height="890" loading="lazy">
+      <img class="e2" src="img/sandow-2.webp" alt="Sandow: menú del día" width="412" height="890" loading="lazy">
+    </div>
     <div class="wrap">
-      <div class="proj-row">
-        <div>
-          <div class="p-head"><img src="img/sandow-logo.webp" alt="" width="160" height="160" loading="lazy"><span class="kind">Personal</span><span class="tag">App Android</span></div>
-          <h3>Sandow</h3>
-          <p class="p-meta">Desde octubre de 2026 · En uso en casa</p>
-          <p class="tagline">Nació para seguir el entrenamiento de mi pareja y conectar el PDF del entrenador con la báscula, para ver cómo afectan los cambios de comida al peso.</p>
-          <div class="mine">
-            <ul>
-              <li><b>Nuevo · Diciembre 26:</b> conectada con Hevy, envía el plan de entreno y trae los entrenos hechos allí.</li>
-              <li><b>Nuevo · Diciembre 26:</b> el PDF del entrenador se lee dentro de la app, sin conexión, y los menús guardados se editan sin volver a importarlo.</li>
-              <li><b>Nuevo · Diciembre 26:</b> días de andar y de cardio en el calendario de entrenos.</li>
-            </ul>
-          </div>
-          <p class="case-link"><a class="btn ghost" href="sandow.html">Ver caso de estudio de Sandow →</a></p>
-        </div>
-        <div class="proj-shots">
-          <figure class="mock"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/sandow-2.webp" alt="Sandow: menú del día" width="412" height="890" loading="lazy"></div></div></figure>
-          <figure class="mock"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/sandow-3.webp" alt="Sandow: progreso por fase y tendencia" width="412" height="890" loading="lazy"></div></div></figure>
-          <figure class="mock"><div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/sandow-4.webp" alt="Sandow: vitrina de logros" width="412" height="890" loading="lazy"></div></div></figure>
-        </div>
-      </div>
+      <div class="p-head"><img src="img/sandow-logo.webp" alt="" width="160" height="160" loading="lazy"><span class="kind">Personal</span><span class="tag">App Android</span></div>
+      <h3>Sandow</h3>
+      <p class="p-meta">Desde octubre de 2026 · En uso en casa</p>
+      <p class="tagline">Nació para seguir el entrenamiento de mi pareja y conectar el PDF del entrenador con la báscula, para ver cómo afectan los cambios de comida al peso.</p>
+      <p class="case-link"><a class="btn ghost" href="sandow.html">Ver caso de estudio de Sandow →</a></p>
       <p class="note">Capturas con datos ficticios.</p>
     </div>
   </div>
 
   <!-- ZEPHYRA -->
   <div class="project c-slide" id="zephyra" role="tabpanel" aria-labelledby="ct-zephyra">
+    <div class="escena">
+      <img class="ew" src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="(max-width:800px) 210vw, (min-width:2174px) 2000px, 92vw" alt="Zephyra en ordenador: ficha de cliente con el seguimiento mensual" width="2000" height="1046" loading="lazy">
+    </div>
     <div class="wrap">
-      <div class="proj-row">
-        <div>
-          <div class="p-head"><span class="kind">Personal</span><span class="tag">Web y portal móvil</span></div>
-          <h3>Zephyra</h3>
-          <p class="p-meta">Fase 2 · Sin clientes reales todavía</p>
-          <p class="tagline">Una plataforma con dos caras: la web del entrenador, para llevar clientes, planes y revisiones, y un portal móvil para el cliente.</p>
-          <div class="mine">
-            <ul>
-              <li><b>Nuevo · Diciembre 26:</b> avisos en el plan cuando falta una cantidad o hay un alimento que el cliente no puede tomar.</li>
-              <li><b>Nuevo · Diciembre 26:</b> la baja de un cliente: su portal se cierra, puede descargar sus datos y ve cuándo se borran.</li>
-              <li><b>Nuevo · Diciembre 26:</b> contraste AAA en todos los controles y zonas táctiles de 44 px.</li>
-            </ul>
-          </div>
-          <p class="case-link"><a class="btn ghost" href="zephyra.html">Ver caso de estudio de Zephyra →</a></p>
-        </div>
-        <div class="proj-shots z-shots">
-          <figure class="laptop monitor"><div class="lid"><div class="scr"><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="(max-width:800px) 92vw, 45vw" alt="Zephyra en ordenador: ficha de cliente con el seguimiento mensual" width="2000" height="1046" loading="lazy"></div></div><div class="deck" aria-hidden="true"></div></figure>
-          <figure class="z-phone"><div class="mock-frame"><div class="mock-screen"><img class="shot" src="img/zephyra-movil-plan.webp" srcset="img/zephyra-movil-plan-400.webp 400w, img/zephyra-movil-plan.webp 800w" sizes="(max-width:800px) 26vw, 10vw" alt="Zephyra en el móvil: «Mi plan» del cliente con la estructura nutricional" width="800" height="1696" loading="lazy"></div></div></figure>
-        </div>
-      </div>
+      <div class="p-head"><span class="kind">Personal</span><span class="tag">Web y portal móvil</span></div>
+      <h3>Zephyra</h3>
+      <p class="p-meta">Fase 2 · Sin clientes reales todavía</p>
+      <p class="tagline">Una plataforma con dos caras: la web del entrenador, para llevar clientes, planes y revisiones, y un portal móvil para el cliente.</p>
+      <p class="case-link"><a class="btn ghost" href="zephyra.html">Ver caso de estudio de Zephyra →</a></p>
       <p class="note">Capturas con datos ficticios.</p>
     </div>
   </div>
 
   <!-- MOLORRAMO -->
   <div class="project c-slide" id="molorramo" role="tabpanel" aria-labelledby="ct-molorramo">
+    <div class="escena">
+      <img class="ew" src="img/molorramo-catalogo.webp" srcset="img/molorramo-catalogo-800.webp 800w, img/molorramo-catalogo.webp 1600w" sizes="(max-width:800px) 210vw, 1600px" alt="Catálogo de mesas de molorramo.com con fotos de producto retocadas, medidas y precios" width="1600" height="900" loading="lazy">
+    </div>
     <div class="wrap">
-      <div class="proj-row">
-        <div>
-          <div class="p-head"><span class="kind">Freelance</span><span class="tag">Web para una empresa</span></div>
-          <h3>Molorramo</h3>
-          <p class="p-meta">2025 · Publicada</p>
-          <p class="tagline">Rediseño web para una empresa de mesas y encimeras de piedra de Madrid que cumplía 40 años. Partía de una web antigua y rota en WordPress.</p>
-          <div class="mine">
-            <ul>
-              <li><b>Una identidad nueva.</b> Retoqué sus fotos y reescribí los textos con mi formación en UX writing.</li>
-              <li><b>Un catálogo claro</b> con precios, medidas y entregas.</li>
-              <li><b>Explicada al cliente.</b> Qué hacía cada bloque y por qué, y después la pulí en la web.</li>
-            </ul>
-          </div>
-          <p class="case-link"><a class="btn ghost" href="https://www.molorramo.com/" target="_blank" rel="noopener">Ver molorramo.com →<span class="sr-only">, se abre en otra pestaña</span></a></p>
-        </div>
-        <div class="mv" data-viewer>
-          <div class="mv-tabs" role="tablist" aria-label="Vistas del rediseño de Molorramo">
-            <button type="button" role="tab" id="mv-tab-figma" class="mv-tab" data-key="figma" data-cap="El diseño en Figma: colores, piezas reutilizables y las cuatro páginas" aria-selected="false" aria-controls="mv-p-figma" tabindex="-1">Figma</button>
-            <button type="button" role="tab" id="mv-tab-web" class="mv-tab" data-key="web" data-rot data-cap="La web publicada en escritorio" aria-selected="true" aria-controls="mv-p-web" tabindex="0">Web</button>
-            <button type="button" role="tab" id="mv-tab-catalogo" class="mv-tab" data-key="catalogo" data-rot data-cap="Catálogo: fotos retocadas, medidas y precios claros" aria-selected="false" aria-controls="mv-p-catalogo" tabindex="-1">Catálogo</button>
-            <button type="button" role="tab" id="mv-tab-cliente" class="mv-tab" data-key="cliente" data-rot data-cap="El diseño en Figma, anotado para el cliente · desplázate para ver más" aria-selected="false" aria-controls="mv-p-cliente" tabindex="-1">Para el cliente</button>
-          </div>
-          <div class="mv-stage">
-            <div class="laptop"><div class="lid">
-            <div class="mv-frame">
-              <div class="mv-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mv-url">molorramo.com</span></div>
-              <div class="mv-screen">
-                <div class="mv-panel" id="mv-p-figma" role="tabpanel" aria-labelledby="mv-tab-figma" aria-hidden="true" inert>
-                  <img src="img/molorramo-figma-paginas.webp" srcset="img/molorramo-figma-paginas-800.webp 800w, img/molorramo-figma-paginas.webp 1369w" sizes="(min-width:1600px) 1018px, (min-width:901px) 43vw, 90vw" alt="Vista general del diseño en Figma: paleta de color, componente de tarjeta y las cuatro páginas de Molorramo (inicio, mesas, contacto y empresa)" width="1369" height="1036" loading="lazy">
-                  <button type="button" class="mv-live" hidden data-pending="figma-publico" data-src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F2PqQHJQ4Ikp9ZcrsJfDje3%2FMolorramo%3Fnode-id%3D0-1">Explorar el Figma en vivo</button>
-                </div>
-                <div class="mv-panel is-active" id="mv-p-web" role="tabpanel" aria-labelledby="mv-tab-web">
-                  <img src="img/molorramo-escritorio.webp" srcset="img/molorramo-escritorio-800.webp 800w, img/molorramo-escritorio.webp 1600w" sizes="(min-width: 1000px) 45vw, 92vw" alt="Portada publicada de molorramo.com en un monitor de 32 pulgadas: «40 años transformando la piedra en espacios con alma»" width="1600" height="900" loading="lazy">
-                </div>
-                <div class="mv-panel" id="mv-p-catalogo" role="tabpanel" aria-labelledby="mv-tab-catalogo" aria-hidden="true" inert>
-                  <img src="img/molorramo-catalogo.webp" srcset="img/molorramo-catalogo-800.webp 800w, img/molorramo-catalogo.webp 1600w" sizes="(min-width: 1000px) 45vw, 92vw" alt="Catálogo de mesas de molorramo.com con fotos de producto retocadas, medidas y precios" width="1600" height="900" loading="lazy">
-                </div>
-                <div class="mv-panel scroll" id="mv-p-cliente" role="tabpanel" aria-labelledby="mv-tab-cliente" aria-hidden="true" inert tabindex="0">
-                  <img src="img/molorramo-figma.webp" alt="Diseño en Figma de la página de mesas de Molorramo, con anotaciones que explican al cliente para qué sirve cada bloque" width="496" height="620" loading="lazy">
-                </div>
-              </div>
-            </div>
-            </div><div class="deck" aria-hidden="true"></div></div>
-            <figure class="mv-phone">
-              <div class="mock-frame"><div class="mock-screen"><img class="shot" src="img/molorramo-movil.webp" alt="Portada de molorramo.com en móvil" width="412" height="892" loading="lazy"></div></div>
-            </figure>
-          </div>
-          <div class="mv-foot">
-            <p class="mv-cap">La web publicada en escritorio</p>
-            <a class="mv-open" hidden data-pending="figma-publico" href="https://www.figma.com/design/2PqQHJQ4Ikp9ZcrsJfDje3/Molorramo?node-id=0-1" target="_blank" rel="noopener">Abrir en Figma ↗<span class="sr-only">, se abre en otra pestaña</span></a>
-          </div>
-        </div>
-      </div>
+      <div class="p-head"><span class="kind">Freelance</span><span class="tag">Web para una empresa</span></div>
+      <h3>Molorramo</h3>
+      <p class="p-meta">2025 · Publicada</p>
+      <p class="tagline">Rediseño web para una empresa de mesas y encimeras de piedra de Madrid que cumplía 40 años. Partía de una web antigua y rota en WordPress.</p>
+      <p class="case-link"><a class="btn ghost" href="https://www.molorramo.com/" target="_blank" rel="noopener">Ver molorramo.com →<span class="sr-only">, se abre en otra pestaña</span></a></p>
     </div>
   </div>
 
   <!-- LA OFICINA -->
   <div class="project c-slide" id="oficina" role="tabpanel" aria-labelledby="ct-oficina">
+    <div class="escena">
+      <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="img/oficina-escena.png">
+      <img src="img/oficina-escena.webp" alt="Escena en pixel art de la zona de descanso de la oficina: Carmen, Lucía y Leo saludan con la mano; Bit, el gato, lleva un corazón" width="240" height="112" loading="lazy" decoding="async">
+      </picture>
+    </div>
     <div class="wrap">
-      <div class="proj-row">
-        <div>
-          <div class="p-head"><span class="kind">Experimento</span><span class="tag">Alffer and Co</span></div>
-          <h3>La oficina</h3>
-          <p class="p-meta">Desde noviembre de 2026 · En marcha</p>
-          <p class="tagline">Cada uno lleva una parte de mis proyectos: vigilan, revisan y arreglan, y entre todos los cuidan mientras yo sigo diseñando.</p>
-          <dl class="ofi-stats">
+      <div class="p-head"><span class="kind">Experimento</span><span class="tag">Alffer and Co</span></div>
+      <h3>La oficina</h3>
+      <p class="p-meta">Desde noviembre de 2026 · En marcha</p>
+      <p class="tagline">Cada uno lleva una parte de mis proyectos: vigilan, revisan y arreglan, y entre todos los cuidan mientras yo sigo diseñando.</p>
+      <dl class="ofi-stats">
             <div><dt>Cambios fusionados</dt><dd>304</dd></div>
             <div><dt>Hechos por los agentes</dt><dd>93</dd></div>
             <div><dt>Hallazgos resueltos</dt><dd>99<small> de 111</small></dd></div>
-          </dl>
-          <p class="ofi-note">Desde que abrió, el 30 de noviembre · datos a 19 de diciembre</p>
-          <p class="case-link"><a class="btn ghost" href="oficina.html">Ver la oficina →</a><a class="btn ghost" href="cerebro.html">Ver mi cerebro →</a></p>
-        </div>
-        <figure class="ofi-escena">
-          <picture>
-            <source media="(prefers-reduced-motion: reduce)" srcset="img/oficina-escena.png">
-            <img src="img/oficina-escena.webp" alt="Escena en pixel art de la zona de descanso de la oficina: Carmen, Lucía y Leo saludan con la mano; Bit, el gato, lleva un corazón" width="240" height="112" loading="lazy" decoding="async">
-          </picture>
-          <figcaption>Carmen, Lucía y Leo saludan</figcaption>
-        </figure>
-      </div>
+      </dl>
+      <p class="ofi-note">Desde que abrió, el 30 de noviembre · datos a 19 de diciembre</p>
+      <p class="case-link"><a class="btn ghost" href="oficina.html">Ver la oficina →</a><a class="btn ghost" href="cerebro.html">Ver mi cerebro →</a></p>
     </div>
   </div>
 
@@ -954,7 +801,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
 
 
 <script>
-window.AF_D={"text": {"«Descubrir»: novedades según lo que lees, una a una.": "“Discover”: new releases based on what you read, one at a time.", "libros de tus autores favoritos, y un aviso el día que sale uno que guardaste.": "books by your favorite authors, and a notice on the day one you saved comes out.", "importar y exportar con Goodreads.": "importing from and exporting to Goodreads.", "avisos en el plan cuando falta una cantidad o hay un alimento que el cliente no puede tomar.": "warnings in the plan when a quantity is missing or there’s a food the client can’t have.", "la baja de un cliente: su portal se cierra, puede descargar sus datos y ve cuándo se borran.": "when a client leaves: their portal closes, they can download their data and see when it will be deleted.", "contraste AAA en todos los controles y zonas táctiles de 44 px.": "AAA contrast on every control and 44 px touch targets.", "Nuevo · Diciembre 26:": "New · December ’26:", "conectada con Hevy, envía el plan de entreno y trae los entrenos hechos allí.": "connected to Hevy: it sends the training plan and brings back the workouts done there.", "el PDF del entrenador se lee dentro de la app, sin conexión, y los menús guardados se editan sin volver a importarlo.": "the trainer’s PDF is read inside the app, offline, and saved meal plans can be edited without importing it again.", "días de andar y de cardio en el calendario de entrenos.": "walking and cardio days on the workout calendar.", "Ver mi cerebro →": "See my brain →", "Ver caso de estudio de Belladonna Society →": "View case study of Belladonna Society →", "Saltar al contenido": "Skip to content", "Inicio": "Home", "Proyectos": "Projects", "La oficina": "The office", "Experiencia": "Experience", "Sobre mí": "About me", "Contacto": "Contact", "Algunas ideas merecen": "Some ideas deserve to", "salir de la cabeza.": "leave my head.", "Soy Alba. Me gusta detectar qué podría hacerse mejor y darle forma. Tengo más de ocho años de experiencia en UX/UI y frontend.": "I’m Alba. I like spotting what could be better and giving it shape. I have over eight years of experience in UX/UI and frontend.", "Ver proyectos": "View projects", "Descargar CV": "Download CV", "Web pensada para el móvil": "Web designed for mobile", "Capturas con datos ficticios.": "Screenshots with fictional data.", "App Android": "Android app", "Nació para seguir el entrenamiento de mi pareja y conectar el PDF del entrenador con la báscula, para ver cómo afectan los cambios de comida al peso.": "Created to track my partner’s training and connect the trainer’s PDF with the scale, to see how food changes affect weight.", "Ver caso de estudio de Sandow →": "View case study of Sandow →", "Descartado · fase de definición": "Discontinued · definition phase", "Mapa de lugares y planes en Gijón. Lo descarté antes de diseñar porque Google Maps era de pago e Instagram y TikTok bloqueaban sus datos. Aprendí a comprobar la viabilidad antes de diseñar.": "A map of places and plans in Gijón. I dropped it before designing because Google Maps was paid and Instagram and TikTok blocked access to their data. I learned to check viability before designing.", "jul 2021": "Jul 2021", "– actualidad · más de cinco años": "– present · more than five years", "Llevo más de cinco años en el mismo equipo. Empecé maquetando aplicaciones Angular y la web en WordPress, cuidando la marca y la usabilidad.": "I’ve been on the same team for more than five years. I started out coding layouts for Angular applications and the WordPress website, taking care of the brand and usability.", "Hoy ayudo a concretar necesidades y requisitos, diseño cómo debe funcionar cada solución y reviso con desarrollo que el resultado sea cómodo de usar.": "Today I help clarify needs and requirements, design how each solution should work and check with development that the result is easy to use.", "Es la parte que más me gusta y en la que quiero seguir creciendo: entender qué necesita quien usa el producto, ayudar a decidir cómo resolverlo y asegurarme de que lo que se construye tiene sentido.": "It’s the part I enjoy most and where I want to keep growing: understanding what the people who use the product need, helping decide how to solve it and making sure that what gets built makes sense.", "Refinar necesidades y requisitos poco definidos": "Refining loosely defined needs and requirements", "Analizar propuestas e interfaces y detectar oportunidades de mejora": "Analyzing proposals and interfaces and spotting opportunities for improvement", "Proponer soluciones y diseñar cambios visuales y funcionales": "Proposing solutions and designing visual and functional changes", "Maquetar y desarrollar interfaces": "Coding layouts and developing interfaces", "Colaborar con el equipo de desarrollo y revisar que lo implementado responde a lo definido": "Working with the development team and checking that what was implemented matches what was defined", "jun 2018": "Jun 2018", "Maquetación HTML, CSS y JS, y propuestas de diseño para nuevas funcionalidades y productos.": "HTML, CSS and JS layout, and design proposals for new features and products.", "abr 2017": "Apr 2017", "may 2018": "May 2018", "Del diseño al código: responsive y compatibilidad entre navegadores.": "From design to code: responsive layouts and cross-browser compatibility.", "Puedo contar dónde trabajo y en qué etapa; el contenido de mi trabajo en la empresa es confidencial, y encantada de hablarlo en una conversación.": "I can say where I work and at which stage; the content of my work there is confidential, and I'm happy to talk about it in a conversation.", "Cómo trabajo con IA": "How I work with AI", "Herramientas": "Tools", "Producto y UX": "Product & UX", "Requisitos y refinamiento": "Requirements & refinement", "Prototipado en Figma": "Prototyping in Figma", "Accesibilidad (WCAG)": "Accessibility (WCAG)", "Sistemas de diseño": "Design systems", "Angular (maquetación)": "Angular (UI build)", "IA": "AI", "Agentes y subagentes": "Agents & subagents", "Tareas programadas": "Scheduled tasks", "ChatGPT (imagen)": "ChatGPT (images)", "Además dirijo": "I also run", "un equipo de agentes": "a team of agents", "Angular": "Angular", "Formación": "Education", "Ingeniería Informática, Universidad de Oviedo (a falta del último semestre)": "Computer Engineering, University of Oviedo (final semester pending)", "UX Writing: diseño de contenido (2023)": "UX Writing: content design (2023)", "Idiomas": "Languages", "Español nativo · Inglés medio": "Spanish (native) · English (intermediate)", "Archivo": "Archive", "Trabajos anteriores en Behance →": "Previous work on Behance →", ", se abre en otra pestaña": ", opens in a new tab", "Ver molorramo.com →": "View molorramo.com →", "Catálogo": "Catalog", "Para el cliente": "For the client", "Explorar el Figma en vivo": "Explore the Figma file live", "La web publicada en escritorio": "The published website on desktop", "Abrir en Figma ↗": "Open in Figma ↗", "Soy curiosa, metódica, bastante detallista y me cuesta dejar una idea sin explorar. Me gusta entender cómo funcionan las cosas y encontrar formas de hacerlas mejor.": "I’m curious, methodical, quite detail-oriented, and I find it hard to leave an idea unexplored. I like understanding how things work and finding ways to make them better.", "Fuera del trabajo, suelo estar leyendo, haciendo fotos, organizando algún viaje o empezando otro proyecto creativo. Y casi siempre tengo algún gato cerca.": "Outside work, I’m usually reading, taking photos, planning a trip or starting another creative project. And there’s almost always a cat nearby.", "Freyja, Floki, Trasgu y yo": "Freyja, Floki, Trasgu and me", "¿Te encaja cómo trabajo?": "Is my way of working a good fit for you?", "Si tienes una oportunidad o una colaboración en mente, cuéntamela.": "If you have an opportunity or a collaboration in mind, I’d love to hear about it.", "Abierta a nuevos retos · Solo en remoto 100%": "Open to new challenges · 100% remote only", "Descargar CV (PDF)": "Download CV (PDF)", "GIJÓN (ASTURIAS) · REMOTO 100%": "GIJÓN (ASTURIAS) · 100% REMOTE", "Alba Fernández · Diseñada por mí y construida con IA.": "Alba Fernández · Designed by me and built with AI.", "Ver caso de estudio de Zephyra →": "View case study of Zephyra →", "Desde septiembre de 2026 · En desarrollo": "Since September 2026 · In development", "Empezó como una app para comentar libros sin spoilers con mi sociedad de lectura. Fue creciendo mes a mes, y hoy es una web pensada para el móvil y mi biblioteca virtual.": "It started as an app to talk about books without spoilers with my reading society. It grew month by month, and today it’s a mobile-first website and my virtual library.", "Desde octubre de 2026 · En uso en casa": "Since October 2026 · In use at home", "Web y portal móvil": "Web app and mobile portal", "Fase 2 · Sin clientes reales todavía": "Phase 2 · No real clients yet", "Una plataforma con dos caras: la web del entrenador, para llevar clientes, planes y revisiones, y un portal móvil para el cliente.": "A platform with two sides: the trainer’s web app, to manage clients, plans and check-ins, and a mobile portal for the client.", "Mi equipo de agentes": "My team of agents", "Cada uno lleva una parte de mis proyectos: vigilan, revisan y arreglan, y entre todos los cuidan mientras yo sigo diseñando.": "Each one looks after a part of my projects: they monitor, review and fix, and together they take care of them while I keep designing.", "Cambios fusionados": "Merged changes", "Hechos por los agentes": "Made by the agents", "Hallazgos resueltos": "Findings resolved", "de 111": "of 111", "Desde que abrió, el 30 de noviembre · datos a 19 de diciembre": "Since it opened on November 30 · data as of December 19", "Ver la oficina →": "See the office →", "Carmen, Lucía y Leo saludan": "Carmen, Lucía and Leo say hi", "Automatizar el flujo del equipo con IA: skills propias para crear tareas y MRs, y un agente que revisa las MRs que se suben a GitLab": "Automating the team’s workflow with AI: custom skills to create tasks and MRs, and an agent that reviews the MRs pushed to GitLab", "Git, GitHub y GitLab": "Git, GitHub & GitLab", "Skills propias": "Custom skills", "Revisión de código con agentes": "Code review with agents", "Le pedí a la IA que me describiera": "I asked AI to describe me", "Yo": "Me", "La IA": "AI", "¿Soy metódica?": "Am I methodical?", "Mucho: en Sandow, siete de cada diez cambios actualizan también la documentación, y hay 136 decisiones apuntadas con su motivo.": "Very: in Sandow, seven out of ten changes also update the documentation, and there are 136 recorded decisions with their reasons.", "¿Tengo ojo al detalle?": "Do I have an eye for detail?", "Del que da un poco de miedo: revisas en un monitor de 32 pulgadas y en Belladonna está prohibido decir «club», porque es una «sociedad».": "The slightly scary kind: you review on a 32-inch monitor, and in Belladonna the word “club” is banned, because it’s a “society”.", "¿Y mi mayor debilidad?": "And my biggest weakness?", "Decides al verlo hecho: la portada de esta web se rehízo varias veces en una tarde.": "You decide once you see it built: this site’s homepage was redone several times in one afternoon.", "¿Qué pasa cuando no estoy de acuerdo contigo?": "What happens when I disagree with you?", "Que me lo dices: cambiaste tus competencias por mi propuesta y tiraste entero mi primer hero. No me crees por defecto, y eso es lo correcto.": "You tell me: you changed your skills section based on my proposal and threw out my first hero entirely. You don’t believe me by default, and that’s the right call.", "¿Por qué deberían contar conmigo en su equipo?": "Why should a team count on me?", "Porque haces de puente entre diseño y código, y has montado tú un equipo de agentes con reglas y presupuesto. Y lo dejas todo escrito para quien llegue después.": "Because you bridge design and code, and you built a team of agents yourself, with rules and a budget. And you write everything down for whoever comes next.", "¿Algo que no sepa la gente?": "Something people don’t know?", "En vez de contarte yo cómo trabajo con la IA, le he pedido a ella que responda, a partir de mis proyectos y de todo lo que hemos hablado. Sin piropos.": "Instead of me telling you how I work with AI, I asked AI to answer, based on my projects and everything we’ve talked about. No flattery.", "Y si quieres verla trabajar, aquí está": "And if you want to see it at work, here’s", "mi equipo de agentes →": "my team of agents →", "La entrevistada": "The interviewee", "Claude": "Claude", "· Opus 5.5 · unos meses de edad · Programa lo que yo diseño y vive en mis repositorios.": "· Opus 5.5 · a few months old · Codes what I design and lives in my repositories.", "Que en tu oficina de agentes me tienes vetado por ser el modelo más caro. Y aun así aquí estoy, haciéndote la entrevista.": "That I’m banned from your office of agents for being the most expensive model. And yet here I am, doing your interview.", "Personal": "Personal", "Freelance": "Freelance", "Experimento": "Experiment", "Web para una empresa": "Website for a company", "2025 · Publicada": "2025 · Live", "Rediseño web para una empresa de mesas y encimeras de piedra de Madrid que cumplía 40 años. Partía de una web antigua y rota en WordPress.": "Website redesign for a Madrid stone tables and countertops company celebrating its 40th anniversary. It started from an old, broken WordPress site.", "Una identidad nueva.": "A new identity.", "Retoqué sus fotos y reescribí los textos con mi formación en UX writing.": "I retouched their photos and rewrote the copy using my UX writing training.", "Un catálogo claro": "A clear catalog", "con precios, medidas y entregas.": "with prices, sizes and delivery.", "Explicada al cliente.": "Explained to the client.", "Qué hacía cada bloque y por qué, y después la pulí en la web.": "What each block did and why, and then I polished it on the live site.", "Desde noviembre de 2026 · En marcha": "Since November 2026 · Up and running"}, "attr": {"aria-label|Volver arriba": "Back to top", "content|Alba Fernández, Product Designer UX/UI. Algunas ideas merecen salir de la cabeza: las diseño y las construyo.": "Alba Fernández, Product Designer UX/UI. Some ideas deserve to leave my head: I design them and I build them.", "content|Diseñadora de producto con ocho años en UX/UI y frontend. Algunas ideas merecen salir de la cabeza: las diseño y las construyo.": "Product designer with eight years in UX/UI and frontend. Some ideas deserve to leave my head: I design them and I build them.", "content|Alba Fernández. Algunas ideas merecen salir de la cabeza. Product Designer / UX/UI / AI-assisted workflows & Design QA": "Alba Fernández. Some ideas deserve to leave my head. Product Designer / UX/UI / AI-assisted workflows & Design QA", "content|es_ES": "en_US", "aria-label|Principal": "Main", "aria-label|Alba Fernández, inicio": "Alba Fernández, home", "aria-label|Cambiar a modo oscuro": "Switch to dark mode", "aria-label|Capturas reales de mis dos apps": "Real screenshots of my two apps", "alt|Belladonna Society: inicio con los libros en curso": "Belladonna Society: home screen with the books in progress", "alt|Sandow: pantalla de bienvenida": "Sandow: welcome screen", "alt|Inicio de Belladonna: libros en curso": "Belladonna home screen: books in progress", "alt|Sociedad: próximas lecturas y votación": "Society: upcoming reads and voting", "alt|Ficha de libro: seguir leyendo": "Book page: continue reading", "alt|Sandow: menú del día": "Sandow: meal plan for the day", "alt|Sandow: progreso por fase y tendencia": "Sandow: progress by phase and trend", "alt|Sandow: vitrina de logros": "Sandow: achievements showcase", "aria-label|Responsabilidades actuales": "Current responsibilities", "aria-label|Experiencia anterior": "Previous experience", "aria-label|Vistas del rediseño de Molorramo": "Views of the Molorramo redesign", "data-cap|El diseño en Figma: colores, piezas reutilizables y las cuatro páginas": "The Figma design: colors, reusable pieces and the four pages", "data-cap|La web publicada en escritorio": "The published website on desktop", "data-cap|Catálogo: fotos retocadas, medidas y precios claros": "Catalog: retouched photos, sizes and clear prices", "data-cap|El diseño en Figma, anotado para el cliente · desplázate para ver más": "The Figma design, annotated for the client · scroll for more", "alt|Vista general del diseño en Figma: paleta de color, componente de tarjeta y las cuatro páginas de Molorramo (inicio, mesas, contacto y empresa)": "Overview of the Figma design: color palette, card component and the four Molorramo pages (home, tables, contact and company)", "alt|Portada publicada de molorramo.com en un monitor de 32 pulgadas: «40 años transformando la piedra en espacios con alma»": "Published molorramo.com homepage on a 32-inch monitor: “40 years transforming stone into spaces with soul”", "alt|Catálogo de mesas de molorramo.com con fotos de producto retocadas, medidas y precios": "Table catalog on molorramo.com with retouched product photos, dimensions and prices", "alt|Diseño en Figma de la página de mesas de Molorramo, con anotaciones que explican al cliente para qué sirve cada bloque": "Figma design of the Molorramo tables page, with annotations explaining to the client what each block is for", "alt|Portada de molorramo.com en móvil": "molorramo.com homepage on mobile", "alt|Dibujo a tinta de Alba, con gafas y la barbilla apoyada en la mano, rodeada de sus tres gatos, Freyja, Floki y Trasgu, con un pequeño corazón": "Ink drawing of Alba, wearing glasses and resting her chin on her hand, surrounded by her three cats, Freyja, Floki and Trasgu, with a small heart", "aria-label|Contacto": "Contact", "alt|Zephyra en el móvil: «Mi plan» del cliente con la estructura nutricional": "Zephyra on mobile: the client’s “My plan” with the nutrition structure", "alt|Zephyra en ordenador: ficha de cliente con el seguimiento mensual": "Zephyra on desktop: client profile with monthly tracking", "alt|Biblioteca de Belladonna: los libros para leer": "Belladonna library: the books to read", "alt|Sociedad: la lectura actual y el progreso de cada miembro": "Society: the current read and each member’s progress", "alt|Recién salidos: desliza la portada para decidir": "New releases: swipe the cover to decide", "alt|Escena en pixel art de la zona de descanso de la oficina: Carmen, Lucía y Leo saludan con la mano; Bit, el gato, lleva un corazón": "Pixel art scene of the office break area: Carmen, Lucía and Leo wave; Bit, the cat, carries a heart", "aria-label|Mis proyectos": "My projects", "aria-label|Elige un proyecto": "Choose a project", "aria-label|Proyecto anterior": "Previous project", "aria-label|Proyecto siguiente": "Next project"}, "title": ["Alba Fernández · Diseño de producto", "Alba Fernández · Product Design"], "js": {"carrusel": "carousel"}};
+window.AF_D={"text": {"Ver mi cerebro →": "See my brain →", "Ver caso de estudio de Belladonna Society →": "View case study of Belladonna Society →", "Saltar al contenido": "Skip to content", "Inicio": "Home", "Proyectos": "Projects", "La oficina": "The office", "Experiencia": "Experience", "Sobre mí": "About me", "Contacto": "Contact", "Algunas ideas merecen": "Some ideas deserve to", "salir de la cabeza.": "leave my head.", "Soy Alba. Me gusta detectar qué podría hacerse mejor y darle forma. Tengo más de ocho años de experiencia en UX/UI y frontend.": "I’m Alba. I like spotting what could be better and giving it shape. I have over eight years of experience in UX/UI and frontend.", "Ver proyectos": "View projects", "Descargar CV": "Download CV", "Web pensada para el móvil": "Web designed for mobile", "Capturas con datos ficticios.": "Screenshots with fictional data.", "App Android": "Android app", "Nació para seguir el entrenamiento de mi pareja y conectar el PDF del entrenador con la báscula, para ver cómo afectan los cambios de comida al peso.": "Created to track my partner’s training and connect the trainer’s PDF with the scale, to see how food changes affect weight.", "Ver caso de estudio de Sandow →": "View case study of Sandow →", "Descartado · fase de definición": "Discontinued · definition phase", "Mapa de lugares y planes en Gijón. Lo descarté antes de diseñar porque Google Maps era de pago e Instagram y TikTok bloqueaban sus datos. Aprendí a comprobar la viabilidad antes de diseñar.": "A map of places and plans in Gijón. I dropped it before designing because Google Maps was paid and Instagram and TikTok blocked access to their data. I learned to check viability before designing.", "jul 2021": "Jul 2021", "– actualidad · más de cinco años": "– present · more than five years", "Llevo más de cinco años en el mismo equipo. Empecé maquetando aplicaciones Angular y la web en WordPress, cuidando la marca y la usabilidad.": "I’ve been on the same team for more than five years. I started out coding layouts for Angular applications and the WordPress website, taking care of the brand and usability.", "Hoy ayudo a concretar necesidades y requisitos, diseño cómo debe funcionar cada solución y reviso con desarrollo que el resultado sea cómodo de usar.": "Today I help clarify needs and requirements, design how each solution should work and check with development that the result is easy to use.", "Es la parte que más me gusta y en la que quiero seguir creciendo: entender qué necesita quien usa el producto, ayudar a decidir cómo resolverlo y asegurarme de que lo que se construye tiene sentido.": "It’s the part I enjoy most and where I want to keep growing: understanding what the people who use the product need, helping decide how to solve it and making sure that what gets built makes sense.", "Refinar necesidades y requisitos poco definidos": "Refining loosely defined needs and requirements", "Analizar propuestas e interfaces y detectar oportunidades de mejora": "Analyzing proposals and interfaces and spotting opportunities for improvement", "Proponer soluciones y diseñar cambios visuales y funcionales": "Proposing solutions and designing visual and functional changes", "Maquetar y desarrollar interfaces": "Coding layouts and developing interfaces", "Colaborar con el equipo de desarrollo y revisar que lo implementado responde a lo definido": "Working with the development team and checking that what was implemented matches what was defined", "jun 2018": "Jun 2018", "Maquetación HTML, CSS y JS, y propuestas de diseño para nuevas funcionalidades y productos.": "HTML, CSS and JS layout, and design proposals for new features and products.", "abr 2017": "Apr 2017", "may 2018": "May 2018", "Del diseño al código: responsive y compatibilidad entre navegadores.": "From design to code: responsive layouts and cross-browser compatibility.", "Puedo contar dónde trabajo y en qué etapa; el contenido de mi trabajo en la empresa es confidencial, y encantada de hablarlo en una conversación.": "I can say where I work and at which stage; the content of my work there is confidential, and I'm happy to talk about it in a conversation.", "Cómo trabajo con IA": "How I work with AI", "Herramientas": "Tools", "Producto y UX": "Product & UX", "Requisitos y refinamiento": "Requirements & refinement", "Prototipado en Figma": "Prototyping in Figma", "Accesibilidad (WCAG)": "Accessibility (WCAG)", "Sistemas de diseño": "Design systems", "Angular (maquetación)": "Angular (UI build)", "IA": "AI", "Agentes y subagentes": "Agents & subagents", "Tareas programadas": "Scheduled tasks", "ChatGPT (imagen)": "ChatGPT (images)", "Además dirijo": "I also run", "un equipo de agentes": "a team of agents", "Angular": "Angular", "Formación": "Education", "Ingeniería Informática, Universidad de Oviedo (a falta del último semestre)": "Computer Engineering, University of Oviedo (final semester pending)", "UX Writing: diseño de contenido (2023)": "UX Writing: content design (2023)", "Idiomas": "Languages", "Español nativo · Inglés medio": "Spanish (native) · English (intermediate)", "Archivo": "Archive", "Trabajos anteriores en Behance →": "Previous work on Behance →", ", se abre en otra pestaña": ", opens in a new tab", "Ver molorramo.com →": "View molorramo.com →", "Catálogo": "Catalog", "Soy curiosa, metódica, bastante detallista y me cuesta dejar una idea sin explorar. Me gusta entender cómo funcionan las cosas y encontrar formas de hacerlas mejor.": "I’m curious, methodical, quite detail-oriented, and I find it hard to leave an idea unexplored. I like understanding how things work and finding ways to make them better.", "Fuera del trabajo, suelo estar leyendo, haciendo fotos, organizando algún viaje o empezando otro proyecto creativo. Y casi siempre tengo algún gato cerca.": "Outside work, I’m usually reading, taking photos, planning a trip or starting another creative project. And there’s almost always a cat nearby.", "Freyja, Floki, Trasgu y yo": "Freyja, Floki, Trasgu and me", "¿Te encaja cómo trabajo?": "Is my way of working a good fit for you?", "Si tienes una oportunidad o una colaboración en mente, cuéntamela.": "If you have an opportunity or a collaboration in mind, I’d love to hear about it.", "Abierta a nuevos retos · Solo en remoto 100%": "Open to new challenges · 100% remote only", "Descargar CV (PDF)": "Download CV (PDF)", "GIJÓN (ASTURIAS) · REMOTO 100%": "GIJÓN (ASTURIAS) · 100% REMOTE", "Alba Fernández · Diseñada por mí y construida con IA.": "Alba Fernández · Designed by me and built with AI.", "Ver caso de estudio de Zephyra →": "View case study of Zephyra →", "Desde septiembre de 2026 · En desarrollo": "Since September 2026 · In development", "Empezó como una app para comentar libros sin spoilers con mi sociedad de lectura. Fue creciendo mes a mes, y hoy es una web pensada para el móvil y mi biblioteca virtual.": "It started as an app to talk about books without spoilers with my reading society. It grew month by month, and today it’s a mobile-first website and my virtual library.", "Desde octubre de 2026 · En uso en casa": "Since October 2026 · In use at home", "Web y portal móvil": "Web app and mobile portal", "Fase 2 · Sin clientes reales todavía": "Phase 2 · No real clients yet", "Una plataforma con dos caras: la web del entrenador, para llevar clientes, planes y revisiones, y un portal móvil para el cliente.": "A platform with two sides: the trainer’s web app, to manage clients, plans and check-ins, and a mobile portal for the client.", "Mi equipo de agentes": "My team of agents", "Cada uno lleva una parte de mis proyectos: vigilan, revisan y arreglan, y entre todos los cuidan mientras yo sigo diseñando.": "Each one looks after a part of my projects: they monitor, review and fix, and together they take care of them while I keep designing.", "Cambios fusionados": "Merged changes", "Hechos por los agentes": "Made by the agents", "Hallazgos resueltos": "Findings resolved", "de 111": "of 111", "Desde que abrió, el 30 de noviembre · datos a 19 de diciembre": "Since it opened on November 30 · data as of December 19", "Ver la oficina →": "See the office →", "Carmen, Lucía y Leo saludan": "Carmen, Lucía and Leo say hi", "Automatizar el flujo del equipo con IA: skills propias para crear tareas y MRs, y un agente que revisa las MRs que se suben a GitLab": "Automating the team’s workflow with AI: custom skills to create tasks and MRs, and an agent that reviews the MRs pushed to GitLab", "Git, GitHub y GitLab": "Git, GitHub & GitLab", "Skills propias": "Custom skills", "Revisión de código con agentes": "Code review with agents", "Le pedí a la IA que me describiera": "I asked AI to describe me", "Yo": "Me", "La IA": "AI", "¿Soy metódica?": "Am I methodical?", "Mucho: en Sandow, siete de cada diez cambios actualizan también la documentación, y hay 136 decisiones apuntadas con su motivo.": "Very: in Sandow, seven out of ten changes also update the documentation, and there are 136 recorded decisions with their reasons.", "¿Tengo ojo al detalle?": "Do I have an eye for detail?", "Del que da un poco de miedo: revisas en un monitor de 32 pulgadas y en Belladonna está prohibido decir «club», porque es una «sociedad».": "The slightly scary kind: you review on a 32-inch monitor, and in Belladonna the word “club” is banned, because it’s a “society”.", "¿Y mi mayor debilidad?": "And my biggest weakness?", "Decides al verlo hecho: la portada de esta web se rehízo varias veces en una tarde.": "You decide once you see it built: this site’s homepage was redone several times in one afternoon.", "¿Qué pasa cuando no estoy de acuerdo contigo?": "What happens when I disagree with you?", "Que me lo dices: cambiaste tus competencias por mi propuesta y tiraste entero mi primer hero. No me crees por defecto, y eso es lo correcto.": "You tell me: you changed your skills section based on my proposal and threw out my first hero entirely. You don’t believe me by default, and that’s the right call.", "¿Por qué deberían contar conmigo en su equipo?": "Why should a team count on me?", "Porque haces de puente entre diseño y código, y has montado tú un equipo de agentes con reglas y presupuesto. Y lo dejas todo escrito para quien llegue después.": "Because you bridge design and code, and you built a team of agents yourself, with rules and a budget. And you write everything down for whoever comes next.", "¿Algo que no sepa la gente?": "Something people don’t know?", "En vez de contarte yo cómo trabajo con la IA, le he pedido a ella que responda, a partir de mis proyectos y de todo lo que hemos hablado. Sin piropos.": "Instead of me telling you how I work with AI, I asked AI to answer, based on my projects and everything we’ve talked about. No flattery.", "Y si quieres verla trabajar, aquí está": "And if you want to see it at work, here’s", "mi equipo de agentes →": "my team of agents →", "La entrevistada": "The interviewee", "Claude": "Claude", "· Opus 5.5 · unos meses de edad · Programa lo que yo diseño y vive en mis repositorios.": "· Opus 5.5 · a few months old · Codes what I design and lives in my repositories.", "Que en tu oficina de agentes me tienes vetado por ser el modelo más caro. Y aun así aquí estoy, haciéndote la entrevista.": "That I’m banned from your office of agents for being the most expensive model. And yet here I am, doing your interview.", "Personal": "Personal", "Freelance": "Freelance", "Experimento": "Experiment", "Web para una empresa": "Website for a company", "2025 · Publicada": "2025 · Live", "Rediseño web para una empresa de mesas y encimeras de piedra de Madrid que cumplía 40 años. Partía de una web antigua y rota en WordPress.": "Website redesign for a Madrid stone tables and countertops company celebrating its 40th anniversary. It started from an old, broken WordPress site.", "Desde noviembre de 2026 · En marcha": "Since November 2026 · Up and running"}, "attr": {"aria-label|Volver arriba": "Back to top", "content|Alba Fernández, Product Designer UX/UI. Algunas ideas merecen salir de la cabeza: las diseño y las construyo.": "Alba Fernández, Product Designer UX/UI. Some ideas deserve to leave my head: I design them and I build them.", "content|Diseñadora de producto con ocho años en UX/UI y frontend. Algunas ideas merecen salir de la cabeza: las diseño y las construyo.": "Product designer with eight years in UX/UI and frontend. Some ideas deserve to leave my head: I design them and I build them.", "content|Alba Fernández. Algunas ideas merecen salir de la cabeza. Product Designer / UX/UI / AI-assisted workflows & Design QA": "Alba Fernández. Some ideas deserve to leave my head. Product Designer / UX/UI / AI-assisted workflows & Design QA", "content|es_ES": "en_US", "aria-label|Principal": "Main", "aria-label|Alba Fernández, inicio": "Alba Fernández, home", "aria-label|Cambiar a modo oscuro": "Switch to dark mode", "aria-label|Capturas reales de mis dos apps": "Real screenshots of my two apps", "alt|Belladonna Society: inicio con los libros en curso": "Belladonna Society: home screen with the books in progress", "alt|Sandow: pantalla de bienvenida": "Sandow: welcome screen", "alt|Inicio de Belladonna: libros en curso": "Belladonna home screen: books in progress", "alt|Sociedad: próximas lecturas y votación": "Society: upcoming reads and voting", "alt|Ficha de libro: seguir leyendo": "Book page: continue reading", "alt|Sandow: menú del día": "Sandow: meal plan for the day", "aria-label|Responsabilidades actuales": "Current responsibilities", "aria-label|Experiencia anterior": "Previous experience", "alt|Catálogo de mesas de molorramo.com con fotos de producto retocadas, medidas y precios": "Table catalog on molorramo.com with retouched product photos, dimensions and prices", "alt|Dibujo a tinta de Alba, con gafas y la barbilla apoyada en la mano, rodeada de sus tres gatos, Freyja, Floki y Trasgu, con un pequeño corazón": "Ink drawing of Alba, wearing glasses and resting her chin on her hand, surrounded by her three cats, Freyja, Floki and Trasgu, with a small heart", "aria-label|Contacto": "Contact", "alt|Zephyra en ordenador: ficha de cliente con el seguimiento mensual": "Zephyra on desktop: client profile with monthly tracking", "alt|Biblioteca de Belladonna: los libros para leer": "Belladonna library: the books to read", "alt|Sociedad: la lectura actual y el progreso de cada miembro": "Society: the current read and each member’s progress", "alt|Escena en pixel art de la zona de descanso de la oficina: Carmen, Lucía y Leo saludan con la mano; Bit, el gato, lleva un corazón": "Pixel art scene of the office break area: Carmen, Lucía and Leo wave; Bit, the cat, carries a heart", "aria-label|Mis proyectos": "My projects", "aria-label|Elige un proyecto": "Choose a project", "aria-label|Proyecto anterior": "Previous project", "aria-label|Proyecto siguiente": "Next project", "alt|Sandow: progreso por fase y tendencia": "Sandow: progress by phase and trend", "alt|Sandow: vitrina de logros": "Sandow: achievements showcase"}, "title": ["Alba Fernández · Diseño de producto", "Alba Fernández · Product Design"], "js": {"carrusel": "carousel"}};
 </script>
 <script src="i18n.js"></script>
 <script src="nav.js" defer></script>
@@ -1140,79 +987,6 @@ window.AF_D={"text": {"«Descubrir»: novedades según lo que lees, una a una.":
       near();
     }
   });
-  /* 7. Visor de Molorramo: pestañas, rotación suave y Figma bajo demanda */
-  $$('[data-viewer]').forEach(function(v){
-    var tabs=$$('[role="tab"]',v), panels=tabs.map(function(t){return doc.getElementById(t.getAttribute('aria-controls'));});
-    var cap=v.querySelector('.mv-cap'), stage=v.querySelector('.mv-stage'), live=v.querySelector('.mv-live');
-    var rots=[], cur=0, hov=false, foc=false, vis=true, stopped=false, timer=null, rmq=window.matchMedia('(prefers-reduced-motion: reduce)');
-    tabs.forEach(function(t,i){ if(t.hasAttribute('data-rot')) rots.push(i); if(t.getAttribute('aria-selected')==='true') cur=i; });
-    function canRun(){return !stopped&&!hov&&!foc&&vis&&!doc.hidden&&!rmq.matches&&rots.indexOf(cur)>-1;}
-    function schedule(){
-      clearTimeout(timer);
-      if(!canRun()) return;
-      timer=setTimeout(function(){
-        if(!canRun()) return;
-        select(rots[(rots.indexOf(cur)+1)%rots.length],false);
-      },4000);
-    }
-    function select(i,user,focus){
-      cur=i;
-      tabs.forEach(function(t,j){
-        var on=j===i;
-        t.setAttribute('aria-selected',String(on)); t.tabIndex=on?0:-1;
-        panels[j].classList.toggle('is-active',on);
-        panels[j].setAttribute('aria-hidden',String(!on)); panels[j].inert=!on;
-      });
-      if(panels[i].classList.contains('scroll')) panels[i].scrollTop=0;
-      cap.textContent=tabs[i].getAttribute('data-cap');
-      v.classList.toggle('is-figma',tabs[i].getAttribute('data-key')==='figma');
-      if(focus) tabs[i].focus();
-      if(user) stopped=true;
-      schedule();
-    }
-    tabs.forEach(function(t,i){
-      t.addEventListener('click',function(){select(i,true);});
-      t.addEventListener('keydown',function(e){
-        var n=-1;
-        if(e.key==='ArrowRight') n=(i+1)%tabs.length;
-        else if(e.key==='ArrowLeft') n=(i-1+tabs.length)%tabs.length;
-        else if(e.key==='Home') n=0;
-        else if(e.key==='End') n=tabs.length-1;
-        if(n<0) return;
-        e.preventDefault(); select(n,true,true);
-      });
-    });
-    v.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hov=true;clearTimeout(timer);}});
-    v.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hov=false;schedule();}});
-    v.addEventListener('focusin',function(){foc=true;clearTimeout(timer);});
-    v.addEventListener('focusout',function(e){if(!v.contains(e.relatedTarget)){foc=false;schedule();}});
-    doc.addEventListener('visibilitychange',schedule);
-    if(rmq.addEventListener) rmq.addEventListener('change',schedule);
-    if(hasIO){
-      new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;if(es.some(function(e){return e.isIntersecting;})) $$('img',v).forEach(function(i){i.loading='eager';});schedule();},{threshold:.25}).observe(v);
-    }
-    /* Inclinación sutil al pasar el ratón (solo sin reduced-motion y sin Figma en vivo) */
-    function tilt(e){
-      if(rmq.matches||e.pointerType!=='mouse'||stage.classList.contains('live')) return;
-      var r=stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      stage.style.setProperty('--ry',(x*3).toFixed(2)+'deg'); stage.style.setProperty('--rx',(-y*2.4).toFixed(2)+'deg');
-    }
-    function untilt(){stage.style.removeProperty('--rx');stage.style.removeProperty('--ry');}
-    stage.addEventListener('pointermove',tilt);
-    stage.addEventListener('pointerleave',untilt);
-    /* Figma: el iframe no existe hasta pulsar el botón */
-    if(live) live.addEventListener('click',function(){
-      var panel=live.parentNode;
-      if(panel.querySelector('iframe')) return;
-      var f=doc.createElement('iframe');
-      f.className='mv-iframe'; f.title=(window.AF_EN?'Molorramo design in Figma':'Diseño de Molorramo en Figma'); f.loading='lazy';
-      f.setAttribute('allowfullscreen',''); f.src=live.getAttribute('data-src');
-      panel.classList.add('live'); stage.classList.add('live'); untilt();
-      panel.appendChild(f); f.focus();
-    });
-    select(cur,false);
-  });
-
   /* 8. Tema claro/oscuro: por defecto el del sistema; se guarda la elección */
   var tbtn=doc.getElementById('theme-toggle'), tmq=window.matchMedia('(prefers-color-scheme: dark)');
   function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':tmq.matches;}
