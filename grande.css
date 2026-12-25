@@ -21,5 +21,4 @@
   .galeria{width:min(100vw,2240px)}
   .galeria.tira{--h:clamp(300px,28vw,720px)}
   .recorrido .dev-movil{--w:clamp(318px,16vw,410px)}
-  .hero-pc .hero-grid{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
 }

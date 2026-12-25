@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 25-dic | La cabecera de los casos es el banner del carrusel, sin mockup, con el nombre a tamaño contenido; al abrir un caso, el banner se transforma en su cabecera | Alba la eligió entre dos opciones tras ver excesivo el «cartel» con el nombre a todo el ancho; le gustan la versión minimalista y la animación de paso | #PR |
 | 25-dic | Los rediseños no solo se ponen al día: se adelantan a lo que viene | Alba: «No solo ponerlo al día sino ir un paso por delante» | — |
 | 25-dic | Fuera los adornos que envejecen: circuitos y dianas de Sandow (queda el gato), medallas, esquinas y estrellas de Belladonna (queda la flor), y las etiquetas «§ n» sobre los títulos | Repaso de lo anticuado que pidió Alba | — |
 | 25-dic | «Así se ve» sin mockups, con todas las pantallas a la vista y sin avance automático | Repaso de lo anticuado; sigue lo que ya hacen los banners del carrusel | — |
