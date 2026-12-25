@@ -86,26 +86,9 @@ main:focus{outline:none}
 .lab{font:500 .74rem/1.5 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
 /* Hero */
-.hero{padding:clamp(36px,5vw,72px) 0 clamp(44px,6vw,80px);background:var(--bg)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,80px);align-items:center}
-.hero h1{font:600 clamp(3.2rem,9vw,6.6rem)/.95 Fraunces,"Fraunces reserva",Georgia,serif;letter-spacing:-.03em;margin:20px 0 20px}
 .tagline{font:400 clamp(1.4rem,2.5vw,2.1rem)/1.25 var(--font-display);color:var(--text-2);max-width:30ch}
-.ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:clamp(24px,3.5vw,40px);border-top:1px solid var(--line-strong)}
-.ficha div{padding:12px 0;border-bottom:1px solid var(--line)}
-.ficha dt{font:400 .68rem/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-.ficha dd{font:400 .84rem/1.5 var(--font-mono);letter-spacing:.01em}
-.ficha .wide{grid-column:1/-1}
-.hero-mock{justify-self:center;width:100%;max-width:290px}
 
 /* Móvil (componente del portfolio) */
-.mock{--mw:250px;--sb:#050B08;width:var(--mw);margin:0;position:relative}
-.mock-frame{position:relative;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 8px 20px -14px rgba(0,0,0,.45)}
-.island{position:absolute;left:50%;translate:-50% 0;width:29%;background:#000;z-index:3}
-.mock-screen{position:relative;overflow:hidden;background:#050B08}
-.mock-frame .mock-screen{aspect-ratio:412/890;background:var(--sb,#050B08)}
-.mock-screen>img.shot{position:absolute;left:0;width:100%;object-fit:contain;object-position:top}
-.mock.sm{--mw:210px}
-.mock figcaption{text-align:center;font:400 .72rem/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;margin-top:16px;color:var(--muted)}
 
 /* Contacto + footer */
 .contact-wrap{background:var(--block);color:var(--on-block)}
@@ -141,11 +124,6 @@ main:focus{outline:none}
 .sub h3{font:400 clamp(1.5rem,2.2vw,1.9rem)/1.15 var(--font-display);margin-bottom:10px}
 .sub .checks+h3{margin-top:clamp(24px,3vw,36px)}
 .sub .note{margin-top:0}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-mock{justify-self:start}}
-@media (max-width:620px){
-  .ficha{grid-template-columns:1fr}
-  .mock{--mw:230px}
-}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -155,15 +133,9 @@ main:focus{outline:none}
 /* Pantallas anchas (1600 px y 2200 px+) */
 @media (min-width:1600px){
   .wrap{max-width:none;padding-inline:clamp(48px,5vw,144px)}
-  .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(48px,5vw,96px)}
   .tagline{max-width:36ch}
-  .ficha{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hero-mock{width:340px;max-width:340px}
   #encargo .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0 clamp(48px,5vw,112px);align-items:start}
   #encargo .sec-top{margin-bottom:0}
-}
-@media (min-width:2200px){
-  .hero-mock{width:380px;max-width:380px}
 }
 /* ===== Ancho: el texto se contiene, lo visual llega a los bordes ===== */
 @media (min-width:1600px){.wrap{max-width:1600px;margin-inline:auto}}
@@ -193,7 +165,7 @@ main:focus{outline:none}
 .dev-pc{background:#0a0a0b;border-radius:clamp(10px,1.3vw,20px) clamp(10px,1.3vw,20px) clamp(3px,.3vw,5px) clamp(3px,.3vw,5px);padding:2.3% 1.7% 1.9%;margin:0 7.5% 4.2%;box-shadow:0 0 0 1px #c4c5c8,0 0 0 2px #e6e7e9,inset 0 0 0 1px #262628,0 22px 40px -26px rgba(0,0,0,.55)}
 .dev-pc::before{content:"";position:absolute;z-index:2;top:2.3%;left:50%;translate:-50% 0;width:11%;height:0;padding-top:1.9%;border-radius:0 0 clamp(4px,.5vw,8px) clamp(4px,.5vw,8px);background:radial-gradient(circle at 50% 45%,#2b3a4a 0 9%,#151618 10% 17%,#0a0a0b 18%)}
 .dev-pc::after{content:"";position:absolute;top:100%;left:-9%;right:-9%;height:0;padding-top:3.4%;border-radius:0 0 46% 46% / 0 0 100% 100%;background:radial-gradient(ellipse 8% 52% at 50% 0,#a3a4a7 96%,transparent 100%),linear-gradient(#f1f2f3 0,#d9dadc 22%,#b9babd 70%,#9a9b9e 100%);box-shadow:inset 0 1px 0 #8c8d90,0 14px 24px -14px rgba(0,0,0,.5)}
-.galeria .dev-pc img,.hero-shot .dev-pc img{border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0}
+.galeria .dev-pc img{border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0}
 /* Pantalla de Mac siempre 16:9: la captura se recorta, nunca se estira */
 .dev-pc img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;object-position:top center}
 /* Visor: ampliar capturas */
@@ -273,22 +245,20 @@ main:focus{outline:none}
 <main id="contenido" tabindex="-1">
 
 <header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Belladonna Society</h1>
-<p class="tagline">Una sociedad de lectura sin spoilers que empezó como app y hoy es una web pensada para el móvil.</p>
-      <dl class="ficha">
-        <div class="wide"><dt>Rol</dt><dd>Idea, producto, UX/UI, marca y desarrollo con IA</dd></div>
-        <div><dt>Plataforma</dt><dd>Web pensada para el móvil</dd></div>
-        <div><dt>Estado</dt><dd>En desarrollo, con fases cerradas</dd></div>
-        <div><dt>Uso</dt><dd>Pendiente de medir</dd></div>
-        <div class="wide"><dt>Herramientas</dt><dd>Claude Code, Gemini (Antigravity) y Codex</dd></div>
-      </dl>
-    </div>
-    <figure class="mock hero-mock" style="--mw:290px">
-      <div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/belladonna-biblioteca.webp" srcset="img/belladonna-biblioteca-400.webp 400w, img/belladonna-biblioteca.webp 800w" sizes="(min-width:1920px) 350px, (min-width:1600px) 313px, 267px" alt="Belladonna Society: la biblioteca con los libros para leer" width="800" height="1611"></div></div>
-      <figcaption>Biblioteca · datos ficticios</figcaption>
-    </figure>
+  <figure class="escena">
+    <img src="img/belladonna-biblioteca.webp" srcset="img/belladonna-biblioteca-400.webp 400w, img/belladonna-biblioteca.webp 800w" sizes="(max-width:800px) 100vw, (min-width:2760px) 800px, 29vw" alt="Belladonna Society: la biblioteca con los libros para leer" width="800" height="1611" fetchpriority="high">
+    <figcaption class="sr-only">Biblioteca · datos ficticios</figcaption>
+  </figure>
+  <div class="wrap">
+    <h1>Belladonna Society</h1>
+    <p class="tagline">Una sociedad de lectura sin spoilers que empezó como app y hoy es una web pensada para el móvil.</p>
+    <dl class="ficha">
+      <div class="wide"><dt>Rol</dt><dd>Idea, producto, UX/UI, marca y desarrollo con IA</dd></div>
+      <div><dt>Plataforma</dt><dd>Web pensada para el móvil</dd></div>
+      <div><dt>Estado</dt><dd>En desarrollo, con fases cerradas</dd></div>
+      <div><dt>Uso</dt><dd>Pendiente de medir</dd></div>
+      <div class="wide"><dt>Herramientas</dt><dd>Claude Code, Gemini (Antigravity) y Codex</dd></div>
+    </dl>
   </div>
 </header>
 
