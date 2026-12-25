@@ -63,9 +63,6 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:var(--r-sm)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 .display{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.04}
-.eyebrow{display:flex;align-items:center;gap:12px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.eyebrow .sec-n{color:var(--text)}
-.eyebrow.rule::after{content:"";flex:0 0 clamp(32px,6vw,72px);height:1px;background:var(--line-strong);opacity:.5}
 
 /* Nav */
 .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;border-radius:var(--r-sm)}
@@ -91,9 +88,6 @@ main:focus{outline:none}
 /* Hero */
 .hero{padding:clamp(36px,5vw,72px) 0 clamp(44px,6vw,80px);background:var(--bg)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,80px);align-items:center}
-.p-num{display:flex;align-items:center;gap:12px;font:500 .78rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.p-num::before{content:"";flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#27D6CC}
-.p-num::after{content:"";flex:1 1 40px;max-width:200px;height:1px;background:var(--line-strong);opacity:.35}
 .hero h1{font:800 clamp(3.6rem,10vw,7.4rem)/.9 "Bricolage Grotesque","Bricolage Grotesque reserva",sans-serif;letter-spacing:-.045em;margin:20px 0 20px}
 .tagline{font:400 clamp(1.4rem,2.5vw,2.1rem)/1.25 var(--font-display);color:var(--text-2);max-width:30ch}
 .ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:clamp(24px,3.5vw,40px);border-top:1px solid var(--line-strong)}
@@ -160,7 +154,6 @@ main:focus{outline:none}
 .ba .mock{--mw:100%;max-width:250px}
 .feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(18px,2.4vw,32px);margin-top:clamp(40px,5vw,64px);list-style:none;padding:0;counter-reset:fn}
 .feats li{border-top:1px solid var(--line-strong);padding-top:20px}
-.feats .ic{display:block;width:clamp(30px,2.6vw,38px);height:auto;margin-bottom:16px;fill:none;stroke:var(--text);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .feats b{display:block;font:400 clamp(1.35rem,1.9vw,1.65rem)/1.15 var(--font-display);margin-bottom:8px;letter-spacing:-.01em}
 .feats p{font-size:.94rem;color:var(--text-2);max-width:42ch}
 /* Identidad */
@@ -399,26 +392,6 @@ main:focus{outline:none}
 .galeria .dev-pc img,.hero-shot .dev-pc img{border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0}
 /* Pantalla de Mac siempre 16:9: la captura se recorta, nunca se estira */
 .dev-pc img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;object-position:top center}
-/* «Así se ve»: una sola tira con móvil y ordenador, siempre de la misma altura */
-.galeria.tira{--h:clamp(300px,28vw,580px);--hp:min(var(--h),calc((100vw - 96px) * .5));display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:flex-end;gap:clamp(20px,2.4vw,44px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:16px;scrollbar-width:thin;grid-template-columns:none}
-.galeria.tira>li{flex:0 0 auto;max-width:none;scroll-snap-align:center}
-/* Se atenúa la captura, nunca el pie: así su texto mantiene el contraste */
-.galeria.tira figure>:not(figcaption){transition:opacity .5s}
-.galeria.tira>li:not(.es-centro) figure>:not(figcaption){opacity:.55}
-.galeria.tira>li:hover figure>:not(figcaption),.galeria.tira>li:focus-within figure>:not(figcaption){opacity:1}
-.galeria.tira .dev-movil img{height:var(--h);width:auto;max-width:none}
-.galeria.tira .dev-pc{padding:calc(var(--hp) * .045) calc(var(--hp) * .035) calc(var(--hp) * .038);margin:0 calc(var(--hp) * .16) calc(var(--hp) * .07)}
-.galeria.tira .dev-pc img{height:var(--hp);width:auto;max-width:none;aspect-ratio:16/9}
-.galeria.tira figcaption{max-width:32ch}
-.tira-ctrl{display:flex;justify-content:center;gap:12px;margin-top:12px}
-.tira-ctrl button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-control);border-radius:4px;background:transparent;color:var(--text);cursor:pointer}
-.tira-ctrl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.tira-ctrl .i-play{display:none}
-.tira-ctrl [aria-pressed="true"] .i-play{display:block}
-.tira-ctrl [aria-pressed="true"] .i-pausa{display:none}
-@media (min-width:901px){.galeria.tira{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}}
-@media (max-width:900px){.galeria.tira{--h:clamp(300px,90vw,480px);justify-content:flex-start}.galeria.tira>li:not(.es-centro) figure>:not(figcaption){opacity:1}}
-@media (prefers-reduced-motion:reduce){.galeria.tira figure>:not(figcaption){transition:none}}
 /* Visor: ampliar capturas */
 .ampliable{cursor:zoom-in}
 .ampliable:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #171717}
@@ -446,6 +419,7 @@ main:focus{outline:none}
 <link rel="stylesheet" href="deco.css">
 <link rel="stylesheet" href="movil.css">
 <link rel="stylesheet" href="grande.css">
+<link rel="stylesheet" href="casos.css">
 <link rel="stylesheet" href="pie.css">
 <script src="deco.js" defer></script>
 </head>
@@ -483,7 +457,6 @@ main:focus{outline:none}
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="p-num">Caso de estudio / 02 · Health &amp; Routines</p>
       <h1>Sandow</h1>
 <p class="tagline">Una app para seguir la dieta y el entreno en casa, sin juzgar.</p>
       <dl class="ficha">
@@ -503,7 +476,7 @@ main:focus{outline:none}
 
 <section class="sec" id="problema" aria-labelledby="h-problema">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 1</span>Qué es</p><h2 class="display" id="h-problema">Cada día era un lío</h2></div>
+    <div class="sec-top"><h2 class="display" id="h-problema">Cada día era un lío</h2></div>
     <div class="prose">
 <p>Sandow nació de una necesidad concreta. Mi pareja hace un entrenamiento personal y su entrenador le entregaba el plan en PDF. Quería poder coger ese PDF y conectarlo con la báscula personal, para ver cómo afectaban los cambios de alimentación al peso, y organizar las comidas y la lista de la compra a partir de él. Ese fue el motivo principal.</p>
 <p>Después quisimos tener registros de las fotos y de las medidas corporales, para un seguimiento más preciso y más motivador. Como cada uno tenía su objetivo, cada perfil necesitaba el suyo.</p>
@@ -520,28 +493,23 @@ main:focus{outline:none}
 
 <section class="sec" id="capturas" aria-labelledby="h-capturas">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Pantallas</p><h2 class="display" id="h-capturas">Así se ve en el móvil</h2></div>
+    <div class="sec-top"><h2 class="display" id="h-capturas">Así se ve en el móvil</h2></div>
     <div class="prose">
       <p>Cinco pantallas de la app tal como la usamos hoy, con peso y medidas ficticios: el menú de la semana, la compra que sale de él, el progreso, los entrenos y los ajustes.</p>
     </div>
-    <ul class="galeria tira" aria-label="Capturas de Sandow" tabindex="0">
+    <ul class="galeria pantallas" aria-label="Capturas de Sandow">
       <li><figure><div class="dev dev-movil"><img src="img/sandow-1-menu.webp" srcset="img/sandow-1-menu-400.webp 400w, img/sandow-1-menu.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Sandow, Menú del día: semana del 14 al 20 de diciembre, resumen de hoy y aviso de que la semana está lista para hacer la compra" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Menú</figcaption></figure></li>
       <li><figure><div class="dev dev-movil"><img src="img/sandow-2-lista-compra.webp" srcset="img/sandow-2-lista-compra-400.webp 400w, img/sandow-2-lista-compra.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Sandow, Lista de la compra de los próximos 7 días, agrupada por carne y lácteos, con cantidades aproximadas por ingrediente" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Lista de la compra</figcaption></figure></li>
       <li><figure><div class="dev dev-movil"><img src="img/sandow-3-progreso.webp" srcset="img/sandow-3-progreso-400.webp 400w, img/sandow-3-progreso.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Sandow, Progreso del cuerpo desde el inicio: peso y cambio en cada medida" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Progreso</figcaption></figure></li>
       <li><figure><div class="dev dev-movil"><img src="img/sandow-4-entrenos.webp" srcset="img/sandow-4-entrenos-400.webp 400w, img/sandow-4-entrenos.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Sandow, Entrenos: racha de semanas, objetivo de entrenos por semana y calendario de diciembre con los días entrenados" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Entrenos</figcaption></figure></li>
       <li><figure><div class="dev dev-movil"><img src="img/sandow-5-ajustes.webp" srcset="img/sandow-5-ajustes-400.webp 400w, img/sandow-5-ajustes.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Sandow, Ajustes: perfil, conexiones e importación, avisos, privacidad y copia, y acerca de" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Ajustes</figcaption></figure></li>
     </ul>
-    <div class="tira-ctrl">
-      <button type="button" data-t="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6"/></svg></button>
-      <button type="button" class="tira-pausa" aria-pressed="false" aria-label="Pausar el avance automático"><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
-      <button type="button" data-t="1" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6"/></svg></button>
-    </div>
   </div>
 </section>
 
 <section class="sec alt" id="meses" aria-labelledby="h-meses">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Mes a mes</p><h2 class="display" id="h-meses">Cómo ha ido creciendo</h2></div>
+    <div class="sec-top"><h2 class="display" id="h-meses">Cómo ha ido creciendo</h2></div>
     <ol class="meses">
     <li class="mes">
       <p class="mes-n">Mes 1</p>
@@ -587,26 +555,26 @@ main:focus{outline:none}
 
 <section class="sec" id="a-mi-medida" aria-labelledby="h-medida">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 4</span>Hecha a mi medida</p><h2 class="display" id="h-medida">Lo que no existía, lo hice yo</h2></div>
+    <div class="sec-top"><h2 class="display" id="h-medida">Lo que no existía, lo hice yo</h2></div>
     <div class="prose">
       <p>Fui construyendo justo lo que necesitábamos en casa, sin depender de varias apps sueltas. Cada mejora salió de usarla a diario.</p>
     </div>
     <ul class="feats">
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.3 6-5.3s5.4 2 6 5.3"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.4c2.4.2 4.2 1.9 4.8 4.6"/></svg><b>Cada perfil ve lo suyo</b><p>Quien solo quiere el plan de comidas no tiene que pasar por medidas ni fotos. La app oculta lo demás sin borrar nada.</p></li>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v10"/><path d="m8 9.8 4 4 4-4"/><path d="M4 14.5v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><b>Lo de antes, sin perderlo</b><p>Importar la báscula, los entrenos o las notas no pisa nada de lo que ya estaba guardado.</p></li>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h7.5l4.5 4.5v12.5h-12z"/><path d="M14 3.5V8h4.5"/><path d="M9 12.5h6M9 15.5h6M9 18h3.5"/></svg><b>Un informe para el entrenador</b><p>Peso, medidas y las fotos recientes, en un solo resumen para hablar del progreso.</p></li>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><b>Recordatorios que ayudan</b><p>Avisa si pasan semanas sin medirse, para no perder el hilo.</p></li>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15.5 4.5 4 4L9 19l-4.5 1 1-4.5z"/><path d="m13.5 6.5 4 4"/></svg><b>Menús que se pueden editar</b><p>Lee el PDF del entrenador dentro de la app, sin conexión, y deja editar los menús guardados.</p></li>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7L11.6 6.7"/><path d="M14 10a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg><b>Conectada con Hevy</b><p>Envía el plan de entreno del PDF a la app de entrenamiento Hevy y trae los entrenos hechos en ella.</p></li>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 19.5h17"/><path d="M5 15.5l4.5-4.5 3.5 3 6-6.5"/><path d="M15 7.5h4v4"/></svg><b>Comparar desde la última revisión</b><p>Permite ver el cambio en el progreso desde la última revisión de un vistazo.</p></li>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r="1.2"/><path d="m15.5 12.8 1.6 2.6h-3.2z"/></svg><b>Calendario por tipo de actividad</b><p>Muestra también días de andar y de cardio, con una forma por cada tipo de marca.</p></li>
+<li><b>Cada perfil ve lo suyo</b><p>Quien solo quiere el plan de comidas no tiene que pasar por medidas ni fotos. La app oculta lo demás sin borrar nada.</p></li>
+<li><b>Lo de antes, sin perderlo</b><p>Importar la báscula, los entrenos o las notas no pisa nada de lo que ya estaba guardado.</p></li>
+<li><b>Un informe para el entrenador</b><p>Peso, medidas y las fotos recientes, en un solo resumen para hablar del progreso.</p></li>
+<li><b>Recordatorios que ayudan</b><p>Avisa si pasan semanas sin medirse, para no perder el hilo.</p></li>
+<li><b>Menús que se pueden editar</b><p>Lee el PDF del entrenador dentro de la app, sin conexión, y deja editar los menús guardados.</p></li>
+<li><b>Conectada con Hevy</b><p>Envía el plan de entreno del PDF a la app de entrenamiento Hevy y trae los entrenos hechos en ella.</p></li>
+<li><b>Comparar desde la última revisión</b><p>Permite ver el cambio en el progreso desde la última revisión de un vistazo.</p></li>
+<li><b>Calendario por tipo de actividad</b><p>Muestra también días de andar y de cardio, con una forma por cada tipo de marca.</p></li>
     </ul>
   </div>
 </section>
 
 <section class="sec alt" id="identidad" aria-labelledby="h-identidad">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Identidad</p><h2 class="display" id="h-identidad">De una letra a un personaje</h2></div>
+    <div class="sec-top"><h2 class="display" id="h-identidad">De una letra a un personaje</h2></div>
     <article class="idn">
       <div>
         <h3>Un gato, no una S</h3>
@@ -686,31 +654,6 @@ window.AF_D={"title": ["Sandow · Caso de estudio · Alba Fernández", "Sandow �
 <script>
 (function(){
   var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches, ancho=window.matchMedia('(min-width: 901px)');
-  // Tira de capturas: misma altura siempre; avanza sola y centra cada captura
-  [].forEach.call(document.querySelectorAll('.galeria.tira'),function(g){
-    var items=[].slice.call(g.children), cur=0, timer=null, dentro=false, parado=quieto;
-    var ctrl=g.nextElementSibling&&g.nextElementSibling.classList.contains('tira-ctrl')?g.nextElementSibling:null;
-    var pausa=ctrl&&ctrl.querySelector('.tira-pausa');
-    function centro(){ var mid=g.scrollLeft+g.clientWidth/2, best=0, bd=1e9; items.forEach(function(li,k){ var c=li.offsetLeft+li.offsetWidth/2, dd=Math.abs(c-mid); if(dd<bd){bd=dd;best=k;} }); cur=best; items.forEach(function(li,k){ li.classList.toggle('es-centro',k===cur); }); }
-    function cabe(){ return g.scrollWidth<=g.clientWidth+2; }
-    function ve(i){ cur=(i+items.length)%items.length; var li=items[cur]; g.scrollTo({left:li.offsetLeft-(g.clientWidth-li.offsetWidth)/2,behavior:quieto?'auto':'smooth'}); }
-    function para(){ clearInterval(timer); timer=null; }
-    function arranca(){ para(); if(!parado && !dentro && !document.hidden && !cabe()) timer=setInterval(function(){ ve(cur+1); },4000); }
-    var t=null; g.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(centro,80); },{passive:true});
-    g.addEventListener('mouseenter',function(){ dentro=true; para(); });
-    g.addEventListener('mouseleave',function(){ dentro=false; arranca(); });
-    g.addEventListener('focusin',function(e){ dentro=true; para(); var k=items.indexOf(e.target.closest('li')); if(k>-1) ve(k); });
-    g.addEventListener('focusout',function(e){ if(!g.contains(e.relatedTarget)){ dentro=false; arranca(); } });
-    document.addEventListener('visibilitychange',arranca);
-    window.addEventListener('resize',function(){ centro(); if(ctrl) ctrl.hidden=cabe(); arranca(); });
-    if(ctrl){
-      ctrl.hidden=cabe();
-      [].forEach.call(ctrl.querySelectorAll('[data-t]'),function(b){ b.addEventListener('click',function(){ ve(cur+ +b.getAttribute('data-t')); }); });
-      if(pausa){ if(parado){pausa.setAttribute('aria-pressed','true');pausa.setAttribute('aria-label',AF_T(AF_T(AF_T('Reanudar el avance automático'))));}
-        pausa.addEventListener('click',function(){ parado=!parado; pausa.setAttribute('aria-pressed',String(parado)); pausa.setAttribute('aria-label',parado?AF_T(AF_T(AF_T('Reanudar el avance automático'))):AF_T(AF_T(AF_T('Pausar el avance automático')))); arranca(); }); }
-    }
-    centro(); arranca();
-  });
   // Visor para ampliar capturas
   var imgs=[].slice.call(document.querySelectorAll('.dev img'));
   if(!imgs.length || !window.HTMLDialogElement) return;

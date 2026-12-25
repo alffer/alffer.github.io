@@ -4,6 +4,11 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 25-dic | Los rediseños no solo se ponen al día: se adelantan a lo que viene | Alba: «No solo ponerlo al día sino ir un paso por delante» | — |
+| 25-dic | Fuera los adornos que envejecen: circuitos y dianas de Sandow (queda el gato), medallas, esquinas y estrellas de Belladonna (queda la flor), y las etiquetas «§ n» sobre los títulos | Repaso de lo anticuado que pidió Alba | — |
+| 25-dic | «Así se ve» sin mockups, con todas las pantallas a la vista y sin avance automático | Repaso de lo anticuado; sigue lo que ya hacen los banners del carrusel | — |
+| 25-dic | La entrevista con la IA pasa de burbujas a entrevista impresa, y las ideas de Sandow, de rejilla de iconos a lista | Repaso de lo anticuado: eran la plantilla de cualquier web de IA | — |
+| 25-dic | El portal móvil de Zephyra enseña al cliente ficticio «Carlos Ruiz» | Privacidad: salía un nombre de prueba con un nombre real | — |
 | 25-dic | Las capturas de la galería de Sandow pasan a un perfil de prueba, con peso, altura y medidas ficticios | Privacidad: el nombre difuminado se podía leer | #184 |
 | 25-dic | Las fichas del carrusel son banners enteros: el color del proyecto de fondo y la pantalla sin mockup saliendo de la penumbra. Fuera los puntos de «Nuevo» y el visor de Molorramo. Los casos siguen con mockups | A Alba los mockups le parecían «un poco 2000» y quería un aire más moderno; eligió esta entre tres propuestas | — |
 | 24-dic | En Navidad, la oficina en vivo lleva un árbol grande con regalos en recepción y todo el equipo, gorro navideño | Alba: no es Navidad en la oficina sin un árbol ni gorritos. Los abetos en maceta no bastaban | — |

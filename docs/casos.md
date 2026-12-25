@@ -11,7 +11,8 @@ Las tres páginas siguen el mismo orden de secciones:
 
 Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las secciones § 3 y § 5 van con fondo alterno (`.sec.alt`).
 
-- § 2 «Así se ve»: una sola tira `.galeria.tira` con móvil y ordenador juntos, altura fija (`--h`), avance automático con pausa si no caben. Las que no están en el centro se atenúan solo en la captura, nunca en el pie, para que su texto mantenga el contraste.
+- § 2 «Así se ve» (`.galeria.pantallas`, estilos en `casos.css`): todas las pantallas a la vista, sin mockup, sin atenuar y sin moverse solas. En el móvil se pasan con el dedo y asoma la siguiente. En Zephyra, la primera de la web del entrenador va a lo ancho, y las otras dos, apiladas junto a las del portal. Se amplían en el visor.
+- Los títulos de sección van solos, sin etiqueta «§ n · …» encima; la numeración de arriba es solo el orden.
 - Ficha «Herramientas» con las IA usadas (ver [ia.md](ia.md)).
 - «¿Hablamos?» al final, a todo el ancho.
 
@@ -24,9 +25,10 @@ Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las 
 - § 3 «Mes a mes» (primera versión 16-oct). § 5 Identidad: el gato y sus poses; las imágenes se hacen con ChatGPT dándole ella la dirección y una guía de estilo.
 - Fuente: repo de Sandow, `CHANGELOG.md` y `docs/decisiones.md`; las cifras de la página salen de ahí.
 - Todas las capturas llevan un perfil de prueba («Demo»), con peso, altura y medidas ficticios. Nunca un nombre ni datos del cuerpo reales, tampoco difuminados: un difuminado se puede leer.
-- «Hecha a mi medida» usa iconos de línea, no 01–08.
+- «Hecha a mi medida» es una lista: título grande a la izquierda y texto al lado, sin iconos ni números.
 
 ## Zephyra
+- Las capturas llevan el cliente ficticio «Carlos Ruiz», también en el portal del móvil.
 - Especial: versión web del entrenador y versión móvil.
 - § 3 «Mes a mes» desde noviembre (primer commit: 16-nov-2026). Fuente: commits y PR fusionados del repo de Zephyra (sin cambios de versión), porque no tiene changelog. Su rejilla `.meses` llega como mucho a 2 columnas.
 
@@ -36,5 +38,5 @@ Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las 
 ## Decoraciones (`deco.js` + `deco.css`, `html[data-caso]`)
 - Viven en `deco.js` (un SVG por caso) y `deco.css`.
 - **Zephyra**: sutil. Motivo = las dos barras romboides inclinadas unos 20° de su logo (rojas, la segunda algo más apagada; función `zBarras`), también en el punto del título y el subrayado de «¿Hablamos?», círculos punteados finos y rejillas de puntos tenues, una pieza por sección. Nada de cuadrados, triángulos ni semicírculos.
-- **Belladonna**: dorado y estrellas con piezas reales de sus assets (flor, mariposa, medallas, esquina, hojas en `img/belladonna-deco`). Nada de ramas dibujadas a mano. En el móvil, la luna de «¿Hablamos?» va en el hueco a la derecha de «Volver al portfolio», nunca detrás de un botón.
-- **Sandow**: turquesa `#27D6CC` (no azul) y su gato mascota real, no un robot.
+- **Belladonna**: solo la flor de belladona, en la cabecera y en «¿Hablamos?». Sin medallas, esquinas, estrellas, luna ni mariposas sueltas.
+- **Sandow**: solo su gato mascota real, con turquesa `#27D6CC` (no azul). Sin circuitos, dianas, rejillas ni luces.

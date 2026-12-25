@@ -62,9 +62,6 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:var(--r-sm)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 .display{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.04}
-.eyebrow{display:flex;align-items:center;gap:12px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.eyebrow .sec-n{color:var(--text)}
-.eyebrow.rule::after{content:"";flex:0 0 clamp(32px,6vw,72px);height:1px;background:var(--line-strong);opacity:.5}
 
 /* Nav */
 .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;border-radius:var(--r-sm)}
@@ -90,9 +87,6 @@ main:focus{outline:none}
 /* Hero */
 .hero{padding:clamp(36px,5vw,72px) 0 clamp(44px,6vw,80px);background:var(--bg)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,80px);align-items:center}
-.p-num{display:flex;align-items:center;gap:12px;font:500 .78rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.p-num::before{content:"";flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#C8102E}
-.p-num::after{content:"";flex:1 1 40px;max-width:200px;height:1px;background:var(--line-strong);opacity:.35}
 .hero h1{font:400 clamp(3.2rem,9vw,6.6rem)/.95 var(--font-display);letter-spacing:-.02em;margin:20px 0 20px}
 .tagline{font:400 clamp(1.4rem,2.5vw,2.1rem)/1.25 var(--font-display);color:var(--text-2);max-width:30ch}
 .ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:clamp(24px,3.5vw,40px);border-top:1px solid var(--line-strong)}
@@ -225,26 +219,6 @@ main:focus{outline:none}
 .dev-pc::after{content:"";position:absolute;left:50%;translate:-50% 0;top:100%;width:34%;height:0;padding-top:1.7%;margin-top:7.6%;border-radius:999px;background:linear-gradient(#55565b,#2a2b2f);box-shadow:inset 0 1px 0 #6a6b70,0 10px 18px -10px rgba(0,0,0,.55)}
 .dev-pc img{display:block;width:100%;height:auto;border-radius:clamp(2px,.3vw,5px)}
 .galeria .dev-pc img,.hero-shot .dev-pc img{border-radius:clamp(2px,.3vw,5px)}
-/* «Así se ve»: una sola tira con móvil y ordenador, siempre de la misma altura */
-.galeria.tira{--h:clamp(300px,28vw,580px);--hp:min(var(--h),calc((100vw - 96px) * .5));display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:flex-end;gap:clamp(20px,2.4vw,44px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:16px;scrollbar-width:thin;grid-template-columns:none}
-.galeria.tira>li{flex:0 0 auto;max-width:none;scroll-snap-align:center}
-/* Se atenúa la captura, nunca el pie: así su texto mantiene el contraste */
-.galeria.tira figure>:not(figcaption){transition:opacity .5s}
-.galeria.tira>li:not(.es-centro) figure>:not(figcaption){opacity:.55}
-.galeria.tira>li:hover figure>:not(figcaption),.galeria.tira>li:focus-within figure>:not(figcaption){opacity:1}
-.galeria.tira .dev-movil img{height:var(--h);width:auto;max-width:none}
-.galeria.tira .dev-pc{padding:calc(var(--hp) * .027);margin:0 0 calc(var(--hp) * .19)}
-.galeria.tira .dev-pc img{height:var(--hp);width:auto;max-width:none}
-.galeria.tira figcaption{max-width:32ch}
-.tira-ctrl{display:flex;justify-content:center;gap:12px;margin-top:12px}
-.tira-ctrl button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-control);border-radius:4px;background:transparent;color:var(--text);cursor:pointer}
-.tira-ctrl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.tira-ctrl .i-play{display:none}
-.tira-ctrl [aria-pressed="true"] .i-play{display:block}
-.tira-ctrl [aria-pressed="true"] .i-pausa{display:none}
-@media (min-width:901px){.galeria.tira{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}}
-@media (max-width:900px){.galeria.tira{--h:clamp(300px,90vw,480px);justify-content:flex-start}.galeria.tira>li:not(.es-centro) figure>:not(figcaption){opacity:1}}
-@media (prefers-reduced-motion:reduce){.galeria.tira figure>:not(figcaption){transition:none}}
 /* Visor: ampliar capturas */
 .ampliable{cursor:zoom-in}
 .ampliable:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #171717}
@@ -274,6 +248,7 @@ main:focus{outline:none}
 <link rel="stylesheet" href="deco.css">
 <link rel="stylesheet" href="movil.css">
 <link rel="stylesheet" href="grande.css">
+<link rel="stylesheet" href="casos.css">
 <link rel="stylesheet" href="pie.css">
 <script src="deco.js" defer></script>
 </head>
@@ -312,7 +287,6 @@ main:focus{outline:none}
 <header class="hero hero-pc">
   <div class="wrap hero-grid">
     <div>
-      <p class="p-num">Caso de estudio / 03 · Coaching</p>
       <h1>Zephyra</h1>
       <p class="tagline">Plataforma para entrenadores personales: clientes, planes y seguimiento mensual, con un portal móvil para el cliente.</p>
       <dl class="ficha">
@@ -332,7 +306,7 @@ main:focus{outline:none}
 
 <section class="sec" id="encargo" aria-labelledby="h-encargo">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 1</span>Qué es</p><h2 class="display" id="h-encargo">Un sitio para el entrenador y otro para el cliente</h2></div>
+    <div class="sec-top"><h2 class="display" id="h-encargo">Un sitio para el entrenador y otro para el cliente</h2></div>
     <div class="prose">
 <p>El entrenador invita a sus clientes, recoge sus datos de salud con consentimiento, prepara su plan y revisa su progreso cada mes. El cliente lo sigue desde un portal móvil instalable.</p>
 <p>La fase 1 fue un prototipo navegable con datos de ejemplo. La fase 2 conectó el prototipo a una base de datos real con seguridad por fila, invitaciones por email, el cuestionario de alta y el portal del cliente. Todavía no se usa con clientes reales.</p>
@@ -351,28 +325,23 @@ main:focus{outline:none}
 
 <section class="sec" id="capturas" aria-labelledby="h-capturas">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 2</span>Pantallas</p><h2 class="display" id="h-capturas">Así se ve</h2></div>
+    <div class="sec-top"><h2 class="display" id="h-capturas">Así se ve</h2></div>
     <div class="prose">
       <p>Zephyra tiene dos caras: la web del entrenador, pensada para el ordenador, y el portal del cliente, pensado para el móvil. Capturas con datos ficticios.</p>
     </div>
-        <ul class="galeria tira" aria-label="Capturas de Zephyra: web del entrenador y portal móvil del cliente" tabindex="0">
+        <ul class="galeria pantallas" aria-label="Capturas de Zephyra: web del entrenador y portal móvil del cliente">
       <li><figure><div class="dev dev-pc"><img src="img/zephyra-seguimiento.webp" srcset="img/zephyra-seguimiento-1000.webp 1000w, img/zephyra-seguimiento.webp 2000w" sizes="(min-width:901px) max(574px, 54vw), 86vw" alt="Ficha del cliente Carlos Ruiz en la pestaña Seguimiento: peso actual, variación mensual, historial de revisiones y la revisión de noviembre pendiente, con las cuatro fotos de progreso sin enviar" width="2000" height="1046" loading="lazy" decoding="async"></div><figcaption>Entrenador · Ficha del cliente · seguimiento</figcaption></figure></li>
       <li><figure><div class="dev dev-pc"><img src="img/zephyra-plan.webp" srcset="img/zephyra-plan-1000.webp 1000w, img/zephyra-plan.webp 2000w" sizes="(min-width:901px) max(574px, 54vw), 86vw" alt="Pestaña Plan actual: tabla de alimentación con desayuno, comida y cena, sus opciones y los objetivos diarios de calorías y macronutrientes" width="2000" height="1046" decoding="async"></div><figcaption>Entrenador · Plan actual · alimentación por comidas</figcaption></figure></li>
       <li><figure><div class="dev dev-pc"><img src="img/zephyra-cuestionarios.webp" srcset="img/zephyra-cuestionarios-1000.webp 1000w, img/zephyra-cuestionarios.webp 2000w" sizes="(min-width:901px) max(574px, 54vw), 86vw" alt="Editor del cuestionario de revisión mensual: preguntas con su tipo de respuesta y, a la derecha, la vista previa de cómo lo verá el cliente" width="2000" height="1046" decoding="async"></div><figcaption>Entrenador · Cuestionarios · preguntas de la revisión</figcaption></figure></li>
       <li><figure><div class="dev dev-movil"><img src="img/zephyra-movil-plan.webp" srcset="img/zephyra-movil-plan-400.webp 400w, img/zephyra-movil-plan.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Portal del cliente en el móvil, pestaña Mi plan, con la estructura nutricional para días de entrenamiento y de descanso" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Cliente · Mi plan</figcaption></figure></li>
       <li><figure><div class="dev dev-movil"><img src="img/zephyra-movil-seguimiento.webp" srcset="img/zephyra-movil-seguimiento-400.webp 400w, img/zephyra-movil-seguimiento.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Portal del cliente en el móvil, pestaña Seguimiento, con el formulario de la revisión mensual: peso y medidas con instrucciones" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Cliente · Revisión mensual</figcaption></figure></li>
     </ul>
-    <div class="tira-ctrl">
-      <button type="button" data-t="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6"/></svg></button>
-      <button type="button" class="tira-pausa" aria-pressed="false" aria-label="Pausar el avance automático"><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
-      <button type="button" data-t="1" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6"/></svg></button>
-    </div>
   </div>
 </section>
 
 <section class="sec alt" id="meses" aria-labelledby="h-meses">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 3</span>Mes a mes</p><h2 class="display" id="h-meses">Cómo ha ido creciendo</h2></div>
+    <div class="sec-top"><h2 class="display" id="h-meses">Cómo ha ido creciendo</h2></div>
     <ol class="meses">
     <li class="mes">
       <p class="mes-n">Mes 1</p>
@@ -400,7 +369,7 @@ main:focus{outline:none}
 
 <section class="sec" id="decisiones" aria-labelledby="h-decisiones">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 4</span>Decisiones</p><h2 class="display" id="h-decisiones">Qué decidí y por qué</h2></div>
+    <div class="sec-top"><h2 class="display" id="h-decisiones">Qué decidí y por qué</h2></div>
     <ul class="checks">
 <li><b>Sin registro público.</b> Los clientes solo entran por invitación de su entrenador.</li>
 <li><b>Seguridad en la base de datos.</b> Todas las tablas tienen RLS, con funciones que comprueban quién es entrenador de quién.</li>
@@ -414,7 +383,7 @@ main:focus{outline:none}
 
 <section class="sec alt" id="arquitectura" aria-labelledby="h-arquitectura">
   <div class="wrap">
-    <div class="sec-top"><p class="eyebrow rule"><span class="sec-n">§ 5</span>Arquitectura</p><h2 class="display" id="h-arquitectura">Con qué está hecha</h2></div>
+    <div class="sec-top"><h2 class="display" id="h-arquitectura">Con qué está hecha</h2></div>
     <ul class="feat">
 <li><b>Frontend</b><span>React 19, React Router 7, Vite 6 y Tailwind CSS 4.</span></li>
 <li><b>Datos y autenticación</b><span>Supabase con RLS en todas las tablas.</span></li>
@@ -480,31 +449,6 @@ window.AF_D={"title": ["Zephyra · Caso de estudio · Alba Fernández", "Zephyra
 <script>
 (function(){
   var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches, ancho=window.matchMedia('(min-width: 901px)');
-  // Tira de capturas: misma altura siempre; avanza sola y centra cada captura
-  [].forEach.call(document.querySelectorAll('.galeria.tira'),function(g){
-    var items=[].slice.call(g.children), cur=0, timer=null, dentro=false, parado=quieto;
-    var ctrl=g.nextElementSibling&&g.nextElementSibling.classList.contains('tira-ctrl')?g.nextElementSibling:null;
-    var pausa=ctrl&&ctrl.querySelector('.tira-pausa');
-    function centro(){ var mid=g.scrollLeft+g.clientWidth/2, best=0, bd=1e9; items.forEach(function(li,k){ var c=li.offsetLeft+li.offsetWidth/2, dd=Math.abs(c-mid); if(dd<bd){bd=dd;best=k;} }); cur=best; items.forEach(function(li,k){ li.classList.toggle('es-centro',k===cur); }); }
-    function cabe(){ return g.scrollWidth<=g.clientWidth+2; }
-    function ve(i){ cur=(i+items.length)%items.length; var li=items[cur]; g.scrollTo({left:li.offsetLeft-(g.clientWidth-li.offsetWidth)/2,behavior:quieto?'auto':'smooth'}); }
-    function para(){ clearInterval(timer); timer=null; }
-    function arranca(){ para(); if(!parado && !dentro && !document.hidden && !cabe()) timer=setInterval(function(){ ve(cur+1); },4000); }
-    var t=null; g.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(centro,80); },{passive:true});
-    g.addEventListener('mouseenter',function(){ dentro=true; para(); });
-    g.addEventListener('mouseleave',function(){ dentro=false; arranca(); });
-    g.addEventListener('focusin',function(e){ dentro=true; para(); var k=items.indexOf(e.target.closest('li')); if(k>-1) ve(k); });
-    g.addEventListener('focusout',function(e){ if(!g.contains(e.relatedTarget)){ dentro=false; arranca(); } });
-    document.addEventListener('visibilitychange',arranca);
-    window.addEventListener('resize',function(){ centro(); if(ctrl) ctrl.hidden=cabe(); arranca(); });
-    if(ctrl){
-      ctrl.hidden=cabe();
-      [].forEach.call(ctrl.querySelectorAll('[data-t]'),function(b){ b.addEventListener('click',function(){ ve(cur+ +b.getAttribute('data-t')); }); });
-      if(pausa){ if(parado){pausa.setAttribute('aria-pressed','true');pausa.setAttribute('aria-label',AF_T(AF_T(AF_T('Reanudar el avance automático'))));}
-        pausa.addEventListener('click',function(){ parado=!parado; pausa.setAttribute('aria-pressed',String(parado)); pausa.setAttribute('aria-label',parado?AF_T(AF_T(AF_T('Reanudar el avance automático'))):AF_T(AF_T(AF_T('Pausar el avance automático')))); arranca(); }); }
-    }
-    centro(); arranca();
-  });
   // Visor para ampliar capturas
   var imgs=[].slice.call(document.querySelectorAll('.dev img'));
   if(!imgs.length || !window.HTMLDialogElement) return;
