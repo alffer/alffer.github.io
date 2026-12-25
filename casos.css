@@ -8,7 +8,8 @@
 .pantallas:has(.dev-pc){grid-template-columns:repeat(12,minmax(0,1fr))}
 .pantallas>li:has(.dev-pc){grid-column:1/span 6}
 .pantallas>li:has(.dev-pc):first-child{grid-column:1/-1}
-.pantallas:has(.dev-pc)>li:has(.dev-movil){grid-column:span 3;grid-row:2/span 2}
+.pantallas:has(.dev-pc)>li:has(.dev-movil){grid-column:7/span 3;grid-row:2/span 2}
+.pantallas:has(.dev-pc)>li:has(.dev-movil)+li:has(.dev-movil){grid-column:10/span 3}
 @media (min-width:1600px){.galeria.pantallas{max-width:1920px;padding-inline:clamp(48px,3.75vw,96px)}}
 /* En el móvil, los móviles se pasan con el dedo y la siguiente pantalla asoma */
 @media (max-width:760px){
