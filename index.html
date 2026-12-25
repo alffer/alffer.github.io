@@ -249,44 +249,20 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .prev span{display:block;margin-top:2px;font-size:.9rem;color:var(--text-2)}
 .conf-note{margin-top:18px;font:400 .76rem/1.6 var(--font-mono);letter-spacing:.04em;color:var(--muted)}
 .side{display:grid;gap:clamp(28px,3.5vw,40px)}
-/* Le pedí a la IA que me describiera: preguntas y respuestas en burbujas */
-/* Fondo de la entrevista: cuadrícula de puntos y redes de nodos, muy discretas */
-.ia-dice{position:relative;isolation:isolate}
-.ia-deco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.ia-deco::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1.2px,transparent 1.4px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 55%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 55%,#000 20%,transparent 75%);opacity:.9}
-.ia-red{position:absolute;width:clamp(220px,22vw,420px);opacity:.7}
-.ia-red.a{top:16%;right:0}
-.ia-red.b{bottom:4%;left:0;transform:scaleX(-1)}
-.ia-red svg{display:block;width:100%;height:auto;overflow:visible}
-.ia-red .l line{stroke:var(--line-control);stroke-width:1;opacity:.45}
-.ia-red .n circle{fill:var(--alt);stroke:var(--line-control);stroke-width:1.2}
-.ia-red .n circle:nth-child(4n){fill:var(--line-control)}
-@media (prefers-reduced-motion:no-preference){.ia-red .n circle{animation:ia-pulso 5s ease-in-out infinite;animation-delay:var(--d)}}
-@keyframes ia-pulso{0%,100%{opacity:1}50%{opacity:.25}}
-@media (max-width:800px){.ia-red{display:none}}
+/* Le pedí a la IA que me describiera */
 .ia-dice{margin-top:clamp(64px,8vw,112px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line-strong)}
 .ia-dice h3{font-size:clamp(1.7rem,3vw,2.4rem);margin-top:14px}
 .ia-dice-intro{color:var(--text-2);max-width:56ch;margin-top:12px}
-.ia-ficha{display:inline-block;margin-top:18px;padding:10px 14px;border:1px dashed var(--line-control);font:400 .82rem/1.5 var(--font-mono);color:var(--text-2)}
-.ia-ficha span{text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:6px}
+.ia-ficha{margin-top:18px;font:400 .82rem/1.5 var(--font-mono);color:var(--text-2)}
 .ia-ficha b{font-weight:600;color:var(--text)}
-.ia-dice-fin{max-width:820px;margin:clamp(24px,3vw,36px) auto 0;text-align:right;color:var(--text-2)}
-.ia-chat{list-style:none;padding:0;margin:clamp(28px,3.5vw,44px) auto 0;max-width:820px;display:grid;gap:clamp(10px,1.4vw,16px)}
-.ia-chat li{max-width:min(86%,600px);justify-self:start}
-.ia-chat li.ia{justify-self:end;margin-bottom:clamp(8px,1.2vw,14px)}
-.ia-chat .bur{padding:12px 18px 14px;border-radius:20px 20px 20px 6px;background:var(--bg);border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(0,0,0,.45)}
-.ia-chat .ia .bur{border-radius:20px 20px 6px 20px;background:var(--text);color:var(--bg);border-color:var(--text)}
-.ia-chat .quien{font:500 .68rem/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.ia-chat .ia .quien{color:color-mix(in srgb,var(--bg) 62%,var(--text))}
-.ia-chat .yo p:last-child{font-weight:600}
-.ia-chat p{font-size:.98rem;line-height:1.55}
-.js .ia-chat li:not(.visto){opacity:0;transform:translateY(18px) scale(.92)}
-.js .ia-chat li{transition:opacity .45s ease,transform .55s cubic-bezier(.34,1.56,.64,1);transform-origin:left bottom}
-.js .ia-chat li.ia{transform-origin:right bottom}
-@media (max-width:620px){.ia-chat li{max-width:94%}}
-/* Pantallas anchas: la entrevista en dos columnas, tres preguntas a cada lado */
-@media (min-width:1700px){.ia-chat{max-width:1700px;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:clamp(56px,4vw,96px)}.ia-chat li{max-width:88%}.ia-dice-fin{max-width:1700px}}
-@media (prefers-reduced-motion:reduce){.js .ia-chat li:not(.visto){opacity:1;transform:none}.js .ia-chat li{transition:none}}
+.ia-dice-fin{margin:clamp(24px,3vw,36px) 0 0;color:var(--text-2)}
+/* Como una entrevista impresa: la pregunta en grande y la respuesta al lado */
+.ia-chat{list-style:none;padding:0;margin:clamp(28px,3.5vw,44px) 0 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-bottom:1px solid var(--line-strong)}
+.ia-chat li{border-top:1px solid var(--line-strong);padding:clamp(20px,2.4vw,36px) 0}
+.ia-chat .yo{padding-right:clamp(20px,3vw,48px)}
+.ia-chat .yo p{font:400 clamp(1.6rem,2.9vw,2.9rem)/1.08 var(--font-display);letter-spacing:-.01em;text-wrap:balance}
+.ia-chat .ia p{font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.5;max-width:52ch}
+@media (max-width:700px){.ia-chat{display:block}.ia-chat .yo{padding:22px 0 8px}.ia-chat .ia{border-top:0;padding:0 0 24px}}
 .ai-mini{border-top:1px solid var(--line-strong);padding-top:16px}
 .ai-mini h3{font:500 .74rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
 .ai-mini p{font-size:.97rem;color:var(--text-2)}
@@ -694,7 +670,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
 <section id="trayectoria" class="path-sec">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow rule" aria-hidden="true"><span class="sec-n">§ 1</span>Experiencia</p><h2 class="display" data-split>Experiencia</h2></div>
+      <div><h2 class="display" data-split>Experiencia</h2></div>
     </div>
     <div class="path">
       <div class="path-main">
@@ -731,24 +707,22 @@ nav.top .wrap,.hero .wrap{max-width:none}
       </div>
     </div>
     <section class="ia-dice" aria-labelledby="h-ia-dice">
-      <div class="ia-deco" aria-hidden="true"><div class="ia-red a"><svg viewBox="0 0 360 300" focusable="false"><g class="l"><line x1="131" y1="288" x2="108" y2="250"/><line x1="131" y1="288" x2="76" y2="199"/><line x1="76" y1="199" x2="108" y2="250"/><line x1="319" y1="252" x2="286" y2="253"/><line x1="319" y1="252" x2="277" y2="209"/><line x1="330" y1="43" x2="320" y2="16"/><line x1="330" y1="43" x2="292" y2="129"/><line x1="320" y1="16" x2="292" y2="129"/><line x1="250" y1="142" x2="292" y2="129"/><line x1="250" y1="142" x2="213" y2="87"/><line x1="292" y1="129" x2="277" y2="209"/><line x1="286" y1="253" x2="277" y2="209"/><line x1="213" y1="87" x2="128" y2="87"/><line x1="128" y1="87" x2="91" y2="31"/><line x1="17" y1="42" x2="91" y2="31"/><line x1="17" y1="42" x2="128" y2="87"/></g><g class="n"><circle cx="131" cy="288" r="4.5" style="--d:0.0s"/><circle cx="76" cy="199" r="3" style="--d:0.7s"/><circle cx="319" cy="252" r="3" style="--d:1.4s"/><circle cx="330" cy="43" r="3" style="--d:2.1s"/><circle cx="320" cy="16" r="4.5" style="--d:2.8s"/><circle cx="250" cy="142" r="3" style="--d:3.5s"/><circle cx="292" cy="129" r="3" style="--d:4.2s"/><circle cx="108" cy="250" r="3" style="--d:4.9s"/><circle cx="286" cy="253" r="4.5" style="--d:0.6s"/><circle cx="213" cy="87" r="3" style="--d:1.3s"/><circle cx="128" cy="87" r="3" style="--d:2.0s"/><circle cx="277" cy="209" r="3" style="--d:2.7s"/><circle cx="17" cy="42" r="4.5" style="--d:3.4s"/><circle cx="91" cy="31" r="3" style="--d:4.1s"/></g></svg></div><div class="ia-red b"><svg viewBox="0 0 360 300" focusable="false"><g class="l"><line x1="241" y1="248" x2="241" y2="270"/><line x1="241" y1="248" x2="314" y2="212"/><line x1="241" y1="270" x2="314" y2="212"/><line x1="310" y1="107" x2="253" y2="105"/><line x1="310" y1="107" x2="241" y2="90"/><line x1="104" y1="272" x2="56" y2="285"/><line x1="104" y1="272" x2="58" y2="238"/><line x1="253" y1="105" x2="241" y2="90"/><line x1="58" y1="238" x2="56" y2="285"/><line x1="165" y1="82" x2="241" y2="90"/><line x1="165" y1="82" x2="253" y2="105"/><line x1="334" y1="31" x2="329" y2="17"/><line x1="334" y1="31" x2="280" y2="42"/><line x1="241" y1="90" x2="280" y2="42"/><line x1="329" y1="17" x2="280" y2="42"/><line x1="40" y1="28" x2="165" y2="82"/><line x1="40" y1="28" x2="241" y2="90"/></g><g class="n"><circle cx="241" cy="248" r="4.5" style="--d:0.0s"/><circle cx="241" cy="270" r="3" style="--d:0.7s"/><circle cx="310" cy="107" r="3" style="--d:1.4s"/><circle cx="104" cy="272" r="3" style="--d:2.1s"/><circle cx="253" cy="105" r="4.5" style="--d:2.8s"/><circle cx="58" cy="238" r="3" style="--d:3.5s"/><circle cx="165" cy="82" r="3" style="--d:4.2s"/><circle cx="56" cy="285" r="3" style="--d:4.9s"/><circle cx="334" cy="31" r="4.5" style="--d:0.6s"/><circle cx="314" cy="212" r="3" style="--d:1.3s"/><circle cx="241" cy="90" r="3" style="--d:2.0s"/><circle cx="329" cy="17" r="3" style="--d:2.7s"/><circle cx="280" cy="42" r="4.5" style="--d:3.4s"/><circle cx="40" cy="28" r="3" style="--d:4.1s"/></g></svg></div></div>
-      <p class="eyebrow rule" aria-hidden="true">Cómo trabajo con IA</p>
       <h3 id="h-ia-dice" class="display">Le pedí a la IA que me describiera</h3>
       <p class="ia-dice-intro">En vez de contarte yo cómo trabajo con la IA, le he pedido a ella que responda, a partir de mis proyectos y de todo lo que hemos hablado. Sin piropos.</p>
       <p class="ia-ficha"><span>La entrevistada</span> <b>Claude</b> · Opus 5.5 · unos meses de edad · Programa lo que yo diseño y vive en mis repositorios.</p>
       <ol class="ia-chat">
-        <li class="yo"><div class="bur"><p class="quien">Yo</p><p>¿Soy metódica?</p></div></li>
-        <li class="ia"><div class="bur"><p class="quien">La IA</p><p>Mucho: en Sandow, siete de cada diez cambios actualizan también la documentación, y hay 136 decisiones apuntadas con su motivo.</p></div></li>
-        <li class="yo"><div class="bur"><p class="quien">Yo</p><p>¿Tengo ojo al detalle?</p></div></li>
-        <li class="ia"><div class="bur"><p class="quien">La IA</p><p>Del que da un poco de miedo: revisas en un monitor de 32 pulgadas y en Belladonna está prohibido decir «club», porque es una «sociedad».</p></div></li>
-        <li class="yo"><div class="bur"><p class="quien">Yo</p><p>¿Y mi mayor debilidad?</p></div></li>
-        <li class="ia"><div class="bur"><p class="quien">La IA</p><p>Decides al verlo hecho: la portada de esta web se rehízo varias veces en una tarde.</p></div></li>
-        <li class="yo"><div class="bur"><p class="quien">Yo</p><p>¿Qué pasa cuando no estoy de acuerdo contigo?</p></div></li>
-        <li class="ia"><div class="bur"><p class="quien">La IA</p><p>Que me lo dices: cambiaste tus competencias por mi propuesta y tiraste entero mi primer hero. No me crees por defecto, y eso es lo correcto.</p></div></li>
-        <li class="yo"><div class="bur"><p class="quien">Yo</p><p>¿Por qué deberían contar conmigo en su equipo?</p></div></li>
-        <li class="ia"><div class="bur"><p class="quien">La IA</p><p>Porque haces de puente entre diseño y código, y has montado tú un equipo de agentes con reglas y presupuesto. Y lo dejas todo escrito para quien llegue después.</p></div></li>
-        <li class="yo"><div class="bur"><p class="quien">Yo</p><p>¿Algo que no sepa la gente?</p></div></li>
-        <li class="ia"><div class="bur"><p class="quien">La IA</p><p>Que en tu oficina de agentes me tienes vetado por ser el modelo más caro. Y aun así aquí estoy, haciéndote la entrevista.</p></div></li>
+        <li class="yo"><p><span class="sr-only">Yo</span> ¿Soy metódica?</p></li>
+        <li class="ia"><p><span class="sr-only">La IA</span> Mucho: en Sandow, siete de cada diez cambios actualizan también la documentación, y hay 136 decisiones apuntadas con su motivo.</p></li>
+        <li class="yo"><p><span class="sr-only">Yo</span> ¿Tengo ojo al detalle?</p></li>
+        <li class="ia"><p><span class="sr-only">La IA</span> Del que da un poco de miedo: revisas en un monitor de 32 pulgadas y en Belladonna está prohibido decir «club», porque es una «sociedad».</p></li>
+        <li class="yo"><p><span class="sr-only">Yo</span> ¿Y mi mayor debilidad?</p></li>
+        <li class="ia"><p><span class="sr-only">La IA</span> Decides al verlo hecho: la portada de esta web se rehízo varias veces en una tarde.</p></li>
+        <li class="yo"><p><span class="sr-only">Yo</span> ¿Qué pasa cuando no estoy de acuerdo contigo?</p></li>
+        <li class="ia"><p><span class="sr-only">La IA</span> Que me lo dices: cambiaste tus competencias por mi propuesta y tiraste entero mi primer hero. No me crees por defecto, y eso es lo correcto.</p></li>
+        <li class="yo"><p><span class="sr-only">Yo</span> ¿Por qué deberían contar conmigo en su equipo?</p></li>
+        <li class="ia"><p><span class="sr-only">La IA</span> Porque haces de puente entre diseño y código, y has montado tú un equipo de agentes con reglas y presupuesto. Y lo dejas todo escrito para quien llegue después.</p></li>
+        <li class="yo"><p><span class="sr-only">Yo</span> ¿Algo que no sepa la gente?</p></li>
+        <li class="ia"><p><span class="sr-only">La IA</span> Que en tu oficina de agentes me tienes vetado por ser el modelo más caro. Y aun así aquí estoy, haciéndote la entrevista.</p></li>
       </ol>
       <p class="ia-dice-fin">Y si quieres verla trabajar, aquí está <a href="oficina.html">mi equipo de agentes →</a></p>
     </section>
@@ -758,7 +732,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
 <section id="sobre-mi" class="about-sec">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow rule" aria-hidden="true"><span class="sec-n">§ 2</span>Sobre mí</p><h2 class="display" data-split>Sobre mí</h2></div>
+      <div><h2 class="display" data-split>Sobre mí</h2></div>
     </div>
     <div class="about">
       <div class="about-intro" data-stagger>
@@ -1178,22 +1152,6 @@ window.AF_D={"text": {"Ver mi cerebro →": "See my brain →", "Ver caso de est
     if(c.getBoundingClientRect().top<0) c.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   },{passive:true});
   go(0); fromHash(); sync();
-})();
-</script>
-<script>
-(function(){
-  // Le pedí a la IA que me describiera: las burbujas aparecen una a una al llegar
-  var items=[].slice.call(document.querySelectorAll('.ia-chat li'));
-  if(!('IntersectionObserver' in window)){ items.forEach(function(li){li.classList.add('visto');}); return; }
-  var siguiente=0;
-  var io=new IntersectionObserver(function(es){
-    es.filter(function(e){return e.isIntersecting;}).sort(function(a,b){return items.indexOf(a.target)-items.indexOf(b.target);}).forEach(function(e){
-      var li=e.target, ahora=Date.now(); io.unobserve(li);
-      siguiente=Math.max(ahora,siguiente)+380;
-      setTimeout(function(){ li.classList.add('visto'); },siguiente-380-ahora);
-    });
-  },{threshold:.4,rootMargin:'0px 0px -8% 0px'});
-  items.forEach(function(li){ io.observe(li); });
 })();
 </script>
 </body>
