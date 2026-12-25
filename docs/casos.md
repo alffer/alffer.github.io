@@ -3,8 +3,11 @@
 Belladonna (`belladonna.html`), Sandow (`sandow.html`) y Zephyra (`zephyra.html`) comparten plantilla. Molorramo no tiene página: vive en el carrusel de la portada como ficha 04 (`index.html#molorramo`).
 
 ## Qué tiene que contar un caso
-- **Qué llevó a Alba a hacerlo y de qué es capaz**, antes que lo que hizo exactamente. Alba (25-dic): «Supongo que la gente no quiere ver exactamente lo que hice sino que me llevo a hacerlo y que soy capaz». El motivo y las decisiones van a la vista; el listado de funciones, plegado o fuera.
-- **Pocas capturas**: solo las que hacen falta para entender una decisión, y recortadas, nunca la pantalla entera, para que no copien las apps. Lo que no se enseña tampoco se queda como archivo en `img/`: se borra o se recorta el propio archivo.
+- **La protagonista es Alba, no la app.** Un caso no vende la app ni explica cómo funciona, qué funciones tiene o qué se le fue añadiendo. Alba (25-dic): «no quiero que vendas la app ni que digas como funciona o que metimos, no estoy vendiendo la app».
+- Cuenta **qué la llevó a hacerlo, cómo decide y de qué es capaz**: «la gente no quiere ver exactamente lo que hice sino que me llevo a hacerlo y que soy capaz». Qué es la app cabe en una línea, la de la cabecera.
+- Las decisiones se cuentan por el criterio, no por la función: «Mejor aproximado que vacío», no «la lista de la compra calcula cantidades». Salen del registro del proyecto; nada inventado.
+- **Pocas capturas**, y recortadas, para que no copien las apps. Lo que no se enseña tampoco se queda como archivo en `img/`.
+- Sin tono de anuncio. Nada se esconde en desplegables: si no hace falta, no está.
 - Se aplica ya en Sandow. Belladonna y Zephyra, cuando les toque.
 
 ## Estructura común
@@ -30,17 +33,13 @@ Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las 
 - Solo capturas nuevas (biblioteca, sociedad, recién salidos, xteink, menú) y vídeo recorrido. El nombre, en la cabecera, en minúsculas con Fraunces.
 
 ## Sandow
-- **Un caso con aire que sirve de portfolio** (`aire.css`, clases `.aire`, `.frase`, `.mas`): poco texto a la vista, una frase grande por sección y el detalle en desplegables (`<details>`). Lo que se ve primero tiene que enseñar cómo piensa Alba, no solo la app. Es el primero de los tres; Belladonna y Zephyra siguen con la plantilla de arriba hasta que Alba lo decida.
-- Orden: el problema y su motivo · **Tres decisiones** · **Cómo la hice** (Yo / La IA) · «Hecha a mi medida» · mes a mes · el gato.
-- **Cuatro capturas**, todas recortadas (`sandow-caso-*.webp` y `sandow-comida-libre.webp`): el menú en la cabecera y una por decisión. Sin galería ni visor.
-- **Tres decisiones**: cada una con el problema, las tres opciones (la elegida, en negrita) y por qué esa. Salen del registro de decisiones de Sandow; no se inventa ninguna ni se redondea el motivo.
-- **Yo / La IA**: qué hace Alba y qué hace la IA, sin adornar. No lleva resultados porque no hay ninguno medido.
-- Las cifras van redondeadas a la baja («+100 versiones», «+130 decisiones») para que no caduquen. Antes de subirlas, se cuentan solo las decisiones que podrían salir en la web.
-- Mes a mes (`.crece`): todo en el desplegable «Ver mes a mes», cada mes con una frase y su lista. Primera versión, 16-oct.
-- El gato es una nota al final: una frase a tamaño de texto, y el icono y las poses en el desplegable. Sin banda oscura ni gato en grande: Alba no quiere que su diseño tenga tanta importancia en el caso. Las imágenes se hacen con ChatGPT dándole ella la dirección y una guía de estilo.
-- Fuente: repo de Sandow, `CHANGELOG.md` y `docs/decisiones.md`; las cifras de la página salen de ahí.
+- Sigue lo de «Qué tiene que contar un caso», con `aire.css` (clases `.aire`, `.frase`, `.apunte`): pocas palabras y mucho aire, una frase grande por sección. Es el primero de los tres.
+- Orden: **Qué me llevó a hacerla** · **Cómo decido** (tres criterios: lo que probó y con qué se quedó) · **Cómo trabajo con la IA** (Yo / La IA) · **Lo que me llevo**.
+- Una sola captura, la de la cabecera (`sandow-caso-menu.webp`), recortada en el propio archivo.
+- Sin «Mes a mes», lista de funciones, galería ni sección del gato, que se queda en una frase y en «¿Hablamos?».
+- No lleva resultados medidos porque no los hay. Las cifras van redondeadas a la baja («+100 versiones», «+130 decisiones»); se cuentan solo las decisiones que podrían salir en la web.
+- Fuente: repo de Sandow, `CHANGELOG.md` y `docs/decisiones.md`; las cifras y los criterios de la página salen de ahí.
 - Todas las capturas llevan un perfil de prueba («Demo»), con peso, altura y medidas ficticios. Nunca un nombre ni datos del cuerpo reales, tampoco difuminados: un difuminado se puede leer.
-- «Hecha a mi medida» enseña tres ideas y guarda otras cinco en el desplegable, sin iconos ni números.
 
 ## Zephyra
 - Las capturas llevan el cliente ficticio «Carlos Ruiz», también en el portal del móvil.
@@ -48,7 +47,7 @@ Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las 
 - § 3 «Mes a mes» desde noviembre (primer commit: 16-nov-2026). Fuente: commits y PR fusionados del repo de Zephyra (sin cambios de versión), porque no tiene changelog. Su rejilla `.meses` llega como mucho a 2 columnas.
 
 ## «Mes a mes»
-- Una tarea mensual (día 1, 11:23 hora de Madrid) cierra el mes recién terminado en Sandow, Belladonna y Zephyra: 3–4 puntos, ES + EN, y fusiona el PR. En Sandow añade también la frase que resume el mes. No toca la portada: sus fichas ya no llevan puntos de novedades (ver [portada.md](portada.md)).
+- Una tarea mensual (día 1, 11:23 hora de Madrid) cierra el mes recién terminado en Sandow, Belladonna y Zephyra: 3–4 puntos, ES + EN, y fusiona el PR. Desde el 25-dic Sandow ya no tiene «Mes a mes»: falta que Alba decida qué hace la tarea con él. No toca la portada: sus fichas ya no llevan puntos de novedades (ver [portada.md](portada.md)).
 
 ## Decoraciones (`deco.js` + `deco.css`, `html[data-caso]`)
 - Viven en `deco.js` (un SVG por caso) y `deco.css`.

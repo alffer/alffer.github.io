@@ -1,71 +1,32 @@
-/* Cuerpo de los casos: poco texto a la vista, mucho aire y el detalle en desplegables. Hoy lo usa Sandow.
-   Se carga después de casos.css. Ver docs/casos.md */
+/* Cuerpo de los casos: pocas palabras y mucho aire. Hoy lo usa Sandow. Se carga después de casos.css. Ver docs/casos.md */
 .aire{padding:clamp(88px,12vw,260px) 0;background:var(--bg);color:var(--text)}
 .aire:not(.banda)+.aire:not(.banda){padding-top:0}
-.aire.banda{--c:#0B1217;--text:#F3EFE8;--text-2:#E6E1D8;--muted:#B9B4AB;--line:#2A343B;padding-block:clamp(72px,9vw,180px);background:var(--c)}
-.banda :focus-visible{outline-color:#fff}
+.aire.banda{--c:#0B1217;--text:#F3EFE8;--text-2:#E6E1D8;--muted:#B9B4AB;--line:#2A343B;background:var(--c)}
 .aire h2{margin:0 0 clamp(20px,2vw,32px);font:600 clamp(1.05rem,1.15vw,1.35rem)/1.3 var(--font-body);color:var(--muted)}
 .frase{max-width:21ch;margin:0;font:400 clamp(1.9rem,3.6vw,4.8rem)/1.12 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
-/* Desplegables */
-.aire summary{display:inline-flex;align-items:center;min-height:44px;font-size:.98rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer;list-style:none}
-.aire summary::-webkit-details-marker{display:none}
-.aire summary:hover{text-decoration-thickness:2px}
-.aire .wrap>details{margin-top:clamp(28px,3vw,56px)}
-.mas{max-width:64ch;padding-top:12px;color:var(--text-2)}
-.mas.ancho{max-width:none}
-.mas>*+*{margin-top:1em}
-.mas ul:not([class]){padding-left:1.2em}
-/* El problema */
-.dudas{display:flex;flex-wrap:wrap;gap:12px clamp(28px,4vw,72px);margin:clamp(64px,8vw,150px) 0 0;padding:0;list-style:none;font-size:clamp(1rem,1.15vw,1.25rem);color:var(--text-2)}
-/* Decisiones: el problema, las opciones y por qué esa */
-.decisiones{display:grid;gap:clamp(110px,13vw,250px);margin:clamp(72px,8vw,150px) 0 0;padding:0;list-style:none}
-.decisiones>li{display:grid;grid-template-columns:minmax(0,1fr) min(32vw,760px);gap:clamp(40px,8vw,160px);align-items:center}
-.decisiones h3{max-width:13ch;margin:0 0 clamp(24px,2.6vw,48px);font:400 clamp(1.9rem,3.6vw,4.8rem)/1.1 var(--font-display);letter-spacing:-.015em}
+.apunte{max-width:44ch;margin-top:clamp(20px,2vw,36px);font-size:clamp(1.1rem,1.4vw,1.5rem);line-height:1.5;color:var(--text-2)}
+/* Cómo decide: el criterio en grande; al lado, lo que probó y con qué se quedó */
+.decisiones{display:grid;gap:clamp(72px,8vw,160px);margin:clamp(72px,8vw,160px) 0 0;padding:0;list-style:none}
+.decisiones li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px clamp(32px,6vw,120px);align-items:baseline}
+.decisiones h3{max-width:13ch;margin:0;font:400 clamp(1.9rem,3.6vw,4.8rem)/1.1 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
 .decisiones dl{max-width:46ch;margin:0}
-.decisiones dt{margin-top:22px;font-size:.92rem;color:var(--muted)}
+.decisiones dt{margin-top:24px;font-size:.92rem;color:var(--muted)}
 .decisiones dt:first-child{margin-top:0}
-.decisiones dd{margin:4px 0 0;font-size:clamp(1.05rem,1.2vw,1.35rem);line-height:1.5}
-.decisiones ol{margin:0;padding:0;list-style:none}
-.decisiones ol li{margin:2px 0;color:var(--muted)}
-.decisiones ol .elegida{color:var(--text);font-weight:600}
-.decisiones img{width:100%;height:min(48vw,1130px);object-fit:cover;object-position:top;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
-.decisiones img.entera{height:auto;-webkit-mask:none;mask:none}
-/* Yo y la IA */
-.papeles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,120px);margin-top:clamp(56px,6vw,120px)}
+.decisiones dd{margin:4px 0 0;font-size:clamp(1.1rem,1.4vw,1.5rem);line-height:1.5;color:var(--muted)}
+.decisiones .elegida{color:var(--text)}
+/* Ella y la IA */
+.papeles,.cifras{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,120px);margin:clamp(56px,6vw,120px) 0 0}
 .papeles h3{margin:0 0 16px;font:400 clamp(1.6rem,2.4vw,3.2rem)/1.1 var(--font-display)}
 .papeles ul{margin:0;padding:0;list-style:none}
 .papeles li{max-width:42ch;padding:6px 0;font-size:clamp(1.02rem,1.2vw,1.3rem);color:var(--text-2)}
-.cifras{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,120px);margin:clamp(56px,6vw,120px) 0 0}
 .cifras div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .cifras dd{margin:0;font:400 clamp(2.4rem,4.6vw,6rem)/1 var(--font-display)}
 .cifras dt{margin-top:8px;color:var(--text-2)}
-/* Mes a mes */
-.crece{display:grid;gap:clamp(36px,4vw,72px);margin:clamp(24px,3vw,48px) 0 0;padding:0;list-style:none}
-.crece>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px clamp(24px,4vw,64px);align-items:baseline}
-.crece h3{margin:0;font:400 clamp(1.6rem,2.4vw,3.2rem)/1 var(--font-display);letter-spacing:-.015em}
-.crece div>p{max-width:44ch;margin:0 0 8px;font-size:clamp(1.1rem,1.4vw,1.5rem);line-height:1.5;color:var(--text-2)}
-.crece .checks{padding-top:12px}
-/* Ideas propias */
-.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,5vw,96px);margin:clamp(64px,8vw,150px) 0 0;padding:0;list-style:none}
-.mas .ideas{margin-top:36px}
-.ideas b{font-weight:600;font-size:clamp(1.05rem,1.2vw,1.25rem);color:var(--text)}
-.ideas p{max-width:30ch;margin:8px 0 0;color:var(--text-2)}
-.frase+.apunte{margin-top:clamp(20px,2vw,36px)}
-/* El gato: una nota al final. Las poses, pequeñas y dentro del desplegable */
-.apunte{max-width:44ch;font-size:clamp(1.1rem,1.4vw,1.5rem);line-height:1.5;color:var(--text-2)}
-.aire h2+.apunte+details{margin-top:8px}
-.gato .mas img{width:88px;height:auto;border-radius:14px}
-[data-caso] .gato .pose-band{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(12px,2vw,36px);max-width:1080px;margin:32px 0 0;padding:clamp(16px,2vw,28px);list-style:none;background:#0B1217;--muted:#B9B4AB;box-shadow:none}
-.pose-band li{display:flex;flex-direction:column;align-items:center;gap:12px}
-.pose-band .img{display:grid;place-items:center;width:100%;aspect-ratio:1}
-.pose-band img{width:auto;max-width:100%;height:auto;max-height:100%}
-.pose-band span{font-size:.85rem;line-height:1.4;text-align:center;color:var(--muted)}
+/* Lo que se lleva */
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,5vw,96px);margin:0;padding:0;list-style:none}
+.ideas b{display:block;font:400 clamp(1.5rem,2vw,2.6rem)/1.15 var(--font-display);text-wrap:balance}
+.ideas p{max-width:32ch;margin:12px 0 0;font-size:clamp(1rem,1.15vw,1.25rem);color:var(--text-2)}
 @media (max-width:800px){
-  .decisiones>li,.papeles,.crece>li,.ideas{grid-template-columns:minmax(0,1fr)}
-  .dudas{flex-direction:column}
-  .decisiones>li{gap:28px}
+  .decisiones li,.papeles,.ideas{grid-template-columns:minmax(0,1fr)}
   .decisiones h3{max-width:none}
-  .decisiones img{height:112vw}
-  [data-caso] .gato .pose-band{display:flex;gap:20px;overflow-x:auto;scrollbar-width:thin}
-  .pose-band li{flex:0 0 104px}
 }
