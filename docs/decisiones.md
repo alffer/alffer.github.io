@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 25-dic | El caso de Sandow pasa a tener más aire y a enseñar tres decisiones, con lo descartado y el porqué, y qué hizo Alba y qué hizo la IA. El resto del contenido sigue, en desplegables. Belladonna y Zephyra, después | A Alba le gustó el aire de «Silencio», pero le preocupaba echar «x tierra todo el esfuerzo de que sirva como portfolio». Eligió publicar Sandow primero | #PRN |
 | 25-dic | La cabecera de los casos es el banner del carrusel, sin mockup, con el nombre a tamaño contenido; al abrir un caso, el banner se transforma en su cabecera | Alba la eligió entre dos opciones tras ver excesivo el «cartel» con el nombre a todo el ancho; le gustan la versión minimalista y la animación de paso | #187 |
 | 25-dic | La entrevista con la IA es el único bloque de la web que Claude puede cambiar cuando quiera y como quiera | Alba: «Este es el único bloque que te dejo cambiar cuando quieras y poner como quieras» | — |
 | 25-dic | La entrevista con la IA pasa a cuatro preguntas sobre fondo oscuro, con la respuesta en grande y la prueba debajo. Sustituye a la de seis | Alba preguntó qué haría Claude si dependiera de él, y le valió. Las de antes llevaban la respuesta dentro («¿Soy metódica?») y sonaban a entrevista de trabajo | — |
