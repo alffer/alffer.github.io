@@ -4,6 +4,8 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 25-dic | La entrevista con la IA es el único bloque de la web que Claude puede cambiar cuando quiera y como quiera | Alba: «Este es el único bloque que te dejo cambiar cuando quieras y poner como quieras» | — |
+| 25-dic | La entrevista con la IA pasa a cuatro preguntas sobre fondo oscuro, con la respuesta en grande y la prueba debajo. Sustituye a la de seis | Alba preguntó qué haría Claude si dependiera de él, y le valió. Las de antes llevaban la respuesta dentro («¿Soy metódica?») y sonaban a entrevista de trabajo | — |
 | 25-dic | Los rediseños no solo se ponen al día: se adelantan a lo que viene | Alba: «No solo ponerlo al día sino ir un paso por delante» | — |
 | 25-dic | Fuera los adornos que envejecen: circuitos y dianas de Sandow (queda el gato), medallas, esquinas y estrellas de Belladonna (queda la flor), y las etiquetas «§ n» sobre los títulos | Repaso de lo anticuado que pidió Alba | — |
 | 25-dic | «Así se ve» sin mockups, con todas las pantallas a la vista y sin avance automático | Repaso de lo anticuado; sigue lo que ya hacen los banners del carrusel | — |
