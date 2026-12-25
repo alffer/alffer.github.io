@@ -16,9 +16,3 @@
 @media (min-width:2200px){
   .now-role{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 }
-/* Casos: las capturas crecen con la pantalla en vez de quedarse en su tamaño de portátil */
-@media (min-width:1920px){
-  .galeria{width:min(100vw,2240px)}
-  .galeria.tira{--h:clamp(300px,28vw,720px)}
-  .recorrido .dev-movil{--w:clamp(318px,16vw,410px)}
-}
