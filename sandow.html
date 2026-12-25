@@ -119,49 +119,6 @@ main:focus{outline:none}
 }
 /* ===== Ancho: el texto se contiene, lo visual llega a los bordes ===== */
 @media (min-width:1600px){.wrap{max-width:1600px;margin-inline:auto}}
-/* ===== Galería «Así se ve»: la misma en todos los casos ===== */
-.galeria{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0 clamp(16px,3vw,48px);width:min(100vw,1800px);position:relative;left:50%;transform:translateX(-50%);display:grid;gap:clamp(12px,1.6vw,24px);align-items:start}
-.galeria>li,.galeria figure{margin:0;min-width:0}
-.galeria img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
-.galeria figcaption{margin-top:10px;font:500 .74rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.galeria.movil{display:flex;justify-content:center}
-.galeria.movil>li{flex:0 0 calc((100% - (var(--n,5) - 1) * clamp(12px,1.6vw,24px)) / var(--n,5))}
-.galeria.movil img{border-radius:12px;background:#0B1014}
-.galeria.web{grid-template-columns:repeat(2,minmax(0,1fr))}
-.galeria.web .ancha{grid-column:1/-1}
-.galeria-sub{margin-top:clamp(36px,5vw,64px)}
-.galeria-sub+.galeria{margin-top:16px}
-@media (max-width:900px){
-  .galeria.movil{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,48px);padding-bottom:12px;-webkit-overflow-scrolling:touch}
-  .galeria.movil>li{flex:0 0 min(62vw,300px);scroll-snap-align:start}
-}
-@media (max-width:640px){.galeria.web{grid-template-columns:1fr}}
-/* Mockups de las galerías: móvil y ordenador, sin recortar ni deformar */
-.dev{position:relative;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5)}
-.galeria .dev img{border:0;border-radius:0;background:#0B1014}
-.dev-movil::before{content:"";position:absolute;left:50%;translate:-50% 0;width:28%;border-radius:99px;background:#000}
-.dev-movil::after{content:"";position:absolute;left:50%;translate:-50% 0;width:32%;border-radius:99px;background:#3a3a3a}
-/* MacBook: tapa negra con borde de aluminio, muesca con cámara y base plateada */
-.dev-pc{background:#0a0a0b;border-radius:clamp(10px,1.3vw,20px) clamp(10px,1.3vw,20px) clamp(3px,.3vw,5px) clamp(3px,.3vw,5px);padding:2.3% 1.7% 1.9%;margin:0 7.5% 4.2%;box-shadow:0 0 0 1px #c4c5c8,0 0 0 2px #e6e7e9,inset 0 0 0 1px #262628,0 22px 40px -26px rgba(0,0,0,.55)}
-.dev-pc::before{content:"";position:absolute;z-index:2;top:2.3%;left:50%;translate:-50% 0;width:11%;height:0;padding-top:1.9%;border-radius:0 0 clamp(4px,.5vw,8px) clamp(4px,.5vw,8px);background:radial-gradient(circle at 50% 45%,#2b3a4a 0 9%,#151618 10% 17%,#0a0a0b 18%)}
-.dev-pc::after{content:"";position:absolute;top:100%;left:-9%;right:-9%;height:0;padding-top:3.4%;border-radius:0 0 46% 46% / 0 0 100% 100%;background:radial-gradient(ellipse 8% 52% at 50% 0,#a3a4a7 96%,transparent 100%),linear-gradient(#f1f2f3 0,#d9dadc 22%,#b9babd 70%,#9a9b9e 100%);box-shadow:inset 0 1px 0 #8c8d90,0 14px 24px -14px rgba(0,0,0,.5)}
-.galeria .dev-pc img{border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0}
-/* Pantalla de Mac siempre 16:9: la captura se recorta, nunca se estira */
-.dev-pc img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;object-position:top center}
-/* Visor: ampliar capturas */
-.ampliable{cursor:zoom-in}
-.ampliable:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #171717}
-.visor{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}
-.visor::backdrop{background:rgba(10,10,11,.9)}
-.visor-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:clamp(12px,2vw,28px);gap:12px;color:#fff}
-.visor-top{display:flex;justify-content:flex-end}
-.visor-fig{margin:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;min-height:0;min-width:0}
-.visor-fig img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.visor-pie{display:flex;align-items:center;justify-content:center;gap:16px;font:500 .78rem/1.5 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
-.visor button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);border-radius:4px;background:rgba(0,0,0,.3);color:#fff;cursor:pointer}
-.visor button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.visor button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.visor-txt{max-width:60ch;text-align:center}
 
 /* Volver arriba: aparece tras bajar dos pantallas */
 .to-top{position:fixed;right:clamp(16px,2.4vw,40px);bottom:clamp(16px,2.4vw,40px);z-index:35;display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--text);border-radius:var(--r-sm,2px);background:var(--bg);color:var(--text);text-decoration:none;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s ease,translate .3s ease,visibility 0s .3s,background-color .25s,color .25s}
@@ -173,7 +130,6 @@ main:focus{outline:none}
 @media print{.to-top{display:none}}
 </style>
 <link rel="stylesheet" href="deco.css">
-<link rel="stylesheet" href="movil.css">
 <link rel="stylesheet" href="grande.css">
 <link rel="stylesheet" href="casos.css">
 <link rel="stylesheet" href="aire.css">
@@ -213,7 +169,7 @@ main:focus{outline:none}
 
 <header class="hero">
   <figure class="escena">
-    <img src="img/sandow-1-menu.webp" srcset="img/sandow-1-menu-400.webp 400w, img/sandow-1-menu.webp 800w" sizes="(max-width:800px) 100vw, (min-width:2760px) 800px, 29vw" alt="Sandow, Menú del día: semana del 14 al 20 de diciembre, resumen de hoy y aviso de que la semana está lista para hacer la compra" width="800" height="1696" fetchpriority="high">
+    <img src="img/sandow-caso-menu.webp" srcset="img/sandow-caso-menu-400.webp 400w, img/sandow-caso-menu.webp 800w" sizes="(max-width:800px) 100vw, (min-width:2760px) 800px, 29vw" alt="Sandow, Menú del día: semana del 14 al 20 de diciembre, resumen de hoy y aviso de que la semana está lista para hacer la compra" width="800" height="1280" fetchpriority="high">
     <figcaption class="sr-only">Menú del día · datos ficticios</figcaption>
   </figure>
   <div class="wrap">
@@ -233,6 +189,7 @@ main:focus{outline:none}
   <div class="wrap">
     <h2 id="h-problema">Cada día era un lío</h2>
     <p class="frase">El plan llegaba en un PDF y el peso se quedaba en la báscula. Quería verlos juntos.</p>
+    <p class="apunte">Mi pareja entrena con un entrenador personal y yo quería que su plan sirviera para el día a día: la comida, la compra y el progreso.</p>
     <ul class="dudas">
       <li>¿Qué toca hoy?</li>
       <li>¿Está en la nevera?</li>
@@ -287,7 +244,7 @@ main:focus{outline:none}
             <dt>Por qué la tercera</dt><dd>La compra siempre lleva cantidades: exactas en lo que eliges y «aprox.» en lo que aún puede cambiar.</dd>
           </dl>
         </div>
-        <img src="img/sandow-2-lista-compra.webp" srcset="img/sandow-2-lista-compra-400.webp 400w, img/sandow-2-lista-compra.webp 800w" sizes="(max-width:800px) 92vw, (min-width:2375px) 760px, 32vw" alt="Sandow, Lista de la compra: un aviso dice que las cantidades aproximadas incluyen 16 comidas que eligió la app" width="800" height="1696" loading="lazy" decoding="async">
+        <img src="img/sandow-caso-compra.webp" srcset="img/sandow-caso-compra-400.webp 400w, img/sandow-caso-compra.webp 800w" sizes="(max-width:800px) 92vw, (min-width:2375px) 760px, 32vw" alt="Sandow, Lista de la compra: un aviso dice que las cantidades aproximadas incluyen 16 comidas que eligió la app" width="800" height="1200" loading="lazy" decoding="async">
       </li>
       <li>
         <div>
@@ -302,21 +259,9 @@ main:focus{outline:none}
             <dt>Por qué la tercera</dt><dd>Mostrarlo todo no aportaba nada, y tres cifras recortaban demasiado. Así se ve el avance de un vistazo.</dd>
           </dl>
         </div>
-        <img src="img/sandow-3-progreso.webp" srcset="img/sandow-3-progreso-400.webp 400w, img/sandow-3-progreso.webp 800w" sizes="(max-width:800px) 92vw, (min-width:2375px) 760px, 32vw" alt="Sandow, Progreso: el cambio de peso del periodo arriba y, debajo, el de cada medida" width="800" height="1696" loading="lazy" decoding="async">
+        <img src="img/sandow-caso-progreso.webp" srcset="img/sandow-caso-progreso-400.webp 400w, img/sandow-caso-progreso.webp 800w" sizes="(max-width:800px) 92vw, (min-width:2375px) 760px, 32vw" alt="Sandow, Progreso: el cambio de peso del periodo arriba y, debajo, el de cada medida" width="800" height="1200" loading="lazy" decoding="async">
       </li>
     </ul>
-    <details id="capturas"><summary>Ver las cinco pantallas</summary>
-      <div class="mas ancho">
-      <p>Cinco pantallas de la app tal como la usamos hoy, con peso y medidas ficticios: el menú de la semana, la compra que sale de él, el progreso, los entrenos y los ajustes.</p>
-    <ul class="galeria pantallas" aria-label="Capturas de Sandow">
-      <li><figure><div class="dev dev-movil"><img src="img/sandow-1-menu.webp" srcset="img/sandow-1-menu-400.webp 400w, img/sandow-1-menu.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Sandow, Menú del día: semana del 14 al 20 de diciembre, resumen de hoy y aviso de que la semana está lista para hacer la compra" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Menú</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/sandow-2-lista-compra.webp" srcset="img/sandow-2-lista-compra-400.webp 400w, img/sandow-2-lista-compra.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Sandow, Lista de la compra de los próximos 7 días, agrupada por carne y lácteos, con cantidades aproximadas por ingrediente" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Lista de la compra</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/sandow-3-progreso.webp" srcset="img/sandow-3-progreso-400.webp 400w, img/sandow-3-progreso.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Sandow, Progreso del cuerpo desde el inicio: peso y cambio en cada medida" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Progreso</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/sandow-4-entrenos.webp" srcset="img/sandow-4-entrenos-400.webp 400w, img/sandow-4-entrenos.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Sandow, Entrenos: racha de semanas, objetivo de entrenos por semana y calendario de diciembre con los días entrenados" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Entrenos</figcaption></figure></li>
-      <li><figure><div class="dev dev-movil"><img src="img/sandow-5-ajustes.webp" srcset="img/sandow-5-ajustes-400.webp 400w, img/sandow-5-ajustes.webp 800w" sizes="(min-width:901px) max(150px, 14vw), (max-width:420px) 47vw, 240px" alt="Sandow, Ajustes: perfil, conexiones e importación, avisos, privacidad y copia, y acerca de" width="800" height="1696" loading="lazy" decoding="async"></div><figcaption>Ajustes</figcaption></figure></li>
-    </ul>
-      </div>
-    </details>
   </div>
 </section>
 
@@ -330,7 +275,7 @@ main:focus{outline:none}
         <ul>
           <li>Encuentro los problemas usando la app en casa.</li>
           <li>Decido qué se hace, qué se quita y qué diseño se queda.</li>
-          <li>Dirijo la marca y la guía de estilo del gato.</li>
+          <li>Dirijo la marca y su guía de estilo.</li>
         </ul>
       </div>
       <div>
@@ -349,63 +294,6 @@ main:focus{outline:none}
   </div>
 </section>
 
-<section class="aire" id="meses" aria-labelledby="h-meses">
-  <div class="wrap">
-    <h2 id="h-meses">Cómo ha ido creciendo</h2>
-    <ol class="crece">
-      <li>
-        <h3>Octubre</h3>
-        <div>
-          <p>Perfiles, medidas, fotos y el menú del entrenador. La báscula y Hevy, conectadas.</p>
-          <details><summary>Ver octubre entero</summary>
-          <ul class="checks">
-<li>Perfiles, once medidas del cuerpo y fotos en cuatro poses, guardadas solo en el móvil.</li>
-<li>Comparar fotos y medidas entre dos fechas, y un timelapse con todas las fotos.</li>
-<li>El menú del entrenador: importar su PDF, elegir una opción por comida y sacar la lista de la compra.</li>
-<li>Llega el gato de Sandow, con logros y niveles.</li>
-<li>Conectada con la báscula y con Hevy: el peso y los entrenos llegan solos.</li>
-      </ul>
-          </details>
-        </div>
-      </li>
-      <li>
-        <h3>Noviembre</h3>
-        <div>
-          <p>Cada perfil elige qué sigue, y el menú cambia si el día es de entreno o de descanso.</p>
-          <details><summary>Ver noviembre entero</summary>
-          <ul class="checks">
-<li>Cada perfil elige qué sigue: menú, medidas, fotos o entrenos.</li>
-<li>Traer el historial de la báscula y las notas antiguas sin pisar nada.</li>
-<li>Las actualizaciones llegan al abrir la app, sin reinstalarla.</li>
-<li>Menús distintos para los días de entreno y de descanso.</li>
-<li>Avisos si pasan semanas sin medirse, y compartir las comidas previstas.</li>
-      </ul>
-          </details>
-        </div>
-      </li>
-      <li>
-        <h3>Diciembre</h3>
-        <div>
-          <p>El PDF del entrenador se lee dentro de la app, sin conexión, y el plan de entreno viaja a Hevy.</p>
-          <details><summary>Ver diciembre entero</summary>
-          <ul class="checks">
-<li>Sin pantalla de bienvenida: al abrir la app se entra directamente.</li>
-<li>Editar los menús guardados, sin volver a importar el PDF.</li>
-<li>El PDF del entrenador se lee dentro de la app, sin conexión.</li>
-<li>Enviar el plan de entreno a Hevy y traer los entrenos hechos allí.</li>
-<li>Días de andar y de cardio en el calendario, con una forma para cada marca.</li>
-<li>Tabla completa de 3.341 alimentos en español, búsqueda de productos en Open Food Facts y opción de copiar otra comida.</li>
-<li>Estimar un plato a partir de recetas y ajustar sus ingredientes al peso real.</li>
-<li>El calendario de entrenos aparece directamente en Progreso.</li>
-<li>El resumen «Tu trayectoria» cuenta desde el peso más alto y no suma centímetros de medidas distintas.</li>
-      </ul>
-          </details>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
-
 <section class="aire" id="a-mi-medida" aria-labelledby="h-medida">
   <div class="wrap">
     <h2 id="h-medida">Hecha a mi medida</h2>
@@ -417,7 +305,6 @@ main:focus{outline:none}
     </ul>
     <details><summary>Ver las otras cinco ideas</summary>
       <div class="mas ancho">
-      <p>Fui construyendo justo lo que necesitábamos en casa, sin depender de varias apps sueltas. Cada mejora salió de usarla a diario.</p>
         <ul class="ideas">
 <li><b>Recordatorios que ayudan</b><p>Avisa si pasan semanas sin medirse, para no perder el hilo.</p></li>
 <li><b>Menús que se pueden editar</b><p>Lee el PDF del entrenador dentro de la app, sin conexión, y deja editar los menús guardados.</p></li>
@@ -430,21 +317,71 @@ main:focus{outline:none}
   </div>
 </section>
 
-<section class="aire banda gato" id="identidad" aria-labelledby="h-identidad">
+<section class="aire" id="meses" aria-labelledby="h-meses">
   <div class="wrap">
-    <div>
-      <h2 id="h-identidad">Un gato, no una S</h2>
-      <p class="frase">Una letra no transmitía lo que quería. Un gato robótico, sí.</p>
-      <details><summary>De una letra a un personaje</summary>
-        <div class="mas">
+    <h2 id="h-meses">Cómo ha ido creciendo</h2>
+    <p class="apunte">Fui construyendo justo lo que necesitábamos en casa, sin depender de varias apps sueltas. Cada mejora salió de usarla a diario.</p>
+    <details><summary>Ver mes a mes</summary>
+      <ol class="crece">
+        <li>
+          <h3>Octubre</h3>
+          <div>
+            <p>Perfiles, medidas, fotos y el menú del entrenador. La báscula y Hevy, conectadas.</p>
+            <ul class="checks">
+<li>Perfiles, once medidas del cuerpo y fotos en cuatro poses, guardadas solo en el móvil.</li>
+<li>Comparar fotos y medidas entre dos fechas, y un timelapse con todas las fotos.</li>
+<li>El menú del entrenador: importar su PDF, elegir una opción por comida y sacar la lista de la compra.</li>
+<li>Llega el gato de Sandow, con logros y niveles.</li>
+<li>Conectada con la báscula y con Hevy: el peso y los entrenos llegan solos.</li>
+      </ul>
+          </div>
+        </li>
+        <li>
+          <h3>Noviembre</h3>
+          <div>
+            <p>Cada perfil elige qué sigue, y el menú cambia si el día es de entreno o de descanso.</p>
+            <ul class="checks">
+<li>Cada perfil elige qué sigue: menú, medidas, fotos o entrenos.</li>
+<li>Traer el historial de la báscula y las notas antiguas sin pisar nada.</li>
+<li>Las actualizaciones llegan al abrir la app, sin reinstalarla.</li>
+<li>Menús distintos para los días de entreno y de descanso.</li>
+<li>Avisos si pasan semanas sin medirse, y compartir las comidas previstas.</li>
+      </ul>
+          </div>
+        </li>
+        <li>
+          <h3>Diciembre</h3>
+          <div>
+            <p>El PDF del entrenador se lee dentro de la app, sin conexión, y el plan de entreno viaja a Hevy.</p>
+            <ul class="checks">
+<li>Sin pantalla de bienvenida: al abrir la app se entra directamente.</li>
+<li>Editar los menús guardados, sin volver a importar el PDF.</li>
+<li>El PDF del entrenador se lee dentro de la app, sin conexión.</li>
+<li>Enviar el plan de entreno a Hevy y traer los entrenos hechos allí.</li>
+<li>Días de andar y de cardio en el calendario, con una forma para cada marca.</li>
+<li>Tabla completa de 3.341 alimentos en español, búsqueda de productos en Open Food Facts y opción de copiar otra comida.</li>
+<li>Estimar un plato a partir de recetas y ajustar sus ingredientes al peso real.</li>
+<li>El calendario de entrenos aparece directamente en Progreso.</li>
+<li>El resumen «Tu trayectoria» cuenta desde el peso más alto y no suma centímetros de medidas distintas.</li>
+      </ul>
+          </div>
+        </li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<section class="aire gato" id="identidad" aria-labelledby="h-identidad">
+  <div class="wrap">
+    <h2 id="h-identidad">Un gato, no una S</h2>
+    <p class="apunte">Una letra no transmitía lo que quería. Un gato robótico, sí.</p>
+    <details><summary>De una letra a un personaje</summary>
+      <div class="mas">
         <p>Empecé con una S metálica, pero una letra no transmitía lo que quería. Ahora es un gato robótico, tecnológico pero cercano, en carbón y turquesa.</p>
         <p>Para las imágenes me ayudo de ChatGPT con la guía de estilo de la app. Yo le doy la dirección: qué quiero transmitir en cada momento, y lo voy ajustando hasta que encaja.</p>
         <img src="img/cs-sandow-icono-gato.webp" alt="Icono actual de Sandow: un gato negro robótico con casco blanco y cobre, ojos ámbar y cola turquesa, en una baldosa oscura con borde turquesa" width="360" height="360" loading="lazy">
         <p>El gato no es solo el icono: cambia de pose según lo que pasa en la app. Estas son ocho de sus poses actuales.</p>
-        </div>
-      </details>
-    </div>
-    <img class="grande" src="img/cs-sandow-mascota-hola.webp" srcset="img/cs-sandow-mascota-hola-300.webp 300w, img/cs-sandow-mascota-hola.webp 600w" sizes="(max-width:800px) 72vw, 34vw" alt="El gato de Sandow saluda" width="600" height="548" loading="lazy">
+      </div>
     <ul class="pose-band" aria-label="Poses de la mascota" tabindex="0">
         <li><div class="img"><img src="img/cs-sandow-mascota-hola.webp" srcset="img/cs-sandow-mascota-hola-300.webp 300w, img/cs-sandow-mascota-hola.webp 600w" sizes="160px" alt="El gato saluda alegre con una pata levantada, rodeado de burbujas y una estela turquesa" width="600" height="548" loading="lazy"></div><span>Bienvenida</span></li>
         <li><div class="img"><img src="img/cs-sandow-mascota-escaner.webp" srcset="img/cs-sandow-mascota-escaner-300.webp 300w, img/cs-sandow-mascota-escaner.webp 600w" sizes="160px" alt="El gato mira a través de una lupa grande mientras una cinta métrica de cobre se enrosca a su alrededor" width="600" height="536" loading="lazy"></div><span>Medidas</span></li>
@@ -455,6 +392,7 @@ main:focus{outline:none}
         <li><div class="img"><img src="img/cs-sandow-mascota-duda.webp" srcset="img/cs-sandow-mascota-duda-300.webp 300w, img/cs-sandow-mascota-duda.webp 600w" sizes="160px" alt="El gato se rasca la cabeza con cara de confusión y un signo de interrogación turquesa flotando" width="600" height="550" loading="lazy"></div><span>Errores y avisos</span></li>
         <li><div class="img"><img src="img/cs-sandow-mascota-logro.webp" srcset="img/cs-sandow-mascota-logro-300.webp 300w, img/cs-sandow-mascota-logro.webp 600w" sizes="160px" alt="El gato levanta un trofeo de cobre con los ojos cerrados de alegría, entre chispas doradas y turquesas" width="600" height="566" loading="lazy"></div><span>Logro</span></li>
       </ul>
+    </details>
   </div>
 </section>
 
@@ -486,7 +424,7 @@ main:focus{outline:none}
 </div>
 
 <script>
-window.AF_D={"title": ["Sandow · Caso de estudio · Alba Fernández", "Sandow · Case study · Alba Fernández"], "text": {"Una app para seguir la dieta y el entreno en casa, sin juzgar.": "An app to keep track of diet and training at home, without judgment.", "Idea, producto, UX/UI, marca y construcción con IA": "Idea, product, UX/UI, branding and building with AI", "Periodo": "Period", "oct – dic 2026": "Oct – Dec 2026", "Uso privado · sin Play Store": "Private use · not on the Play Store", "Claude Code, Gemini (Antigravity), Codex y ChatGPT (imagen y logos)": "Claude Code, Gemini (Antigravity), Codex and ChatGPT (images and logos)", "Menú del día · datos ficticios": "Today’s menu · fictional data", "Cada día era un lío": "Every day was a mess", "Sandow nació de una necesidad concreta. Mi pareja hace un entrenamiento personal y su entrenador le entregaba el plan en PDF. Quería poder coger ese PDF y conectarlo con la báscula personal, para ver cómo afectaban los cambios de alimentación al peso, y organizar las comidas y la lista de la compra a partir de él. Ese fue el motivo principal.": "Sandow was born from a specific need. My partner does personal training, and the trainer handed over the plan as a PDF. I wanted to take that PDF and connect it to our bathroom scale, to see how changes in diet affected weight, and to plan meals and the shopping list from it. That was the main reason.", "Después quisimos tener registros de las fotos y de las medidas corporales, para un seguimiento más preciso y más motivador. Como cada uno tenía su objetivo, cada perfil necesitaba el suyo.": "Later we wanted to log photos and body measurements, for more accurate and more motivating tracking. Since each of us had our own goal, each profile needed its own.", "¿Qué toca hoy?": "What’s on today?", "El menú estaba en un PDF, no en el día a día.": "The menu lived in a PDF, not in our daily routine.", "¿Está en la nevera?": "Is it in the fridge?", "Saber si lo tenemos antes de ir a comprar.": "Knowing whether we have it before going shopping.", "¿Qué compramos?": "What do we buy?", "Una lista que saliera del menú, no de la memoria.": "A list that comes from the menu, not from memory.", "¿Qué dejo preparado?": "What should I prep ahead?", "Adelantar cocina para los días que vienen.": "Cooking ahead for the coming days.", "Cinco pantallas de la app tal como la usamos hoy, con peso y medidas ficticios: el menú de la semana, la compra que sale de él, el progreso, los entrenos y los ajustes.": "Five screens of the app as we use it today, with made-up weight and measurements: the weekly menu, the shopping list that comes from it, progress, workouts and settings.", "Menú": "Menu", "Lista de la compra": "Shopping list", "Progreso": "Progress", "Entrenos": "Workouts", "Ajustes": "Settings", "Hecha a mi medida": "Made to measure", "Fui construyendo justo lo que necesitábamos en casa, sin depender de varias apps sueltas. Cada mejora salió de usarla a diario.": "I built exactly what we needed at home, without relying on a bunch of separate apps. Every improvement came from using it daily.", "Cada perfil ve lo suyo": "Each profile sees what’s theirs", "Quien solo quiere el plan de comidas no tiene que pasar por medidas ni fotos. La app oculta lo demás sin borrar nada.": "Someone who only wants the meal plan doesn’t have to go through measurements or photos. The app hides the rest without deleting anything.", "Lo de antes, sin perderlo": "Keep what came before", "Importar la báscula, los entrenos o las notas no pisa nada de lo que ya estaba guardado.": "Importing scale data, workouts or notes never overwrites anything already saved.", "Un informe para el entrenador": "A report for the trainer", "Peso, medidas y las fotos recientes, en un solo resumen para hablar del progreso.": "Weight, measurements and recent photos in a single summary to talk about progress.", "Recordatorios que ayudan": "Reminders that help", "Avisa si pasan semanas sin medirse, para no perder el hilo.": "It lets you know if weeks go by without measuring, so you don’t lose track.", "Menús que se pueden editar": "Editable menus", "Conectada con Hevy": "Connected to Hevy", "Envía el plan de entreno del PDF a la app de entrenamiento Hevy y trae los entrenos hechos en ella.": "It sends the workout plan from the PDF to the Hevy training app and brings back the workouts logged there.", "Comparar desde la última revisión": "Compare since the last check-in", "Permite ver el cambio en el progreso desde la última revisión de un vistazo.": "Shows the change in progress since the last check-in at a glance.", "Calendario por tipo de actividad": "Calendar by activity type", "Muestra también días de andar y de cardio, con una forma por cada tipo de marca.": "Also shows walking and cardio days, with a different shape for each type of mark.", "De una letra a un personaje": "From a letter to a character", "Un gato, no una S": "A cat, not an S", "El gato no es solo el icono: cambia de pose según lo que pasa en la app. Estas son ocho de sus poses actuales.": "The cat isn’t just the icon: it changes pose depending on what’s happening in the app. These are eight of its current poses.", "Bienvenida": "Welcome", "Medidas": "Measurements", "Fotos": "Photos", "Compra": "Shopping", "Importar menú": "Import menu", "Sin datos todavía": "No data yet", "Errores y avisos": "Errors and warnings", "Logro": "Achievement", "Lee el PDF del entrenador dentro de la app, sin conexión, y deja editar los menús guardados.": "It reads the trainer’s PDF inside the app, offline, and lets you edit saved menus.", "Cómo ha ido creciendo": "How it has grown", "Octubre": "October", "Noviembre": "November", "Diciembre": "December", "Perfiles, once medidas del cuerpo y fotos en cuatro poses, guardadas solo en el móvil.": "Profiles, eleven body measurements and photos in four poses, stored only on the phone.", "Comparar fotos y medidas entre dos fechas, y un timelapse con todas las fotos.": "Comparing photos and measurements between two dates, and a timelapse of all the photos.", "El menú del entrenador: importar su PDF, elegir una opción por comida y sacar la lista de la compra.": "The trainer’s meal plan: importing the PDF, picking one option per meal and getting the shopping list.", "Llega el gato de Sandow, con logros y niveles.": "Sandow’s cat arrives, with achievements and levels.", "Conectada con la báscula y con Hevy: el peso y los entrenos llegan solos.": "Connected to the scale and to Hevy: weight and workouts come in on their own.", "Cada perfil elige qué sigue: menú, medidas, fotos o entrenos.": "Each profile chooses what to track: meal plan, measurements, photos or workouts.", "Traer el historial de la báscula y las notas antiguas sin pisar nada.": "Bringing in the scale history and old notes without overwriting anything.", "Las actualizaciones llegan al abrir la app, sin reinstalarla.": "Updates arrive when you open the app, without reinstalling it.", "Menús distintos para los días de entreno y de descanso.": "Different meal plans for training days and rest days.", "Avisos si pasan semanas sin medirse, y compartir las comidas previstas.": "Reminders when weeks go by without measuring, and sharing the planned meals.", "Sin pantalla de bienvenida: al abrir la app se entra directamente.": "No welcome screen: opening the app takes you straight in.", "Editar los menús guardados, sin volver a importar el PDF.": "Editing saved meal plans without importing the PDF again.", "El PDF del entrenador se lee dentro de la app, sin conexión.": "The trainer’s PDF is read inside the app, offline.", "Enviar el plan de entreno a Hevy y traer los entrenos hechos allí.": "Sending the training plan to Hevy and bringing back the workouts done there.", "Días de andar y de cardio en el calendario, con una forma para cada marca.": "Walking and cardio days on the calendar, with a shape for each kind of mark.", "Tabla completa de 3.341 alimentos en español, búsqueda de productos en Open Food Facts y opción de copiar otra comida.": "Full table of 3,341 foods in Spanish, product search in Open Food Facts and the option to copy another meal.", "Estimar un plato a partir de recetas y ajustar sus ingredientes al peso real.": "Estimating a dish from recipes and adjusting its ingredients to the actual weight.", "El calendario de entrenos aparece directamente en Progreso.": "The workout calendar appears directly in Progress.", "El resumen «Tu trayectoria» cuenta desde el peso más alto y no suma centímetros de medidas distintas.": "The “Your journey” summary counts from the highest weight and doesn’t add up centimeters from different measurements.", "Empecé con una S metálica, pero una letra no transmitía lo que quería. Ahora es un gato robótico, tecnológico pero cercano, en carbón y turquesa.": "I started with a metallic S, but a letter didn’t convey what I wanted. Now it’s a robotic cat, techy but friendly, in charcoal and turquoise.", "Para las imágenes me ayudo de ChatGPT con la guía de estilo de la app. Yo le doy la dirección: qué quiero transmitir en cada momento, y lo voy ajustando hasta que encaja.": "For the images I use ChatGPT with the app’s style guide. I give it the direction, what I want to convey at each moment, and keep adjusting until it fits.", "Siguiente caso: Zephyra →": "Next case: Zephyra →", "Solo avisar, como al principio.": "Just warn, as it did at first.", "Bloquear la segunda. Lo pedí y lo probamos.": "Block the second one. I asked for it and we tried it.", "Dejar apuntarla y decir cuántas van de más.": "Let you log it, and say how many extra you’ve had.", "¿Y si un día te saltas el plan?": "What if you go off plan one day?", "El problema": "The problem", "El plan permite una comida libre a la semana. ¿Qué hace la app con la segunda?": "The plan allows one free meal a week. What does the app do with the second?", "Las opciones": "The options", "Por qué la tercera": "Why the third one", "Lo que se come de verdad tiene que poder apuntarse. Sandow no juzga: pregunta con una broma, siempre a costa del gato.": "You have to be able to log what you really eat. Sandow doesn’t judge: it asks with a joke, always at the cat’s expense.", "Enseñarla solo con la semana completa.": "Show it only when the week is complete.", "Dar un mínimo, con lo común a todas las opciones.": "Give a minimum, with what all the options share.", "Que Sandow elija lo que falte, y poder cambiarlo.": "Let Sandow pick what’s missing, and be able to change it.", "¿Qué compro si aún no he elegido?": "What do I buy if I haven’t chosen yet?", "La lista sale del menú, y puede quedar alguna comida por decidir.": "The list comes from the menu, and some meals may still be undecided.", "La compra siempre lleva cantidades: exactas en lo que eliges y «aprox.» en lo que aún puede cambiar.": "Shopping always has quantities: exact for what you choose, and “approx.” for what may still change.", "Dejarlo todo a la vista.": "Leave everything in view.", "Reducirlo a tres cifras.": "Cut it down to three figures.", "Empezar por el cambio del periodo y plegar el resto.": "Start with the change over the period and fold away the rest.", "¿Cuánto hay que enseñar?": "How much should it show?", "En Progreso, la gráfica quedaba debajo de cinco o seis bloques.": "In Progress, the chart sat below five or six blocks.", "Mostrarlo todo no aportaba nada, y tres cifras recortaban demasiado. Así se ve el avance de un vistazo.": "Showing everything added nothing, and three figures cut too much. This way you see progress at a glance.", "Perfiles, medidas, fotos y el menú del entrenador. La báscula y Hevy, conectadas.": "Profiles, measurements, photos and the trainer’s menu. The scale and Hevy, connected.", "Ver octubre entero": "See all of October", "Cada perfil elige qué sigue, y el menú cambia si el día es de entreno o de descanso.": "Each profile chooses what to track, and the menu changes between training and rest days.", "Ver noviembre entero": "See all of November", "El PDF del entrenador se lee dentro de la app, sin conexión, y el plan de entreno viaja a Hevy.": "The trainer’s PDF is read inside the app, offline, and the training plan travels to Hevy.", "Ver diciembre entero": "See all of December", "El plan llegaba en un PDF y el peso se quedaba en la báscula. Quería verlos juntos.": "The plan came in a PDF and the weight stayed on the scale. I wanted to see them together.", "Cómo empezó": "How it started", "Tres decisiones": "Three decisions", "Usarla a diario me hizo cambiar de idea más de una vez.": "Using it every day changed my mind more than once.", "Ver las cinco pantallas": "See all five screens", "Cómo la hice": "How I made it", "Lo que más le pido a la IA es quitar.": "What I ask AI for most is to remove.", "Yo": "Me", "Encuentro los problemas usando la app en casa.": "I find the problems by using the app at home.", "Decido qué se hace, qué se quita y qué diseño se queda.": "I decide what gets built, what gets removed and which design stays.", "Dirijo la marca y la guía de estilo del gato.": "I direct the brand and the cat’s style guide.", "La IA": "AI", "Escribe el código.": "Writes the code.", "Propone diseños entre los que elijo.": "Proposes designs for me to choose from.", "Revisa la usabilidad y dibuja las imágenes que le describo.": "Reviews usability and draws the images I describe.", "versiones desde octubre": "versions since October", "decisiones apuntadas, con su motivo": "decisions written down, with the reason", "Lo que no existía, lo hice yo.": "What didn’t exist, I built.", "Ver las otras cinco ideas": "See the other five ideas", "Una letra no transmitía lo que quería. Un gato robótico, sí.": "A letter didn’t convey what I wanted. A robot cat does."}, "attr": {"content|Caso de estudio de Sandow, una app Android para seguir la dieta y el entreno en casa, sin juzgar: el problema, tres decisiones, qué hice yo y qué hizo la IA, y su identidad. Por Alba Fernández, diseñadora de producto.": "Case study of Sandow, an Android app to keep track of diet and training at home, without judgment: the problem, three decisions, what I did and what AI did, and its identity. By Alba Fernández, product designer.", "content|Sandow · Caso de estudio · Alba Fernández": "Sandow · Case study · Alba Fernández", "content|Una app Android para seguir la dieta y el entreno en casa, sin juzgar.": "An Android app to keep track of diet and training at home, without judgment.", "aria-label|Capturas de Sandow": "Sandow screenshots", "alt|Sandow, Menú del día: semana del 14 al 20 de diciembre, resumen de hoy y aviso de que la semana está lista para hacer la compra": "Sandow, Today’s menu: week of December 14 to 20, today’s summary and a notice that the week is ready for shopping", "alt|Sandow, Lista de la compra de los próximos 7 días, agrupada por carne y lácteos, con cantidades aproximadas por ingrediente": "Sandow, Shopping list for the next 7 days, grouped into meat and dairy, with approximate quantities per ingredient", "alt|Sandow, Progreso del cuerpo desde el inicio: peso y cambio en cada medida": "Sandow, Body progress since the start: weight and change in each measurement", "alt|Sandow, Entrenos: racha de semanas, objetivo de entrenos por semana y calendario de diciembre con los días entrenados": "Sandow, Workouts: weekly streak, weekly workout goal and a December calendar with training days", "alt|Sandow, Ajustes: perfil, conexiones e importación, avisos, privacidad y copia, y acerca de": "Sandow, Settings: profile, connections and import, notifications, privacy and backup, and about", "alt|Icono actual de Sandow: un gato negro robótico con casco blanco y cobre, ojos ámbar y cola turquesa, en una baldosa oscura con borde turquesa": "Current Sandow icon: a black robotic cat with a white and copper helmet, amber eyes and a turquoise tail, on a dark tile with a turquoise border", "aria-label|Poses de la mascota": "Mascot poses", "alt|El gato saluda alegre con una pata levantada, rodeado de burbujas y una estela turquesa": "The cat waves happily with one paw raised, surrounded by bubbles and a turquoise trail", "alt|El gato mira a través de una lupa grande mientras una cinta métrica de cobre se enrosca a su alrededor": "The cat looks through a big magnifying glass while a copper measuring tape curls around it", "alt|El gato guiña un ojo mientras sujeta una cámara de fotos negra con detalles turquesa": "The cat winks while holding a black camera with turquoise details", "alt|El gato camina contento con una cesta de la compra con una manzana, un huevo y una botella de leche": "The cat walks happily with a shopping basket holding an apple, an egg and a bottle of milk", "alt|El gato lee con gesto de curiosidad un papel largo con gráficas, como un informe": "The cat curiously reads a long sheet of charts, like a report", "alt|El gato duerme hecho un ovillo sobre su cola de energía, con burbujas turquesa en espiral": "The cat sleeps curled up on its energy tail, with turquoise bubbles spiraling around", "alt|El gato se rasca la cabeza con cara de confusión y un signo de interrogación turquesa flotando": "The cat scratches its head looking confused, with a turquoise question mark floating above", "alt|El gato levanta un trofeo de cobre con los ojos cerrados de alegría, entre chispas doradas y turquesas": "The cat lifts a copper trophy with its eyes closed in joy, among golden and turquoise sparkles", "alt|Sandow, comida libre apuntada: «Comidas libres: 2 de 1 · 1 más de tu límite», con el gato comiendo pizza": "Sandow, a logged free meal: the counter shows 2 of 1, one over the limit, with the cat eating pizza", "alt|Sandow, Lista de la compra: un aviso dice que las cantidades aproximadas incluyen 16 comidas que eligió la app": "Sandow, Shopping list: a notice says the approximate quantities include 16 meals picked by the app", "alt|Sandow, Progreso: el cambio de peso del periodo arriba y, debajo, el de cada medida": "Sandow, Progress: the weight change over the period at the top and each measurement below", "alt|El gato de Sandow saluda": "Sandow’s cat waving"}};
+window.AF_D={"title": ["Sandow · Caso de estudio · Alba Fernández", "Sandow · Case study · Alba Fernández"], "text": {"Una app para seguir la dieta y el entreno en casa, sin juzgar.": "An app to keep track of diet and training at home, without judgment.", "Idea, producto, UX/UI, marca y construcción con IA": "Idea, product, UX/UI, branding and building with AI", "Periodo": "Period", "oct – dic 2026": "Oct – Dec 2026", "Uso privado · sin Play Store": "Private use · not on the Play Store", "Claude Code, Gemini (Antigravity), Codex y ChatGPT (imagen y logos)": "Claude Code, Gemini (Antigravity), Codex and ChatGPT (images and logos)", "Menú del día · datos ficticios": "Today’s menu · fictional data", "Cada día era un lío": "Every day was a mess", "Sandow nació de una necesidad concreta. Mi pareja hace un entrenamiento personal y su entrenador le entregaba el plan en PDF. Quería poder coger ese PDF y conectarlo con la báscula personal, para ver cómo afectaban los cambios de alimentación al peso, y organizar las comidas y la lista de la compra a partir de él. Ese fue el motivo principal.": "Sandow was born from a specific need. My partner does personal training, and the trainer handed over the plan as a PDF. I wanted to take that PDF and connect it to our bathroom scale, to see how changes in diet affected weight, and to plan meals and the shopping list from it. That was the main reason.", "Después quisimos tener registros de las fotos y de las medidas corporales, para un seguimiento más preciso y más motivador. Como cada uno tenía su objetivo, cada perfil necesitaba el suyo.": "Later we wanted to log photos and body measurements, for more accurate and more motivating tracking. Since each of us had our own goal, each profile needed its own.", "¿Qué toca hoy?": "What’s on today?", "El menú estaba en un PDF, no en el día a día.": "The menu lived in a PDF, not in our daily routine.", "¿Está en la nevera?": "Is it in the fridge?", "Saber si lo tenemos antes de ir a comprar.": "Knowing whether we have it before going shopping.", "¿Qué compramos?": "What do we buy?", "Una lista que saliera del menú, no de la memoria.": "A list that comes from the menu, not from memory.", "¿Qué dejo preparado?": "What should I prep ahead?", "Adelantar cocina para los días que vienen.": "Cooking ahead for the coming days.", "Menú": "Menu", "Hecha a mi medida": "Made to measure", "Fui construyendo justo lo que necesitábamos en casa, sin depender de varias apps sueltas. Cada mejora salió de usarla a diario.": "I built exactly what we needed at home, without relying on a bunch of separate apps. Every improvement came from using it daily.", "Cada perfil ve lo suyo": "Each profile sees what’s theirs", "Quien solo quiere el plan de comidas no tiene que pasar por medidas ni fotos. La app oculta lo demás sin borrar nada.": "Someone who only wants the meal plan doesn’t have to go through measurements or photos. The app hides the rest without deleting anything.", "Lo de antes, sin perderlo": "Keep what came before", "Importar la báscula, los entrenos o las notas no pisa nada de lo que ya estaba guardado.": "Importing scale data, workouts or notes never overwrites anything already saved.", "Un informe para el entrenador": "A report for the trainer", "Peso, medidas y las fotos recientes, en un solo resumen para hablar del progreso.": "Weight, measurements and recent photos in a single summary to talk about progress.", "Recordatorios que ayudan": "Reminders that help", "Avisa si pasan semanas sin medirse, para no perder el hilo.": "It lets you know if weeks go by without measuring, so you don’t lose track.", "Menús que se pueden editar": "Editable menus", "Conectada con Hevy": "Connected to Hevy", "Envía el plan de entreno del PDF a la app de entrenamiento Hevy y trae los entrenos hechos en ella.": "It sends the workout plan from the PDF to the Hevy training app and brings back the workouts logged there.", "Comparar desde la última revisión": "Compare since the last check-in", "Permite ver el cambio en el progreso desde la última revisión de un vistazo.": "Shows the change in progress since the last check-in at a glance.", "Calendario por tipo de actividad": "Calendar by activity type", "Muestra también días de andar y de cardio, con una forma por cada tipo de marca.": "Also shows walking and cardio days, with a different shape for each type of mark.", "De una letra a un personaje": "From a letter to a character", "Un gato, no una S": "A cat, not an S", "El gato no es solo el icono: cambia de pose según lo que pasa en la app. Estas son ocho de sus poses actuales.": "The cat isn’t just the icon: it changes pose depending on what’s happening in the app. These are eight of its current poses.", "Bienvenida": "Welcome", "Medidas": "Measurements", "Fotos": "Photos", "Compra": "Shopping", "Importar menú": "Import menu", "Sin datos todavía": "No data yet", "Errores y avisos": "Errors and warnings", "Logro": "Achievement", "Lee el PDF del entrenador dentro de la app, sin conexión, y deja editar los menús guardados.": "It reads the trainer’s PDF inside the app, offline, and lets you edit saved menus.", "Cómo ha ido creciendo": "How it has grown", "Octubre": "October", "Noviembre": "November", "Diciembre": "December", "Perfiles, once medidas del cuerpo y fotos en cuatro poses, guardadas solo en el móvil.": "Profiles, eleven body measurements and photos in four poses, stored only on the phone.", "Comparar fotos y medidas entre dos fechas, y un timelapse con todas las fotos.": "Comparing photos and measurements between two dates, and a timelapse of all the photos.", "El menú del entrenador: importar su PDF, elegir una opción por comida y sacar la lista de la compra.": "The trainer’s meal plan: importing the PDF, picking one option per meal and getting the shopping list.", "Llega el gato de Sandow, con logros y niveles.": "Sandow’s cat arrives, with achievements and levels.", "Conectada con la báscula y con Hevy: el peso y los entrenos llegan solos.": "Connected to the scale and to Hevy: weight and workouts come in on their own.", "Cada perfil elige qué sigue: menú, medidas, fotos o entrenos.": "Each profile chooses what to track: meal plan, measurements, photos or workouts.", "Traer el historial de la báscula y las notas antiguas sin pisar nada.": "Bringing in the scale history and old notes without overwriting anything.", "Las actualizaciones llegan al abrir la app, sin reinstalarla.": "Updates arrive when you open the app, without reinstalling it.", "Menús distintos para los días de entreno y de descanso.": "Different meal plans for training days and rest days.", "Avisos si pasan semanas sin medirse, y compartir las comidas previstas.": "Reminders when weeks go by without measuring, and sharing the planned meals.", "Sin pantalla de bienvenida: al abrir la app se entra directamente.": "No welcome screen: opening the app takes you straight in.", "Editar los menús guardados, sin volver a importar el PDF.": "Editing saved meal plans without importing the PDF again.", "El PDF del entrenador se lee dentro de la app, sin conexión.": "The trainer’s PDF is read inside the app, offline.", "Enviar el plan de entreno a Hevy y traer los entrenos hechos allí.": "Sending the training plan to Hevy and bringing back the workouts done there.", "Días de andar y de cardio en el calendario, con una forma para cada marca.": "Walking and cardio days on the calendar, with a shape for each kind of mark.", "Tabla completa de 3.341 alimentos en español, búsqueda de productos en Open Food Facts y opción de copiar otra comida.": "Full table of 3,341 foods in Spanish, product search in Open Food Facts and the option to copy another meal.", "Estimar un plato a partir de recetas y ajustar sus ingredientes al peso real.": "Estimating a dish from recipes and adjusting its ingredients to the actual weight.", "El calendario de entrenos aparece directamente en Progreso.": "The workout calendar appears directly in Progress.", "El resumen «Tu trayectoria» cuenta desde el peso más alto y no suma centímetros de medidas distintas.": "The “Your journey” summary counts from the highest weight and doesn’t add up centimeters from different measurements.", "Empecé con una S metálica, pero una letra no transmitía lo que quería. Ahora es un gato robótico, tecnológico pero cercano, en carbón y turquesa.": "I started with a metallic S, but a letter didn’t convey what I wanted. Now it’s a robotic cat, techy but friendly, in charcoal and turquoise.", "Para las imágenes me ayudo de ChatGPT con la guía de estilo de la app. Yo le doy la dirección: qué quiero transmitir en cada momento, y lo voy ajustando hasta que encaja.": "For the images I use ChatGPT with the app’s style guide. I give it the direction, what I want to convey at each moment, and keep adjusting until it fits.", "Siguiente caso: Zephyra →": "Next case: Zephyra →", "Solo avisar, como al principio.": "Just warn, as it did at first.", "Bloquear la segunda. Lo pedí y lo probamos.": "Block the second one. I asked for it and we tried it.", "Dejar apuntarla y decir cuántas van de más.": "Let you log it, and say how many extra you’ve had.", "¿Y si un día te saltas el plan?": "What if you go off plan one day?", "El problema": "The problem", "El plan permite una comida libre a la semana. ¿Qué hace la app con la segunda?": "The plan allows one free meal a week. What does the app do with the second?", "Las opciones": "The options", "Por qué la tercera": "Why the third one", "Lo que se come de verdad tiene que poder apuntarse. Sandow no juzga: pregunta con una broma, siempre a costa del gato.": "You have to be able to log what you really eat. Sandow doesn’t judge: it asks with a joke, always at the cat’s expense.", "Enseñarla solo con la semana completa.": "Show it only when the week is complete.", "Dar un mínimo, con lo común a todas las opciones.": "Give a minimum, with what all the options share.", "Que Sandow elija lo que falte, y poder cambiarlo.": "Let Sandow pick what’s missing, and be able to change it.", "¿Qué compro si aún no he elegido?": "What do I buy if I haven’t chosen yet?", "La lista sale del menú, y puede quedar alguna comida por decidir.": "The list comes from the menu, and some meals may still be undecided.", "La compra siempre lleva cantidades: exactas en lo que eliges y «aprox.» en lo que aún puede cambiar.": "Shopping always has quantities: exact for what you choose, and “approx.” for what may still change.", "Dejarlo todo a la vista.": "Leave everything in view.", "Reducirlo a tres cifras.": "Cut it down to three figures.", "Empezar por el cambio del periodo y plegar el resto.": "Start with the change over the period and fold away the rest.", "¿Cuánto hay que enseñar?": "How much should it show?", "En Progreso, la gráfica quedaba debajo de cinco o seis bloques.": "In Progress, the chart sat below five or six blocks.", "Mostrarlo todo no aportaba nada, y tres cifras recortaban demasiado. Así se ve el avance de un vistazo.": "Showing everything added nothing, and three figures cut too much. This way you see progress at a glance.", "Perfiles, medidas, fotos y el menú del entrenador. La báscula y Hevy, conectadas.": "Profiles, measurements, photos and the trainer’s menu. The scale and Hevy, connected.", "Cada perfil elige qué sigue, y el menú cambia si el día es de entreno o de descanso.": "Each profile chooses what to track, and the menu changes between training and rest days.", "El PDF del entrenador se lee dentro de la app, sin conexión, y el plan de entreno viaja a Hevy.": "The trainer’s PDF is read inside the app, offline, and the training plan travels to Hevy.", "El plan llegaba en un PDF y el peso se quedaba en la báscula. Quería verlos juntos.": "The plan came in a PDF and the weight stayed on the scale. I wanted to see them together.", "Cómo empezó": "How it started", "Tres decisiones": "Three decisions", "Usarla a diario me hizo cambiar de idea más de una vez.": "Using it every day changed my mind more than once.", "Cómo la hice": "How I made it", "Lo que más le pido a la IA es quitar.": "What I ask AI for most is to remove.", "Yo": "Me", "Encuentro los problemas usando la app en casa.": "I find the problems by using the app at home.", "Decido qué se hace, qué se quita y qué diseño se queda.": "I decide what gets built, what gets removed and which design stays.", "Dirijo la marca y su guía de estilo.": "I direct the brand and its style guide.", "La IA": "AI", "Escribe el código.": "Writes the code.", "Propone diseños entre los que elijo.": "Proposes designs for me to choose from.", "Revisa la usabilidad y dibuja las imágenes que le describo.": "Reviews usability and draws the images I describe.", "versiones desde octubre": "versions since October", "decisiones apuntadas, con su motivo": "decisions written down, with the reason", "Lo que no existía, lo hice yo.": "What didn’t exist, I built.", "Ver las otras cinco ideas": "See the other five ideas", "Una letra no transmitía lo que quería. Un gato robótico, sí.": "A letter didn’t convey what I wanted. A robot cat does.", "Mi pareja entrena con un entrenador personal y yo quería que su plan sirviera para el día a día: la comida, la compra y el progreso.": "My partner works with a personal trainer, and I wanted that plan to work in daily life: meals, shopping and progress.", "Ver mes a mes": "See it month by month"}, "attr": {"content|Caso de estudio de Sandow, una app Android para seguir la dieta y el entreno en casa, sin juzgar: el problema, tres decisiones, qué hice yo y qué hizo la IA, y su identidad. Por Alba Fernández, diseñadora de producto.": "Case study of Sandow, an Android app to keep track of diet and training at home, without judgment: the problem, three decisions, what I did and what AI did, and its identity. By Alba Fernández, product designer.", "content|Sandow · Caso de estudio · Alba Fernández": "Sandow · Case study · Alba Fernández", "content|Una app Android para seguir la dieta y el entreno en casa, sin juzgar.": "An Android app to keep track of diet and training at home, without judgment.", "alt|Sandow, Menú del día: semana del 14 al 20 de diciembre, resumen de hoy y aviso de que la semana está lista para hacer la compra": "Sandow, Today’s menu: week of December 14 to 20, today’s summary and a notice that the week is ready for shopping", "alt|Icono actual de Sandow: un gato negro robótico con casco blanco y cobre, ojos ámbar y cola turquesa, en una baldosa oscura con borde turquesa": "Current Sandow icon: a black robotic cat with a white and copper helmet, amber eyes and a turquoise tail, on a dark tile with a turquoise border", "aria-label|Poses de la mascota": "Mascot poses", "alt|El gato saluda alegre con una pata levantada, rodeado de burbujas y una estela turquesa": "The cat waves happily with one paw raised, surrounded by bubbles and a turquoise trail", "alt|El gato mira a través de una lupa grande mientras una cinta métrica de cobre se enrosca a su alrededor": "The cat looks through a big magnifying glass while a copper measuring tape curls around it", "alt|El gato guiña un ojo mientras sujeta una cámara de fotos negra con detalles turquesa": "The cat winks while holding a black camera with turquoise details", "alt|El gato camina contento con una cesta de la compra con una manzana, un huevo y una botella de leche": "The cat walks happily with a shopping basket holding an apple, an egg and a bottle of milk", "alt|El gato lee con gesto de curiosidad un papel largo con gráficas, como un informe": "The cat curiously reads a long sheet of charts, like a report", "alt|El gato duerme hecho un ovillo sobre su cola de energía, con burbujas turquesa en espiral": "The cat sleeps curled up on its energy tail, with turquoise bubbles spiraling around", "alt|El gato se rasca la cabeza con cara de confusión y un signo de interrogación turquesa flotando": "The cat scratches its head looking confused, with a turquoise question mark floating above", "alt|El gato levanta un trofeo de cobre con los ojos cerrados de alegría, entre chispas doradas y turquesas": "The cat lifts a copper trophy with its eyes closed in joy, among golden and turquoise sparkles", "alt|Sandow, comida libre apuntada: «Comidas libres: 2 de 1 · 1 más de tu límite», con el gato comiendo pizza": "Sandow, a logged free meal: the counter shows 2 of 1, one over the limit, with the cat eating pizza", "alt|Sandow, Lista de la compra: un aviso dice que las cantidades aproximadas incluyen 16 comidas que eligió la app": "Sandow, Shopping list: a notice says the approximate quantities include 16 meals picked by the app", "alt|Sandow, Progreso: el cambio de peso del periodo arriba y, debajo, el de cada medida": "Sandow, Progress: the weight change over the period at the top and each measurement below"}};
 </script>
 <script src="i18n.js"></script>
 <script src="nav.js" defer></script>
@@ -507,36 +445,6 @@ window.AF_D={"title": ["Sandow · Caso de estudio · Alba Fernández", "Sandow �
     syncTheme();
   }
   var yr=document.getElementById('year'); if(yr) yr.textContent=new Date().getFullYear();
-})();
-</script>
-<script>
-(function(){
-  var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches, ancho=window.matchMedia('(min-width: 901px)');
-  // Visor para ampliar capturas
-  var imgs=[].slice.call(document.querySelectorAll('.dev img'));
-  if(!imgs.length || !window.HTMLDialogElement) return;
-  var d=document.createElement('dialog'); d.className='visor'; d.setAttribute('aria-label',AF_T(AF_T(AF_T('Captura ampliada'))));
-  d.innerHTML='<div class="visor-in"><div class="visor-top"><button type="button" class="visor-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><figure class="visor-fig"><img alt=""></figure><div class="visor-pie"><button type="button" data-v="-1" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><p class="visor-txt" aria-live="polite"></p><button type="button" data-v="1" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div></div>';
-  if(window.AF_tr) AF_tr(d);
-  document.body.appendChild(d);
-  var vi=d.querySelector('.visor-fig img'), vt=d.querySelector('.visor-txt'), idx=0, origen=null;
-  function muestra(i){
-    idx=(i+imgs.length)%imgs.length; var im=imgs[idx], fig=im.closest('figure'), cap=fig&&fig.querySelector('figcaption');
-    vi.src=im.getAttribute('src'); vi.alt=im.alt;
-    vt.textContent=(cap?cap.textContent+' · ':'')+(idx+1)+AF_T(' de ')+imgs.length;
-  }
-  imgs.forEach(function(im,i){
-    im.classList.add('ampliable'); im.tabIndex=0; im.setAttribute('role','button');
-    im.setAttribute('aria-label',AF_T(AF_T(AF_T('Ampliar captura: ')))+im.alt);
-    function abre(){ origen=im; muestra(i); d.showModal(); }
-    im.addEventListener('click',abre);
-    im.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abre(); } });
-  });
-  d.querySelector('.visor-cerrar').addEventListener('click',function(){ d.close(); });
-  [].forEach.call(d.querySelectorAll('[data-v]'),function(b){ b.addEventListener('click',function(){ muestra(idx+ +b.getAttribute('data-v')); }); });
-  d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') muestra(idx+1); if(e.key==='ArrowLeft') muestra(idx-1); });
-  d.addEventListener('click',function(e){ if(e.target===d||e.target.classList.contains('visor-fig')||e.target.classList.contains('visor-in')) d.close(); });
-  d.addEventListener('close',function(){ if(origen) origen.focus(); });
 })();
 </script>
 <a class="to-top" href="#" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>

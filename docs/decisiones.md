@@ -4,6 +4,9 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 25-dic | Los casos cuentan qué llevó a Alba a hacerlo y de qué es capaz, más que lo que hizo exactamente | Alba: «Supongo que la gente no quiere ver exactamente lo que hice sino que me llevo a hacerlo y que soy capaz» | #188 |
+| 25-dic | Menos capturas de las apps: Sandow se queda con cuatro, recortadas, y se borran de `img/` las que no se usan. Belladonna y Zephyra, cuando les toque | Alba: «quizá no quiera enseñar tantas capturas de las aplicaciones a ver si me las van a copiar» | #188 |
+| 25-dic | En el caso de Sandow, el diseño del gato pasa a una nota al final, con las poses plegadas | Alba: «Quiero que en sandow la parte de diseño del gato no tenga tanta importancia» | #188 |
 | 25-dic | El caso de Sandow pasa a tener más aire y a enseñar tres decisiones, con lo descartado y el porqué, y qué hizo Alba y qué hizo la IA. El resto del contenido sigue, en desplegables. Belladonna y Zephyra, después | A Alba le gustó el aire de «Silencio», pero le preocupaba echar «x tierra todo el esfuerzo de que sirva como portfolio». Eligió publicar Sandow primero | #188 |
 | 25-dic | La cabecera de los casos es el banner del carrusel, sin mockup, con el nombre a tamaño contenido; al abrir un caso, el banner se transforma en su cabecera | Alba la eligió entre dos opciones tras ver excesivo el «cartel» con el nombre a todo el ancho; le gustan la versión minimalista y la animación de paso | #187 |
 | 25-dic | La entrevista con la IA es el único bloque de la web que Claude puede cambiar cuando quiera y como quiera | Alba: «Este es el único bloque que te dejo cambiar cuando quieras y poner como quieras» | — |

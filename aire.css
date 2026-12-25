@@ -13,7 +13,6 @@
 .aire .wrap>details{margin-top:clamp(28px,3vw,56px)}
 .mas{max-width:64ch;padding-top:12px;color:var(--text-2)}
 .mas.ancho{max-width:none}
-.mas.ancho>p{max-width:64ch}
 .mas>*+*{margin-top:1em}
 .mas ul:not([class]){padding-left:1.2em}
 /* El problema */
@@ -41,9 +40,9 @@
 .cifras dd{margin:0;font:400 clamp(2.4rem,4.6vw,6rem)/1 var(--font-display)}
 .cifras dt{margin-top:8px;color:var(--text-2)}
 /* Mes a mes */
-.crece{display:grid;gap:clamp(56px,6vw,120px);margin:clamp(40px,5vw,90px) 0 0;padding:0;list-style:none}
+.crece{display:grid;gap:clamp(36px,4vw,72px);margin:clamp(24px,3vw,48px) 0 0;padding:0;list-style:none}
 .crece>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px clamp(24px,4vw,64px);align-items:baseline}
-.crece h3{margin:0;font:400 clamp(1.9rem,3.6vw,4.8rem)/1 var(--font-display);letter-spacing:-.015em}
+.crece h3{margin:0;font:400 clamp(1.6rem,2.4vw,3.2rem)/1 var(--font-display);letter-spacing:-.015em}
 .crece div>p{max-width:44ch;margin:0 0 8px;font-size:clamp(1.1rem,1.4vw,1.5rem);line-height:1.5;color:var(--text-2)}
 .crece .checks{padding-top:12px}
 /* Ideas propias */
@@ -51,23 +50,22 @@
 .mas .ideas{margin-top:36px}
 .ideas b{font-weight:600;font-size:clamp(1.05rem,1.2vw,1.25rem);color:var(--text)}
 .ideas p{max-width:30ch;margin:8px 0 0;color:var(--text-2)}
-/* El gato y sus poses */
-.gato .wrap{display:grid;grid-template-columns:minmax(0,1fr) min(34vw,600px);gap:clamp(56px,7vw,130px) clamp(32px,6vw,120px);align-items:center}
-.gato .grande{width:100%;height:auto}
-.gato details{margin-top:20px}
-.gato .mas img{width:120px;height:auto;border-radius:18px}
-[data-caso] .gato .pose-band{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(12px,2vw,36px);margin:0;padding:0;list-style:none;box-shadow:none}
+.frase+.apunte{margin-top:clamp(20px,2vw,36px)}
+/* El gato: una nota al final. Las poses, pequeñas y dentro del desplegable */
+.apunte{max-width:44ch;font-size:clamp(1.1rem,1.4vw,1.5rem);line-height:1.5;color:var(--text-2)}
+.aire h2+.apunte+details{margin-top:8px}
+.gato .mas img{width:88px;height:auto;border-radius:14px}
+[data-caso] .gato .pose-band{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(12px,2vw,36px);max-width:1080px;margin:32px 0 0;padding:clamp(16px,2vw,28px);list-style:none;background:#0B1217;--muted:#B9B4AB;box-shadow:none}
 .pose-band li{display:flex;flex-direction:column;align-items:center;gap:12px}
 .pose-band .img{display:grid;place-items:center;width:100%;aspect-ratio:1}
 .pose-band img{width:auto;max-width:100%;height:auto;max-height:100%}
 .pose-band span{font-size:.85rem;line-height:1.4;text-align:center;color:var(--muted)}
 @media (max-width:800px){
-  .decisiones>li,.papeles,.crece>li,.ideas,.gato .wrap{grid-template-columns:minmax(0,1fr)}
+  .decisiones>li,.papeles,.crece>li,.ideas{grid-template-columns:minmax(0,1fr)}
   .dudas{flex-direction:column}
   .decisiones>li{gap:28px}
   .decisiones h3{max-width:none}
   .decisiones img{height:112vw}
-  .gato .grande{width:72vw}
-  [data-caso] .gato .pose-band{display:flex;gap:20px;margin-right:calc(-1*clamp(16px,4vw,48px));overflow-x:auto;scrollbar-width:thin}
-  .pose-band li{flex:0 0 120px}
+  [data-caso] .gato .pose-band{display:flex;gap:20px;overflow-x:auto;scrollbar-width:thin}
+  .pose-band li{flex:0 0 104px}
 }
