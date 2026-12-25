@@ -41,11 +41,8 @@
 .d-br{bottom:clamp(-60px,-3vw,-10px);right:clamp(-80px,-3vw,-10px);width:clamp(160px,22vw,400px)}
 .d-bl{--w:clamp(140px,18vw,340px);bottom:clamp(-60px,-3vw,-10px);left:calc(var(--w) * -.55);width:var(--w)}
 .d-tl{--w:clamp(120px,14vw,260px);top:clamp(-30px,-2vw,-8px);left:calc(var(--w) * -.45);width:var(--w)}
-.d-hero{top:50%;right:clamp(-160px,-6vw,-40px);translate:0 -50%;width:clamp(320px,52vw,980px)}
-.d-robot{bottom:clamp(12px,3vw,48px);right:clamp(8px,2.5vw,56px);width:clamp(110px,11vw,210px)}
 .d-mid{top:50%;right:clamp(16px,5vw,120px);translate:0 -50%;width:clamp(120px,16vw,280px)}
 @media (max-width:860px){
-  .d-hero{top:auto;bottom:-6%;translate:none;right:-30%;width:120vw}
   .d-tr,.d-br{--w:clamp(120px,36vw,200px);width:var(--w);right:calc(var(--w) * -.45);opacity:.45}
   .d-tr{top:-24px}
   .d-bl,.d-tl{--w:clamp(110px,32vw,200px);opacity:.4}
@@ -103,7 +100,6 @@
 [data-caso="zephyra"] .feat li.rv-on::after{transform:scaleX(.18)}
 [data-caso="zephyra"] .feat li:hover::after{transform:scaleX(1)}
 /* El punto del título y el subrayado de «¿Hablamos?» son las dos barras del logo */
-[data-caso="zephyra"] .hero h1::after{content:"";display:inline-block;width:.15em;height:.17em;margin-left:.08em;background:linear-gradient(90deg,var(--c1) 0 42%,transparent 42% 58%,color-mix(in srgb,var(--c1) 60%,transparent) 58%);transform:skewX(-20deg);vertical-align:baseline}
 [data-caso="zephyra"] .contact h2::after{content:"";position:absolute;left:0;bottom:-10px;width:30px;height:4px;background:linear-gradient(90deg,var(--c1) 0 42%,transparent 42% 58%,color-mix(in srgb,var(--c1) 60%,transparent) 58%);transform:skewX(-20deg)}
 
 /* =====================================================================
@@ -116,15 +112,12 @@
 [data-caso="belladonna"] .big-q{border-left-color:var(--c1);position:relative}
 [data-caso="belladonna"] .big-q::after{content:"";position:absolute;right:14px;top:12px;width:18px;height:18px;background:var(--c1);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:d-titila 3.4s ease-in-out infinite}
 [data-caso="belladonna"] .feat li:first-child{border-top-color:var(--c1)}
-[data-caso="belladonna"] .hero h1{background:linear-gradient(100deg,var(--text) 0 40%,var(--c1) 50%,var(--text) 60% 100%) 0 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.14em;margin-bottom:calc(20px - .14em);animation:b-brillo 7s ease-in-out infinite}
-@keyframes b-brillo{0%,55%{background-position:100% 0}100%{background-position:0 0}}
 [data-caso="belladonna"] .contact h2::after{content:"";position:absolute;left:0;bottom:-20px;width:120px;height:9px;background:radial-gradient(circle,var(--c1) 2.5px,transparent 3px) center/9px 9px no-repeat,linear-gradient(var(--c1),var(--c1)) left center/50px 1px no-repeat,linear-gradient(var(--c1),var(--c1)) right center/50px 1px no-repeat}
 
 /* =====================================================================
    SANDOW · futurismo, circuitos, su mascota y turquesa
    ===================================================================== */
 [data-caso="sandow"] .sec-top h2::after{content:"";display:inline-block;width:.42em;height:.1em;margin-left:.12em;background:var(--c1);vertical-align:baseline;animation:d-cursor 1.1s steps(1) infinite}
-[data-caso="sandow"] .hero h1{text-shadow:0 0 28px var(--c-soft)}
 [data-caso="sandow"] .pains li,[data-caso="sandow"] .feats li,[data-caso="sandow"] .stats div{position:relative}
 [data-caso="sandow"] .pains li::after,[data-caso="sandow"] .feats li::after,[data-caso="sandow"] .stats div::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--c1),var(--c2));box-shadow:0 0 12px var(--c1);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1) .2s}
 [data-caso="sandow"] .pains li.rv-on::after,[data-caso="sandow"] .feats li.rv-on::after,[data-caso="sandow"] .stats div.rv-on::after{transform:scaleX(.25)}
@@ -150,7 +143,6 @@
 @media (prefers-reduced-motion: reduce){
   .deco *,.deco{animation:none!important}
   .rv{opacity:1!important;translate:none!important;transition:none!important}
-  [data-caso="belladonna"] .hero h1{animation:none!important;background:none;color:var(--text)}
   [data-caso="belladonna"] .checks li::before{transform:none!important}
 }
 @media print{.deco{display:none}.rv{opacity:1;translate:none}}

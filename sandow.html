@@ -86,26 +86,9 @@ main:focus{outline:none}
 .lab{font:500 .74rem/1.5 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
 /* Hero */
-.hero{padding:clamp(36px,5vw,72px) 0 clamp(44px,6vw,80px);background:var(--bg)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,80px);align-items:center}
-.hero h1{font:800 clamp(3.6rem,10vw,7.4rem)/.9 "Bricolage Grotesque","Bricolage Grotesque reserva",sans-serif;letter-spacing:-.045em;margin:20px 0 20px}
 .tagline{font:400 clamp(1.4rem,2.5vw,2.1rem)/1.25 var(--font-display);color:var(--text-2);max-width:30ch}
-.ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:clamp(24px,3.5vw,40px);border-top:1px solid var(--line-strong)}
-.ficha div{padding:12px 0;border-bottom:1px solid var(--line)}
-.ficha dt{font:400 .68rem/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-.ficha dd{font:400 .84rem/1.5 var(--font-mono);letter-spacing:.01em}
-.ficha .wide{grid-column:1/-1}
-.hero-mock{justify-self:center;width:100%;max-width:290px}
 
 /* Móvil (componente del portfolio) */
-.mock{--mw:250px;width:var(--mw);margin:0;position:relative}
-.mock-frame{position:relative;background:#111;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 8px 20px -14px rgba(0,0,0,.45)}
-.island{position:absolute;left:50%;translate:-50% 0;width:29%;background:#000;z-index:3}
-.mock-screen{position:relative;overflow:hidden;background:#0B1014}
-.mock-frame .mock-screen{aspect-ratio:412/890;background:var(--sb,#0B1014)}
-.mock-screen>img.shot{position:absolute;left:0;width:100%;object-fit:contain;object-position:top}
-.mock.sm{--mw:210px}
-.mock figcaption{text-align:center;font:400 .72rem/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;margin-top:16px;color:var(--muted)}
 
 /* El problema */
 .pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(16px,2.5vw,32px);margin-top:clamp(40px,5vw,64px);list-style:none;padding:0;counter-reset:pn}
@@ -151,7 +134,6 @@ main:focus{outline:none}
 .dated li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;font-size:.96rem;color:var(--text-2)}
 .dated time{font:400 .78rem/1.8 var(--font-mono);letter-spacing:.04em;color:var(--muted)}
 .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);justify-items:center;max-width:640px;margin:0 auto}
-.ba .mock{--mw:100%;max-width:250px}
 .feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(18px,2.4vw,32px);margin-top:clamp(40px,5vw,64px);list-style:none;padding:0;counter-reset:fn}
 .feats li{border-top:1px solid var(--line-strong);padding-top:20px}
 .feats b{display:block;font:400 clamp(1.35rem,1.9vw,1.65rem)/1.15 var(--font-display);margin-bottom:8px;letter-spacing:-.01em}
@@ -218,7 +200,6 @@ main:focus{outline:none}
 .mascot-row{display:flex;gap:18px;align-items:flex-start}
 .mascot-row img{flex:0 0 auto;width:84px;height:84px;border-radius:50%}
 .sys-shots{display:flex;gap:clamp(16px,3vw,32px);flex-wrap:wrap;justify-content:center}
-.sys-shots .mock{--mw:230px}
 
 /* Evolución */
 .path{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:start}
@@ -280,22 +261,18 @@ main:focus{outline:none}
   .learn{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
-  .hero-grid,.sys,.path,.method,.idn{grid-template-columns:1fr}
+  .sys,.path,.method,.idn{grid-template-columns:1fr}
   .idn-fig{justify-self:start}
   .pose-band{grid-template-columns:repeat(2,minmax(0,1fr))}
   .learn{grid-template-columns:1fr}
   .dec{grid-template-columns:1fr}
-  .hero-mock{justify-self:start}
   .pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:620px){
-  .ficha{grid-template-columns:1fr}
   .needs,.pains,.feats{grid-template-columns:1fr}
   .palette{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
   .palette li{font-size:.75rem}
   .pairs{grid-template-columns:1fr}
-  .mock{--mw:230px}
-  .sys-shots .mock{--mw:220px}
   .dec-card{width:100%;max-width:300px}
   .stats span{font-size:.85rem}
   /* Tablas como fichas */
@@ -334,10 +311,7 @@ main:focus{outline:none}
 /* Pantallas anchas (1600 px y 2200 px+) */
 @media (min-width:1600px){
   .wrap{max-width:none;padding-inline:clamp(48px,5vw,144px)}
-  .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(48px,5vw,96px)}
   .tagline{max-width:36ch}
-  .ficha{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .hero-mock{width:340px;max-width:340px}
   #problema .wrap,#a-mi-medida .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,4vw,56px) clamp(48px,4.5vw,96px);align-items:start}
   #a-mi-medida .wrap{align-items:end}
   #problema .sec-top,#a-mi-medida .sec-top{grid-column:1;margin-bottom:0}
@@ -358,7 +332,6 @@ main:focus{outline:none}
   #identidad .pose-band span{font-size:.7rem;letter-spacing:.05em}
 }
 @media (min-width:2200px){
-  .hero-mock{width:380px;max-width:380px}
   #identidad .pose-band .img{max-width:160px}
 }
 /* ===== Ancho: el texto se contiene, lo visual llega a los bordes ===== */
@@ -389,7 +362,7 @@ main:focus{outline:none}
 .dev-pc{background:#0a0a0b;border-radius:clamp(10px,1.3vw,20px) clamp(10px,1.3vw,20px) clamp(3px,.3vw,5px) clamp(3px,.3vw,5px);padding:2.3% 1.7% 1.9%;margin:0 7.5% 4.2%;box-shadow:0 0 0 1px #c4c5c8,0 0 0 2px #e6e7e9,inset 0 0 0 1px #262628,0 22px 40px -26px rgba(0,0,0,.55)}
 .dev-pc::before{content:"";position:absolute;z-index:2;top:2.3%;left:50%;translate:-50% 0;width:11%;height:0;padding-top:1.9%;border-radius:0 0 clamp(4px,.5vw,8px) clamp(4px,.5vw,8px);background:radial-gradient(circle at 50% 45%,#2b3a4a 0 9%,#151618 10% 17%,#0a0a0b 18%)}
 .dev-pc::after{content:"";position:absolute;top:100%;left:-9%;right:-9%;height:0;padding-top:3.4%;border-radius:0 0 46% 46% / 0 0 100% 100%;background:radial-gradient(ellipse 8% 52% at 50% 0,#a3a4a7 96%,transparent 100%),linear-gradient(#f1f2f3 0,#d9dadc 22%,#b9babd 70%,#9a9b9e 100%);box-shadow:inset 0 1px 0 #8c8d90,0 14px 24px -14px rgba(0,0,0,.5)}
-.galeria .dev-pc img,.hero-shot .dev-pc img{border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0}
+.galeria .dev-pc img{border-radius:clamp(3px,.35vw,6px) clamp(3px,.35vw,6px) 0 0}
 /* Pantalla de Mac siempre 16:9: la captura se recorta, nunca se estira */
 .dev-pc img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;object-position:top center}
 /* Visor: ampliar capturas */
@@ -455,22 +428,20 @@ main:focus{outline:none}
 <main id="contenido" tabindex="-1">
 
 <header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Sandow</h1>
-<p class="tagline">Una app para seguir la dieta y el entreno en casa, sin juzgar.</p>
-      <dl class="ficha">
-        <div class="wide"><dt>Rol</dt><dd>Idea, producto, UX/UI, marca y construcción con IA</dd></div>
-        <div><dt>Plataforma</dt><dd>Android</dd></div>
-        <div><dt>Periodo</dt><dd>oct – dic 2026</dd></div>
-        <div><dt>Estado</dt><dd>Uso privado · sin Play Store</dd></div>
-        <div><dt>Herramientas</dt><dd>Claude Code, Gemini (Antigravity), Codex y ChatGPT (imagen y logos)</dd></div>
-      </dl>
-    </div>
-    <figure class="mock hero-mock" style="--mw:290px">
-      <div class="mock-frame"><i class="island"></i><div class="mock-screen"><img class="shot" src="img/sandow-2.webp" alt="Sandow, pantalla Menú del día con las comidas y sus opciones" width="412" height="890"></div></div>
-      <figcaption>Menú del día · datos ficticios</figcaption>
-    </figure>
+  <figure class="escena">
+    <img src="img/sandow-1-menu.webp" srcset="img/sandow-1-menu-400.webp 400w, img/sandow-1-menu.webp 800w" sizes="(max-width:800px) 100vw, (min-width:2760px) 800px, 29vw" alt="Sandow, Menú del día: semana del 14 al 20 de diciembre, resumen de hoy y aviso de que la semana está lista para hacer la compra" width="800" height="1696" fetchpriority="high">
+    <figcaption class="sr-only">Menú del día · datos ficticios</figcaption>
+  </figure>
+  <div class="wrap">
+    <h1>Sandow</h1>
+    <p class="tagline">Una app para seguir la dieta y el entreno en casa, sin juzgar.</p>
+    <dl class="ficha">
+      <div class="wide"><dt>Rol</dt><dd>Idea, producto, UX/UI, marca y construcción con IA</dd></div>
+      <div><dt>Plataforma</dt><dd>Android</dd></div>
+      <div><dt>Periodo</dt><dd>oct – dic 2026</dd></div>
+      <div><dt>Estado</dt><dd>Uso privado · sin Play Store</dd></div>
+      <div><dt>Herramientas</dt><dd>Claude Code, Gemini (Antigravity), Codex y ChatGPT (imagen y logos)</dd></div>
+    </dl>
   </div>
 </header>
 

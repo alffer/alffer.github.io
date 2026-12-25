@@ -29,10 +29,6 @@
     return '<g class="'+(extra||'')+'">'+o+'</g>';
   }
   var Z={
-    hero: svg('d-hero','0 0 800 700',
-      '<g class="a-gira"><circle class="kt s1 o-bajo" cx="430" cy="350" r="300" stroke-dasharray="2 14"/></g>'+
-      zBarras(560,70,84,false,'a-flota')+
-      zPuntos(660,520,4,4,24,10)),
     secs:[
       svg('d-tr','0 0 400 400', zBarras(230,70,70,true,'a-flota')),
       svg('d-br','0 0 400 400', zPuntos(250,250,4,4,24,-1)),
@@ -55,7 +51,6 @@
   }
   // Solo la flor: en la cabecera y en «¿Hablamos?»
   var B={
-    hero: pieza('p-flor','flor-belladonna',460,586,'a-mece'),
     secs:[],
     contact: pieza('p-flor','flor-belladonna',460,586,'a-mece')
   };
@@ -67,7 +62,6 @@
     return '<div class="'+cls+' s-gato"><img class="a-flota" src="'+r+'.webp" srcset="'+r+'-300.webp 300w, '+r+'.webp 600w" sizes="'+(cls==='d-mid'?'clamp(120px,16vw,280px)':'clamp(110px,11vw,210px)')+'" alt="" width="600" height="548" loading="lazy" decoding="async"></div>';
   }
   var S={
-    hero: gato('d-robot','hola'),
     secs:[],
     contact: gato('d-mid','logro')
   };
@@ -80,7 +74,6 @@
     el.insertBefore(c,el.firstChild); return el;
   }
   var zonas=[];
-  var hero=document.querySelector('main .hero'); if(hero) zonas.push(capa(hero,ARTE.hero));
   [].forEach.call(document.querySelectorAll('main .sec'),function(s,i){ if(ARTE.secs.length) zonas.push(capa(s,ARTE.secs[i%ARTE.secs.length])); });
   var con=document.querySelector('.contact'); if(con) zonas.push(capa(con,ARTE.contact));
 
@@ -91,7 +84,7 @@
   if(quieto) return;
 
   // Entrada de los bloques al aparecer
-  var sel=['.hero-grid>*','.sec-top','.sec .prose','.sec .sub>h3','.sec .note','.checks>li','.next>li','.feat>li','.feats>li','.pains>li','.stats>div','.big-q','.ba>figure','.idn>*','.poses>h3','.poses>p','.result-chips','.contact h2','.contact .lede','.contact-cta'].join(',');
+  var sel=['.sec-top','.sec .prose','.sec .sub>h3','.sec .note','.checks>li','.next>li','.feat>li','.feats>li','.pains>li','.stats>div','.big-q','.ba>figure','.idn>*','.poses>h3','.poses>p','.result-chips','.contact h2','.contact .lede','.contact-cta'].join(',');
   var els=[].filter.call(document.querySelectorAll(sel),function(el){ return !el.closest('.galeria'); });
   var hermanos=new Map();
   els.forEach(function(el){

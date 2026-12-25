@@ -479,6 +479,13 @@ nav.top .wrap,.hero .wrap{max-width:none}
   .c-stage{touch-action:pan-y}
 }
 .c-slide{scroll-margin-top:clamp(80px,14vw,150px)}
+/* Al abrir un caso, su banner se transforma en la cabecera (la otra mitad está en casos.css) */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.c-slide.is-on .escena{view-transition-name:pantalla}
+.c-slide.is-on>.wrap{view-transition-name:texto}
+nav.top{view-transition-name:barra}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-group(barra){z-index:9}
 
 /* La oficina en el carrusel */
 .ofi-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:clamp(28px,3.4vw,40px) 0 0;max-width:560px}

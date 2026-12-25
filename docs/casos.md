@@ -11,6 +11,9 @@ Las tres páginas siguen el mismo orden de secciones:
 
 Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las secciones § 3 y § 5 van con fondo alterno (`.sec.alt`).
 
+- **Cabecera** (`.hero`, estilos en `casos.css`): es el banner del carrusel de la portada, que sigue en el caso. Fondo del color del proyecto (`--c`, el mismo que en `index.html`: si cambia uno, cambia el otro), igual en claro y en oscuro; una sola pantalla sin marco sale de la penumbra por la derecha (en el móvil, por arriba); el nombre, a tamaño contenido (hasta 8,4 rem) y con la letra de su app, y la ficha en una franja abajo. Sin mockup ni decoración.
+  - **Paso del carrusel al caso**: al abrir un caso, su banner se transforma en la cabecera en medio segundo, y también de un caso a otro. Es CSS (`@view-transition` y los nombres `pantalla`, `texto` y `barra`, repetidos en `index.html` y `casos.css`), sin JS. Donde el navegador no lo admite, o con movimiento reducido, la página se abre como siempre.
+  - Descartado al elegirla: el «cartel», con el nombre a todo el ancho (a Alba le pareció «un poco excesivo»), y «Silencio», con el nombre pequeño y la frase en grande.
 - § 2 «Así se ve» (`.galeria.pantallas`, estilos en `casos.css`): todas las pantallas a la vista, sin mockup, sin atenuar y sin moverse solas. En el móvil se pasan con el dedo y asoma la siguiente. En Zephyra, la primera de la web del entrenador va a lo ancho, y las otras dos, apiladas junto a las del portal. Se amplían en el visor.
 - Los títulos de sección van solos, sin etiqueta «§ n · …» encima; la numeración de arriba es solo el orden.
 - Ficha «Herramientas» con las IA usadas (ver [ia.md](ia.md)).
@@ -19,7 +22,7 @@ Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las 
 ## Belladonna
 - Centrada en por qué la hizo y cómo creció: sección «Mes a mes» (Mes 1 septiembre, Mes 2 octubre…), una tarjeta por mes con 3–4 líneas sencillas. Sin decisiones, descartes ni «qué queda por probar».
 - Fuente: repo de Belladonna, `lib/whatsNew.ts` (changelog por días). Primer commit: 8-sep-2026.
-- Solo capturas nuevas (biblioteca, sociedad, recién salidos, xteink, menú) y vídeo recorrido. Titular del hero en minúsculas con Fraunces.
+- Solo capturas nuevas (biblioteca, sociedad, recién salidos, xteink, menú) y vídeo recorrido. El nombre, en la cabecera, en minúsculas con Fraunces.
 
 ## Sandow
 - § 3 «Mes a mes» (primera versión 16-oct). § 5 Identidad: el gato y sus poses; las imágenes se hacen con ChatGPT dándole ella la dirección y una guía de estilo.
@@ -37,6 +40,6 @@ Ningún caso lleva «Qué falta», «Estado» ni «qué queda por probar». Las 
 
 ## Decoraciones (`deco.js` + `deco.css`, `html[data-caso]`)
 - Viven en `deco.js` (un SVG por caso) y `deco.css`.
-- **Zephyra**: sutil. Motivo = las dos barras romboides inclinadas unos 20° de su logo (rojas, la segunda algo más apagada; función `zBarras`), también en el punto del título y el subrayado de «¿Hablamos?», círculos punteados finos y rejillas de puntos tenues, una pieza por sección. Nada de cuadrados, triángulos ni semicírculos.
-- **Belladonna**: solo la flor de belladona, en la cabecera y en «¿Hablamos?». Sin medallas, esquinas, estrellas, luna ni mariposas sueltas.
-- **Sandow**: solo su gato mascota real, con turquesa `#27D6CC` (no azul). Sin circuitos, dianas, rejillas ni luces.
+- **Zephyra**: sutil. Motivo = las dos barras romboides inclinadas unos 20° de su logo (rojas, la segunda algo más apagada; función `zBarras`), también en el subrayado de «¿Hablamos?», círculos punteados finos y rejillas de puntos tenues, una pieza por sección, sin contar la cabecera. Nada de cuadrados, triángulos ni semicírculos.
+- **Belladonna**: solo la flor de belladona, en «¿Hablamos?». Sin medallas, esquinas, estrellas, luna ni mariposas sueltas.
+- **Sandow**: solo su gato mascota real, en «¿Hablamos?», con turquesa `#27D6CC` (no azul). Sin circuitos, dianas, rejillas ni luces.

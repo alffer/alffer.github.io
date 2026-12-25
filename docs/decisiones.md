@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 25-dic | La cabecera de los casos es el banner del carrusel, sin mockup, con el nombre a tamaño contenido; al abrir un caso, el banner se transforma en su cabecera | Alba la eligió entre dos opciones tras ver excesivo el «cartel» con el nombre a todo el ancho; le gustan la versión minimalista y la animación de paso | #187 |
 | 25-dic | La entrevista con la IA es el único bloque de la web que Claude puede cambiar cuando quiera y como quiera | Alba: «Este es el único bloque que te dejo cambiar cuando quieras y poner como quieras» | — |
 | 25-dic | La entrevista con la IA pasa a cuatro preguntas sobre fondo oscuro, con la respuesta en grande y la prueba debajo. Sustituye a la de seis | Alba preguntó qué haría Claude si dependiera de él, y le valió. Las de antes llevaban la respuesta dentro («¿Soy metódica?») y sonaban a entrevista de trabajo | — |
 | 25-dic | Los rediseños no solo se ponen al día: se adelantan a lo que viene | Alba: «No solo ponerlo al día sino ir un paso por delante» | — |

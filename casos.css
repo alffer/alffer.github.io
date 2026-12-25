@@ -24,3 +24,42 @@
 .sec .feats b{margin:0;font-size:clamp(1.45rem,2.3vw,2.2rem)}
 .sec .feats p{max-width:58ch;font-size:clamp(1rem,1.2vw,1.08rem)}
 @media (max-width:640px){.sec .feats li{grid-template-columns:1fr}}
+/* Cabecera: el banner del carrusel de la portada, que sigue en el caso. Fondo del color del proyecto (--c, el
+   mismo que en index.html), igual en claro y en oscuro; una pantalla sin marco sale de la penumbra y la ficha va abajo */
+.hero{--c:#0B1217;--text:#F3EFE8;--text-2:#E6E1D8;--muted:#B9B4AB;--line-strong:rgba(255,255,255,.22);position:relative;overflow:hidden;background:var(--c);color:var(--text)}
+[data-caso="belladonna"] .hero{--c:#0C1812}
+[data-caso="zephyra"] .hero{--c:#0A0A0A}
+.hero>.wrap{display:grid;grid-template-rows:1fr auto auto 1fr auto;min-height:min(50vw,1100px)}
+.hero h1{grid-row:2;max-width:36vw;margin:0;font:800 clamp(3rem,6.6vw,8.4rem)/.95 "Bricolage Grotesque","Bricolage Grotesque reserva",sans-serif;letter-spacing:-.045em}
+[data-caso="belladonna"] .hero h1{font:600 clamp(3rem,6.6vw,8.4rem)/.95 Fraunces,"Fraunces reserva",Georgia,serif;letter-spacing:-.03em}
+[data-caso="zephyra"] .hero h1{font:600 clamp(3rem,6.6vw,8.4rem)/1 Oswald,var(--font-body);letter-spacing:-.01em;text-transform:uppercase}
+.hero .tagline{grid-row:3;max-width:min(26ch,34vw);margin-top:clamp(20px,2vw,36px)}
+.ficha{grid-row:5;display:flex;gap:clamp(24px,3vw,64px);border-top:1px solid var(--line-strong);padding:20px 0 26px}
+.ficha div{flex:1 1 0;min-width:0}
+.ficha .wide{flex-grow:1.5}
+.ficha dt{margin-bottom:3px;font:400 .68rem/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ficha dd{font:400 .78rem/1.5 var(--font-mono);letter-spacing:.01em}
+.hero .escena{position:absolute;inset:0;margin:0;overflow:hidden}
+.escena img{position:absolute;top:0;right:9vw;display:block;width:min(29vw,800px);max-width:none;height:auto}
+.escena::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--c) max(14%,140px),transparent 54%)}
+[data-caso="zephyra"] .escena img{right:auto;left:42vw;width:min(92vw,2000px)}
+[data-caso="zephyra"] .escena::after{background:linear-gradient(90deg,var(--c) 41%,transparent 58%),linear-gradient(0deg,var(--c) max(14%,140px),transparent 54%)}
+@media (min-width:1920px){.ficha dd{font-size:.95rem}}
+@media (max-width:800px){
+  .hero>.wrap{display:block;min-height:0;padding-top:84vw}
+  .hero h1,[data-caso] .hero h1{max-width:none;font-size:clamp(3rem,14vw,5rem)}
+  .hero .tagline{max-width:none;margin-top:14px}
+  .ficha{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:32px;padding-bottom:36px}
+  .ficha .wide{grid-column:1/-1}
+  .escena img{right:0;width:100vw}
+  [data-caso="zephyra"] .escena img{left:0;width:210vw}
+  .escena::after,[data-caso="zephyra"] .escena::after{background:linear-gradient(0deg,var(--c) calc(100% - 86vw),transparent calc(100% - 40vw))}
+}
+/* De la portada al caso, y de un caso a otro, el banner se transforma en la cabecera. La otra mitad está en index.html.
+   Donde el navegador no lo admite, o con movimiento reducido, la página se abre como siempre */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.hero .escena{view-transition-name:pantalla}
+.hero>.wrap{view-transition-name:texto}
+nav.top{view-transition-name:barra}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-group(barra){z-index:9}
