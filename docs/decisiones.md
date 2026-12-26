@@ -4,6 +4,11 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 26-dic | Molorramo tiene caso propio, contado como encargo real y hecho sin IA. Sigue el último del carrusel | Es el trabajo para otra persona que se puede enseñar. Alba: «molorramo no lo pondría lo primero», «es lo más antiguo» | — |
+| 26-dic | La oficina y el cerebro salen de la barra y del carrusel; se llega desde el bloque de la IA de la portada, y a la oficina también desde «Proyectos» | Repaso de la web como la vería quien contrata, que pidió Alba: competían con los proyectos | — |
+| 26-dic | La entrevista con la IA se queda en una pregunta, junto a la oficina | El mismo repaso: ocupaba el 29 % de la portada, más que la experiencia | — |
+| 26-dic | El hero dice quién es y que está abierta a nuevos retos, en remoto, con enlace a contacto | El mismo repaso: solo se leía al final | — |
+| 26-dic | Belladonna cuenta quién la usa; fuera «Uso: pendiente de medir» | El mismo repaso: faltaba saber si le sirve a alguien | — |
 | 26-dic | La experiencia actual, en la web y en el CV, es una descripción general del puesto: desarrolla herramientas internas de gestión y automatiza tareas con IA | Que diga lo que hace, ni más ni menos | — |
 | 26-dic | Vuelve «Así se ve» a los casos: en el móvil, en Sandow y Belladonna; en el ordenador, en Zephyra. Las de Sandow son nuevas, con datos de ejemplo. Los textos siguen hablando de Alba | Alba: «Quiero restaurar las capturas en las apps, creo que sino se entiende poco lo que hice o no se ve nada», «El bloque de como se ve en móvil es el que quiero de vuelta», «Y de zephyra el de ordenador» | #195 |
 | 25-dic | Las capturas antiguas que ya no están en la web se borran también del historial público del repo. Quien tenga un clon anterior lo descarga de nuevo y no sube nada desde él | Alba: «Si borralas» | #190 |

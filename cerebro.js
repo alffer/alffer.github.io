@@ -37,7 +37,7 @@
     ['sandow','proy','apps','Sandow','Sandow','Dieta, peso y entreno en una app.','Diet, weight and training in one app.','sandow.html'],
     ['zephyra','proy','apps','Zephyra','Zephyra','Plataforma para entrenadores personales.','Platform for personal trainers.','zephyra.html'],
     ['web','proy','webs','Esta web','This website','Mi portfolio, diseñado por mí y construido con IA.','My portfolio, designed by me and built with AI.','index.html'],
-    ['molorramo','proy','webs','Molorramo','Molorramo','Web de una marca de mesas de piedra.','Website for a stone table brand.','index.html#molorramo'],
+    ['molorramo','proy','webs','Molorramo','Molorramo','Web de una marca de mesas de piedra.','Website for a stone table brand.','molorramo.html'],
     ['aridela','proy','herramientas','Aridela','Aridela','Revisa si una web es accesible, explica qué falla y comprueba cada arreglo.','Checks whether a website is accessible, explains what fails and verifies every fix.'],
     ['bel-bib','nota','belladonna','Biblioteca','Library','Los libros que tengo para leer y los que ya he leído.','The books I have to read and the ones I’ve read.'],
     ['bel-club','nota','belladonna','Sociedad de lectura','Reading society','Leer en grupo sin que nadie te cuente el final.','Reading together without anyone spoiling the ending.'],
