@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 26-dic | Vuelve «Así se ve» a los casos: en el móvil, en Sandow y Belladonna; en el ordenador, en Zephyra. Las de Sandow son nuevas, con datos de ejemplo. Los textos siguen hablando de Alba | Alba: «Quiero restaurar las capturas en las apps, creo que sino se entiende poco lo que hice o no se ve nada», «El bloque de como se ve en móvil es el que quiero de vuelta», «Y de zephyra el de ordenador» | #195 |
 | 25-dic | Las capturas antiguas que ya no están en la web se borran también del historial público del repo. Quien tenga un clon anterior lo descarga de nuevo y no sube nada desde él | Alba: «Si borralas» | #190 |
 | 25-dic | Belladonna y Zephyra pasan al formato de Sandow: motivo, cómo decide, cómo trabaja con la IA y lo que se lleva. Fuera la galería, el vídeo, la arquitectura y el «Mes a mes», y sus archivos | A Alba le gusta más el nuevo Sandow: «Está mejor me gusta» | #190 |
 | 25-dic | Cada caso lleva dos recortes con datos ficticios junto a las decisiones, además de la cabecera | Alba: «aunque no enseñas muchas capturas». Se añaden recortadas, para no enseñar pantallas enteras que alguien pueda copiar | #190 |
