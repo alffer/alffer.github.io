@@ -129,11 +129,13 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .mariposa.vuela{left:0;top:0;rotate:none;will-change:transform}
 @media (max-width:900px){.mariposa{left:66%;top:62%}.hero .wrap{min-height:max(500px,calc(100svh - 57px))}}
 .hero-pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-top:clamp(32px,5svh,64px)}
-.hero .lede{font:400 clamp(1rem,1.1vw,1.15rem)/1.6 var(--font-body);color:var(--muted);max-width:52ch}
+.hero .lede{font:400 clamp(1.1rem,1.45vw,1.5rem)/1.5 var(--font-body);color:var(--text);max-width:50ch}
+.hero-busco{margin-top:12px;color:var(--muted)}
 .hero .cta{gap:4px 30px;margin:0}
 .hero-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;transition:text-decoration-color .25s}
 .hero-link:hover{text-decoration-thickness:2px}
-@media (max-width:600px){.hero .wrap{min-height:max(460px,calc(100svh - 57px))}.hero-pie{margin-top:150px}}
+/* Quieta, la mariposa va en el hueco de 150 px entre el titular y la entradilla */
+@media (max-width:600px){.hero .wrap{min-height:max(460px,calc(100svh - 57px))}.hero-pie{margin-top:150px}.mariposa:not(.vuela){position:relative;top:75px}}
 
 /* Proyectos: contenedor neutro; el color lo aportan las capturas */
 .project{position:relative;color:var(--text);background:var(--bg);padding:clamp(64px,8vw,112px) 0;overflow-x:clip;border-top:1px solid var(--line)}
@@ -249,18 +251,16 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .prev span{display:block;margin-top:2px;font-size:.9rem;color:var(--text-2)}
 .conf-note{margin-top:18px;font:400 .76rem/1.6 var(--font-mono);letter-spacing:.04em;color:var(--muted)}
 .side{display:grid;gap:clamp(28px,3.5vw,40px)}
-/* Le pedí a la IA que me describiera: siempre a oscuras, como el hero. La respuesta en grande,
-   la pregunta pequeña y la prueba en una línea debajo */
-.ia-dice{--text:#ECE8E1;--muted:#A6A19B;--line:#3A383B;background:#0B0A0C;color:var(--text);color-scheme:dark;padding:clamp(88px,11vw,200px) 0}
-.ia-dice h2{font:400 1rem/1.5 var(--font-body);color:var(--muted)}
-.ia-chat{list-style:none;padding:0;margin:clamp(40px,5vw,88px) 0 0}
-.ia-chat li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:clamp(24px,4vw,72px);align-items:baseline;border-top:1px solid var(--line);padding:clamp(48px,5.5vw,112px) 0}
-.ia-chat .preg{font-size:clamp(1.05rem,1.25vw,1.25rem);line-height:1.45;color:var(--muted)}
-.ia-chat .resp-ia{font:400 clamp(2.9rem,7.4vw,9rem)/1 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
-.ia-chat .prueba{grid-column:2;margin-top:clamp(20px,2.6vw,48px);font-size:clamp(1.05rem,1.4vw,1.35rem);line-height:1.55;max-width:46ch;color:#CFCAC3}
-.ia-dice-fin{border-top:1px solid var(--line);padding-top:clamp(24px,2.4vw,36px);color:var(--muted)}
-.ia-dice-fin a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-underline-offset:4px;text-decoration-thickness:1px}
-@media (max-width:800px){.ia-chat li{display:block}.ia-chat .resp-ia{margin-top:12px}}
+/* La IA: una respuesta en grande y, al lado, la oficina. Siempre a oscuras, como el hero */
+.ia-dice{--text:#ECE8E1;--muted:#A6A19B;background:#0B0A0C;color:var(--text);color-scheme:dark;padding:clamp(72px,8vw,150px) 0}
+.ia-dice .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,110px);align-items:center}
+.ia-dice h2{font:400 1.05rem/1.5 var(--font-body);color:var(--muted)}
+.ia-dice .resp-ia{margin-top:10px;font:400 clamp(3.4rem,7.4vw,9rem)/1 var(--font-display);letter-spacing:-.015em}
+.ia-dice .prueba,.ia-ofi p{max-width:44ch;margin-top:clamp(16px,1.6vw,28px);font-size:clamp(1.05rem,1.3vw,1.3rem);line-height:1.55;color:#CFCAC3}
+.ia-ofi img{width:100%;height:auto;image-rendering:pixelated;border-radius:var(--r-md)}
+.ia-enlaces{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:14px}
+.ia-enlaces a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:6px;text-decoration-thickness:1px}
+@media (max-width:800px){.ia-dice .wrap{grid-template-columns:minmax(0,1fr)}}
 .ai-mini{border-top:1px solid var(--line-strong);padding-top:16px}
 .ai-mini h3{font:500 .74rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
 .ai-mini p{font-size:.97rem;color:var(--text-2)}
@@ -402,7 +402,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .c-tab[aria-selected="true"]::after{opacity:.6}
 .c-tab:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .c-n{font:500 .74rem var(--font-mono);letter-spacing:.1em}
-/* Píldora de tipo (personal, freelance, experimento) encima de cada grupo de pestañas y en cada ficha */
+/* Píldora de tipo (personal, freelance) encima de cada grupo de pestañas y en cada ficha */
 .c-group{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:0 0 auto}
 .c-row{display:flex;gap:clamp(4px,1.4vw,20px)}
 .c-group+.c-group{padding-left:clamp(10px,1.6vw,24px);border-left:1px solid var(--line)}
@@ -429,12 +429,10 @@ nav.top .wrap,.hero .wrap{max-width:none}
 #sandow{--c:#0B1217}
 #zephyra{--c:#0A0A0A}
 #molorramo{--c:#E9E0D8;--text:#171717;--text-2:#292929;--muted:#4C4742;--line:rgba(0,0,0,.14);--line-strong:#171717;--on-text:#FFFFFF}
-#oficina{--c:#1B1320}
 .c-slide .wrap{position:relative;z-index:1;width:100%}
 .c-slide h3{font-size:clamp(3rem,6.6vw,8.4rem)}
 .c-slide .tagline{max-width:23ch}
 @media (min-width:801px){.c-slide .wrap>*{max-width:31vw}.c-slide .tagline{max-width:min(23ch,31vw)}}
-@media (min-width:1920px){.c-slide .ofi-stats,.c-slide .ofi-note{max-width:24vw}}
 .c-slide .case-link{margin:clamp(28px,3.4vw,40px) 0 0}
 .escena{position:absolute;inset:0;overflow:hidden;container-type:size}
 .escena img{position:absolute;display:block;max-width:none;height:auto}
@@ -449,19 +447,14 @@ nav.top .wrap,.hero .wrap{max-width:none}
 @media (min-width:1700px){#sandow .e3{display:block}}
 .escena .ew{left:42cqw;top:0;width:min(92cqw,2000px)}
 #molorramo .ew{left:43cqw;width:auto;height:112%}
-#oficina .escena img{right:0;top:0;width:58%;height:100%;object-fit:cover;object-position:62% 50%;image-rendering:pixelated}
-#oficina .escena::after{background:linear-gradient(90deg,var(--c) 42%,transparent 60%)}
 .c-slide.is-on{opacity:1;visibility:visible;transition:opacity .5s ease}
 @media (prefers-reduced-motion:reduce){.c-slide,.c-slide.is-on{transition:none}}
 .p-meta{margin-top:14px;font:500 .76rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 #zephyra{--p-accent:#C8102E}
-/* Cada ficha lleva el título con la letra de su marca: Zephyra (Oswald, como su app), Molorramo (Poppins, como su web) y la oficina (VT323, su pixel art) */
+/* Cada ficha lleva el título con la letra de su marca: Zephyra (Oswald, como su app), y Molorramo (Poppins, como su web) */
 #zephyra h3{font-family:Oswald,var(--font-body);font-weight:600;text-transform:uppercase;letter-spacing:-.01em;line-height:1}
 #molorramo{--p-accent:var(--text)}
 #molorramo h3{font-family:Poppins,var(--font-body);font-weight:500;font-size:clamp(3rem,5.6vw,7rem);letter-spacing:-.035em}
-#oficina{--p-accent:#3A8FC4}
-#oficina h3{font-family:VT323,var(--font-mono);font-weight:400;font-size:clamp(3rem,7.4vw,6.6rem);line-height:.86;letter-spacing:-.01em}
-#oficina .case-link{display:flex;flex-wrap:wrap;gap:12px}
 /* En el móvil: carrusel solo con pestañas (sin flechas ni pausa), se cambia tocando o deslizando, y no avanza solo */
 @media (max-width:800px){
   .c-ctrl{display:none}
@@ -469,13 +462,12 @@ nav.top .wrap,.hero .wrap{max-width:none}
   .c-tabs{--g:clamp(16px,4vw,48px);flex:1 1 100%;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g)}
   .c-slide{display:flex;flex-direction:column;align-items:stretch;padding:0 0 40px}
   .c-slide .tagline{max-width:34ch}
-  .escena,#oficina .escena{position:relative;inset:auto;flex:none;height:112vw;margin-bottom:-22vw}
-  .escena::after,#oficina .escena::after{background:linear-gradient(0deg,var(--c) 14%,transparent 55%)}
+  .escena{position:relative;inset:auto;flex:none;height:112vw;margin-bottom:-22vw}
+  .escena::after{background:linear-gradient(0deg,var(--c) 14%,transparent 55%)}
   .escena .e1{display:none}
   .escena .e2{width:100cqw}
   #sandow .escena .e2{width:100cqw;top:-46cqw}
   .escena .ew,#molorramo .ew{left:0;width:210cqw;height:auto}
-  #oficina .escena img{width:100%}
   .c-stage{touch-action:pan-y}
 }
 .c-slide{scroll-margin-top:clamp(80px,14vw,150px)}
@@ -487,13 +479,6 @@ nav.top{view-transition-name:barra}
 ::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 ::view-transition-group(barra){z-index:9}
 
-/* La oficina en el carrusel */
-.ofi-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:clamp(28px,3.4vw,40px) 0 0;max-width:560px}
-.ofi-stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px;border-top:1px solid var(--line-strong);padding-top:12px}
-.ofi-stats dt{font:500 .72rem/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.ofi-stats dd{margin:0;font:600 clamp(2rem,4vw,3.2rem)/1 var(--font-display);letter-spacing:-.03em}
-.ofi-stats dd small{font-size:.4em;letter-spacing:0;color:var(--muted)}
-.ofi-note{margin-top:14px;font:400 .74rem/1.5 var(--font-mono);letter-spacing:.04em;color:var(--muted)}
 /* Volver arriba: aparece tras bajar dos pantallas */
 .to-top{position:fixed;right:clamp(16px,2.4vw,40px);bottom:clamp(16px,2.4vw,40px);z-index:35;display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--text);border-radius:var(--r-sm,2px);background:var(--bg);color:var(--text);text-decoration:none;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s ease,translate .3s ease,visibility 0s .3s,background-color .25s,color .25s}
 .to-top.is-on{opacity:1;visibility:visible;translate:none;transition:opacity .3s ease,translate .3s ease,visibility 0s,background-color .25s,color .25s}
@@ -524,12 +509,11 @@ nav.top{view-transition-name:barra}
         <li><a href="belladonna.html"><span class="nav-dd-name">Belladonna Society</span><span class="nav-dd-sub">Biblioteca y sociedad de lectura sin spoilers</span></a></li>
         <li><a href="sandow.html"><span class="nav-dd-name">Sandow</span><span class="nav-dd-sub">Dieta, peso y entreno en una app</span></a></li>
         <li><a href="zephyra.html"><span class="nav-dd-name">Zephyra</span><span class="nav-dd-sub">Plataforma para entrenadores personales</span></a></li>
-        <li><a href="#molorramo"><span class="nav-dd-name">Molorramo</span><span class="nav-dd-sub">Web de una marca de mesas de piedra</span></a></li>
+        <li><a href="molorramo.html"><span class="nav-dd-name">Molorramo</span><span class="nav-dd-sub">Web de una marca de mesas de piedra</span></a></li>
         <li><a href="oficina.html"><span class="nav-dd-name">La oficina</span><span class="nav-dd-sub">Mi equipo de agentes de IA</span></a></li>
         <li class="nav-dd-all"><a href="#proyectos">Ver todos en la portada</a></li>
       </ul>
     </div>
-    <a href="oficina.html">La oficina</a>
     <a href="#trayectoria">Experiencia</a>
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#contacto">Contacto</a>
@@ -543,15 +527,19 @@ nav.top{view-transition-name:barra}
   <div class="wrap">
     <div class="hero-id">
       <p class="hero-name">ALBA FERNÁNDEZ</p>
-      <p class="eyebrow" lang="en">PRODUCT DESIGNER / UX/UI / DESIGN QA</p>
+      <p class="eyebrow" lang="en">PRODUCT DESIGNER / UX/UI</p>
     </div>
     <div class="pen"><h1>Algunas ideas merecen <em>salir de&nbsp;la&nbsp;cabeza.</em></h1></div>
     <div class="mariposa" aria-hidden="true"><i class="izq"></i><i class="der"></i></div>
     <div class="hero-pie">
-      <p class="lede">Soy Alba. Me gusta detectar qué podría hacerse mejor y darle forma. Tengo más de ocho años de experiencia en UX/UI y frontend.</p>
+      <div class="hero-txt">
+        <p class="lede">Soy Alba, diseñadora de producto con más de ocho años en UX/UI y frontend. Me gusta detectar qué podría hacerse mejor y darle forma.</p>
+        <p class="hero-busco">Abierta a nuevos retos · Remoto 100%, desde Gijón</p>
+      </div>
       <div class="cta">
         <a class="hero-link" href="#proyectos">Ver proyectos</a>
         <a class="hero-link" href="Alba-Fernandez-CV.pdf" download>Descargar CV<span class="sr-only"> (PDF)</span></a>
+        <a class="hero-link" href="#contacto">Hablamos</a>
       </div>
     </div>
   </div>
@@ -570,9 +558,6 @@ nav.top{view-transition-name:barra}
         </div></div>
         <div class="c-group" role="none"><span class="c-kind" id="ck-freelance" aria-hidden="true">Freelance</span><div class="c-row" role="none">
           <button type="button" role="tab" class="c-tab" id="ct-molorramo" aria-controls="molorramo" aria-describedby="ck-freelance" aria-selected="false" tabindex="-1"><span class="c-n">04</span><span class="c-name">Molorramo</span><i class="c-prog" aria-hidden="true"></i></button>
-        </div></div>
-        <div class="c-group" role="none"><span class="c-kind" id="ck-experimento" aria-hidden="true">Experimento</span><div class="c-row" role="none">
-          <button type="button" role="tab" class="c-tab" id="ct-oficina" aria-controls="oficina" aria-describedby="ck-experimento" aria-selected="false" tabindex="-1"><span class="c-n">05</span><span class="c-name">La oficina</span><i class="c-prog" aria-hidden="true"></i></button>
         </div></div>
       </div>
       <div class="c-ctrl">
@@ -638,34 +623,12 @@ nav.top{view-transition-name:barra}
     <div class="wrap">
       <div class="p-head"><span class="kind">Freelance</span><span class="tag">Web para una empresa</span></div>
       <h3>Molorramo</h3>
-      <p class="p-meta">2025 · Publicada</p>
+      <p class="p-meta">2025 · Cliente real · Publicada</p>
       <p class="tagline">Rediseño web para una empresa de mesas y encimeras de piedra de Madrid que cumplía 40 años. Partía de una web antigua y rota en WordPress.</p>
-      <p class="case-link"><a class="btn ghost" href="https://www.molorramo.com/" target="_blank" rel="noopener">Ver molorramo.com →<span class="sr-only">, se abre en otra pestaña</span></a></p>
+      <p class="case-link"><a class="btn ghost" href="molorramo.html">Ver caso de estudio de Molorramo →</a></p>
     </div>
   </div>
 
-  <!-- LA OFICINA -->
-  <div class="project c-slide" id="oficina" role="tabpanel" aria-labelledby="ct-oficina">
-    <div class="escena">
-      <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="img/oficina-escena.png">
-      <img src="img/oficina-escena.webp" alt="Escena en pixel art de la zona de descanso de la oficina: Carmen, Lucía y Leo saludan con la mano; Bit, el gato, lleva un corazón" width="240" height="112" loading="lazy" decoding="async">
-      </picture>
-    </div>
-    <div class="wrap">
-      <div class="p-head"><span class="kind">Experimento</span><span class="tag">Alffer and Co</span></div>
-      <h3>La oficina</h3>
-      <p class="p-meta">Desde noviembre de 2026 · En marcha</p>
-      <p class="tagline">Cada uno lleva una parte de mis proyectos: vigilan, revisan y arreglan, y entre todos los cuidan mientras yo sigo diseñando.</p>
-      <dl class="ofi-stats">
-            <div><dt>Cambios fusionados</dt><dd>304</dd></div>
-            <div><dt>Hechos por los agentes</dt><dd>93</dd></div>
-            <div><dt>Hallazgos resueltos</dt><dd>99<small> de 111</small></dd></div>
-      </dl>
-      <p class="ofi-note">Desde que abrió, el 30 de noviembre · datos a 19 de diciembre</p>
-      <p class="case-link"><a class="btn ghost" href="oficina.html">Ver la oficina →</a><a class="btn ghost" href="cerebro.html">Ver mi cerebro →</a></p>
-    </div>
-  </div>
 
     </div>
   </div>
@@ -713,32 +676,21 @@ nav.top{view-transition-name:barra}
   </div>
 </section>
 
-<section class="ia-dice" aria-labelledby="h-ia-dice">
+<section class="ia-dice" id="oficina" aria-labelledby="h-ia-dice">
   <div class="wrap">
-    <h2 id="h-ia-dice">Le pedí a la IA que me describiera</h2>
-    <ol class="ia-chat">
-      <li>
-        <p class="preg">¿Qué es lo que más te repito?</p>
-        <p class="resp-ia">Que sobra algo.</p>
-        <p class="prueba">Esta entrevista tenía quince preguntas. Quedan cuatro.</p>
-      </li>
-      <li>
-        <p class="preg">¿Cuándo no te hice caso y acerté?</p>
-        <p class="resp-ia">Cuando te propuse gritar.</p>
-        <p class="prueba">Puse el nombre de tus apps a todo el ancho. Me dijiste que era excesivo, y lo era.</p>
-      </li>
-      <li>
-        <p class="preg">¿Qué me cuesta?</p>
-        <p class="resp-ia">Decidir sin verlo.</p>
-        <p class="prueba">La portada se rehízo varias veces en una tarde. Ahora te traigo bocetos, no explicaciones.</p>
-      </li>
-      <li>
-        <p class="preg">¿Qué no sabes hacer sin mí?</p>
-        <p class="resp-ia">Elegir.</p>
-        <p class="prueba">Te hice más de una docena de portadas. Cuál era la tuya solo lo sabías tú.</p>
-      </li>
-    </ol>
-    <p class="ia-dice-fin">Responde Claude (Opus 5.6), que programa lo que yo diseño. <a href="oficina.html">Mi equipo de agentes →</a></p>
+    <div>
+      <h2 id="h-ia-dice">Le pregunté a la IA qué no sabe hacer sin mí</h2>
+      <p class="resp-ia">Elegir.</p>
+      <p class="prueba">«Te hice más de una docena de portadas. Cuál era la tuya solo lo sabías tú.»</p>
+    </div>
+    <div class="ia-ofi">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="img/oficina-escena.png">
+        <img src="img/oficina-escena.webp" alt="Escena en pixel art de la zona de descanso de la oficina: Carmen, Lucía y Leo saludan con la mano; Bit, el gato, lleva un corazón" width="240" height="112" loading="lazy" decoding="async">
+      </picture>
+      <p>La IA escribe el código de mis proyectos personales. Yo decido qué se hace, lo diseño y lo reviso.</p>
+      <div class="ia-enlaces"><a href="oficina.html">Mi oficina de agentes →</a><a href="cerebro.html">Mi cerebro →</a></div>
+    </div>
   </div>
 </section>
 
@@ -788,7 +740,7 @@ nav.top{view-transition-name:barra}
 
 
 <script>
-window.AF_D={"text": {"Ver mi cerebro →": "See my brain →", "Ver caso de estudio de Belladonna Society →": "View case study of Belladonna Society →", "Saltar al contenido": "Skip to content", "Inicio": "Home", "Proyectos": "Projects", "La oficina": "The office", "Experiencia": "Experience", "Sobre mí": "About me", "Contacto": "Contact", "Algunas ideas merecen": "Some ideas deserve to", "salir de la cabeza.": "leave my head.", "Soy Alba. Me gusta detectar qué podría hacerse mejor y darle forma. Tengo más de ocho años de experiencia en UX/UI y frontend.": "I’m Alba. I like spotting what could be better and giving it shape. I have over eight years of experience in UX/UI and frontend.", "Ver proyectos": "View projects", "Descargar CV": "Download CV", "Web pensada para el móvil": "Web designed for mobile", "Capturas con datos ficticios.": "Screenshots with fictional data.", "App Android": "Android app", "Nació para seguir el entrenamiento de mi pareja y conectar el PDF del entrenador con la báscula, para ver cómo afectan los cambios de comida al peso.": "Created to track my partner’s training and connect the trainer’s PDF with the scale, to see how food changes affect weight.", "Ver caso de estudio de Sandow →": "View case study of Sandow →", "Descartado · fase de definición": "Discontinued · definition phase", "Mapa de lugares y planes en Gijón. Lo descarté antes de diseñar porque Google Maps era de pago e Instagram y TikTok bloqueaban sus datos. Aprendí a comprobar la viabilidad antes de diseñar.": "A map of places and plans in Gijón. I dropped it before designing because Google Maps was paid and Instagram and TikTok blocked access to their data. I learned to check viability before designing.", "jul 2021": "Jul 2021", "– actualidad · más de cinco años": "– present · more than five years", "Llevo más de cinco años en el mismo equipo. Empecé maquetando aplicaciones Angular y la web en WordPress, cuidando la marca y la usabilidad.": "I’ve been on the same team for more than five years. I started out coding layouts for Angular applications and the WordPress website, taking care of the brand and usability.", "Hoy desarrollo herramientas internas de gestión y cuido que sean claras y cómodas de usar.": "Today I develop internal management tools and make sure they are clear and easy to use.", "Donde quiero seguir creciendo es en la parte de producto: entender qué necesita quien lo usa, ayudar a decidir cómo resolverlo y asegurarme de que lo que se construye tiene sentido.": "Where I want to keep growing is on the product side: understanding what the people who use it need, helping decide how to solve it and making sure that what gets built makes sense.", "Desarrollar herramientas internas de gestión": "Developing internal management tools", "Refinar requisitos poco definidos": "Refining loosely defined requirements", "Maquetar interfaces y cuidar su usabilidad": "Coding interfaces and taking care of their usability", "Colaborar con el equipo de desarrollo y revisar que lo implementado responde a lo definido": "Working with the development team and checking that what was implemented matches what was defined", "jun 2018": "Jun 2018", "Maquetación HTML, CSS y JS, y propuestas de diseño para nuevas funcionalidades y productos.": "HTML, CSS and JS layout, and design proposals for new features and products.", "abr 2017": "Apr 2017", "may 2018": "May 2018", "Del diseño al código: responsive y compatibilidad entre navegadores.": "From design to code: responsive layouts and cross-browser compatibility.", "Puedo contar dónde trabajo y en qué etapa; el contenido de mi trabajo en la empresa es confidencial.": "I can say where I work and at which stage; the content of my work there is confidential.", "Cómo trabajo con IA": "How I work with AI", "Herramientas": "Tools", "Producto y UX": "Product & UX", "Requisitos y refinamiento": "Requirements & refinement", "Prototipado en Figma": "Prototyping in Figma", "Accesibilidad (WCAG)": "Accessibility (WCAG)", "Sistemas de diseño": "Design systems", "Angular (maquetación)": "Angular (UI build)", "IA": "AI", "Agentes y subagentes": "Agents & subagents", "Tareas programadas": "Scheduled tasks", "ChatGPT (imagen)": "ChatGPT (images)", "Además dirijo": "I also run", "un equipo de agentes": "a team of agents", "Angular": "Angular", "Formación": "Education", "Ingeniería Informática, Universidad de Oviedo (a falta del último semestre)": "Computer Engineering, University of Oviedo (final semester pending)", "UX Writing: diseño de contenido (2023)": "UX Writing: content design (2023)", "Idiomas": "Languages", "Español nativo · Inglés medio": "Spanish (native) · English (intermediate)", "Archivo": "Archive", "Trabajos anteriores en Behance →": "Previous work on Behance →", ", se abre en otra pestaña": ", opens in a new tab", "Ver molorramo.com →": "View molorramo.com →", "Catálogo": "Catalog", "Soy curiosa, metódica, bastante detallista y me cuesta dejar una idea sin explorar. Me gusta entender cómo funcionan las cosas y encontrar formas de hacerlas mejor.": "I’m curious, methodical, quite detail-oriented, and I find it hard to leave an idea unexplored. I like understanding how things work and finding ways to make them better.", "Fuera del trabajo, suelo estar leyendo, haciendo fotos, organizando algún viaje o empezando otro proyecto creativo. Y casi siempre tengo algún gato cerca.": "Outside work, I’m usually reading, taking photos, planning a trip or starting another creative project. And there’s almost always a cat nearby.", "Freyja, Floki, Trasgu y yo": "Freyja, Floki, Trasgu and me", "¿Te encaja cómo trabajo?": "Is my way of working a good fit for you?", "Si tienes una oportunidad o una colaboración en mente, cuéntamela.": "If you have an opportunity or a collaboration in mind, I’d love to hear about it.", "Abierta a nuevos retos · Solo en remoto 100%": "Open to new challenges · 100% remote only", "Descargar CV (PDF)": "Download CV (PDF)", "GIJÓN (ASTURIAS) · REMOTO 100%": "GIJÓN (ASTURIAS) · 100% REMOTE", "Alba Fernández · Diseñada por mí y construida con IA.": "Alba Fernández · Designed by me and built with AI.", "Ver caso de estudio de Zephyra →": "View case study of Zephyra →", "Desde septiembre de 2026 · En desarrollo": "Since September 2026 · In development", "Empezó como una app para comentar libros sin spoilers con mi sociedad de lectura. Fue creciendo mes a mes, y hoy es una web pensada para el móvil y mi biblioteca virtual.": "It started as an app to talk about books without spoilers with my reading society. It grew month by month, and today it’s a mobile-first website and my virtual library.", "Desde octubre de 2026 · En uso en casa": "Since October 2026 · In use at home", "Web y portal móvil": "Web app and mobile portal", "Fase 2 · Sin clientes reales todavía": "Phase 2 · No real clients yet", "Una plataforma con dos caras: la web del entrenador, para llevar clientes, planes y revisiones, y un portal móvil para el cliente.": "A platform with two sides: the trainer’s web app, to manage clients, plans and check-ins, and a mobile portal for the client.", "Mi equipo de agentes": "My team of agents", "Cada uno lleva una parte de mis proyectos: vigilan, revisan y arreglan, y entre todos los cuidan mientras yo sigo diseñando.": "Each one looks after a part of my projects: they monitor, review and fix, and together they take care of them while I keep designing.", "Cambios fusionados": "Merged changes", "Hechos por los agentes": "Made by the agents", "Hallazgos resueltos": "Findings resolved", "de 111": "of 111", "Desde que abrió, el 30 de noviembre · datos a 19 de diciembre": "Since it opened on November 30 · data as of December 19", "Ver la oficina →": "See the office →", "Carmen, Lucía y Leo saludan": "Carmen, Lucía and Leo say hi", "Automatizar tareas con IA": "Automating tasks with AI", "Git, GitHub y GitLab": "Git, GitHub & GitLab", "Skills propias": "Custom skills", "Revisión de código con agentes": "Code review with agents", "Le pedí a la IA que me describiera": "I asked AI to describe me", "Claude": "Claude", "Personal": "Personal", "Freelance": "Freelance", "Experimento": "Experiment", "Web para una empresa": "Website for a company", "2025 · Publicada": "2025 · Live", "Rediseño web para una empresa de mesas y encimeras de piedra de Madrid que cumplía 40 años. Partía de una web antigua y rota en WordPress.": "Website redesign for a Madrid stone tables and countertops company celebrating its 40th anniversary. It started from an old, broken WordPress site.", "Desde noviembre de 2026 · En marcha": "Since November 2026 · Up and running", "¿Qué es lo que más te repito?": "What do I tell you most often?", "Que sobra algo.": "That there’s too much.", "Esta entrevista tenía quince preguntas. Quedan cuatro.": "This interview had fifteen questions. Four are left.", "¿Cuándo no te hice caso y acerté?": "When did I ignore you and get it right?", "Cuando te propuse gritar.": "When I told you to shout.", "Puse el nombre de tus apps a todo el ancho. Me dijiste que era excesivo, y lo era.": "I ran your apps’ names across the full width. You said it was too much, and it was.", "¿Qué me cuesta?": "What do I find hard?", "Decidir sin verlo.": "Deciding before you see it.", "La portada se rehízo varias veces en una tarde. Ahora te traigo bocetos, no explicaciones.": "The homepage was redone several times in one afternoon. Now I bring you sketches, not explanations.", "¿Qué no sabes hacer sin mí?": "What can’t you do without me?", "Elegir.": "Choose.", "Te hice más de una docena de portadas. Cuál era la tuya solo lo sabías tú.": "I made you more than a dozen homepages. Only you knew which one was yours.", "Responde Claude (Opus 5.6), que programa lo que yo diseño.": "Answers by Claude (Opus 5.6), who codes what I design.", "Mi equipo de agentes →": "My team of agents →"}, "attr": {"aria-label|Volver arriba": "Back to top", "content|Alba Fernández, Product Designer UX/UI. Algunas ideas merecen salir de la cabeza: las diseño y las construyo.": "Alba Fernández, Product Designer UX/UI. Some ideas deserve to leave my head: I design them and I build them.", "content|Diseñadora de producto con ocho años en UX/UI y frontend. Algunas ideas merecen salir de la cabeza: las diseño y las construyo.": "Product designer with eight years in UX/UI and frontend. Some ideas deserve to leave my head: I design them and I build them.", "content|Alba Fernández. Algunas ideas merecen salir de la cabeza. Product Designer / UX/UI / AI-assisted workflows & Design QA": "Alba Fernández. Some ideas deserve to leave my head. Product Designer / UX/UI / AI-assisted workflows & Design QA", "content|es_ES": "en_US", "aria-label|Principal": "Main", "aria-label|Alba Fernández, inicio": "Alba Fernández, home", "aria-label|Cambiar a modo oscuro": "Switch to dark mode", "aria-label|Capturas reales de mis dos apps": "Real screenshots of my two apps", "alt|Belladonna Society: inicio con los libros en curso": "Belladonna Society: home screen with the books in progress", "alt|Sandow: pantalla de bienvenida": "Sandow: welcome screen", "alt|Inicio de Belladonna: libros en curso": "Belladonna home screen: books in progress", "alt|Sociedad: próximas lecturas y votación": "Society: upcoming reads and voting", "alt|Ficha de libro: seguir leyendo": "Book page: continue reading", "alt|Sandow: menú del día": "Sandow: meal plan for the day", "aria-label|Responsabilidades actuales": "Current responsibilities", "aria-label|Experiencia anterior": "Previous experience", "alt|Catálogo de mesas de molorramo.com con fotos de producto retocadas, medidas y precios": "Table catalog on molorramo.com with retouched product photos, dimensions and prices", "alt|Dibujo a tinta de Alba, con gafas y la barbilla apoyada en la mano, rodeada de sus tres gatos, Freyja, Floki y Trasgu, con un pequeño corazón": "Ink drawing of Alba, wearing glasses and resting her chin on her hand, surrounded by her three cats, Freyja, Floki and Trasgu, with a small heart", "aria-label|Contacto": "Contact", "alt|Zephyra en ordenador: ficha de cliente con el seguimiento mensual": "Zephyra on desktop: client profile with monthly tracking", "alt|Biblioteca de Belladonna: los libros para leer": "Belladonna library: the books to read", "alt|Sociedad: la lectura actual y el progreso de cada miembro": "Society: the current read and each member’s progress", "alt|Escena en pixel art de la zona de descanso de la oficina: Carmen, Lucía y Leo saludan con la mano; Bit, el gato, lleva un corazón": "Pixel art scene of the office break area: Carmen, Lucía and Leo wave; Bit, the cat, carries a heart", "aria-label|Mis proyectos": "My projects", "aria-label|Elige un proyecto": "Choose a project", "aria-label|Proyecto anterior": "Previous project", "aria-label|Proyecto siguiente": "Next project", "alt|Sandow: progreso por fase y tendencia": "Sandow: progress by phase and trend", "alt|Sandow: vitrina de logros": "Sandow: achievements showcase"}, "title": ["Alba Fernández · Diseño de producto", "Alba Fernández · Product Design"], "js": {"carrusel": "carousel"}};
+window.AF_D={"text": {"Ver caso de estudio de Belladonna Society →": "View case study of Belladonna Society →", "Saltar al contenido": "Skip to content", "Inicio": "Home", "Proyectos": "Projects", "La oficina": "The office", "Experiencia": "Experience", "Sobre mí": "About me", "Contacto": "Contact", "Algunas ideas merecen": "Some ideas deserve to", "salir de la cabeza.": "leave my head.", "Ver proyectos": "View projects", "Descargar CV": "Download CV", "Web pensada para el móvil": "Web designed for mobile", "Capturas con datos ficticios.": "Screenshots with fictional data.", "App Android": "Android app", "Nació para seguir el entrenamiento de mi pareja y conectar el PDF del entrenador con la báscula, para ver cómo afectan los cambios de comida al peso.": "Created to track my partner’s training and connect the trainer’s PDF with the scale, to see how food changes affect weight.", "Ver caso de estudio de Sandow →": "View case study of Sandow →", "Descartado · fase de definición": "Discontinued · definition phase", "Mapa de lugares y planes en Gijón. Lo descarté antes de diseñar porque Google Maps era de pago e Instagram y TikTok bloqueaban sus datos. Aprendí a comprobar la viabilidad antes de diseñar.": "A map of places and plans in Gijón. I dropped it before designing because Google Maps was paid and Instagram and TikTok blocked access to their data. I learned to check viability before designing.", "jul 2021": "Jul 2021", "– actualidad · más de cinco años": "– present · more than five years", "Llevo más de cinco años en el mismo equipo. Empecé maquetando aplicaciones Angular y la web en WordPress, cuidando la marca y la usabilidad.": "I’ve been on the same team for more than five years. I started out coding layouts for Angular applications and the WordPress website, taking care of the brand and usability.", "Hoy desarrollo herramientas internas de gestión y cuido que sean claras y cómodas de usar.": "Today I develop internal management tools and make sure they are clear and easy to use.", "Donde quiero seguir creciendo es en la parte de producto: entender qué necesita quien lo usa, ayudar a decidir cómo resolverlo y asegurarme de que lo que se construye tiene sentido.": "Where I want to keep growing is on the product side: understanding what the people who use it need, helping decide how to solve it and making sure that what gets built makes sense.", "Desarrollar herramientas internas de gestión": "Developing internal management tools", "Refinar requisitos poco definidos": "Refining loosely defined requirements", "Maquetar interfaces y cuidar su usabilidad": "Coding interfaces and taking care of their usability", "Colaborar con el equipo de desarrollo y revisar que lo implementado responde a lo definido": "Working with the development team and checking that what was implemented matches what was defined", "jun 2018": "Jun 2018", "Maquetación HTML, CSS y JS, y propuestas de diseño para nuevas funcionalidades y productos.": "HTML, CSS and JS layout, and design proposals for new features and products.", "abr 2017": "Apr 2017", "may 2018": "May 2018", "Del diseño al código: responsive y compatibilidad entre navegadores.": "From design to code: responsive layouts and cross-browser compatibility.", "Puedo contar dónde trabajo y en qué etapa; el contenido de mi trabajo en la empresa es confidencial.": "I can say where I work and at which stage; the content of my work there is confidential.", "Cómo trabajo con IA": "How I work with AI", "Herramientas": "Tools", "Producto y UX": "Product & UX", "Requisitos y refinamiento": "Requirements & refinement", "Prototipado en Figma": "Prototyping in Figma", "Accesibilidad (WCAG)": "Accessibility (WCAG)", "Sistemas de diseño": "Design systems", "Angular (maquetación)": "Angular (UI build)", "IA": "AI", "Agentes y subagentes": "Agents & subagents", "Tareas programadas": "Scheduled tasks", "ChatGPT (imagen)": "ChatGPT (images)", "Además dirijo": "I also run", "un equipo de agentes": "a team of agents", "Angular": "Angular", "Formación": "Education", "Ingeniería Informática, Universidad de Oviedo (a falta del último semestre)": "Computer Engineering, University of Oviedo (final semester pending)", "UX Writing: diseño de contenido (2023)": "UX Writing: content design (2023)", "Idiomas": "Languages", "Español nativo · Inglés medio": "Spanish (native) · English (intermediate)", "Archivo": "Archive", "Trabajos anteriores en Behance →": "Previous work on Behance →", ", se abre en otra pestaña": ", opens in a new tab", "Catálogo": "Catalog", "Soy curiosa, metódica, bastante detallista y me cuesta dejar una idea sin explorar. Me gusta entender cómo funcionan las cosas y encontrar formas de hacerlas mejor.": "I’m curious, methodical, quite detail-oriented, and I find it hard to leave an idea unexplored. I like understanding how things work and finding ways to make them better.", "Fuera del trabajo, suelo estar leyendo, haciendo fotos, organizando algún viaje o empezando otro proyecto creativo. Y casi siempre tengo algún gato cerca.": "Outside work, I’m usually reading, taking photos, planning a trip or starting another creative project. And there’s almost always a cat nearby.", "Freyja, Floki, Trasgu y yo": "Freyja, Floki, Trasgu and me", "¿Te encaja cómo trabajo?": "Is my way of working a good fit for you?", "Si tienes una oportunidad o una colaboración en mente, cuéntamela.": "If you have an opportunity or a collaboration in mind, I’d love to hear about it.", "Abierta a nuevos retos · Solo en remoto 100%": "Open to new challenges · 100% remote only", "Descargar CV (PDF)": "Download CV (PDF)", "GIJÓN (ASTURIAS) · REMOTO 100%": "GIJÓN (ASTURIAS) · 100% REMOTE", "Alba Fernández · Diseñada por mí y construida con IA.": "Alba Fernández · Designed by me and built with AI.", "Ver caso de estudio de Zephyra →": "View case study of Zephyra →", "Desde septiembre de 2026 · En desarrollo": "Since September 2026 · In development", "Empezó como una app para comentar libros sin spoilers con mi sociedad de lectura. Fue creciendo mes a mes, y hoy es una web pensada para el móvil y mi biblioteca virtual.": "It started as an app to talk about books without spoilers with my reading society. It grew month by month, and today it’s a mobile-first website and my virtual library.", "Desde octubre de 2026 · En uso en casa": "Since October 2026 · In use at home", "Web y portal móvil": "Web app and mobile portal", "Fase 2 · Sin clientes reales todavía": "Phase 2 · No real clients yet", "Una plataforma con dos caras: la web del entrenador, para llevar clientes, planes y revisiones, y un portal móvil para el cliente.": "A platform with two sides: the trainer’s web app, to manage clients, plans and check-ins, and a mobile portal for the client.", "Carmen, Lucía y Leo saludan": "Carmen, Lucía and Leo say hi", "Automatizar tareas con IA": "Automating tasks with AI", "Git, GitHub y GitLab": "Git, GitHub & GitLab", "Skills propias": "Custom skills", "Revisión de código con agentes": "Code review with agents", "Personal": "Personal", "Freelance": "Freelance", "Web para una empresa": "Website for a company", "Rediseño web para una empresa de mesas y encimeras de piedra de Madrid que cumplía 40 años. Partía de una web antigua y rota en WordPress.": "Website redesign for a Madrid stone tables and countertops company celebrating its 40th anniversary. It started from an old, broken WordPress site.", "Elegir.": "Choose.", "Soy Alba, diseñadora de producto con más de ocho años en UX/UI y frontend. Me gusta detectar qué podría hacerse mejor y darle forma.": "I’m Alba, a product designer with over eight years in UX/UI and frontend. I like spotting what could be better and giving it shape.", "Abierta a nuevos retos · Remoto 100%, desde Gijón": "Open to new challenges · 100% remote, from Gijón (Spain)", "Hablamos": "Let’s talk", "Ver caso de estudio de Molorramo →": "View case study of Molorramo →", "2025 · Cliente real · Publicada": "2025 · Real client · Live", "Le pregunté a la IA qué no sabe hacer sin mí": "I asked AI what it can’t do without me", "«Te hice más de una docena de portadas. Cuál era la tuya solo lo sabías tú.»": "“I made you more than a dozen homepages. Only you knew which one was yours.”", "La IA escribe el código de mis proyectos personales. Yo decido qué se hace, lo diseño y lo reviso.": "AI writes the code for my personal projects. I decide what gets done, design it and review it.", "Mi oficina de agentes →": "My office of agents →", "Mi cerebro →": "My brain →"}, "attr": {"aria-label|Volver arriba": "Back to top", "content|Alba Fernández, Product Designer UX/UI. Algunas ideas merecen salir de la cabeza: las diseño y las construyo.": "Alba Fernández, Product Designer UX/UI. Some ideas deserve to leave my head: I design them and I build them.", "content|Diseñadora de producto con ocho años en UX/UI y frontend. Algunas ideas merecen salir de la cabeza: las diseño y las construyo.": "Product designer with eight years in UX/UI and frontend. Some ideas deserve to leave my head: I design them and I build them.", "content|Alba Fernández. Algunas ideas merecen salir de la cabeza. Product Designer / UX/UI / AI-assisted workflows & Design QA": "Alba Fernández. Some ideas deserve to leave my head. Product Designer / UX/UI / AI-assisted workflows & Design QA", "content|es_ES": "en_US", "aria-label|Principal": "Main", "aria-label|Alba Fernández, inicio": "Alba Fernández, home", "aria-label|Cambiar a modo oscuro": "Switch to dark mode", "aria-label|Capturas reales de mis dos apps": "Real screenshots of my two apps", "alt|Belladonna Society: inicio con los libros en curso": "Belladonna Society: home screen with the books in progress", "alt|Sandow: pantalla de bienvenida": "Sandow: welcome screen", "alt|Inicio de Belladonna: libros en curso": "Belladonna home screen: books in progress", "alt|Sociedad: próximas lecturas y votación": "Society: upcoming reads and voting", "alt|Ficha de libro: seguir leyendo": "Book page: continue reading", "alt|Sandow: menú del día": "Sandow: meal plan for the day", "aria-label|Responsabilidades actuales": "Current responsibilities", "aria-label|Experiencia anterior": "Previous experience", "alt|Catálogo de mesas de molorramo.com con fotos de producto retocadas, medidas y precios": "Table catalog on molorramo.com with retouched product photos, dimensions and prices", "alt|Dibujo a tinta de Alba, con gafas y la barbilla apoyada en la mano, rodeada de sus tres gatos, Freyja, Floki y Trasgu, con un pequeño corazón": "Ink drawing of Alba, wearing glasses and resting her chin on her hand, surrounded by her three cats, Freyja, Floki and Trasgu, with a small heart", "aria-label|Contacto": "Contact", "alt|Zephyra en ordenador: ficha de cliente con el seguimiento mensual": "Zephyra on desktop: client profile with monthly tracking", "alt|Biblioteca de Belladonna: los libros para leer": "Belladonna library: the books to read", "alt|Sociedad: la lectura actual y el progreso de cada miembro": "Society: the current read and each member’s progress", "alt|Escena en pixel art de la zona de descanso de la oficina: Carmen, Lucía y Leo saludan con la mano; Bit, el gato, lleva un corazón": "Pixel art scene of the office break area: Carmen, Lucía and Leo wave; Bit, the cat, carries a heart", "aria-label|Mis proyectos": "My projects", "aria-label|Elige un proyecto": "Choose a project", "aria-label|Proyecto anterior": "Previous project", "aria-label|Proyecto siguiente": "Next project", "alt|Sandow: progreso por fase y tendencia": "Sandow: progress by phase and trend", "alt|Sandow: vitrina de logros": "Sandow: achievements showcase"}, "title": ["Alba Fernández · Diseño de producto", "Alba Fernández · Product Design"], "js": {"carrusel": "carousel"}};
 </script>
 <script src="i18n.js"></script>
 <script src="nav.js" defer></script>
@@ -1119,7 +1071,7 @@ window.AF_D={"text": {"Ver mi cerebro →": "See my brain →", "Ver caso de est
       if(on) slides[k].removeAttribute('inert'); else slides[k].setAttribute('inert','');
     });
     if(moveFocus) tabs[cur].focus();
-    /* Con cinco pestañas, en el móvil no caben: la elegida se desplaza a la vista sin mover la página */
+    /* Con cuatro pestañas, en el móvil no caben: la elegida se desplaza a la vista sin mover la página */
     var tl=c.querySelector('.c-tabs');
     if(tl.scrollWidth>tl.clientWidth){
       var r=tabs[cur].getBoundingClientRect(), b=tl.getBoundingClientRect();
@@ -1144,7 +1096,7 @@ window.AF_D={"text": {"Ver mi cerebro →": "See my brain →", "Ver caso de est
   c.addEventListener('focusout',function(e){ if(!c.contains(e.relatedTarget)){focus=false;sync();} });
   document.addEventListener('visibilitychange',sync);
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){visible=es[0].isIntersecting;sync();},{threshold:.35}).observe(c);
-  /* Los enlaces #belladonna, #sandow, #zephyra, #molorramo y #oficina (cabecera y otras páginas) abren su ficha y paran el avance */
+  /* Los enlaces #belladonna, #sandow, #zephyra y #molorramo (cabecera y otras páginas) abren su ficha y paran el avance */
   function fromHash(){
     var k=slides.findIndex(function(s){return '#'+s.id===location.hash;});
     if(k>-1){go(k);stopped=true;sync();}

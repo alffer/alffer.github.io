@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es" data-caso="molorramo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molorramo · Caso de estudio · Alba Fernández</title>
+<meta name="description" content="Caso de estudio de Molorramo, la web de una empresa de mesas y encimeras de piedra: qué me encontré, cómo quedó y cómo decido. Por Alba Fernández, diseñadora de producto.">
+<link rel="canonical" href="https://alffer.github.io/molorramo.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alffer.github.io/molorramo.html">
+<meta property="og:title" content="Molorramo · Caso de estudio · Alba Fernández">
+<meta property="og:description" content="La web de una empresa de mesas y encimeras de piedra que cumplía 40 años.">
+<meta property="og:image" content="https://alffer.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alba Fernández. Algunas ideas merecen salir de la cabeza. Product Designer / UX/UI / AI-assisted workflows & Design QA">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23171717'/%3E%3Ctext x='32' y='41' font-family='Gloock,Georgia,serif' font-size='30' text-anchor='middle' fill='%23FFFFFF'%3EAF%3C/text%3E%3Cpath d='M12 49H52' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>/* En inglés, la página espera a estar traducida (i18n.js): así no se ve un momento en español */(function(){var q=/[?&]lang=(es|en)\b/.exec(location.search),l=(navigator.languages||[navigator.language||'']).map(function(x){return(/^(es|en)\b/i.exec(x)||[])[1]}).filter(Boolean)[0]||'en',h=document.documentElement;if((q?q[1]:l.toLowerCase())==='en'){h.classList.add('traduciendo');setTimeout(function(){h.classList.remove('traduciendo')},3000)}})();</script>
+<link rel="preload" href="fuentes/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fuentes.css">
+<script src="movimiento.js"></script>
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="placa.css">
+<style>
+/* ===== Tokens (mismos que el portfolio) ===== */
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF; --alt:#F4F3F0; --surface:#F4F3F0; --text:#171717; --text-2:#292929; --muted:#525252; --line:#DCDCDC; --line-strong:#171717; --line-control:#767676;
+  --mid:#777777; --on-text:#FFFFFF;
+  --block:#171717; --on-block:#FFFFFF; --on-block-muted:#B8B8B8; --block-line:#444444;
+  --font-display:Gloock,"Gloock reserva",Georgia,serif;
+  --font-body:"DM Sans","DM Sans reserva",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r-sm:2px; --r-md:4px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#171717; --alt:#222222; --surface:#222222; --text:#FFFFFF; --text-2:#E6E6E6; --muted:#B8B8B8; --line:#444444; --line-strong:#FFFFFF; --line-control:#777777;
+    --mid:#777777; --on-text:#171717;
+    --block:#0C0C0C; --on-block:#FFFFFF; --on-block-muted:#B8B8B8; --block-line:#444444;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#171717; --alt:#222222; --surface:#222222; --text:#FFFFFF; --text-2:#E6E6E6; --muted:#B8B8B8; --line:#444444; --line-strong:#FFFFFF; --line-control:#777777;
+  --mid:#777777; --on-text:#171717;
+  --block:#0C0C0C; --on-block:#FFFFFF; --on-block-muted:#B8B8B8; --block-line:#444444;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:16px/1.65 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .4s ease,color .4s ease}
+img{display:block;max-width:100%;height:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:var(--r-sm)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.display{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.04}
+
+/* Nav */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;border-radius:var(--r-sm)}
+.skip:focus{top:12px}
+main:focus{outline:none}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:var(--r-sm);font:500 .95rem var(--font-body);text-decoration:none;border:1px solid var(--text);transition:background-color .25s,color .25s,transform .25s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+
+/* Secciones */
+.sec{padding:clamp(48px,6.5vw,92px) 0;border-top:1px solid var(--line);background:var(--bg)}
+.sec.alt{background:var(--alt)}
+.sec-top{margin-bottom:clamp(28px,4vw,48px)}
+.sec-top h2{font-size:clamp(2.1rem,4.4vw,3.5rem);margin-top:14px;max-width:20ch}
+.prose{max-width:68ch}
+.prose p{font-size:clamp(1.02rem,1.3vw,1.15rem);color:var(--text-2)}
+.prose p+p{margin-top:1em}
+.prose strong{color:var(--text);font-weight:600}
+.lab{font:500 .74rem/1.5 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* Hero */
+.tagline{font:400 clamp(1.4rem,2.5vw,2.1rem)/1.25 var(--font-display);color:var(--text-2);max-width:30ch}
+
+/* Móvil (componente del portfolio) */
+
+
+/* Contacto + footer */
+.contact-wrap{background:var(--block);color:var(--on-block)}
+.contact-wrap :focus-visible{outline-color:#fff}
+.contact{padding:clamp(64px,9vw,120px) 0 clamp(56px,8vw,100px);background:var(--block);color:var(--on-block)}
+.contact h2{font-size:clamp(2.8rem,7.4vw,6.2rem);max-width:12ch;letter-spacing:-.015em;line-height:1;margin-bottom:20px}
+.contact .lede{max-width:52ch;color:var(--on-block-muted);font-size:1.08rem}
+.contact-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.contact .btn{border-color:#fff;background:#fff;color:#171717;padding:14px 26px;min-height:48px}
+.contact .btn:hover{background:#E6E6E6}
+.contact .btn.alt{background:transparent;color:#fff}
+.contact .btn.alt:hover{background:#fff;color:#171717}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .btn:hover{transform:none!important}
+}
+/* Pantallas anchas (1600 px y 2200 px+) */
+@media (min-width:1600px){
+  .wrap{max-width:none;padding-inline:clamp(48px,5vw,144px)}
+  .tagline{max-width:36ch}
+}
+/* ===== Ancho: el texto se contiene, lo visual llega a los bordes ===== */
+@media (min-width:1600px){.wrap{max-width:1600px;margin-inline:auto}}
+
+/* Volver arriba: aparece tras bajar dos pantallas */
+.to-top{position:fixed;right:clamp(16px,2.4vw,40px);bottom:clamp(16px,2.4vw,40px);z-index:35;display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--text);border-radius:var(--r-sm,2px);background:var(--bg);color:var(--text);text-decoration:none;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s ease,translate .3s ease,visibility 0s .3s,background-color .25s,color .25s}
+.to-top.is-on{opacity:1;visibility:visible;translate:none;transition:opacity .3s ease,translate .3s ease,visibility 0s,background-color .25s,color .25s}
+.to-top:hover{background:var(--text);color:var(--bg)}
+.to-top:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
+@media (prefers-reduced-motion: reduce){.to-top,.to-top.is-on{transition:none;translate:none}}
+@media print{.to-top{display:none}}
+</style>
+<link rel="stylesheet" href="deco.css">
+<link rel="stylesheet" href="grande.css">
+<link rel="stylesheet" href="casos.css">
+<link rel="stylesheet" href="aire.css">
+<link rel="stylesheet" href="pie.css">
+<script src="deco.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+
+<nav class="top" aria-label="Principal"><div class="wrap">
+  <a class="brand" href="index.html"><span class="af-sig" data-af><span class="sr-only">Creative AF. </span><span class="sr-only">Alba Fernández, inicio</span><span class="af-words" aria-hidden="true"><span class="af-w is-on"><span class="af-adj">Creative</span></span><span class="af-w"><span class="af-adj">Curious</span></span><span class="af-w"><span class="af-adj">Inventive</span></span><span class="af-w"><span class="af-adj">Nerdy</span></span><span class="af-w"><span class="af-adj">Hands-on</span></span><span class="af-w"><span class="af-adj">Thoughtful</span></span><span class="af-w"><span class="af-adj">Resourceful</span></span><span class="af-w"><span class="af-adj">Restless</span></span></span><span class="af-af" aria-hidden="true">AF.</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel"><span class="menu-btn-t">Menú</span><i aria-hidden="true"></i></button>
+  <div class="nav-panel" id="nav-panel">
+  <div class="links">
+    <a href="index.html#contenido">Inicio</a>
+    <div class="nav-dd">
+      <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-proyectos" data-section="proyectos">Proyectos<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
+      <ul class="nav-dd-menu" id="nav-proyectos" hidden>
+        <li><a href="belladonna.html"><span class="nav-dd-name">Belladonna Society</span><span class="nav-dd-sub">Biblioteca y sociedad de lectura sin spoilers</span></a></li>
+        <li><a href="sandow.html"><span class="nav-dd-name">Sandow</span><span class="nav-dd-sub">Dieta, peso y entreno en una app</span></a></li>
+        <li><a href="zephyra.html"><span class="nav-dd-name">Zephyra</span><span class="nav-dd-sub">Plataforma para entrenadores personales</span></a></li>
+        <li><a href="molorramo.html" aria-current="page"><span class="nav-dd-name">Molorramo</span><span class="nav-dd-sub">Web de una marca de mesas de piedra</span></a></li>
+        <li><a href="oficina.html"><span class="nav-dd-name">La oficina</span><span class="nav-dd-sub">Mi equipo de agentes de IA</span></a></li>
+        <li class="nav-dd-all"><a href="index.html#proyectos">Ver todos en la portada</a></li>
+      </ul>
+    </div>
+    <a href="index.html#trayectoria">Experiencia</a>
+    <a href="index.html#sobre-mi">Sobre mí</a>
+    <a href="index.html#contacto">Contacto</a>
+  </div>
+  <button class="theme-btn" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" data-dark="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
+  </div>
+</div></nav>
+
+<main id="contenido" tabindex="-1">
+
+<header class="hero">
+  <figure class="escena">
+    <img src="img/molorramo-catalogo.webp" srcset="img/molorramo-catalogo-800.webp 800w, img/molorramo-catalogo.webp 1600w" sizes="(max-width:800px) 210vw, 1600px" alt="Catálogo de mesas de molorramo.com con fotos de producto retocadas, medidas y precios" width="1600" height="900" fetchpriority="high">
+  </figure>
+  <div class="wrap">
+    <h1>Molorramo</h1>
+    <p class="tagline">La web de una empresa de mesas y encimeras de piedra que cumplía 40 años.</p>
+    <dl class="ficha">
+      <div class="wide"><dt>Rol</dt><dd>Identidad visual, diseño, retoque de fotos, textos y web</dd></div>
+      <div><dt>Tipo</dt><dd>Encargo freelance</dd></div>
+      <div><dt>Año</dt><dd>2025</dd></div>
+      <div><dt>Estado</dt><dd>Publicada</dd></div>
+      <div class="wide"><dt>Herramientas</dt><dd>Figma, Photoshop y WordPress</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="aire" id="motivo" aria-labelledby="h-motivo">
+  <div class="wrap">
+    <h2 id="h-motivo">Qué me encontré</h2>
+    <p class="frase">Cuarenta años de oficio y una web antigua y rota.</p>
+    <p class="apunte">Me encargaron renovarla para su aniversario: identidad visual, fotos, textos y catálogo.</p>
+  </div>
+</section>
+
+<section class="aire" id="pantallas" aria-labelledby="h-pantallas">
+  <div class="wrap">
+    <h2 id="h-pantallas">Así quedó</h2>
+    <ul class="pantallas pc" aria-label="Capturas de Molorramo">
+      <li><figure><img src="img/molorramo-escritorio.webp" srcset="img/molorramo-escritorio-800.webp 800w, img/molorramo-escritorio.webp 1600w" sizes="(max-width:760px) 86vw, (min-width:1600px) 1600px, 92vw" alt="Portada publicada de molorramo.com: «40 años transformando la piedra en espacios con alma»" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Portada</figcaption></figure></li>
+      <li><figure><img src="img/molorramo-catalogo.webp" srcset="img/molorramo-catalogo-800.webp 800w, img/molorramo-catalogo.webp 1600w" sizes="(max-width:760px) 86vw, (min-width:1920px) 890px, 46vw" alt="Catálogo de mesas de molorramo.com con fotos de producto retocadas, medidas y precios" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Catálogo</figcaption></figure></li>
+      <li><figure><img src="img/molorramo-figma-paginas.webp" srcset="img/molorramo-figma-paginas-800.webp 800w, img/molorramo-figma-paginas.webp 1369w" sizes="(max-width:760px) 86vw, (min-width:1920px) 890px, 46vw" alt="Vista general del diseño en Figma: paleta de color, componente de tarjeta y las cuatro páginas de Molorramo (inicio, mesas, contacto y empresa)" width="1369" height="1036" loading="lazy" decoding="async"><figcaption>El diseño en Figma</figcaption></figure></li>
+    </ul>
+    <p class="case-link"><a class="btn ghost" href="https://www.molorramo.com/" target="_blank" rel="noopener">Ver molorramo.com →<span class="sr-only">, se abre en otra pestaña</span></a></p>
+  </div>
+</section>
+
+<section class="aire banda" id="decisiones" aria-labelledby="h-decisiones">
+  <div class="wrap">
+    <h2 id="h-decisiones">Cómo decido</h2>
+    <p class="frase">Que el cliente entienda por qué está cada cosa.</p>
+    <ul class="decisiones">
+      <li class="con-img">
+        <div>
+          <h3>Explicarla, no solo entregarla</h3>
+          <dl>
+            <dt>Qué hice</dt>
+            <dd class="elegida">Anoté el diseño bloque a bloque: qué hace cada uno y por qué. Después lo pulí sobre la web.</dd>
+          </dl>
+        </div>
+        <img class="natural" src="img/molorramo-figma.webp" alt="Diseño en Figma de la página de mesas de Molorramo, con anotaciones que explican al cliente para qué sirve cada bloque" width="496" height="620" loading="lazy" decoding="async">
+      </li>
+      <li class="con-img">
+        <div>
+          <h3>Precio y medidas, a la vista</h3>
+          <dl>
+            <dt>Qué hice</dt>
+            <dd class="elegida">Un catálogo ordenado con precios, medidas y entregas.</dd>
+          </dl>
+        </div>
+        <img class="entera" src="img/molorramo-caso-precios.webp" alt="Dos fichas del catálogo de Molorramo, cada una con su foto, sus medidas y sus precios" width="766" height="418" loading="lazy" decoding="async">
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="aire" id="como" aria-labelledby="h-como">
+  <div class="wrap">
+    <h2 id="h-como">Cómo lo hice</h2>
+    <p class="frase">Sin IA, de principio a fin.</p>
+    <ul class="ideas">
+      <li><b>El diseño, en Figma</b><p>Colores, piezas que se repiten y las cuatro páginas.</p></li>
+      <li><b>El retoque y los textos</b><p>Retoqué sus fotos con Photoshop y escribí los textos.</p></li>
+      <li><b>La web, a mano</b><p>La monté en WordPress a partir del diseño.</p></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<div class="contact-wrap">
+  <section class="contact" id="contacto" aria-labelledby="h-contacto">
+    <div class="wrap">
+      <h2 class="display" id="h-contacto">¿Hablamos?</h2>
+      <p class="lede">Si te pica la curiosidad por cómo lo pensé, escríbeme. Me encanta contarlo con calma.</p>
+      <div class="contact-cta">
+        <a class="btn" href="mailto:ffernandezalba@gmail.com">Escríbeme un email</a>
+        <a class="btn alt" href="https://www.linkedin.com/in/albaff/" target="_blank" rel="noopener">LinkedIn →<span class="sr-only">, se abre en otra pestaña</span></a>
+      </div>
+      <nav class="contact-cta" aria-label="Navegación entre casos">
+        <a class="btn ghost alt" href="index.html#molorramo">← Volver al portfolio</a>
+      </nav>
+    </div>
+  </section>
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div class="foot-legal">
+        <p class="foot-sitio">GIJÓN (ASTURIAS) · REMOTO 100%</p>
+        <p class="foot-small">© <span id="year">2026</span> Alba Fernández · Diseñada por mí, construida con IA y revisada en cada cambio.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+window.AF_D={"title": ["Molorramo · Caso de estudio · Alba Fernández", "Molorramo · Case study · Alba Fernández"], "text": {"La web de una empresa de mesas y encimeras de piedra que cumplía 40 años.": "The website of a stone tables and countertops company turning 40.", "Identidad visual, diseño, retoque de fotos, textos y web": "Visual identity, design, photo retouching, copy and website", "Tipo": "Type", "Encargo freelance": "Freelance commission", "Año": "Year", "Publicada": "Live", "Figma, Photoshop y WordPress": "Figma, Photoshop and WordPress", "Qué me encontré": "What I found", "Cuarenta años de oficio y una web antigua y rota.": "Forty years of craft and an old, broken website.", "Me encargaron renovarla para su aniversario: identidad visual, fotos, textos y catálogo.": "They commissioned me to renew it for their anniversary: visual identity, photos, copy and catalog.", "Así quedó": "How it turned out", "Portada": "Home page", "Catálogo": "Catalog", "El diseño en Figma": "The design in Figma", "Ver molorramo.com →": "View molorramo.com →", "Cómo decido": "How I decide", "Que el cliente entienda por qué está cada cosa.": "The client should understand why everything is there.", "Explicarla, no solo entregarla": "Explain it, don’t just deliver it", "Qué hice": "What I did", "Anoté el diseño bloque a bloque: qué hace cada uno y por qué. Después lo pulí sobre la web.": "I annotated the design block by block: what each one does and why. Then I polished it on the live site.", "Precio y medidas, a la vista": "Prices and sizes in plain sight", "Un catálogo ordenado con precios, medidas y entregas.": "An organized catalog with prices, sizes and delivery details.", "Cómo lo hice": "How I made it", "Sin IA, de principio a fin.": "Without AI, from start to finish.", "El diseño, en Figma": "The design, in Figma", "Colores, piezas que se repiten y las cuatro páginas.": "Colors, reusable pieces and all four pages.", "El retoque y los textos": "Retouching and copy", "Retoqué sus fotos con Photoshop y escribí los textos.": "I retouched their photos in Photoshop and wrote the copy.", "La web, a mano": "The website, by hand", "La monté en WordPress a partir del diseño.": "I built it in WordPress from the design."}, "attr": {"content|Caso de estudio de Molorramo, la web de una empresa de mesas y encimeras de piedra: qué me encontré, cómo quedó y cómo decido. Por Alba Fernández, diseñadora de producto.": "Case study of Molorramo, the website of a stone tables and countertops company: what I found, how it turned out and how I decide. By Alba Fernández, product designer.", "content|Molorramo · Caso de estudio · Alba Fernández": "Molorramo · Case study · Alba Fernández", "content|La web de una empresa de mesas y encimeras de piedra que cumplía 40 años.": "The website of a stone tables and countertops company turning 40.", "aria-label|Capturas de Molorramo": "Molorramo screenshots", "alt|Catálogo de mesas de molorramo.com con fotos de producto retocadas, medidas y precios": "Table catalog on molorramo.com with retouched product photos, dimensions and prices", "alt|Portada publicada de molorramo.com: «40 años transformando la piedra en espacios con alma»": "Published home page of molorramo.com: “40 years turning stone into spaces with soul”", "alt|Vista general del diseño en Figma: paleta de color, componente de tarjeta y las cuatro páginas de Molorramo (inicio, mesas, contacto y empresa)": "Overview of the design in Figma: color palette, card component and Molorramo’s four pages (home, tables, contact and company)", "alt|Diseño en Figma de la página de mesas de Molorramo, con anotaciones que explican al cliente para qué sirve cada bloque": "Figma design of Molorramo’s tables page, with notes explaining to the client what each block is for", "alt|Dos fichas del catálogo de Molorramo, cada una con su foto, sus medidas y sus precios": "Two cards from the Molorramo catalog, each with its photo, sizes and prices"}};
+</script>
+<script src="i18n.js"></script>
+<script src="nav.js" defer></script>
+<script src="placa.js" defer></script>
+<script src="visor.js" defer></script>
+<script>
+(function(){
+  var root=document.documentElement;
+  var tbtn=document.getElementById('theme-toggle'), tmq=window.matchMedia('(prefers-color-scheme: dark)');
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':tmq.matches;}
+  function syncTheme(){if(!tbtn)return;var d=isDark();tbtn.setAttribute('aria-label',d?AF_T(AF_T(AF_T('Cambiar a modo claro'))):AF_T(AF_T(AF_T('Cambiar a modo oscuro'))));tbtn.setAttribute('data-dark',String(d));}
+  if(tbtn){
+    tbtn.addEventListener('click',function(){
+      var n=isDark()?'light':'dark'; root.setAttribute('data-theme',n);
+      try{localStorage.setItem('theme',n);}catch(e){}
+      syncTheme();
+    });
+    (tmq.addEventListener?tmq.addEventListener('change',syncTheme):tmq.addListener(syncTheme));
+    syncTheme();
+  }
+  var yr=document.getElementById('year'); if(yr) yr.textContent=new Date().getFullYear();
+})();
+</script>
+<a class="to-top" href="#" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+<script>
+(function(){
+  var b=document.querySelector('.to-top'); if(!b) return;
+  if(window.AF_EN) b.setAttribute('aria-label','Back to top');
+  var red=window.matchMedia('(prefers-reduced-motion: reduce)'), on=false, t=false;
+  function upd(){t=false; var v=window.scrollY>window.innerHeight*1.5; if(v!==on){on=v; b.classList.toggle('is-on',v);}}
+  window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});
+  b.addEventListener('click',function(e){
+    e.preventDefault();
+    window.scrollTo({top:0,behavior:red.matches?'auto':'smooth'});
+    var f=document.querySelector('nav a')||document.querySelector('main');
+    if(f) f.focus({preventScroll:true});
+  });
+  upd();
+})();
+</script>
+</body>
+</html>
