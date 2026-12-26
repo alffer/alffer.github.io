@@ -16,6 +16,9 @@
 .pantallas img[role]{cursor:zoom-in}
 .pantallas img:focus-visible{outline:3px solid var(--text);outline-offset:3px}
 .pantallas figcaption{margin-top:12px;color:var(--text-2)}
+@media (min-width:761px) and (max-width:1100px){
+  .pantallas:not(.pc){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media (max-width:760px){
   /* Se pasan con el dedo y la siguiente asoma */
   .pantallas,.pantallas.pc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,4vw,48px);margin-inline:calc(-1*clamp(16px,4vw,48px));padding:6px clamp(16px,4vw,48px) 12px;scrollbar-width:thin}
@@ -29,8 +32,8 @@
 .visor-cerrar{justify-self:end}
 .visor-fig{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;min-width:0;min-height:0;margin:0}
 .visor-fig img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px}
-.visor-pie{display:flex;align-items:center;justify-content:center;gap:16px}
-.visor-txt{min-width:12em;margin:0;text-align:center}
+.visor-pie{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,16px);min-width:0}
+.visor-txt{flex:1;min-width:0;margin:0;text-align:center}
 .visor button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.6);border-radius:4px;background:none;color:#fff;cursor:pointer}
 .visor button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .visor svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}

@@ -13,7 +13,7 @@ Belladonna (`belladonna.html`), Sandow (`sandow.html`) y Zephyra (`zephyra.html`
 ## Estructura común
 Los tres siguen este orden, con `aire.css` (clases `.aire`, `.frase`, `.apunte`, `.decisiones`): pocas palabras, mucho aire y una frase grande por sección.
 1. **Qué me llevó a hacerla** (`#motivo`).
-2. **Así se ve en el móvil** (Sandow y Belladonna, cinco pantallas) o **en el ordenador** (Zephyra, tres de la web del entrenador) (`#pantallas`, `.pantallas`; con `.pc`, la primera va a lo ancho). Sin mockup y todas a la vista; en el móvil se pasan con el dedo y asoma la siguiente. Se amplían en el visor (`visor.js`).
+2. **Así se ve en el móvil** (Sandow y Belladonna, cinco pantallas) o **en el ordenador** (Zephyra, tres de la web del entrenador) (`#pantallas`, `.pantallas`; con `.pc`, la primera va a lo ancho). Sin mockup y todas a la vista; en el móvil se pasan con el dedo y asoma la siguiente. En anchos intermedios la galería usa tres columnas para mantener legibles las capturas. Se amplían en el visor (`visor.js`).
 3. **Cómo decido** (`#decisiones`, `.aire.banda`, con el color del proyecto): tres criterios, cada uno con lo que se probó, se descartó o era lo fácil, y con qué se quedó. Dos llevan un recorte al lado (`li.con-img`; con `.entera` no se desvanece por abajo).
 4. **Cómo trabajo con la IA** (`#como`): Yo / La IA.
 5. **Lo que me llevo** (`#demuestra`): tres ideas.
