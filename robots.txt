@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alffer.github.io/sitemap.xml
