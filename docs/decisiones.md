@@ -4,6 +4,7 @@ Lo más nuevo arriba. Fechas de 2026.
 
 | Fecha | Decisión | Motivo | PR |
 |---|---|---|---|
+| 27-dic | «Mi cerebro» suma «Tendencias» (en Diseño) y «Privacidad» (en Proceso); «Mockups» pasa a «Capturas», y Proyectos deja de decir que todo se hizo con IA | Es lo decidido esta semana: adelantarse a lo que viene, datos ficticios y capturas sin mockup. Molorramo se hizo sin IA | — |
 | 26-dic | Molorramo tiene caso propio, contado como encargo real y hecho sin IA. Sigue el último del carrusel | Es el trabajo para otra persona que se puede enseñar. Alba: «molorramo no lo pondría lo primero», «es lo más antiguo» | — |
 | 26-dic | La oficina y el cerebro salen de la barra y del carrusel; se llega desde el bloque de la IA de la portada, y a la oficina también desde «Proyectos» | Repaso de la web como la vería quien contrata, que pidió Alba: competían con los proyectos | — |
 | 26-dic | La entrevista con la IA se queda en una pregunta, junto a la oficina | El mismo repaso: ocupaba el 29 % de la portada, más que la experiencia | — |

@@ -22,14 +22,16 @@
     ['idiomas','nota','cuento','Idiomas','Languages','Todo en español y en inglés.','Everything in Spanish and English.'],
     ['escrito','nota','cuento','Documentación','Documentation','Cada decisión se apunta con su motivo, para no tener que repetirla.','Every decision is written down with its reason, so I never have to repeat it.'],
     ['sinbaile','nota','disenyo','Maquetación','Layout','Textos en columna, lo visual a todo el ancho y nada que se mueva al pasar el ratón.','Text in a column, visuals full width and nothing that jumps on hover.'],
-    ['capturas','nota','disenyo','Mockups','Mockups','Capturas reales en dispositivos realistas, sin deformar.','Real screenshots in realistic devices, never distorted.'],
+    ['capturas','nota','disenyo','Capturas','Screenshots','Pantallas enteras y grandes, sin mockup y sin deformar.','Whole screens, large, with no mockup and never distorted.'],
+    ['tendencias','nota','disenyo','Tendencias','Trends','No me vale con ponerme al día: miro lo que viene y lo llevo a mi terreno.','Being up to date isn’t enough: I look at what’s coming and make it my own.'],
     ['identidad','nota','disenyo','Identidad de marca','Brand identity','Cada proyecto con sus piezas reales: su logo, su mascota, sus colores.','Each project with its real pieces: its logo, its mascot, its colors.'],
     ['estilo','nota','disenyo','Estilo propio','My own style','Minimalista goth: pocos elementos, mucho vacío, negro y contraste.','Goth minimalist: few elements, lots of empty space, black and contrast.'],
     ['accesible','nota','disenyo','Accesibilidad','Accessibility','Contraste alto, foco visible y movimiento quieto si así lo prefieres.','High contrast, visible focus and no motion if you prefer it that way.'],
     ['decido','nota','decido-c','Permisos','Permissions','Qué se hace sin preguntar y qué decido siempre yo.','What gets done without asking and what I always decide.'],
     ['revisado','nota','decido-c','Revisión','Review','Nada llega a la gente sin que alguien lo haya mirado antes.','Nothing reaches people without someone looking at it first.'],
+    ['privacidad','nota','decido-c','Privacidad','Privacy','Las capturas que enseño en público llevan siempre datos ficticios.','The screenshots I show in public always use made-up data.'],
     ['conia','nota','decido-c','IA','AI','Claude Code, Gemini, Codex y ChatGPT, cada una para lo suyo. Yo doy la dirección.','Claude Code, Gemini, Codex and ChatGPT, each for its own job. I set the direction.'],
-    ['proyectos','cat','alba','Proyectos','Projects','Lo que he diseñado y construido con IA.','What I’ve designed and built with AI.','index.html#proyectos'],
+    ['proyectos','cat','alba','Proyectos','Projects','Lo que he diseñado y construido.','What I’ve designed and built.','index.html#proyectos'],
     ['apps','cat','proyectos','Apps','Apps','Aplicaciones que se usan a diario.','Apps that get used every day.'],
     ['webs','cat','proyectos','Webs','Websites','Webs para mí y para una marca.','Websites for me and for a brand.'],
     ['herramientas','cat','proyectos','Herramientas','Tools','Lo que construyo para trabajar mejor.','What I build to work better.'],
@@ -64,7 +66,7 @@
     ['marca','dep','revisan','Marca y comunicación','Brand & communication','Cuida cómo suena todo.','Looks after how everything sounds.']
   ];
   // Enlaces cruzados («origen|destino»): lo que conecta ramas distintas del árbol
-  var X=['identidad|belladonna', 'identidad|sandow', 'identidad|zephyra', 'identidad|molorramo', 'accesible|zephyra', 'accesible|web', 'd-acc|accesible', 'd-acc|aridela', 'aridela|web', 'ux|sinbaile', 'marca|tono', 'panel|revisado', 'calidad|revisado', 'direccion|decido', 'ingenieria|conia', 'conia|web', 'conia|sandow', 'escrito|web', 'vigilancia|web', 'vigilancia|sandow', 'vigilancia|belladonna', 'vigilancia|zephyra', 'tono|web', 'accesible|sandow', 'identidad|web', 'estilo|web', 'revisado|belladonna', 'idiomas|web', 'accesible|zep-app', 'identidad|bel-club'];
+  var X=['identidad|belladonna', 'identidad|sandow', 'identidad|zephyra', 'identidad|molorramo', 'accesible|zephyra', 'accesible|web', 'd-acc|accesible', 'd-acc|aridela', 'aridela|web', 'ux|sinbaile', 'marca|tono', 'panel|revisado', 'calidad|revisado', 'direccion|decido', 'ingenieria|conia', 'conia|web', 'conia|sandow', 'escrito|web', 'vigilancia|web', 'vigilancia|sandow', 'vigilancia|belladonna', 'vigilancia|zephyra', 'tono|web', 'accesible|sandow', 'identidad|web', 'estilo|web', 'revisado|belladonna', 'idiomas|web', 'accesible|zep-app', 'identidad|bel-club', 'seguridad|privacidad', 'capturas|privacidad'];
 
   var wrap=document.getElementById('cb-grafo'); if(!wrap) return;
   var svg=wrap.querySelector(':scope > svg'), panel=document.getElementById('cb-panel');
