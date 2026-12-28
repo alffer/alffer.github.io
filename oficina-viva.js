@@ -6325,7 +6325,7 @@
   const colaAvisos = [];
   let avisoActual = null, relojAvisoReduce = null;
   function anunciarSR(msg) {
-    setTimeout(() => { const sr = $("dlg-sr"); if (sr) sr.textContent = msg; }, 30);
+    setTimeout(() => { const sr = $("dlg-sr"); if (sr) sr.textContent = T(msg); }, 30);
   }
   function mostrarSiguienteAviso() {
     const el = $("letrero-aviso");
