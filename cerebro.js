@@ -43,7 +43,7 @@
     ['privacidad','nota','decido-c','Privacidad','Privacy','Las capturas que enseño en público llevan siempre datos ficticios.','The screenshots I show in public always use made-up data.'],
     ['conia','nota','decido-c','IA','AI','Claude Code, Gemini, Codex y ChatGPT, cada una para lo suyo. Yo doy la dirección.','Claude Code, Gemini, Codex and ChatGPT, each for its own job. I set the direction.'],
     ['proyectos','cat','alba','Proyectos','Projects','Lo que he diseñado y construido.','What I’ve designed and built.','index.html#proyectos'],
-    ['apps','cat','proyectos','Apps','Apps','Aplicaciones que se usan a diario.','Apps that get used every day.'],
+    ['apps','cat','proyectos','Apps','Apps','Aplicaciones pensadas para el uso diario.','Apps designed for everyday use.'],
     ['webs','cat','proyectos','Webs','Websites','Webs para mí y para una marca.','Websites for me and for a brand.'],
     ['herramientas','cat','proyectos','Herramientas','Tools','Lo que construyo para trabajar mejor.','What I build to work better.'],
     ['belladonna','proy','apps','Belladonna Society','Belladonna Society','Biblioteca y sociedad de lectura sin spoilers.','Spoiler-free library and reading society.','belladonna.html'],
