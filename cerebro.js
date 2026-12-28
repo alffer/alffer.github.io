@@ -55,7 +55,7 @@
     ['innovacion','dep','organizan','Innovación','Innovation','Trae ideas cada lunes.','Brings ideas every Monday.'],
     ['radar','nota','innovacion','Radar de mercado','Market radar','Dos veces al mes busca ideas de negocio con hueco real.','Twice a month it looks for business ideas with a real gap in the market.'],
     ['ingenieria','dep','construyen','Ingeniería','Engineering','Hace los arreglos.','Makes the fixes.'],
-    ['release','dep','construyen','Release','Release','Publica webs y apps.','Publishes websites and apps.'],
+    ['release','dep','construyen','Publicación','Releases','Publica webs y apps.','Publishes websites and apps.'],
     ['panel','dep','revisan','Panel de revisión','Review panel','Lee cada cambio antes de publicarlo.','Reads every change before it goes live.'],
     ['seguridad','dep','revisan','Seguridad','Security','Cuida claves y datos.','Looks after keys and data.'],
     ['d-acc','dep','revisan','Accesibilidad','Accessibility','Que todo se pueda leer y usar.','Makes sure everything can be read and used.'],
