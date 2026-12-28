@@ -29,8 +29,10 @@
     // Avisos y mandos
     "¡Se ha fusionado un cambio!":"A change has been merged!","Bit ha cazado un bicho":"Bit has caught a bug",
     "Radio encendida, pulsar para apagar":"Radio on, press to turn off","Radio apagada, pulsar para encender":"Radio off, press to turn on",
-    "Seguir: elige primero a alguien del equipo o a Bit":"Follow: choose someone from the team or Bit first","Elige primero a alguien del equipo o a Bit":"Choose someone from the team or Bit first",
+    "Radio encendida":"Radio on","Radio apagada":"Radio off","¡Modo discoteca activado!":"Disco mode on!",
+    "Seguir: elige primero a alguien del equipo o a Bit":"Follow: choose someone from the team or Bit first","Elige primero a alguien del equipo o a Bit":"Choose someone from the team or Bit first","Elige primero a alguien del equipo o a Bit para seguirlo.":"Choose someone from the team or Bit first to follow them.",
     "Mover mapa activado: arrastra en cualquier dirección":"Move map on: drag in any direction","Mover mapa desactivado: activar para arrastrar en todas direcciones":"Move map off: turn on to drag in all directions",
+    "Mover mapa activado":"Move map on","Mover mapa desactivado":"Move map off",
     // Insignias
     // Qué está haciendo cada uno
     "Montando un cambio en {p}":"Building a change in {p}","Haciendo un arreglo en {p}":"Fixing something in {p}","Montando una mejora en {p}":"Building an improvement for {p}",
@@ -81,7 +83,8 @@
     [/^Bichos cazados: (\d+)$/,'Bugs caught: $1'],
     [/^Esta semana se han fusionado (\d+) cambios$/,'$1 changes merged this week'],
     [/^¡Feliz cumpleaños, (.+)!$/,function(m,a){return 'Happy birthday, '+y(a)+'!';}],
-    [/^Siguiendo a (.+), pulsar para dejar de seguir$/,'Following $1, press to stop'],[/^Siguiendo a (.+)$/,'Following $1'],[/^Seguir a (.+)$/,function(m,a){return 'Follow '+a;}],
+    [/^¡(.+) sube al nivel (\d+)!$/,'$1 reached level $2!'],
+    [/^Siguiendo a (.+), pulsar para dejar de seguir$/,'Following $1, press to stop'],[/^Siguiendo a (.+)$/,'Following $1'],[/^Has dejado de seguir a (.+)$/,'Stopped following $1'],[/^Seguir a (.+)$/,function(m,a){return 'Follow '+a;}],
     [/^¡Bip! Repasando el suelo (?:de |del )(.+) con mimo y esquivando zapatos\.$/,function(m,a){return 'Beep! Going gently over the floor of '+z(a)+', dodging shoes.';}],
     [/^De camino (?:al|a) (.+)$/,function(m,a){return 'On the way to '+z(a);}],
     [/^En (.+)$/,function(m,a){return 'In '+z(a);}],
