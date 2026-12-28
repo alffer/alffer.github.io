@@ -9718,7 +9718,7 @@
       if (!obj) {
         cam.siguiendo = false;
         pintarBarraSalas();
-        anunciarSR("Elige primero a alguien del equipo o a Bit para seguirlo.");
+        encolarAviso("Elige primero a alguien del equipo o a Bit para seguirlo.");
         return;
       }
       cam.siguiendo = !cam.siguiendo;
