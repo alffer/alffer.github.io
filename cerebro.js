@@ -5,6 +5,17 @@
 (function(){
   var EN=!!window.AF_EN;
   function L(es,en){return EN?en:es;}
+  function withLang(href){
+    var q=new URLSearchParams(location.search).get('lang');
+    if((q!=='es'&&q!=='en')||!href||href.charAt(0)==='#'||/^[a-z]+:/i.test(href)) return href;
+    try{
+      var u=new URL(href,location.href);
+      if(u.protocol!==location.protocol||u.host!==location.host) return href;
+      if(!/(\.html|\/)$/.test(u.pathname)) return href;
+      u.searchParams.set('lang',q);
+      return u.protocol==='file:'?u.href:u.pathname+u.search+u.hash;
+    }catch(e){return href;}
+  }
   var G={
     yo:{es:'Yo',en:'Me'},
     comun:{es:'Cómo trabajo',en:'How I work'},
@@ -249,7 +260,7 @@
     if(!panel) return;
     if(!sel){panel.innerHTML=panel.getAttribute('data-vacio');return;}
     var h='<p class="cb-p-ruta">'+(n.p?ruta(n).map(function(x){return '<span>'+x+'</span>';}).join('<i aria-hidden="true">›</i>'):L('Raíz','Root'))+'</p><h3>'+n.name+'</h3><p class="cb-p-d">'+n.desc+'</p>';
-    if(n.href) h+='<p><a class="cb-p-link" href="'+n.href+'">'+(n.t==='proy'?L('Ver el proyecto →','See the project →'):L('Ver más →','See more →'))+'</a></p>';
+    if(n.href) h+='<p><a class="cb-p-link" href="'+withLang(n.href)+'">'+(n.t==='proy'?L('Ver el proyecto →','See the project →'):L('Ver más →','See more →'))+'</a></p>';
     if(n.kids.length) h+='<p class="cb-p-lab">'+L('Dentro','Inside')+' · '+n.kids.length+'</p><ul class="cb-p-nb">'+n.kids.map(chip).join('')+'</ul>';
     var x=n.nb.filter(function(m){return m!==n.p&&n.kids.indexOf(m)<0;});
     if(x.length) h+='<p class="cb-p-lab">'+L('Conecta con','Connects to')+' · '+x.length+'</p><ul class="cb-p-nb">'+x.map(chip).join('')+'</ul>';
