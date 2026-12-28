@@ -318,7 +318,10 @@
   // Filtros por rama
   [].forEach.call(document.querySelectorAll('[data-cb-grupo]'),function(b){
     b.addEventListener('click',function(){var g=b.getAttribute('data-cb-grupo'),on=b.getAttribute('aria-pressed')==='true';
-      b.setAttribute('aria-pressed',String(!on)); off[g]=on; if(sel&&oculto(sel)) pick(sel); draw();});
+      b.setAttribute('aria-pressed',String(!on)); off[g]=on; if(sel&&oculto(sel)) pick(sel);
+      if(oculto(orden[tabi])){var pri=orden.filter(function(n){return !oculto(n);})[0];
+        if(pri){orden[tabi].el.setAttribute('tabindex','-1'); tabi=orden.indexOf(pri); pri.el.setAttribute('tabindex','0');}}
+      draw();});
   });
 
   fit(); draw(); kick();

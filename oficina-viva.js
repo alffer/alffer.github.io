@@ -9607,13 +9607,12 @@
         btnSeguir.title = T("Elige primero a alguien del equipo o a Bit");
       } else {
         btnSeguir.setAttribute("aria-pressed", String(cam.siguiendo));
-        btnSeguir.setAttribute("aria-label", T(cam.siguiendo ? "Siguiendo a " + seleccion + ", pulsar para dejar de seguir" : "Seguir a " + seleccion));
+        btnSeguir.setAttribute("aria-label", T("Seguir a " + seleccion));
         btnSeguir.title = T(cam.siguiendo ? "Siguiendo a " + seleccion : "Seguir a " + seleccion);
       }
     }
     if (btnSeguirBit) {
       btnSeguirBit.setAttribute("aria-pressed", String(cam.siguiendoBit));
-      btnSeguirBit.setAttribute("aria-label", T(cam.siguiendoBit ? "Siguiendo a Bit, pulsar para dejar de seguir" : "Seguir a Bit"));
     }
     if (btnMoverMapa) {
       btnMoverMapa.setAttribute("aria-pressed", String(moverMapaActivo));
