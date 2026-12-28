@@ -22,14 +22,16 @@
     ['idiomas','nota','cuento','Idiomas','Languages','Todo en español y en inglés.','Everything in Spanish and English.'],
     ['escrito','nota','cuento','Documentación','Documentation','Cada decisión se apunta con su motivo, para no tener que repetirla.','Every decision is written down with its reason, so I never have to repeat it.'],
     ['sinbaile','nota','disenyo','Maquetación','Layout','Textos en columna, lo visual a todo el ancho y nada que se mueva al pasar el ratón.','Text in a column, visuals full width and nothing that jumps on hover.'],
-    ['capturas','nota','disenyo','Mockups','Mockups','Capturas reales en dispositivos realistas, sin deformar.','Real screenshots in realistic devices, never distorted.'],
+    ['capturas','nota','disenyo','Capturas','Screenshots','Pantallas enteras y grandes, sin mockup y sin deformar.','Whole screens, large, with no mockup and never distorted.'],
+    ['tendencias','nota','disenyo','Tendencias','Trends','No me vale con ponerme al día: miro lo que viene y lo llevo a mi terreno.','Being up to date isn’t enough: I look at what’s coming and make it my own.'],
     ['identidad','nota','disenyo','Identidad de marca','Brand identity','Cada proyecto con sus piezas reales: su logo, su mascota, sus colores.','Each project with its real pieces: its logo, its mascot, its colors.'],
     ['estilo','nota','disenyo','Estilo propio','My own style','Minimalista goth: pocos elementos, mucho vacío, negro y contraste.','Goth minimalist: few elements, lots of empty space, black and contrast.'],
     ['accesible','nota','disenyo','Accesibilidad','Accessibility','Contraste alto, foco visible y movimiento quieto si así lo prefieres.','High contrast, visible focus and no motion if you prefer it that way.'],
     ['decido','nota','decido-c','Permisos','Permissions','Qué se hace sin preguntar y qué decido siempre yo.','What gets done without asking and what I always decide.'],
     ['revisado','nota','decido-c','Revisión','Review','Nada llega a la gente sin que alguien lo haya mirado antes.','Nothing reaches people without someone looking at it first.'],
+    ['privacidad','nota','decido-c','Privacidad','Privacy','Las capturas que enseño en público llevan siempre datos ficticios.','The screenshots I show in public always use made-up data.'],
     ['conia','nota','decido-c','IA','AI','Claude Code, Gemini, Codex y ChatGPT, cada una para lo suyo. Yo doy la dirección.','Claude Code, Gemini, Codex and ChatGPT, each for its own job. I set the direction.'],
-    ['proyectos','cat','alba','Proyectos','Projects','Lo que he diseñado y construido con IA.','What I’ve designed and built with AI.','index.html#proyectos'],
+    ['proyectos','cat','alba','Proyectos','Projects','Lo que he diseñado y construido.','What I’ve designed and built.','index.html#proyectos'],
     ['apps','cat','proyectos','Apps','Apps','Aplicaciones que se usan a diario.','Apps that get used every day.'],
     ['webs','cat','proyectos','Webs','Websites','Webs para mí y para una marca.','Websites for me and for a brand.'],
     ['herramientas','cat','proyectos','Herramientas','Tools','Lo que construyo para trabajar mejor.','What I build to work better.'],
@@ -64,7 +66,7 @@
     ['marca','dep','revisan','Marca y comunicación','Brand & communication','Cuida cómo suena todo.','Looks after how everything sounds.']
   ];
   // Enlaces cruzados («origen|destino»): lo que conecta ramas distintas del árbol
-  var X=['identidad|belladonna', 'identidad|sandow', 'identidad|zephyra', 'identidad|molorramo', 'accesible|zephyra', 'accesible|web', 'd-acc|accesible', 'd-acc|aridela', 'aridela|web', 'ux|sinbaile', 'marca|tono', 'panel|revisado', 'calidad|revisado', 'direccion|decido', 'ingenieria|conia', 'conia|web', 'conia|sandow', 'escrito|web', 'vigilancia|web', 'vigilancia|sandow', 'vigilancia|belladonna', 'vigilancia|zephyra', 'tono|web', 'accesible|sandow', 'identidad|web', 'estilo|web', 'revisado|belladonna', 'idiomas|web', 'accesible|zep-app', 'identidad|bel-club'];
+  var X=['identidad|belladonna', 'identidad|sandow', 'identidad|zephyra', 'identidad|molorramo', 'accesible|zephyra', 'accesible|web', 'd-acc|accesible', 'd-acc|aridela', 'aridela|web', 'ux|sinbaile', 'marca|tono', 'panel|revisado', 'calidad|revisado', 'direccion|decido', 'ingenieria|conia', 'conia|web', 'conia|sandow', 'escrito|web', 'vigilancia|web', 'vigilancia|sandow', 'vigilancia|belladonna', 'vigilancia|zephyra', 'tono|web', 'accesible|sandow', 'identidad|web', 'estilo|web', 'revisado|belladonna', 'idiomas|web', 'accesible|zep-app', 'identidad|bel-club', 'seguridad|privacidad', 'capturas|privacidad'];
 
   var wrap=document.getElementById('cb-grafo'); if(!wrap) return;
   var svg=wrap.querySelector(':scope > svg'), panel=document.getElementById('cb-panel');
@@ -126,7 +128,7 @@
   nodes.forEach(function(n){
     var g=el('g',{class:'cb-n cb-'+n.g+' cb-t-'+n.t+' cb-lv'+n.lv,role:'button','aria-pressed':'false','aria-label':n.name+'. '+(n.p?L('Dentro de ','Inside ')+ruta(n).join(' › ')+'. ':'')+(n.kids.length?n.kids.length+L(' elementos dentro',' items inside')+'. ':'')+n.nb.length+L(' conexiones',' connections')});
     var sh=el('g',{class:'cb-sh'},g);
-    el('circle',{r:Math.max(20,n.r*2.2),class:'cb-halo'},sh);
+    n.halo=el('circle',{r:Math.max(22,n.r*2.2),class:'cb-halo'},sh);
     var s;
     // Sin colores: la forma dice la rama (puntos, cómo trabajo; rombos, proyectos; cuadrados, la oficina)
     if(n.t==='dec'||(n.t==='nota'&&n.rama==='proy')) s=el('rect',{x:-n.r,y:-n.r,width:n.r*2,height:n.r*2,transform:'rotate(45)',rx:1.5},sh);
@@ -140,7 +142,6 @@
     el('circle',{r:n.r+2,class:'cb-pulse'},sh);
     var t=el('text',{y:n.r+(n.lv<=1?22:15),'text-anchor':'middle'},sh); t.textContent=n.name; n.txt=t;
     n.el=g; n.sh=sh;
-    g.addEventListener('pointerenter',function(){hov=n;paint();});
     g.addEventListener('pointerleave',function(){hov=null;paint();});
     g.addEventListener('focus',function(){hov=n;paint();});
     g.addEventListener('blur',function(){hov=null;paint();});
@@ -183,7 +184,9 @@
       var h=oculto(n); n.el.style.display=h?'none':''; if(h) return;
       var near=Math.max(.35,Math.min(1,.68-n.pz/(R*1.4)));
       n.el.setAttribute('transform','translate('+n.px.toFixed(1)+','+n.py.toFixed(1)+')');
-      n.sh.setAttribute('transform','scale('+(Math.max(.8,Math.min(1.2,n.pf))*k).toFixed(3)+')');
+      var esc=Math.max(.8,Math.min(1.2,n.pf))*k;
+      n.sh.setAttribute('transform','scale('+esc.toFixed(3)+')');
+      n.halo.setAttribute('r',Math.max(22.1/esc,n.r*2.2).toFixed(1)); // 44 px reales al pulsar, también en el móvil
       n.el.style.setProperty('--d',near.toFixed(2));
       n.el.classList.toggle('is-lejos',n.pz>R*.5&&n.lv>=3);
       n.sc=Math.max(.8,Math.min(1.2,n.pf))*k;
@@ -274,15 +277,22 @@
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){visible=es[0].isIntersecting; ultimo=0; if(visible) kick();}).observe(wrap); }
 
   // Arrastrar para girar; pellizcar o Ctrl/⌘ + rueda para acercar
+  // Las zonas de toque se solapan en el móvil: sobre un nombre gana su punto; en lo demás, el punto más cercano
+  function cerca(e){ var g=e.target.closest?e.target.closest('.cb-n'):null; if(!g) return null;
+    if(e.target.tagName==='text') return nodes.filter(function(m){return m.el===g;})[0]||null;
+    var r=wrap.getBoundingClientRect(), x=e.clientX-r.left-W/2, y=e.clientY-r.top-H/2, mejor=null, dm=1/0;
+    nodes.forEach(function(m){ if(oculto(m)) return; var d=Math.hypot(m.px-x,m.py-y); if(d<dm){dm=d;mejor=m;} });
+    return mejor; }
+  wrap.addEventListener('pointermove',function(e){ if(arr) return; var n=cerca(e); if(n!==hov&&(n||e.pointerType==='mouse')){hov=n;paint();} });
   var ptrs={}, px0=0, py0=0, mov=0, pinch0=0, zoom0=1, sobre=null;
   wrap.addEventListener('pointerdown',function(e){ if(e.target.closest&&e.target.closest('.cb-ctrl')) return; ptrs[e.pointerId]=[e.clientX,e.clientY]; var ids=Object.keys(ptrs);
-    if(ids.length===1){arr=true; mov=0; px0=e.clientX; py0=e.clientY; sobre=e.target.closest?e.target.closest('.cb-n'):null; try{wrap.setPointerCapture(e.pointerId);}catch(_){}}
+    if(ids.length===1){arr=true; mov=0; px0=e.clientX; py0=e.clientY; sobre=cerca(e); try{wrap.setPointerCapture(e.pointerId);}catch(_){}}
     else if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]]; pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]); zoom0=zoom;} tyaw=tpitch=null; });
   wrap.addEventListener('pointermove',function(e){ if(!ptrs[e.pointerId]) return; ptrs[e.pointerId]=[e.clientX,e.clientY]; var ids=Object.keys(ptrs);
     if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]]; zoom=Math.max(.6,Math.min(2.8,zoom0*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch0)); mov=99; draw(); return;}
     if(!arr) return; var dx=e.clientX-px0, dy=e.clientY-py0; px0=e.clientX; py0=e.clientY; mov+=Math.abs(dx)+Math.abs(dy);
     yaw+=dx*.008; pitch=Math.max(-1.2,Math.min(1.2,pitch+dy*.006)); draw(); });
-  function fin(e){ if(!ptrs[e.pointerId]) return; delete ptrs[e.pointerId]; if(arr&&mov<6&&sobre){var n=nodes.filter(function(m){return m.el===sobre;})[0]; if(n) pick(n);} arr=false; sobre=null; quieto=performance.now()+5000; kick(); }
+  function fin(e){ if(!ptrs[e.pointerId]) return; delete ptrs[e.pointerId]; if(arr&&mov<6&&sobre) pick(sobre); arr=false; sobre=null; quieto=performance.now()+5000; kick(); }
   wrap.addEventListener('pointerup',fin); wrap.addEventListener('pointercancel',fin);
   wrap.addEventListener('wheel',function(e){ if(!(e.ctrlKey||e.metaKey)) return; e.preventDefault(); zoom=Math.max(.6,Math.min(2.8,zoom*Math.exp(-e.deltaY*.0015))); draw(); },{passive:false});
 
