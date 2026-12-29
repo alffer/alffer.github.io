@@ -82,8 +82,6 @@ section{padding:0}
 .sec-head h2{font-size:clamp(2.4rem,5.4vw,4.4rem);margin-top:14px;max-width:16ch;line-height:1.02}
 .sec-head p{max-width:46ch;color:var(--muted)}
 
-#progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--text);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:40;pointer-events:none}
-
 /* Nav: fondo sólido y filete de 1 px */
 .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;border-radius:var(--r-sm)}
 .skip:focus{top:12px}
@@ -363,7 +361,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
   .mock,.mock.active,.mock:hover,.mock:focus-within{transform:none!important;scale:1!important;translate:none!important}
   .btn:hover{transform:none!important;translate:none!important}
   [data-par]{transform:none!important}
-  #progress{display:none}
+  .scroll-prog{display:none}
 }
 
 /* Pantallas anchas (1600 px y 2200 px+) */
@@ -495,7 +493,6 @@ nav.top{view-transition-name:barra}
 <body>
 <div class="scroll-prog" aria-hidden="true"></div>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<div id="progress" aria-hidden="true"></div>
 
 <nav class="top" aria-label="Principal"><div class="wrap">
   <a class="brand" href="#"><span class="af-sig" data-af><span class="sr-only">Creative AF. </span><span class="sr-only">Alba Fernández, inicio</span><span class="af-words" aria-hidden="true"><span class="af-w is-on"><span class="af-adj">Creative</span></span><span class="af-w"><span class="af-adj">Curious</span></span><span class="af-w"><span class="af-adj">Inventive</span></span><span class="af-w"><span class="af-adj">Nerdy</span></span><span class="af-w"><span class="af-adj">Hands-on</span></span><span class="af-w"><span class="af-adj">Thoughtful</span></span><span class="af-w"><span class="af-adj">Resourceful</span></span><span class="af-w"><span class="af-adj">Restless</span></span></span><span class="af-af" aria-hidden="true">AF.</span></span></a>
@@ -818,15 +815,14 @@ window.AF_D={"text": {"Ver caso de estudio de Belladonna Society →": "View cas
   window.addEventListener('resize',checkReveal);
   setTimeout(checkReveal,600);
 
-  /* 4. Parallax suave + barra de progreso */
-  var par=[], bar=doc.getElementById('progress'), ticking=false;
+  /* 4. Parallax suave */
+  var par=[], ticking=false;
   if(!reduce){
     $$('[data-par]').forEach(function(el){par.push({el:el,f:parseFloat(el.getAttribute('data-par'))||0});});
   }
   function frame(){
     ticking=false;
-    var vh=window.innerHeight, max=root.scrollHeight-vh;
-    if(bar&&max>0) bar.style.setProperty('--p',(window.scrollY/max).toFixed(4));
+    var vh=window.innerHeight;
     par.forEach(function(p){
       if(!p.f) return;
       var r=p.el.parentNode.getBoundingClientRect();
