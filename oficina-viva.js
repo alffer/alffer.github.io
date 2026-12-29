@@ -9888,6 +9888,21 @@
   }
 
   let firmaDialogo = "", ultimoTexto = "", escribiendo = null, eleccionDesdeLienzo = false;
+  // #dlg-texto se anima letra a letra (aria-hidden): exponemos copia accesible dentro de #dialogo para lectores de pantalla
+  const cajaDialogo = $("dialogo");
+  let dlgTextoSr = $("dlg-texto-sr");
+  if (cajaDialogo) {
+    if (!cajaDialogo.hasAttribute("role")) cajaDialogo.setAttribute("role", "region");
+    if (!cajaDialogo.hasAttribute("aria-labelledby")) cajaDialogo.setAttribute("aria-labelledby", "dlg-quien");
+    if (!dlgTextoSr) {
+      dlgTextoSr = document.createElement("span");
+      dlgTextoSr.id = "dlg-texto-sr";
+      dlgTextoSr.className = "sr";
+      const pTxt = $("dlg-texto");
+      if (pTxt && pTxt.parentNode === cajaDialogo) cajaDialogo.insertBefore(dlgTextoSr, pTxt.nextSibling);
+      else cajaDialogo.append(dlgTextoSr);
+    }
+  }
 
   function elegir(id, desdeLienzo) {
     seleccion = seleccion === id ? null : id;
@@ -10035,6 +10050,7 @@
       caja.classList.remove("arriba");
       firmaDialogo = "";
       ultimoTexto = "";
+      if (dlgTextoSr) dlgTextoSr.textContent = "";
       $("dlg-sr").textContent = "";
       return;
     }
@@ -10108,6 +10124,7 @@
     firmaDialogo = firma;
     caja.hidden = false;
     $("dlg-quien").textContent = quien;
+    if (dlgTextoSr) dlgTextoSr.textContent = texto.replace(/\n+/g, " ");
     $("dlg-meta").textContent = meta;
     const claveTexto = seleccion + "\0" + texto;
     if (claveTexto === ultimoTexto) return;

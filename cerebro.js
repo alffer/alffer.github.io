@@ -255,11 +255,20 @@
     if(red.matches){yaw=tyaw;pitch=tpitch;tyaw=tpitch=null;draw();} else kick(); }
   var foco=document.querySelector('[data-cb-foco]');
   function chip(m){return '<li><button type="button" data-id="'+m.id+'"><span class="cb-key cb-'+m.g+' cb-kt-'+(m.t==='nota'&&m.rama==='proy'?'dec':m.t==='nota'&&m.rama==='dep'?'dep':m.t)+'" aria-hidden="true"></span>'+m.name+'</button></li>';}
+  function enfocar(el){
+    if(!el) return;
+    try{el.focus({preventScroll:true});}catch(_){el.focus();}
+  }
   function pick(n){
     sel=(sel===n)?null:n; paint(); if(foco) foco.textContent=sel?ruta(sel).concat(sel.name).join(' › '):'—';
     if(!panel) return;
-    if(!sel){panel.innerHTML=panel.getAttribute('data-vacio');return;}
-    var h='<p class="cb-p-ruta">'+(n.p?ruta(n).map(function(x){return '<span>'+x+'</span>';}).join('<i aria-hidden="true">›</i>'):L('Raíz','Root'))+'</p><h3>'+n.name+'</h3><p class="cb-p-d">'+n.desc+'</p>';
+    var estabaEnPanel=!!(document.activeElement&&panel.contains(document.activeElement));
+    if(!sel){
+      panel.innerHTML=panel.getAttribute('data-vacio');
+      if(estabaEnPanel){panel.setAttribute('tabindex','-1');enfocar(panel);}
+      return;
+    }
+    var h='<p class="cb-p-ruta">'+(n.p?ruta(n).map(function(x){return '<span>'+x+'</span>';}).join('<i aria-hidden="true">›</i>'):L('Raíz','Root'))+'</p><h3 tabindex="-1">'+n.name+'</h3><p class="cb-p-d">'+n.desc+'</p>';
     if(n.href) h+='<p><a class="cb-p-link" href="'+withLang(n.href)+'">'+(n.t==='proy'?L('Ver el proyecto →','See the project →'):L('Ver más →','See more →'))+'</a></p>';
     if(n.kids.length) h+='<p class="cb-p-lab">'+L('Dentro','Inside')+' · '+n.kids.length+'</p><ul class="cb-p-nb">'+n.kids.map(chip).join('')+'</ul>';
     var x=n.nb.filter(function(m){return m!==n.p&&n.kids.indexOf(m)<0;});
@@ -267,6 +276,7 @@
     if(n.p) h+='<p class="cb-p-lab">'+L('Sube a','Up to')+'</p><ul class="cb-p-nb">'+chip(n.p)+'</ul>';
     panel.innerHTML=h;
     [].forEach.call(panel.querySelectorAll('button[data-id]'),function(b){b.addEventListener('click',function(){pick(by[b.getAttribute('data-id')]);});});
+    if(estabaEnPanel) enfocar(panel.querySelector('h3'));
   }
 
   // ---------- Movimiento: giro lento solo, pausado fuera de pantalla y nada con reduced-motion ----------
