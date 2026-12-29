@@ -17,19 +17,70 @@ on:
         type: boolean
         default: false
 
-permissions:
-  contents: write
-  issues: write
-  statuses: write
-  pages: write
+permissions: {}
 
 concurrency:
   group: accesibilidad-${{ github.ref }}
 
 jobs:
-  revisar:
+  revisar-pr:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      statuses: write
+    env:
+      HAY_LLAVE: ${{ secrets.MOTOR_TOKEN != '' }}
+    steps:
+      - if: env.HAY_LLAVE != 'true'
+        run: echo "::warning::Falta el secreto MOTOR_TOKEN. La web no se ha revisado."
+
+      - if: env.HAY_LLAVE == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: web
+          persist-credentials: false
+      - if: env.HAY_LLAVE == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: alffer/alffer-and-co
+          token: ${{ secrets.MOTOR_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: accesibilidad
+          path: motor
+      - if: env.HAY_LLAVE == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - if: env.HAY_LLAVE == 'true'
+        working-directory: motor/accesibilidad
+        run: npm ci && npx playwright install --with-deps chromium
+
+      # Los fallos de un cambio propuesto salen en rojo en su PR, como estado del commit.
+      # La ejecución acaba en verde a propósito: si fallase, GitHub mandaría un correo por cada prueba.
+      - name: Revisar el cambio propuesto
+        if: env.HAY_LLAVE == 'true'
+        working-directory: motor/accesibilidad
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ github.event.pull_request.head.sha }}
+          DETALLE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          estado=success; texto="Sin fallos automáticos"
+          node revisar.js --carpeta ../../web --clave portfolio --nombre "Web del CV" --estricto || { estado=failure; texto="Hay fallos: mira el informe"; }
+          gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$COMMIT" --silent \
+            -f state="$estado" -f context="Aridela" -f description="$texto" -f target_url="$DETALLE"
+
+  revisar:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+      statuses: write
+      pages: write
     env:
       HAY_LLAVE: ${{ secrets.MOTOR_TOKEN != '' }}
     steps:
@@ -56,30 +107,15 @@ jobs:
         working-directory: motor/accesibilidad
         run: npm ci && npx playwright install --with-deps chromium
 
-      # Los fallos de un cambio propuesto salen en rojo en su PR, como estado del commit.
-      # La ejecución acaba en verde a propósito: si fallase, GitHub mandaría un correo por cada prueba.
-      - name: Revisar el cambio propuesto
-        if: env.HAY_LLAVE == 'true' && github.event_name == 'pull_request'
-        working-directory: motor/accesibilidad
-        env:
-          GH_TOKEN: ${{ github.token }}
-          COMMIT: ${{ github.event.pull_request.head.sha }}
-          DETALLE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          estado=success; texto="Sin fallos automáticos"
-          node revisar.js --carpeta ../../web --clave portfolio --nombre "Web del CV" --estricto || { estado=failure; texto="Hay fallos: mira el informe"; }
-          gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$COMMIT" --silent \
-            -f state="$estado" -f context="Aridela" -f description="$texto" -f target_url="$DETALLE"
-
       - name: Revisar la web publicada y actualizar la issue
-        if: env.HAY_LLAVE == 'true' && github.event_name != 'pull_request'
+        if: env.HAY_LLAVE == 'true'
         working-directory: motor/accesibilidad
         run: node revisar.js --carpeta ../../web --clave portfolio --nombre "Web del CV" --issue "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}
 
       - name: Renovar o retirar la placa
-        if: env.HAY_LLAVE == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: env.HAY_LLAVE == 'true' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           VISTO_BUENO: ${{ inputs.visto_bueno && '--visto-bueno' || '' }}
@@ -98,6 +134,6 @@ jobs:
 
       # Aquí sí: un fallo en la web publicada tiene que llegar por correo.
       - name: Avisar si la web publicada tiene fallos
-        if: env.HAY_LLAVE == 'true' && github.event_name != 'pull_request'
+        if: env.HAY_LLAVE == 'true'
         working-directory: motor/accesibilidad
         run: node -e 'const r = require("./informes/ultimo.json"); if (r.fallos.length || !r.completo) { console.log("::error::La web publicada tiene fallos de accesibilidad o no se ha podido revisar entera."); process.exit(1); }'
