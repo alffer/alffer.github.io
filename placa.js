@@ -52,7 +52,7 @@ var AF_PLACA=(function(){
     if(!en) return s.split('-').reverse().join('.');
     return new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   }
-  function reciente(x){ return x&&x.fecha&&Date.now()-Date.parse(x.fecha)<75*864e5; } // dos revisiones y pico
+  function reciente(x){ if(!x||!x.fecha) return false; var d=Date.now()-Date.parse(x.fecha); return d<75*864e5&&d>-864e5; } // dos revisiones y pico; ni futuras de más de un día
   Promise.all([fetch('notas.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }),AF_PLACA]).then(function(x){
     var d=x[0], placa=x[1];
     if(!d) return;
