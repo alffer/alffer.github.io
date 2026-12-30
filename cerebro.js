@@ -3,52 +3,6 @@
    Sin librerías: árbol colocado en 3D, proyección en perspectiva sobre SVG.
    Datos públicos: solo nombres, una frase y relaciones. Nada de core que sea privado. */
 (function(){
-  function esFoco(el,focoEl){return !!(focoEl&&(el===focoEl||(el.contains&&el.contains(focoEl))));}
-  function enfocar(el){
-    if(!el||!el.focus) return;
-    try{el.focus({preventScroll:true});}catch(_){el.focus();}
-  }
-  function ordenarNodos(gN,vis,focoEl){
-    var fi=-1, ref, prev, i;
-    for(i=0;i<vis.length;i++){if(esFoco(vis[i],focoEl)){fi=i;break;}}
-    if(fi>=0){
-      ref=vis[fi];
-      for(i=fi-1;i>=0;i--){if(vis[i].nextSibling!==ref)gN.insertBefore(vis[i],ref);ref=vis[i];}
-      prev=vis[fi];
-      for(i=fi+1;i<vis.length;i++){if(prev.nextSibling!==vis[i])gN.insertBefore(vis[i],prev.nextSibling);prev=vis[i];}
-    }else{
-      ref=null;
-      for(i=vis.length-1;i>=0;i--){if(vis[i].nextSibling!==ref)gN.insertBefore(vis[i],ref);ref=vis[i];}
-    }
-  }
-  function ajustarFocoFiltro(orden,tabi,oculto,focoEl,contenedor){
-    var focoOculto=false, i;
-    for(i=0;i<orden.length;i++){if(oculto(orden[i])&&esFoco(orden[i].el,focoEl)){focoOculto=true;break;}}
-    var cur=orden[tabi], pri=cur&&!oculto(cur)?cur:null;
-    if(!pri){for(i=0;i<orden.length;i++){if(!oculto(orden[i])){pri=orden[i];break;}}}
-    if(pri){
-      if(cur&&cur!==pri) cur.el.setAttribute('tabindex','-1');
-      tabi=orden.indexOf(pri);
-      if(!pri.el.getAttribute||pri.el.getAttribute('tabindex')!=='0') pri.el.setAttribute('tabindex','0');
-    }else if(cur){
-      cur.el.setAttribute('tabindex','-1');
-    }
-    if(focoOculto){
-      if(pri){
-        if(pri.el.style&&pri.el.style.display==='none') pri.el.style.display='';
-        enfocar(pri.el);
-      }else if(contenedor){
-        var ti=contenedor.getAttribute&&contenedor.getAttribute('tabindex');
-        if(ti===null||ti===undefined||ti==='') contenedor.setAttribute('tabindex','-1');
-        enfocar(contenedor);
-      }
-    }
-    return tabi;
-  }
-  if(typeof module!=='undefined'&&module.exports){
-    module.exports={enfocar:enfocar,ordenarNodos:ordenarNodos,ajustarFocoFiltro:ajustarFocoFiltro};
-  }
-  if(typeof window==='undefined'||typeof document==='undefined') return;
   var EN=!!window.AF_EN;
   function L(es,en){return EN?en:es;}
   function withLang(href){
@@ -240,7 +194,7 @@
       l.el.setAttribute('d',d);
       var z=(l.a.pz+l.b.pz)/2; l.el.style.setProperty('--d',Math.max(.25,Math.min(1,.62-z/(R*1.6))).toFixed(2));});
     var k=Math.max(1,Math.min(1.8,S*1.6))*(small?.8:1);
-    var focoEl=document.activeElement, vis=[];
+    var focoEl=document.activeElement, vis=[], fi=-1;
     nodes.slice().sort(function(a,b){return b.pz-a.pz;}).forEach(function(n){
       var h=oculto(n); n.el.style.display=h?'none':''; if(h) return;
       var near=Math.max(.35,Math.min(1,.68-n.pz/(R*1.4)));
@@ -251,9 +205,19 @@
       n.el.style.setProperty('--d',near.toFixed(2));
       n.el.classList.toggle('is-lejos',n.pz>R*.5&&n.lv>=3);
       n.sc=Math.max(.8,Math.min(1.2,n.pf))*k;
+      if(focoEl&&(n.el===focoEl||n.el.contains(focoEl))) fi=vis.length;
       vis.push(n.el);
     });
-    ordenarNodos(gN,vis,focoEl);
+    var ref, prev, i;
+    if(fi>=0){
+      ref=vis[fi];
+      for(i=fi-1;i>=0;i--){if(vis[i].nextSibling!==ref)gN.insertBefore(vis[i],ref);ref=vis[i];}
+      prev=vis[fi];
+      for(i=fi+1;i<vis.length;i++){if(prev.nextSibling!==vis[i])gN.insertBefore(vis[i],prev.nextSibling);prev=vis[i];}
+    }else{
+      ref=null;
+      for(i=vis.length-1;i>=0;i--){if(vis[i].nextSibling!==ref)gN.insertBefore(vis[i],ref);ref=vis[i];}
+    }
     tapa();
   }
   // Nombres que no se pisan. Se colocan por importancia (Alba y ramas, luego categorías y proyectos, luego hojas).
@@ -306,6 +270,10 @@
     if(red.matches){yaw=tyaw;pitch=tpitch;tyaw=tpitch=null;draw();} else kick(); }
   var foco=document.querySelector('[data-cb-foco]');
   function chip(m){return '<li><button type="button" data-id="'+m.id+'"><span class="cb-key cb-'+m.g+' cb-kt-'+(m.t==='nota'&&m.rama==='proy'?'dec':m.t==='nota'&&m.rama==='dep'?'dep':m.t)+'" aria-hidden="true"></span>'+m.name+'</button></li>';}
+  function enfocar(el){
+    if(!el) return;
+    try{el.focus({preventScroll:true});}catch(_){el.focus();}
+  }
   function pick(n){
     sel=(sel===n)?null:n; paint(); if(foco) foco.textContent=sel?ruta(sel).concat(sel.name).join(' › '):'—';
     if(!panel) return;
@@ -375,11 +343,11 @@
   boton('[data-cb-z="0"]',function(){zoom=1; tyaw=-.28; tpitch=.22; if(sel) pick(sel);});
 
   // Filtros por rama
-  var contFoco=svg&&svg.focus?svg:wrap;
   [].forEach.call(document.querySelectorAll('[data-cb-grupo]'),function(b){
     b.addEventListener('click',function(){var g=b.getAttribute('data-cb-grupo'),on=b.getAttribute('aria-pressed')==='true';
       b.setAttribute('aria-pressed',String(!on)); off[g]=on; if(sel&&oculto(sel)) pick(sel);
-      tabi=ajustarFocoFiltro(orden,tabi,oculto,document.activeElement,contFoco);
+      if(oculto(orden[tabi])){var pri=orden.filter(function(n){return !oculto(n);})[0];
+        if(pri){orden[tabi].el.setAttribute('tabindex','-1'); tabi=orden.indexOf(pri); pri.el.setAttribute('tabindex','0');}}
       draw();});
   });
 
