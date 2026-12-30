@@ -14,7 +14,7 @@
       "Experiencia":"Experience",
       "Sobre mí":"About me",
       "Contacto":"Contact",
-      "Web pensada para el móvil":"Web designed for mobile",
+      "Web pensada para el móvil":"Mobile-first website",
       "App Android":"Android app",
       "Biblioteca y sociedad de lectura sin spoilers":"Spoiler-free library and reading society",
       "Dieta, peso y entreno en una app":"Diet, weight and training in one app",
