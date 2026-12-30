@@ -174,7 +174,7 @@
   var W=0,H=0,small=false, yaw=-.28, pitch=.22, zoom=1, D=1500, tyaw=null, tpitch=null;
   function fit(){var r=wrap.getBoundingClientRect(); W=r.width; H=r.height; small=W<640; svg.setAttribute('viewBox',(-W/2)+' '+(-H/2)+' '+W+' '+H); wrap.classList.toggle('cb-small',small); nodes.forEach(function(n){n.tw=0;n.lado=null;});}
   function scale(){return Math.min(W/(2*R*1.02+(small?20:60)),H/(2*R*.9+(small?40:110)));}
-  var ox=null, oy=null, centrando=false;
+  var ox=null, oy=null, centrando=false, ordenDom='';
   function draw(){
     var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),S=scale()*zoom;
     function pr(X,Y,Z){var x=X*cy-Z*sy, z=X*sy+Z*cy, y=Y*cp-z*sp; z=Y*sp+z*cp; var f=D/(D+z); return [x*f*S,y*f*S,z,f];}
@@ -194,7 +194,7 @@
       l.el.setAttribute('d',d);
       var z=(l.a.pz+l.b.pz)/2; l.el.style.setProperty('--d',Math.max(.25,Math.min(1,.62-z/(R*1.6))).toFixed(2));});
     var k=Math.max(1,Math.min(1.8,S*1.6))*(small?.8:1);
-    var focoEl=document.activeElement, vis=[], fi=-1;
+    var focoEl=document.activeElement, vis=[], visId=[], fi=-1;
     nodes.slice().sort(function(a,b){return b.pz-a.pz;}).forEach(function(n){
       var h=oculto(n); n.el.style.display=h?'none':''; if(h) return;
       var near=Math.max(.35,Math.min(1,.68-n.pz/(R*1.4)));
@@ -206,10 +206,16 @@
       n.el.classList.toggle('is-lejos',n.pz>R*.5&&n.lv>=3);
       n.sc=Math.max(.8,Math.min(1.2,n.pf))*k;
       if(focoEl&&(n.el===focoEl||n.el.contains(focoEl))) fi=vis.length;
-      vis.push(n.el);
+      vis.push(n.el); visId.push(n.id);
     });
+    // Solo se reordena el DOM cuando cambia el orden; nunca se mueve el nodo con foco
+    var clave=visId.join(',');
+    if(clave===ordenDom){tapa(); return;}
+    ordenDom=clave;
     var ref, prev, i;
-    if(fi>=0){
+    if(typeof gN.insertBefore!=='function'){
+      if(fi<0) vis.forEach(function(e){gN.appendChild(e);});
+    }else if(fi>=0){
       ref=vis[fi];
       for(i=fi-1;i>=0;i--){if(vis[i].nextSibling!==ref)gN.insertBefore(vis[i],ref);ref=vis[i];}
       prev=vis[fi];
@@ -345,10 +351,14 @@
   // Filtros por rama
   [].forEach.call(document.querySelectorAll('[data-cb-grupo]'),function(b){
     b.addEventListener('click',function(){var g=b.getAttribute('data-cb-grupo'),on=b.getAttribute('aria-pressed')==='true';
-      b.setAttribute('aria-pressed',String(!on)); off[g]=on; if(sel&&oculto(sel)) pick(sel);
+      b.setAttribute('aria-pressed',String(!on)); off[g]=on;
+      var ae=document.activeElement;
+      var perdera=!!(ae&&ae!==b&&nodes.some(function(n){return oculto(n)&&(n.el===ae||(n.el.contains&&n.el.contains(ae)));}));
+      if(sel&&oculto(sel)) pick(sel);
       if(oculto(orden[tabi])){var pri=orden.filter(function(n){return !oculto(n);})[0];
         if(pri){orden[tabi].el.setAttribute('tabindex','-1'); tabi=orden.indexOf(pri); pri.el.setAttribute('tabindex','0');}}
-      draw();});
+      draw();
+      if(perdera) enfocar(b);});
   });
 
   fit(); draw(); kick();
