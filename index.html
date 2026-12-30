@@ -416,8 +416,8 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .c-btn:hover{background:var(--text);color:var(--on-text)}
 .c-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .c-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.c-play .i-play{display:none}
-.c-play[aria-pressed="true"] .i-play{display:block}.c-play[aria-pressed="true"] .i-pause{display:none}
+.c-play[hidden]{display:none}\r\n.c-play .i-play{display:none}
+.c-play.is-paused .i-play{display:block}.c-play.is-paused .i-pause{display:none}
 .c-play .i-play path{fill:currentColor}
 .c-stage{display:grid;margin-top:clamp(20px,2vw,32px)}
 /* Cada ficha es un banner entero: el fondo toma el color del proyecto (--c) y la pantalla real, sin marco,
@@ -446,7 +446,7 @@ nav.top .wrap,.hero .wrap{max-width:none}
 .escena .ew{left:42cqw;top:0;width:min(92cqw,2000px)}
 #molorramo .ew{left:43cqw;width:auto;height:112%}
 .c-slide.is-on{opacity:1;visibility:visible;transition:opacity .5s ease}
-@media (prefers-reduced-motion:reduce){.c-slide,.c-slide.is-on{transition:none}}
+@media (prefers-reduced-motion:reduce){.c-slide,.c-slide.is-on{transition:none}.c-play{display:none}}
 .p-meta{margin-top:14px;font:500 .76rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 #zephyra{--p-accent:#C8102E}
 /* Cada ficha lleva el título con la letra de su marca: Zephyra (Oswald, como su app), y Molorramo (Poppins, como su web) */
@@ -559,7 +559,7 @@ nav.top{view-transition-name:barra}
       </div>
       <div class="c-ctrl">
         <button type="button" class="c-btn c-prev" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="c-btn c-play" aria-label="Pausar el avance automático" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button>
+        <button type="button" class="c-btn c-play" aria-label="Pausar el avance automático"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button>
         <button type="button" class="c-btn c-next" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
@@ -1049,15 +1049,19 @@ window.AF_D={"text": {"Ver caso de estudio de Belladonna Society →": "View cas
   var tabs=[].slice.call(c.querySelectorAll('.c-tab')), slides=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'));});
   c.setAttribute('aria-roledescription',T('carrusel'));
   var play=c.querySelector('.c-play'), cur=0;
+  var red=window.matchMedia('(prefers-reduced-motion: reduce)');
   /* En el móvil no avanza solo: no hay botón de pausa, y la ficha se lee bajando */
-  var stopped=window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 800px)').matches;
+  var stopped=red.matches||window.matchMedia('(max-width: 800px)').matches;
   var hover=false, focus=false, visible=true;
   function sync(){
+    if(red.matches) stopped=true;
     c.classList.toggle('run',!stopped);
     c.classList.toggle('hold',hover||focus||!visible||document.hidden);
-    play.setAttribute('aria-pressed',String(stopped));
+    play.hidden=red.matches;
+    play.classList.toggle('is-paused',stopped);
     play.setAttribute('aria-label',T(stopped?'Reanudar el avance automático':'Pausar el avance automático'));
   }
+  if(red.addEventListener) red.addEventListener('change',sync); else if(red.addListener) red.addListener(sync);
   function go(i,moveFocus){
     cur=(i+tabs.length)%tabs.length;
     tabs.forEach(function(t,k){

@@ -207,7 +207,12 @@ main:focus{outline:none}
   .hud-br,.hud-tl{display:none}
   .cb-ctrl{right:12px;top:12px;gap:4px}
 }
-@media (prefers-reduced-motion: reduce){.scan,.cb-pulse{animation:none!important;display:none}.cb-n,.cb-links path,.cb-f,.cb-p-nb button{transition:none}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .btn:hover{transform:none!important;translate:none!important}
+  .scan,.cb-pulse{display:none}
+}
 
 .contact-wrap{background:var(--block);color:var(--on-block)}
 .contact-wrap :focus-visible{outline-color:#fff}
