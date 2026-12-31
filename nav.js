@@ -35,7 +35,7 @@
     enlaces.forEach(function(enlace){
       if(!correoDeHref(enlace.getAttribute('href'))||!enlace.parentNode) return;
       if(enlace.nextElementSibling&&enlace.nextElementSibling.classList&&enlace.nextElementSibling.classList.contains('btn-copiar')) return;
-      var tCopiar=T('Copiar correo'), tCopiado=T('Copiado');
+      var tCopiar=T('Copiar correo'), tCopiado=T('Copiado'), tError=T('No se pudo copiar');
       var btn=d.createElement('button');
       btn.type='button';
       btn.className='btn ghost alt btn-copiar';
@@ -48,8 +48,13 @@
       ok.className='btn-copiar-ok';
       ok.setAttribute('aria-hidden','true');
       ok.textContent=tCopiado;
+      var err=d.createElement('span');
+      err.className='btn-copiar-err';
+      err.setAttribute('aria-hidden','true');
+      err.textContent=tError;
       caja.appendChild(lbl);
       caja.appendChild(ok);
+      caja.appendChild(err);
       btn.appendChild(caja);
       var live=d.createElement('span');
       live.className='sr-only';
@@ -65,16 +70,14 @@
         var dir=correoDeHref(enlace.getAttribute('href'));
         copiarTexto(dir,o.navigator).then(function(hecho){
           if(turno!==seq) return;
-          if(!hecho){
-            btn.classList.remove('is-copiado');
-            live.textContent='';
-            return;
-          }
-          btn.classList.add('is-copiado');
-          live.textContent=tCopiado;
+          btn.classList.remove('is-copiado');
+          btn.classList.remove('is-error');
+          btn.classList.add(hecho?'is-copiado':'is-error');
+          live.textContent=hecho?tCopiado:tError;
           timer=setTimeout(function(){
             timer=null;
             btn.classList.remove('is-copiado');
+            btn.classList.remove('is-error');
             live.textContent='';
           },duracion);
         });

@@ -146,11 +146,13 @@ test("iniciarCopiarCorreo: inyecta botón discreto junto al mailto, copia y anun
   assert.equal(live.getAttribute("aria-live"), "polite");
   assert.equal(live.textContent, "");
 
-  // Dos etiquetas apiladas en el mismo contenedor para no cambiar de tamaño
+  // Tres etiquetas apiladas en el mismo contenedor para no cambiar de tamaño
   const caja = btn.children[0];
   assert.equal(caja.children[0].textContent, "Copiar correo");
   assert.equal(caja.children[1].textContent, "Copiado");
   assert.equal(caja.children[1].getAttribute("aria-hidden"), "true");
+  assert.equal(caja.children[2].textContent, "No se pudo copiar");
+  assert.equal(caja.children[2].getAttribute("aria-hidden"), "true");
 
   // No duplica el botón si se llama de nuevo
   assert.equal(iniciarCopiarCorreo(doc).length, 0);
@@ -159,22 +161,53 @@ test("iniciarCopiarCorreo: inyecta botón discreto junto al mailto, copia y anun
   await new Promise((r) => setImmediate(r));
   assert.equal(escrito, "persona@ejemplo.test");
   assert.equal(btn.classList.contains("is-copiado"), true);
+  assert.equal(btn.classList.contains("is-error"), false);
   assert.equal(live.textContent, "Copiado");
 
   // Tras el momento de aviso, vuelve al estado inicial
   await new Promise((r) => setTimeout(r, 80));
   assert.equal(btn.classList.contains("is-copiado"), false);
+  assert.equal(btn.classList.contains("is-error"), false);
   assert.equal(live.textContent, "");
 });
 
-test("iniciarCopiarCorreo: en inglés usa las traducciones y si falla no dice Copied", async () => {
+test("iniciarCopiarCorreo: si copiarTexto falla muestra y anuncia «No se pudo copiar» y luego vuelve a su estado", async () => {
+  const { doc, cta } = crearDocContacto([
+    { href: "mailto:persona@ejemplo.test", text: "Escríbeme un email" }
+  ]);
+  const botones = iniciarCopiarCorreo(doc, {
+    duracion: 40,
+    navigator: {}
+  });
+
+  const btn = botones[0];
+  const live = cta.children[2];
+  assert.equal(btn.children[0].children[2].textContent, "No se pudo copiar");
+
+  btn.click();
+  await new Promise((r) => setImmediate(r));
+  assert.equal(btn.classList.contains("is-copiado"), false);
+  assert.equal(btn.classList.contains("is-error"), true);
+  assert.equal(live.textContent, "No se pudo copiar");
+
+  await new Promise((r) => setTimeout(r, 80));
+  assert.equal(btn.classList.contains("is-error"), false);
+  assert.equal(btn.classList.contains("is-copiado"), false);
+  assert.equal(live.textContent, "");
+});
+
+test("iniciarCopiarCorreo: en inglés usa las traducciones y si falla muestra y anuncia Could not copy", async () => {
   const { doc, cta } = crearDocContacto([
     { href: "mailto:persona@ejemplo.test", text: "Send me an email" }
   ]);
-  const dict = { "Copiar correo": "Copy email", "Copiado": "Copied" };
+  const dict = {
+    "Copiar correo": "Copy email",
+    "Copiado": "Copied",
+    "No se pudo copiar": "Could not copy"
+  };
   const botones = iniciarCopiarCorreo(doc, {
     T: (s) => dict[s] || s,
-    duracion: 25,
+    duracion: 40,
     navigator: { clipboard: { writeText: async () => { throw new Error("sin permiso"); } } }
   });
 
@@ -182,9 +215,16 @@ test("iniciarCopiarCorreo: en inglés usa las traducciones y si falla no dice Co
   const live = cta.children[2];
   assert.equal(btn.children[0].children[0].textContent, "Copy email");
   assert.equal(btn.children[0].children[1].textContent, "Copied");
+  assert.equal(btn.children[0].children[2].textContent, "Could not copy");
 
   btn.click();
   await new Promise((r) => setImmediate(r));
+  assert.equal(btn.classList.contains("is-copiado"), false);
+  assert.equal(btn.classList.contains("is-error"), true);
+  assert.equal(live.textContent, "Could not copy");
+
+  await new Promise((r) => setTimeout(r, 80));
+  assert.equal(btn.classList.contains("is-error"), false);
   assert.equal(btn.classList.contains("is-copiado"), false);
   assert.equal(live.textContent, "");
 });
@@ -197,11 +237,13 @@ test("integración: traducciones en i18n.js, sin correo escrito en nav.js y pág
   const i18nSrc = fs.readFileSync(path.join(raiz, "i18n.js"), "utf8");
   assert.match(i18nSrc, /"Copiar correo"\s*:\s*"Copy email"/);
   assert.match(i18nSrc, /"Copiado"\s*:\s*"Copied"/);
+  assert.match(i18nSrc, /"No se pudo copiar"\s*:\s*"Could not copy"/);
 
   const pieCss = fs.readFileSync(path.join(raiz, "pie.css"), "utf8");
   assert.match(pieCss, /\.btn-copiar-txt\{[^}]*display:inline-grid/);
-  assert.match(pieCss, /grid-area:1\/1/);
-  assert.match(pieCss, /prefers-reduced-motion:reduce/);
+  assert.match(pieCss, /\.btn-copiar-lbl,\.btn-copiar-ok,\.btn-copiar-err\{[^}]*grid-area:1\/1/);
+  assert.match(pieCss, /\.btn-copiar\.is-error \.btn-copiar-err\{[^}]*opacity:1/);
+  assert.match(pieCss, /prefers-reduced-motion:reduce\)\{[^}]*\.btn-copiar-err/);
 
   for (const pag of ["index.html", "belladonna.html", "sandow.html", "zephyra.html", "molorramo.html"]) {
     const html = fs.readFileSync(path.join(raiz, pag), "utf8");
