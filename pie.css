@@ -42,3 +42,12 @@
   [data-caso] .contact h2{grid-column:1;grid-row:1/span 4;margin-bottom:0}
   [data-caso] .contact .wrap>:not(h2){grid-column:2;justify-self:start}
 }
+/* Botón «Copiar correo» junto al mailto: de contacto (inyectado por nav.js) */
+.contact .btn-copiar{appearance:none;cursor:pointer;justify-content:center}
+.btn-copiar-txt{display:inline-grid;place-items:center}
+.btn-copiar-lbl,.btn-copiar-ok{grid-area:1/1;transition:opacity .2s ease}
+.btn-copiar-ok{opacity:0;visibility:hidden;user-select:none;pointer-events:none;transition:opacity .2s ease,visibility 0s linear .2s}
+.btn-copiar.is-copiado .btn-copiar-lbl{opacity:0;pointer-events:none}
+.btn-copiar.is-copiado .btn-copiar-ok{opacity:1;visibility:visible;transition:opacity .2s ease}
+@media (prefers-reduced-motion:reduce){.btn-copiar-lbl,.btn-copiar-ok{transition:none}}
+@media print{.btn-copiar{display:none}}

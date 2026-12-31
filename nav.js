@@ -1,6 +1,99 @@
-/* Barra superior común: menú de móvil, desplegable «Proyectos» y firma "___ AF." que rota.
+/* Barra superior común: menú de móvil, desplegable «Proyectos», firma "___ AF." que rota
+   y botón «Copiar correo» junto al mailto: de contacto.
    Se carga con defer, después de i18n.js (que ya ha traducido los textos y añadido ?lang=). */
 (function(){
+  function correoDeHref(href){
+    if(typeof href!=='string') return '';
+    var m=/^mailto:([^?#]+)/i.exec(href.trim());
+    if(!m) return '';
+    try{ return decodeURIComponent(m[1]).trim(); }catch(e){ return m[1].trim(); }
+  }
+
+  function copiarTexto(texto,nav){
+    var n=nav!==undefined?nav:(typeof navigator!=='undefined'?navigator:null);
+    if(!texto||!n||!n.clipboard||typeof n.clipboard.writeText!=='function'){
+      return Promise.resolve(false);
+    }
+    try{
+      return Promise.resolve(n.clipboard.writeText(texto)).then(
+        function(){ return true; },
+        function(){ return false; }
+      );
+    }catch(e){
+      return Promise.resolve(false);
+    }
+  }
+
+  function iniciarCopiarCorreo(doc,opts){
+    var d=doc||(typeof document!=='undefined'?document:null);
+    if(!d) return [];
+    var o=opts||{};
+    var T=o.T||(typeof window!=='undefined'&&window.AF_T)||function(s){ return s; };
+    var duracion=typeof o.duracion==='number'?o.duracion:2000;
+    var enlaces=[].slice.call(d.querySelectorAll('.contact a[href]'));
+    var botones=[];
+    enlaces.forEach(function(enlace){
+      if(!correoDeHref(enlace.getAttribute('href'))||!enlace.parentNode) return;
+      if(enlace.nextElementSibling&&enlace.nextElementSibling.classList&&enlace.nextElementSibling.classList.contains('btn-copiar')) return;
+      var tCopiar=T('Copiar correo'), tCopiado=T('Copiado');
+      var btn=d.createElement('button');
+      btn.type='button';
+      btn.className='btn ghost alt btn-copiar';
+      var caja=d.createElement('span');
+      caja.className='btn-copiar-txt';
+      var lbl=d.createElement('span');
+      lbl.className='btn-copiar-lbl';
+      lbl.textContent=tCopiar;
+      var ok=d.createElement('span');
+      ok.className='btn-copiar-ok';
+      ok.setAttribute('aria-hidden','true');
+      ok.textContent=tCopiado;
+      caja.appendChild(lbl);
+      caja.appendChild(ok);
+      btn.appendChild(caja);
+      var live=d.createElement('span');
+      live.className='sr-only';
+      live.setAttribute('aria-live','polite');
+      live.setAttribute('aria-atomic','true');
+      enlace.parentNode.insertBefore(btn,enlace.nextSibling);
+      enlace.parentNode.insertBefore(live,btn.nextSibling);
+      var timer=null, seq=0;
+      btn.addEventListener('click',function(){
+        var turno=++seq;
+        if(timer){ clearTimeout(timer); timer=null; }
+        live.textContent='';
+        var dir=correoDeHref(enlace.getAttribute('href'));
+        copiarTexto(dir,o.navigator).then(function(hecho){
+          if(turno!==seq) return;
+          if(!hecho){
+            btn.classList.remove('is-copiado');
+            live.textContent='';
+            return;
+          }
+          btn.classList.add('is-copiado');
+          live.textContent=tCopiado;
+          timer=setTimeout(function(){
+            timer=null;
+            btn.classList.remove('is-copiado');
+            live.textContent='';
+          },duracion);
+        });
+      });
+      botones.push(btn);
+    });
+    return botones;
+  }
+
+  if(typeof module==='object'&&module.exports){
+    module.exports={
+      correoDeHref:correoDeHref,
+      copiarTexto:copiarTexto,
+      iniciarCopiarCorreo:iniciarCopiarCorreo
+    };
+  }
+
+  if(typeof document==='undefined') return;
+
   var dd=document.querySelector('.nav-dd');
   if(dd){
     var btn=dd.querySelector('.nav-dd-btn'), menu=dd.querySelector('.nav-dd-menu');
@@ -58,22 +151,25 @@
     window.addEventListener('pageshow',function(){ abrir(false); });
   }
 
+  iniciarCopiarCorreo(document);
+
   /* Firma "___ AF.": rota el adjetivo cada 2,2 s (todas las firmas a la vez); nada con reduced-motion */
   var sigs=[].slice.call(document.querySelectorAll('[data-af] .af-words'));
-  if(!sigs.length) return;
-  var n=sigs[0].children.length, i=0, mq=window.matchMedia('(prefers-reduced-motion: reduce)');
-  (function tick(){
-    setTimeout(function(){
-      if(!mq.matches&&!document.hidden){
-        var prev=i; i=(i+1)%n;
-        sigs.forEach(function(s){
-          var w=s.children;
-          for(var k=0;k<n;k++) w[k].classList.remove('is-out');
-          w[prev].classList.remove('is-on'); w[prev].classList.add('is-out');
-          w[i].classList.add('is-on');
-        });
-      }
-      tick();
-    },2200);
-  })();
+  if(sigs.length){
+    var n=sigs[0].children.length, i=0, mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+    (function tick(){
+      setTimeout(function(){
+        if(!mq.matches&&!document.hidden){
+          var prev=i; i=(i+1)%n;
+          sigs.forEach(function(s){
+            var w=s.children;
+            for(var k=0;k<n;k++) w[k].classList.remove('is-out');
+            w[prev].classList.remove('is-on'); w[prev].classList.add('is-out');
+            w[i].classList.add('is-on');
+          });
+        }
+        tick();
+      },2200);
+    })();
+  }
 })();

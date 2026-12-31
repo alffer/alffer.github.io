@@ -61,7 +61,9 @@
       "Ampliar captura: ":"Enlarge screenshot: ",
       "Pausar el avance automático":"Pause autoplay",
       "Reanudar el avance automático":"Resume autoplay",
-      " de ":" of "
+      " de ":" of ",
+      "Copiar correo":"Copy email",
+      "Copiado":"Copied"
     }
   };
   var P=window.AF_D||{};
