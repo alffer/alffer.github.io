@@ -63,7 +63,8 @@
       "Reanudar el avance automático":"Resume autoplay",
       " de ":" of ",
       "Copiar correo":"Copy email",
-      "Copiado":"Copied"
+      "Copiado":"Copied",
+      "No se pudo copiar":"Could not copy"
     }
   };
   var P=window.AF_D||{};
