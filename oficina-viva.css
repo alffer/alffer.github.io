@@ -1,7 +1,7 @@
 /* La oficina en vivo (dentro de oficina.html): juego de rol en pixel art.
    Un solo rectángulo: el mapa a la izquierda y qué hace cada uno a la derecha; en el móvil, debajo.
    Todo cuelga de .ov para no tocar la barra ni el pie comunes. */
-.ov { --bg: #d7e4dc; --bg-2: #cddbd2; --win: #fbfaf4; --ink: #23222b; --muted: #4c5059; --marco2: #5b86c4; --sel: #e2ecfa; --accent: #2d62b0; --ok: #2f8a46; --ok-t: #1f6b34; --mid: #b07a00; --mid-t: #8a5d00; --low: #c0392b; --bar-bg: #3b3f4a; --font-pixel: "Pixelify Sans", system-ui, sans-serif; --font-text: "Atkinson Hyperlegible", system-ui, sans-serif; }
+.ov { --bg: #d7e4dc; --bg-2: #cddbd2; --win: #fbfaf4; --ink: #23222b; --muted: #4c5059; --marco2: #5b86c4; --sel: #e2ecfa; --accent: #234f8f; --ok: #2f8a46; --ok-t: #1f6b34; --mid: #b07a00; --mid-t: #8a5d00; --low: #c0392b; --bar-bg: #3b3f4a; --font-pixel: "Pixelify Sans", system-ui, sans-serif; --font-text: "Atkinson Hyperlegible", system-ui, sans-serif; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .ov { --bg: #121827; --bg-2: #161d2f; --win: #1d2435; --ink: #eef1f7; --muted: #b3bccc; --marco2: #6f95d6; --sel: #2a3550; --accent: #8fb4ff; --ok: #6fd88b; --ok-t: #6fd88b; --mid: #f2c14e; --mid-t: #f2c14e; --low: #ff7a6b; --bar-bg: #0c111c; color-scheme: dark; }
 }

@@ -4,7 +4,7 @@
 .aire.banda{--c:#0B1217;--text:#F3EFE8;--text-2:#E6E1D8;--muted:#B9B4AB;--line:#2A343B;background:var(--c)}
 [data-caso="belladonna"] .aire.banda{--c:#0C1812}
 [data-caso="zephyra"] .aire.banda{--c:#0A0A0A}
-[data-caso="molorramo"] .aire.banda{--c:#4A323D;--muted:#CFC6C0}
+[data-caso="molorramo"] .aire.banda{--c:#4A323D;--muted:#D6CEC8}
 .aire h2{margin:0 0 clamp(20px,2vw,32px);font:600 clamp(1.05rem,1.15vw,1.35rem)/1.3 var(--font-body);color:var(--muted)}
 .frase{max-width:21ch;margin:0;font:400 clamp(1.9rem,3.6vw,4.8rem)/1.12 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
 .apunte{max-width:44ch;margin-top:clamp(20px,2vw,36px);font-size:clamp(1.1rem,1.4vw,1.5rem);line-height:1.5;color:var(--text-2)}
